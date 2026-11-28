@@ -2165,6 +2165,71 @@ mode's disk is covered. Neither result improves the verified bounds by itself:
 - The repository's best verified bound is still `π²/2 ≈ 4.93` (`DiamondAreaBound`), against
   the conjectured `8`.
 
+## Overnight Research Synthesis
+
+`scripts/overnight_systolic_discovery.py` ran two experiments in one 3 h 0 min job on 7
+workers (`benchmarks/overnight_systolic_discovery.json`, log alongside). All areas are
+Mathlib's unnormalized `μH[2]` (hemisphere `= 8`, `14ζ(3)/π ↦ 6.820`) for Part A, and
+Riemannian `A/2π` for Part B.
+
+### Part A — `L^∞_n` ceilings for odd `n = 3, …, 15`
+
+Equidistant anchors. Each mesh has `M = 2n·round(96/2n)` boundary vertices (96 for `n = 3`;
+88–104 otherwise) and 4 rings (289 interior vertices, the constant-ring mesh nearest 256).
+There were 12 restarts per `n`, alternating hemisphere and cone starts, with noise on
+restarts `≥ 2`. Method as in **Multi-Point `L^∞` Fillings**.
+
+| `n` | 3 | 5 | 7 | 9 | 11 | 13 | 15 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ceiling | 6.0007 | 6.8550 | 7.2475 | 7.4643 | 7.6024 | 7.7023 | 7.7720 |
+| median | 6.0048 | 6.8698 | 7.2575 | 7.4759 | 7.6159 | 7.7168 | 7.7875 |
+
+- Fits: `a + b/n` gives `a = 8.206` (all `n`, max residual 0.020) and `a = 8.231` (`n ≥ 7`,
+  residual 0.002). `a + b/n²` fits badly (residual 0.20, `a = 7.70`).
+- Every `n ≥ 5` ceiling is above the `14ζ(3)/π` level `6.820`, and the sequence keeps
+  rising toward `8`. This agrees with the earlier finer-mesh run (limit `8.03`). The data
+  point to the hemisphere's `8` (Riemannian `2π`), not `14ζ(3)/π`, as the limit of `c_n`.
+- **Caveats.**
+  - All 84 runs stopped at the 420 s cap, so none of them converged.
+  - The 4-ring meshes are coarser than the earlier 12-ring ones. For example, `n = 3` gives
+    6.0007 here versus 5.9928, and `n = 5` gives 6.855 versus 6.809.
+  - Since ceilings are upper bounds that fall under refinement, the extrapolated `8.2` slightly
+    *overshoots*. The true limit is at most `8`, because the hemisphere is a competitor.
+  - Ceilings above `6.820` do **not** prove `c_n > 6.820`. They show only that an `n`-anchor
+    argument is not ruled out from reaching that level.
+
+### Part B — genus 0–3 systolic fillings, certified on `k = 64`
+
+There were 8 restarts per genus (32 runs) from the hemisphere profile. Runs used
+L-BFGS-B / subgradient stages `w = 10², 10³, 10⁴` with `maxiter = 2500` and a 1500 s stage
+budget, then a feasibility restore capped at 180 s. Each final metric was certified by
+Steiner-graph distances with `k = 64` subdivisions at tolerance `1e-10`. **All 32 are
+certified strictly feasible.** 28 restores hit the 180 s cap; uniform rescaling then
+restored strict feasibility.
+
+| genus | best `A/2π` | median `A/2π` | certified |
+| :---: | :---: | :---: | :---: |
+| 0 | **1.0346** | 1.2561 | 8/8 |
+| 1 | **1.0629** | 1.2819 | 8/8 |
+| 2 | **1.1156** | 1.4269 | 8/8 |
+| 3 | **1.2562** | 1.7398 | 8/8 |
+
+- Handle-excess fit of the best values: `A/2π ≈ 1 + 0.076·g` (intercept fixed, max residual
+  0.036). With a free intercept it is `1.010 + 0.072·g`.
+- No run came in below `A/2π = 1`, consistent with Gromov's conjecture.
+- Compared with the earlier `overnight_convergence.json` bests (1.021 / 1.101 / 1.123 for
+  genus 0 / 1 / 2), genus 1 (1.063) and genus 2 (1.116) improve, while genus 0 (1.035) is
+  slightly worse. Genus 3 improves on the adversarial hunt (best certified 1.283 overall).
+- **Interpretation.** The positive slope is most likely *optimization difficulty*, not a
+  true handle penalty. Even genus 0 stops 3.5 % above its known optimum `1` (Pu/Gromov).
+  More handles mean more vertices and more distance constraints for the same budget, and
+  the median gap grows with genus too. The fit measures how this solver behaves under this
+  budget. It is not a geometric invariant.
+
+The overall picture is unchanged. The verified bound is `π²/2 ≈ 4.93` (`DiamondAreaBound`).
+The numerics point to `8` (`2π`) as the right target for `n`-anchor arguments, and no
+counterexample to Gromov's conjecture has appeared in genus 0–3.
+
 ## Reproducing
 
 ```bash
@@ -2262,6 +2327,7 @@ scripts/
   search_genus2_invariant.py # distance-sphere slice profiles L_g(t; b_i) on certified g0–g2 metrics
   analyze_angular_caps.py # angular caps cap_frac(x), π/2-collar, Tonelli check on g0–g2
   hunt_counterexample_g2_g3.py # adversarial genus 2/3 starts (neck/collar/shortcut), k = 32 certified
+  overnight_systolic_discovery.py # L^∞_n ceilings (odd n ≤ 15) + genus 0–3 areas, k = 64 certified
 benchmarks/results.jsonl
 benchmarks/genus_search.json
 benchmarks/extremal_discovery.json
@@ -2273,6 +2339,7 @@ benchmarks/angular_cap_analysis.json
 benchmarks/overnight_convergence.json
 benchmarks/extremal_bound_discovery.json
 benchmarks/counterexample_hunt_g2_g3.json
+benchmarks/overnight_systolic_discovery.json
 .github/workflows/lean_action_ci.yml
 ```
 
