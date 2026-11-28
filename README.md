@@ -2033,6 +2033,68 @@ hemisphere.
 
 ---
 
+## Counterexample Search (Genus 2 & 3) & Two-Band Decomposition
+
+### Adversarial genus-2 / genus-3 hunt (`n_b = 24`, certified on `k = 32`)
+
+`scripts/hunt_counterexample_g2_g3.py` runs the exact-subgradient engine of
+`overnight_genus_convergence.py` on orientable simplicial fillings of genus 2 (`χ = −3`,
+`V/E/F = 122/351/226`) and genus 3 (`χ = −5`, `144/423/274`). It has 24 boundary vertices and
+certifies on the `k = 32` Steiner graph plus the exact corner-cut bound. Each restart starts
+from an adversarial profile, applied as a smooth per-vertex conformal factor so that per-face
+triangle inequalities survive:
+
+- `neck`: handles (depth ≥ 3 from the boundary) shrunk by `0.35–0.75`;
+- `collar`: a thin throat in the collar rings, shrunk by `0.3–0.7`;
+- `shortcut`: tapered balls of hop radius 2 around 1 (genus 2) or 1–3 (genus 3) of the deepest vertices,
+  shrunk by `0.2–0.5`.
+
+The full shrink is used when the scaled profile can be made strictly feasible. Otherwise it is
+halved until it can (`strength_used` in the JSON, mostly 0.125–0.5). L-BFGS-B line searches
+fail (`ABNORMAL`) at kinks of the Steiner hinge, so each stage alternates L-BFGS-B with
+backtracking normalized-subgradient descent. Budget: penalty stages `1e2 → 1e3 → 1e4`, 1000
+iterations each, 8 workers.
+
+| Genus | Strictly feasible | Best `A / 2π` (start type) | Median | Best by start type (neck / collar / shortcut) | Best penalized, before restore |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2 | 23 / 23 | **1.2829** (shortcut) | 1.6003 | 1.3294 / 1.3566 / 1.2829 | 1.0704 |
+| 3 | 24 / 24 | **1.4443** (shortcut) | 1.7207 | 1.4533 / 1.7365 / 1.4443 | 1.2212 |
+
+Of the 48 planned runs, 47 finished. Run `g = 2, r = 14` (shortcut) blew up to a penalized
+`A/2π ≈ 39.9`, and its final restore ran for over an hour without finishing, so it was stopped
+and has no certified result (`incomplete_runs` in the JSON). Results are in
+`benchmarks/counterexample_hunt_g2_g3.json`, with the log in `benchmarks/counterexample_hunt_g2_g3.log`.
+
+**What this shows.**
+- No certified metric came in below `A/2π = 1`; the smallest is 1.2829. Even the penalized
+  iterates, which may break constraints slightly, stayed above 1 (1.0704 and 1.2212).
+- Adversarial starts did **not** beat the plain hemisphere start. The overnight run
+  (`benchmarks/overnight_convergence.json`, 10× the iteration budget) reached 1.1233 on
+  genus 2. Under this budget, handle necks, collar throats and shortcut balls only give worse
+  local optima. Genus 3 is consistently worse than genus 2, matching the genus 0 → 1 → 2 trend
+  (1.021 → 1.101 → 1.123).
+- This is evidence, not proof, in either direction. The meshes are coarse, the optimizer is
+  local, and Steiner graphs only upper-bound intrinsic distances. A ratio below 1 would have
+  been a candidate to refine, not a disproof. For context, the conjecture is classical for
+  genus 0 (Gromov, via Pu) and was proved for genus-1 fillings by Bangert, Croke, Ivanov and
+  Katz (2005); higher genus is open.
+
+### Two-band decomposition (formal side)
+
+`MultiBandAreaBound` proves, with no `sorry` and only the standard axioms, the exact identity
+`μH[2] S = μH[2](S ∩ Core) + μH[2](S ∩ Annulus)` for the `(f̂(1), f̂(3))` image `S`, together
+with `μH[2](S ∩ Annulus) ≥ 320/(81π)`, so `320/(81π) + μH[2](S ∩ Core) ≤ μH[2] univ`.
+`OddModeDiskCovering` gives `μH[2] S ≥ 4/((2k+1)⁴π)` from each odd mode, **assuming** that
+mode's disk is covered. Neither result improves the verified bounds by itself:
+
+- Beating `4/π = 324/(81π)` through the two bands needs `μH[2](S ∩ Core) > 4/(81π)`.
+- That would follow if the points of `M` where `f̂(3)` sweeps its disk of radius `2/(9π)`
+  also had `‖f̂(1)‖ ≤ 2/(9π)`. There is no reason to expect this, and covering that disk is
+  itself open for the triple-wound mode: the no-retraction lemma needs a homeomorphic boundary
+  map, and a degree-3 covering lemma is not formalized.
+- The repository's best verified bound is still `π²/2 ≈ 4.93` (`DiamondAreaBound`), against
+  the conjectured `8`.
+
 ## Reproducing
 
 ```bash
@@ -2127,6 +2189,7 @@ scripts/
   discover_extremal_bound.py # projection LP vs L^∞_n ceilings; k = 48 certified metric search
   search_genus2_invariant.py # distance-sphere slice profiles L_g(t; b_i) on certified g0–g2 metrics
   analyze_angular_caps.py # angular caps cap_frac(x), π/2-collar, Tonelli check on g0–g2
+  hunt_counterexample_g2_g3.py # adversarial genus 2/3 starts (neck/collar/shortcut), k = 32 certified
 benchmarks/results.jsonl
 benchmarks/genus_search.json
 benchmarks/extremal_discovery.json
@@ -2137,6 +2200,7 @@ benchmarks/genus2_invariant_search.json
 benchmarks/angular_cap_analysis.json
 benchmarks/overnight_convergence.json
 benchmarks/extremal_bound_discovery.json
+benchmarks/counterexample_hunt_g2_g3.json
 .github/workflows/lean_action_ci.yml
 ```
 
