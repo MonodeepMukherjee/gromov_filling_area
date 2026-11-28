@@ -168,3 +168,5 @@
 {"timestamp": "2026-11-28T23:05:24.973753+00:00", "model": "claude-app", "module": "GromovFillingArea", "file": "GromovFillingArea.lean", "success": false, "has_sorry": false, "compile_ms": 2578962.0, "error_tail": ""}
 {"timestamp": "2026-11-28T23:16:47.181829+00:00", "model": "claude-app", "module": "GromovFillingArea", "file": "GromovFillingArea.lean", "success": false, "has_sorry": false, "compile_ms": 659346.8, "error_tail": ""}
 {"timestamp": "2026-11-28T23:24:16.796384+00:00", "model": "claude-app", "module": "GromovFillingArea", "file": "GromovFillingArea.lean", "success": true, "has_sorry": false, "compile_ms": 73067.6, "error_tail": ""}
+{"timestamp": "2026-11-28T23:26:36.006008+00:00", "model": "claude-app", "module": "GromovFillingArea.ConformalEightBound", "file": "GromovFillingArea/ConformalEightBound.lean", "success": true, "has_sorry": false, "compile_ms": 37941.3, "error_tail": ""}
+{"timestamp": "2026-11-28T23:27:06.607695+00:00", "model": "claude-app", "module": "GromovFillingArea", "file": "GromovFillingArea.lean", "success": true, "has_sorry": false, "compile_ms": 24487.1, "error_tail": ""}
