@@ -60,3 +60,4 @@ public import GromovFillingArea.HarmonicTorusBoundary
 public import GromovFillingArea.HarmonicTorusArea
 public import GromovFillingArea.OddModeDiskCovering
 public import GromovFillingArea.MultiBandAreaBound
+public import GromovFillingArea.MultiShellAreaBound
