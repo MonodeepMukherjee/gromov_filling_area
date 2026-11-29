@@ -374,7 +374,8 @@ diagnostics:
   78 min) ran alongside the 7-worker overnight numerics, so the times reflect CPU contention.
 - Two root `GromovFillingArea` runs were killed, not failed: `lake` sat in
   `git diff --exit-code HEAD` inside `.lake/packages/mathlib`, re-hashing a stale index
-  under CPU contention. After one uninterrupted refresh the root built in 73 s.
+  under CPU contention. A third, unlogged manual `lake build -v` was left to finish that
+  refresh (it succeeded); after it, the logged root build took 73 s.
 
 The units-hygiene pass re-verified `Basic` (the conjecture is now `8 ≤ μH[2]`),
 `DiamondAreaBound` (deprecated `if_pos`/`if_neg`/`push_neg` replaced by
@@ -2217,9 +2218,10 @@ restored strict feasibility.
 - Handle-excess fit of the best values: `A/2π ≈ 1 + 0.076·g` (intercept fixed, max residual
   0.036). With a free intercept it is `1.010 + 0.072·g`.
 - No run came in below `A/2π = 1`, consistent with Gromov's conjecture.
-- Compared with the earlier `overnight_convergence.json` bests (1.021 / 1.101 / 1.123 for
-  genus 0 / 1 / 2), genus 1 (1.063) and genus 2 (1.116) improve, while genus 0 (1.035) is
-  slightly worse. Genus 3 improves on the adversarial hunt (best certified 1.283 overall).
+- These `k = 64` bests do **not** beat the project's best certified metrics: the `k = 48`
+  synthesis run reached 1.0094 / 1.0431 / 1.0942 for genus 0 / 1 / 2 with a longer per-run
+  budget. They do beat `overnight_convergence.json` on genus 1 and 2. Genus 3 (1.256) is the
+  best certified genus-3 value so far (the adversarial hunt's genus-3 best was 1.444).
 - **Interpretation.** The positive slope is most likely *optimization difficulty*, not a
   true handle penalty. Even genus 0 stops 3.5 % above its known optimum `1` (Pu/Gromov).
   More handles mean more vertices and more distance constraints for the same budget, and
