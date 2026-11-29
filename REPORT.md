@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **63 Lean modules plus a root module**. All
-**64 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**175 logged verification attempts**, 34 failed and were repaired from compiler
+correctness. The result is a library of **64 Lean modules plus a root module**. All
+**65 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**178 logged verification attempts**, 35 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,10 +70,10 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (63 modules + root `GromovFillingArea`) | **64 / 64 passing** |
+| Build targets (64 modules + root `GromovFillingArea`) | **65 / 65 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 175 (26 Nov 16:39 UTC – 29 Nov UTC) |
-| Failed attempts, all repaired or re-run | 34 |
+| Logged verification attempts | 178 (26 Nov 16:39 UTC – 29 Nov UTC) |
+| Failed attempts, all repaired or re-run | 35 |
 | Median successful compile time | 47.3 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
 
@@ -139,6 +139,7 @@ assumed beyond `IsometricFilling`.
 | `MultiShellAreaBound` | `three_band_annulus_decomposition` | exact 3-shell split; outer shell `≥ 320/(81π)` | none |
 | `ConformalEightBound` | `muH_ge_eight_of_riemannian_area_ge_two_pi` | `8 ≤ μH[2] univ` | `PlanarIsodiametricInequality`, image area `≥ 2π` |
 | `PlanarIsodiametric` | `diamond_sublevel_breaks_four_div_pi` | `π²/4 ≤ mean ball + totalCapDeficit` | `SFinite μH[2]`, `μH[2] univ ≠ ⊤` |
+| `TopologicalDiskFilling` | `gromov_eight_iff_residual_surplus` | `8 ≤ μH ↔ π²/2 + (8 − π²/2) ≤ μH` | none |
 
 ### 3.1 `UniversalAreaBound`: the `4/π` bound
 
@@ -250,6 +251,16 @@ def PlanarIsodiametricInequality : Prop :=
 - The conjecture is the same inequality with `4` in place of `π²/4 ≈ 2.467`. This states
   exactly how far the formal bound is from the threshold in the conservation-law
   coordinates: `61.7 %`.
+
+### 3.8 `TopologicalDiskFilling`: typeclass packaging and the residual gap
+
+- `IsTopologicalFilling F` states the no-retraction condition as a typeclass.
+  `topological_filling_area_ge_four_div_pi` derives `4/π ≤ μH[2] univ` from it by
+  applying `gromov_universal_four_div_pi_bound`, which already uses
+  `F.no_boundary_retraction`.
+- `gromov_eight_iff_residual_surplus` rewrites the conjecture as
+  `ofReal (π²/2) + ofReal (8 − π²/2) ≤ μH[2] univ`. This names the residual
+  `8 − π²/2 ≈ 3.065` beyond the proved bound. It is a restatement, not new progress.
 
 ---
 
@@ -410,7 +421,7 @@ doubled the resolution of both searches. A shorter baseline run
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (64 targets)
+lake build                                                   # full library (65 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \

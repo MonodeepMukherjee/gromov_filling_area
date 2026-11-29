@@ -63,3 +63,4 @@ public import GromovFillingArea.MultiBandAreaBound
 public import GromovFillingArea.MultiShellAreaBound
 public import GromovFillingArea.ConformalEightBound
 public import GromovFillingArea.PlanarIsodiametric
+public import GromovFillingArea.TopologicalDiskFilling
