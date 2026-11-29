@@ -311,6 +311,17 @@ def PlanarIsodiametricInequality : Prop :=
   sup-square theorem. The covering hypothesis needs image area `8`, not `2π`. So this does
   not remove the isodiametric gap; it relocates it to the existence of the map.
 
+### 3.13 `SquareToDiskChart`: the explicit radial disk-to-square bijection
+
+- `diskToSupSquare z = (‖z‖ / max |re z| |im z|) · (re z, im z)` satisfies
+  `‖diskToSupSquare z‖_∞ = ‖z‖_2` for every `z` (`diskToSupSquare_norm_eq`).
+- `supSquareToDisk` is its explicit two-sided inverse, packaged as `diskSupSquareEquiv`.
+- `diskToSupSquare_image_closedBall`: the image of `closedBall (0 : ℂ) R` is exactly the
+  sup-ball `[-R, R]²` for `R ≥ 0`.
+- The map is radial but not `1`-Lipschitz, so it is a coordinate change, not an area
+  bound. It is the natural candidate to compose with a chart when testing whether a
+  filling admits a `1`-Lipschitz map onto the `√2` square of §3.12.
+
 ---
 
 ## 4. Key mathematical and numerical findings
