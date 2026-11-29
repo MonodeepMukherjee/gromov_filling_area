@@ -27,6 +27,7 @@ noncomputable section
 
 variable {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
+omit [CompactSpace M] in
 /-- **Theorem 1 (Discharging `h_area` from a 1-Lipschitz Chart + Isodiametric Inequality):**
 If `ψ : M → ℂ` is `1`-Lipschitz (`LipschitzWith 1 ψ`), `PlanarIsodiametricInequality` holds,
 and `ENNReal.ofReal (Area(lam)) ≤ volume (range ψ)`, then `h_area` holds automatically. -/
@@ -52,6 +53,7 @@ theorem conformal_h_area_of_lipschitz_chart (lam : ℝ → ℝ → ℝ)
     _ ≤ MeasureTheory.Measure.hausdorffMeasure 2 (range ψ) := h_iso _
     _ ≤ _ := hausdorffMeasure_range_le_of_lipschitz ψ hψ
 
+omit [CompactSpace M] in
 /-- **Theorem 2 (Complete Genus-0 Conformal Uniformization Theorem):**
 For any compact metric space `M` satisfying `PlanarIsodiametricInequality` and
 admitting a `1`-Lipschitz conformal uniformization map `ψ : M → ℂ` with radial

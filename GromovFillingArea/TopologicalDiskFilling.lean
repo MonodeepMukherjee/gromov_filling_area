@@ -40,6 +40,7 @@ theorem topological_filling_area_ge_four_div_pi (F : IsometricFilling M)
       MeasureTheory.Measure.hausdorffMeasure 2 (univ : Set M) :=
   gromov_universal_four_div_pi_bound F
 
+omit [CompactSpace M] in
 /-- **Theorem 2 (Exact Residual Gap Decomposition Below `8`):**
 Because `π ^ 2 / 2 < 8` (`Real.pi < 4`), the conjectured Gromov bound
 `(8 : ENNReal) ≤ μH (univ : Set M)` is equivalent to proving that `μH (univ : Set M)`

@@ -28,6 +28,7 @@ noncomputable section
 
 variable {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
+omit [CompactSpace M] in
 /-- **Theorem 1 (End-to-End `8 ≤ μH univ` for Conformal Disk Fillings):**
 If `M` admits a jointly continuous conformal disk parameterization `lam : ℝ → ℝ → ℝ`
 whose radial shell inradius satisfies

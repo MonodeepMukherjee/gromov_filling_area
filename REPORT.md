@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **67 Lean modules plus a root module**. All
-**68 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**188 logged verification attempts**, 36 failed and were repaired from compiler
+correctness. The result is a library of **68 Lean modules plus a root module**. All
+**69 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**193 logged verification attempts**, 36 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,9 +70,9 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (67 modules + root `GromovFillingArea`) | **68 / 68 passing** |
+| Build targets (68 modules + root `GromovFillingArea`) | **69 / 69 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 188 (26 Nov 16:39 UTC – 29 Nov UTC) |
+| Logged verification attempts | 193 (26 Nov 16:39 UTC – 29 Nov UTC) |
 | Failed attempts, all repaired or re-run | 36 |
 | Median successful compile time | 47.3 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
@@ -299,6 +299,18 @@ def PlanarIsodiametricInequality : Prop :=
   A Riemannian filling of area `2π` gives no such chart, so the conjecture is not reduced
   to anything already known.
 
+### 3.12 `DiskToSquareContraction`: the `4/π` factor moves into the hypothesis
+
+- `circumscribed_square_volume_eq_four_div_pi`: the sup-square `[-R, R]²` has area
+  `4R² = (4/π)·λ(disk of radius R)`.
+- `volume_le_hausdorffMeasure_two_complex` uses the coordinate map `ℂ → (Fin 2 → ℝ)`. That
+  map sends a disk to the inscribed disk of a square, so it gives `volume ≤ μH[2]` and not
+  the classical `(4/π)·volume = μH[2]`.
+- `gromov_eight_of_radial_to_square_lipschitz` proves `8 ≤ μH[2] univ` from a `1`-Lipschitz
+  map onto the square circumscribing the radius-`√2` disk. Its statement equals §3.11's
+  sup-square theorem. The covering hypothesis needs image area `8`, not `2π`. So this does
+  not remove the isodiametric gap; it relocates it to the existence of the map.
+
 ---
 
 ## 4. Key mathematical and numerical findings
@@ -460,7 +472,7 @@ doubled the resolution of both searches. A shorter baseline run
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (68 targets)
+lake build                                                   # full library (69 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
