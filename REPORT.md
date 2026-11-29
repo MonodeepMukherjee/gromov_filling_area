@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **64 Lean modules plus a root module**. All
-**65 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**178 logged verification attempts**, 35 failed and were repaired from compiler
+correctness. The result is a library of **65 Lean modules plus a root module**. All
+**66 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**182 logged verification attempts**, 35 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,9 +70,9 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (64 modules + root `GromovFillingArea`) | **65 / 65 passing** |
+| Build targets (65 modules + root `GromovFillingArea`) | **66 / 66 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 178 (26 Nov 16:39 UTC – 29 Nov UTC) |
+| Logged verification attempts | 182 (26 Nov 16:39 UTC – 29 Nov UTC) |
 | Failed attempts, all repaired or re-run | 35 |
 | Median successful compile time | 47.3 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
@@ -140,6 +140,7 @@ assumed beyond `IsometricFilling`.
 | `ConformalEightBound` | `muH_ge_eight_of_riemannian_area_ge_two_pi` | `8 ≤ μH[2] univ` | `PlanarIsodiametricInequality`, image area `≥ 2π` |
 | `PlanarIsodiametric` | `diamond_sublevel_breaks_four_div_pi` | `π²/4 ≤ mean ball + totalCapDeficit` | `SFinite μH[2]`, `μH[2] univ ≠ ⊤` |
 | `TopologicalDiskFilling` | `gromov_eight_iff_residual_surplus` | `8 ≤ μH ↔ π²/2 + (8 − π²/2) ≤ μH` | none |
+| `ConformalDiskFilling` | `gromov_conjecture_for_conformal_disk` | `8 ≤ μH[2] univ` | tail-inradius condition, `(4/π)·conformalArea ≤ μH[2]` |
 
 ### 3.1 `UniversalAreaBound`: the `4/π` bound
 
@@ -261,6 +262,16 @@ def PlanarIsodiametricInequality : Prop :=
 - `gromov_eight_iff_residual_surplus` rewrites the conjecture as
   `ofReal (π²/2) + ofReal (8 − π²/2) ≤ μH[2] univ`. This names the residual
   `8 − π²/2 ≈ 3.065` beyond the proved bound. It is a restatement, not new progress.
+
+### 3.9 `ConformalDiskFilling`: end-to-end conditional `8` for conformal disks
+
+- `gromov_conjecture_for_conformal_disk` chains `conformal_disk_muH_ge_eight` with the
+  hypothesis `ofReal ((4/π)·conformalArea λ) ≤ μH[2] univ`, giving `8 ≤ μH[2] univ`.
+- That hypothesis is the unproved part. It would follow from
+  `PlanarIsodiametricInequality` and a `1`-Lipschitz chart realizing the conformal area.
+  This is the same gap as in §3.6.
+- `angularMean_tail_of_pointwise_ray_tail` shows that a tail bound on each ray implies the
+  averaged tail condition. It swaps the integrals and integrates over `θ`.
 
 ---
 
@@ -421,7 +432,7 @@ doubled the resolution of both searches. A shorter baseline run
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (65 targets)
+lake build                                                   # full library (66 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
