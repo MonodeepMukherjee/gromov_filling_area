@@ -1,2 +1,5 @@
 /.lake
 .venv/
+benchmarks/.marathon_smoke/
+benchmarks/.marathon_tmp/
+scripts/__pycache__/
