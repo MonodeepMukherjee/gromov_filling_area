@@ -427,6 +427,36 @@ doubled the resolution of both searches. A shorter baseline run
 
 ---
 
+### 4.6 Midpoint-subdivision warm starts and proportional rings
+
+`benchmarks/midpoint_subdivision_sprint.json`, 7057 s on 7 workers.
+
+- **Warm starts at `N_b = 48`.** The best `N_b = 24` metrics are refined by exact 1-to-4
+  midpoint subdivision, which keeps the same surface and area. They are then optimized on
+  `k = 16` and certified on `k = 64`.
+
+  | genus | coarse `N_b = 24` | certified `N_b = 48` (warm start) | previous `N_b = 48` |
+  | :---: | :---: | :---: | :---: |
+  | 0 | 1.0094 | **1.0139** | 1.0848 |
+  | 1 | 1.0431 | **1.0459** | 1.1766 |
+  | 2 | 1.0942 | **1.0959** | 1.2333 |
+
+  - The `N_b = 48` numbers drop sharply, to within `0.2–0.5 %` of the coarse values, but none
+    goes below them. The target `1.003` for genus 0 was not reached.
+  - The refinement is *not* feasible for the 48-point problem as is. The new boundary
+    midpoints carry new constraints (genus-0 violation `4.9e-3` on `k = 64`).
+  - The main loss is the `k = 16 → k = 64` certification rescale: `0.8–1.3 %` in length.
+    The penalized genus-0 optimum was `0.9990` on `k = 16`.
+  - Only 6 trajectories completed, against 48 planned (3 jittered starts were infeasible).
+    The `1e4` stage never ran for lack of budget. These metrics are under-converged.
+  - The triangle-barrier weight was lowered for the 4×-finer mesh. The README lists every
+    deviation.
+- **Proportional rings for `L^∞_n`.** `R = 8` rings at `M ≈ 128` lower every ceiling
+  (`n = 15`: `7.786 → 7.679`; `n = 3`: `6.001 → 5.997`). The `a + b/n` fit falls from
+  `8.23–8.26` to `8.09–8.11`. So the radial-ring bottleneck accounted for more than half of
+  the overshoot past `8`. Every run still hit its cap, so the remaining excess is consistent
+  with under-convergence. A limit of exactly `8` is consistent with the data but not shown.
+
 ## 5. What is and is not established
 
 **Established (kernel-checked, unconditional given `IsometricFilling`):**
@@ -478,9 +508,12 @@ python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claud
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
     --genus-stage-budget 2100 --restore-timeout 300 --confirm-timeout 600 \
     --linf-restarts 6 --linf-timeout 900 --out benchmarks/intense_four_hour_discovery.json
+.venv/bin/python3 scripts/midpoint_subdivision_sprint.py --workers 7 --trajectories 3 \
+    --linf-restarts 2 --cert-slots 2
 ```
 
 Data: `benchmarks/results.jsonl` (verification telemetry),
 `benchmarks/linf_multi_point.json`, `benchmarks/extremal_bound_discovery.json`,
 `benchmarks/counterexample_hunt_g2_g3.json`, `benchmarks/overnight_systolic_discovery.json`
-and `benchmarks/intense_{two,four}_hour_discovery.json`.
+`benchmarks/intense_{two,four}_hour_discovery.json` and
+`benchmarks/midpoint_subdivision_sprint.json`.

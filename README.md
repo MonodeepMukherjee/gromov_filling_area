@@ -2474,6 +2474,93 @@ Experiment B restarts and a 600 s cap. Both runs completed with 0 job failures.
 Higher resolution only pays off with substantially longer per-run budgets, or with
 warm-starting from converged `n_b = 24` metrics, which these runs did not do.
 
+## Midpoint-Subdivision Warm Starts (N_b = 48) & Proportional-Ring `L^∞_n` Ceilings
+
+Script: `scripts/midpoint_subdivision_sprint.py`. Data: `benchmarks/midpoint_subdivision_sprint.json`
+and its log. A stopped first attempt is kept as `benchmarks/midpoint_subdivision_sprint_v1_partial.{json,log}`.
+The final run took 7057 s on 7 single-threaded workers. All Lean builds had finished before it started.
+
+### Part A — exact 1-to-4 refinement of the best `N_b = 24` metrics
+
+**Method.**
+- **Refinement.** The best certified `N_b = 24` metrics (`k = 48`) are refined by exact
+  1-to-4 midpoint subdivision. Each edge splits into two halves. Each face gets three
+  mid-segments, each half the length of the parallel side. This is the same flat surface,
+  so the refined area equals the coarse area to rounding. The boundary doubles to 48
+  vertices, and every boundary edge is `2π/48`.
+- **Optimization.** Each refined metric is optimized with the exact-subgradient engine at
+  penalty weights `1e3`, `1e4` on the `k = 16` Steiner graph. It is restored (≤ 300 s), then
+  certified on `k = 64` at tolerance `1e-10` with the exact corner-cut test.
+
+**The refinement is not automatically feasible for `N_b = 48`.**
+- The new boundary midpoints add constraints `d(m, b) ≥ d_S¹(m, b)` that the 24-point
+  certificate does not cover.
+- Each midpoint has cone angle exactly `π` (to rounding).
+- For genus 0 the unscaled refinement violates the 48-point constraints by `3.4e-3` on
+  `k = 16` and `4.9e-3` on `k = 64`.
+- So "exact area and `1e-10` feasibility preserved" does **not** hold. Every start needs a
+  small interior rescale. The certified exact-refinement start costs `+0.6 %` area for
+  genus 0 (`1.0094 → 1.0155`, smoke test).
+
+| genus | coarse best `N_b = 24`, `k = 48` | certified `N_b = 48`, `k = 64` (this run) | previous `N_b = 48`, `k = 64` |
+| :---: | :---: | :---: | :---: |
+| 0 | 1.0094 | **1.0139** (2nd: 1.0202) | 1.0848 |
+| 1 | 1.0431 | **1.0459** (2nd: 1.0559) | 1.1766 |
+| 2 | 1.0942 | **1.0959** (2nd: 1.0990) | 1.2333 |
+
+**Findings.**
+- **Much sharper `N_b = 48` values.** The warm starts cut the certified `N_b = 48` values by
+  `0.071`, `0.131` and `0.137` (genus 0, 1, 2) compared with the hemisphere-started run.
+  They are now within `0.5 %`, `0.3 %` and `0.2 %` of the coarse `N_b = 24` values.
+- **No improvement on the coarse values.** None goes below them, and the target
+  `A/2π < 1.003` for genus 0 was **not** reached. The 48-point problem also has more
+  constraints than the 24-point one, so the two are not directly comparable.
+- **The `k = 16 → k = 64` gap is the bottleneck.** The penalized optima reach `0.9990`
+  (genus 0), `1.0248` and `1.0686` (all on `k = 16`). Certification on `k = 64` then needs
+  interior rescales of `0.76 %`, `1.04 %` and `1.29 %`. Each costs about twice that in area.
+  The finer certification graph finds shortcuts that the training graph misses.
+- **No metric is below `2π`.** All 6 runs are strictly feasible on `k = 64` with exact
+  corner-cut bound `0`.
+
+**Deviations from the planned spec (stated plainly).**
+- **6 trajectories ran, not 48.** The plan was 16 per genus. The final run had 3 per genus,
+  and 3 of those 9 failed (`no feasible scale`). Their conformal jitter of amplitude `0.04`
+  makes some thin refined triangles violate the strict triangle inequality, and a uniform
+  scale cannot repair that.
+- **The second stage never ran.** Each `k = 16` iteration costs about `4–15 s` under load, so
+  the `1e3` stage used 419 iterations in 31–105 min. The `1e4` stage was always skipped for
+  lack of budget. These metrics are under-converged.
+- **The triangle log-barrier weight was lowered to `1e-2 / 16`.** At the stock weight on
+  the 4×-refined mesh, its gradient was about twice the area gradient, and the `1e3` stage
+  *raised* the area from `1.010` to `1.557`. The barrier is an optimizer device;
+  certification tests the slacks directly.
+- **The `k = 64` graph uses a vectorized, memory-lean builder** (`LeanPathDistance`). It
+  gives distances identical to the stock builder (checked at `k = 12`: max difference `0`).
+  It is built on demand, at most 2 at a time, for the 8 GB machine.
+- **The first attempt was stopped.** It trained on `k = 8` with 16 trajectories per genus.
+  `k = 8` missed so many `k = 64` shortcuts that certification needed 1.4–3.6 % rescales
+  (results `1.051`–`1.121`). The run also swapped. It was stopped after 4 + 4 runs.
+
+### Part B — `L^∞_n` ceilings with proportional rings (`R = 8`, `M ≈ 128`)
+
+The disks now have `R = 8` rings and `M = 2n·round(128/2n)` boundary vertices (`M = 120–132`,
+about 1 000 vertices), instead of `R = 4` at `M ≈ 192`. There are 2 restarts per `n`
+(hemisphere and cone), and 4 for `n = 15`, merged from the first attempt. The cap is 600 s.
+
+| odd `n` | 3 | 5 | 7 | 9 | 11 | 13 | 15 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ceiling, `R = 8`, `M ≈ 128` | **5.997** | **6.820** | **7.182** | **7.387** | **7.518** | **7.611** | **7.679** |
+| ceiling, `R = 4`, `M ≈ 192` | 6.001 | 6.868 | 7.251 | 7.468 | 7.618 | 7.707 | 7.786 |
+
+- Every ceiling dropped, by `0.004` (`n = 3`) up to `0.107` (`n = 15`), even with fewer
+  boundary vertices. The radial resolution was the binding limit.
+- The fit `a + b/n` now gives `a = 8.091` (all `n`, max residual `0.010`) and `8.112`
+  (`n ≥ 7`, max residual `0.0016`). With 4 rings these were `8.23` and `8.26`. The overshoot
+  past `8` fell from about `0.25` to about `0.10`.
+- All 16 runs hit the 600 s cap, so these are still under-converged *upper* bounds.
+  Convergence "directly to `8.0000`" is **not** shown. The data are consistent with a limit
+  of `8` but do not pin it down.
+
 ## Reproducing
 
 ```bash
@@ -2579,6 +2666,7 @@ scripts/
   hunt_counterexample_g2_g3.py # adversarial genus 2/3 starts (neck/collar/shortcut), k = 32 certified
   overnight_systolic_discovery.py # L^∞_n ceilings (odd n ≤ 15) + genus 0–3 areas, k = 64 certified
   intense_two_hour_discovery.py # N_b = 48 genus 0–2 (k = 64) + L^∞_n at N_b ≈ 192 (odd n ≤ 19)
+  midpoint_subdivision_sprint.py # 1-to-4 refined N_b = 24 → 48 warm starts (k = 64); L^∞_n, R = 8
 benchmarks/results.jsonl
 benchmarks/genus_search.json
 benchmarks/extremal_discovery.json
