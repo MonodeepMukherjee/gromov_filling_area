@@ -65,3 +65,4 @@ public import GromovFillingArea.ConformalEightBound
 public import GromovFillingArea.PlanarIsodiametric
 public import GromovFillingArea.TopologicalDiskFilling
 public import GromovFillingArea.ConformalDiskFilling
+public import GromovFillingArea.ConformalChartArea

@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **65 Lean modules plus a root module**. All
-**66 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**182 logged verification attempts**, 35 failed and were repaired from compiler
+correctness. The result is a library of **66 Lean modules plus a root module**. All
+**67 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**185 logged verification attempts**, 35 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,9 +70,9 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (65 modules + root `GromovFillingArea`) | **66 / 66 passing** |
+| Build targets (66 modules + root `GromovFillingArea`) | **67 / 67 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 182 (26 Nov 16:39 UTC – 29 Nov UTC) |
+| Logged verification attempts | 185 (26 Nov 16:39 UTC – 29 Nov UTC) |
 | Failed attempts, all repaired or re-run | 35 |
 | Median successful compile time | 47.3 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
@@ -141,6 +141,7 @@ assumed beyond `IsometricFilling`.
 | `PlanarIsodiametric` | `diamond_sublevel_breaks_four_div_pi` | `π²/4 ≤ mean ball + totalCapDeficit` | `SFinite μH[2]`, `μH[2] univ ≠ ⊤` |
 | `TopologicalDiskFilling` | `gromov_eight_iff_residual_surplus` | `8 ≤ μH ↔ π²/2 + (8 − π²/2) ≤ μH` | none |
 | `ConformalDiskFilling` | `gromov_conjecture_for_conformal_disk` | `8 ≤ μH[2] univ` | tail-inradius condition, `(4/π)·conformalArea ≤ μH[2]` |
+| `ConformalChartArea` | `gromov_eight_of_uniformized_conformal_disk` | `8 ≤ μH[2] univ` | `PlanarIsodiametricInequality`, `1`-Lipschitz chart with image area `≥ conformalArea`, ray tails |
 
 ### 3.1 `UniversalAreaBound`: the `4/π` bound
 
@@ -273,6 +274,17 @@ def PlanarIsodiametricInequality : Prop :=
 - `angularMean_tail_of_pointwise_ray_tail` shows that a tail bound on each ray implies the
   averaged tail condition. It swaps the integrals and integrates over `θ`.
 
+### 3.10 `ConformalChartArea`: `h_area` from a chart and the isodiametric inequality
+
+- `conformal_h_area_of_lipschitz_chart` derives the `h_area` hypothesis of §3.9 from
+  `PlanarIsodiametricInequality` and a `1`-Lipschitz chart `ψ : M → ℂ` with
+  `ofReal (conformalArea λ) ≤ volume (range ψ)`. The proof is the §3.6 chain
+  `(4/π)·A ≤ (4/π)·volume(range ψ) ≤ μH[2](range ψ) ≤ μH[2] univ`.
+- `gromov_eight_of_uniformized_conformal_disk` assembles §3.3, §3.9 and this lemma. Given
+  the isodiametric inequality, such a chart and ray-tail bounds, it proves `8 ≤ μH[2] univ`.
+- The remaining hypotheses are concrete, but none is discharged. Neither the isodiametric
+  inequality nor the existence of a chart has been proved, even for genus 0.
+
 ---
 
 ## 4. Key mathematical and numerical findings
@@ -403,6 +415,8 @@ doubled the resolution of both searches. A shorter baseline run
 - `2π` for conformal disks under the tail-inradius condition.
 - `4/π` strictly beaten under a core-cover condition.
 - `μH[2] ≥ 8` from Riemannian image area `2π`, under the planar isodiametric inequality.
+- `μH[2] ≥ 8` for conformal disks, given the isodiametric inequality, a `1`-Lipschitz chart
+  with image area `≥ conformalArea λ`, and ray-tail bounds.
 - The conjecture is equivalent to `mean ball + deficit ≥ 4`.
 
 **Not established:**
@@ -432,7 +446,7 @@ doubled the resolution of both searches. A shorter baseline run
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (66 targets)
+lake build                                                   # full library (67 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
