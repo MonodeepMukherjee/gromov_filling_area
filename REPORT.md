@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **62 Lean modules plus a root module**. All
-**63 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**172 logged verification attempts**, 33 failed and were repaired from compiler
+correctness. The result is a library of **63 Lean modules plus a root module**. All
+**64 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**175 logged verification attempts**, 34 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,11 +70,11 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (62 modules + root `GromovFillingArea`) | **63 / 63 passing** |
+| Build targets (63 modules + root `GromovFillingArea`) | **64 / 64 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 172 (26 Nov 16:39 UTC – 28 Nov 23:27 UTC) |
-| Failed attempts, all repaired or re-run | 33 |
-| Median successful compile time | 47.7 s (min 11.0 s) |
+| Logged verification attempts | 175 (26 Nov 16:39 UTC – 29 Nov UTC) |
+| Failed attempts, all repaired or re-run | 34 |
+| Median successful compile time | 47.3 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
 
 The failures are informative. They include type mismatches, deprecated Mathlib names
@@ -138,6 +138,7 @@ assumed beyond `IsometricFilling`.
 | `MultiShellAreaBound` | `two_band_breaks_four_div_pi_of_core_cover` | `4/π < μH[2] univ` | core-cover condition |
 | `MultiShellAreaBound` | `three_band_annulus_decomposition` | exact 3-shell split; outer shell `≥ 320/(81π)` | none |
 | `ConformalEightBound` | `muH_ge_eight_of_riemannian_area_ge_two_pi` | `8 ≤ μH[2] univ` | `PlanarIsodiametricInequality`, image area `≥ 2π` |
+| `PlanarIsodiametric` | `diamond_sublevel_breaks_four_div_pi` | `π²/4 ≤ mean ball + totalCapDeficit` | `SFinite μH[2]`, `μH[2] univ ≠ ⊤` |
 
 ### 3.1 `UniversalAreaBound`: the `4/π` bound
 
@@ -235,6 +236,21 @@ def PlanarIsodiametricInequality : Prop :=
 - `conformal_disk_muH_ge_eight`: rescales §3.3 to `8 ≤ (4/π) · conformalArea λ`. This is
   an inequality between real numbers, not yet a measure statement about a metric space.
 
+### 3.7 `PlanarIsodiametric`: disk normalization and the `π²/4` conservation bound
+
+- `planarisodiametric_for_sublevel_disk` proves `(4/π) · volume(closedBall 0 R) = 4R²`.
+  `disk_normalization_eq_supNorm_square` identifies this with the area of the sup-norm
+  square `[-R, R]²` of the same diameter.
+- This is a computation of the normalizing constant only. It does **not** establish
+  `PlanarIsodiametricInequality`, even for disks. That would need `4R² ≤ μH[2](disk)` on
+  Euclidean `ℂ`, and Mathlib only gives `volume ≤ μH[2]`.
+- `diamond_sublevel_breaks_four_div_pi` feeds the unconditional `π²/2` theorem into the
+  real conservation law of §3.4. For every finite-area `SFinite` filling,
+  `π²/4 ≤ mean_θ μH[2](B(ιθ, π/2)) + totalCapDeficit`.
+- The conjecture is the same inequality with `4` in place of `π²/4 ≈ 2.467`. This states
+  exactly how far the formal bound is from the threshold in the conservation-law
+  coordinates: `61.7 %`.
+
 ---
 
 ## 4. Key mathematical and numerical findings
@@ -326,6 +342,7 @@ edge, at tolerance `1e-10`.
 
 - `μH[2](M) ≥ π²/2`, i.e. Riemannian area `≥ 0.617 · 2π`.
 - The exact area = half-balls + cap-deficit identity (assuming only `SFinite`).
+- Its real form with the `π²/2` input: `π²/4 ≤ mean ball + cap deficit` (finite area, `SFinite`).
 - The exact two- and three-shell decompositions and the outer-shell bound `320/(81π)`.
 
 **Established conditionally (hypothesis stated in the theorem):**
@@ -362,7 +379,7 @@ edge, at tolerance `1e-10`.
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (63 targets)
+lake build                                                   # full library (64 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 ```
