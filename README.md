@@ -2260,6 +2260,105 @@ The overall picture is unchanged. The verified bound is `π²/2 ≈ 4.93` (`Diam
 The numerics point to `8` (`2π`) as the right target for `n`-anchor arguments, and no
 counterexample to Gromov's conjecture has appeared in genus 0–3.
 
+## High-Resolution (N = 48, k = 64) & N_b = 192 Asymptotic Convergence
+
+`scripts/intense_two_hour_discovery.py` was run twice on 8 workers. The second run is the
+primary result.
+
+- **Baseline:** 1 h 26 min, `benchmarks/intense_two_hour_discovery.json`.
+- **Primary:** 3 h 25 min, `benchmarks/intense_four_hour_discovery.json`. It used longer
+  budgets and one BLAS thread per worker.
+
+Logs sit next to each JSON. Experiment B uses Mathlib's unnormalized `μH[2]` (hemisphere
+`= 8`). Experiment A uses Riemannian `A/2π`.
+
+### Experiment A — genus 0–2 at `N_boundary = 48`, certified on `k = 64`
+
+**Setup**
+- The meshes have twice as many boundary vertices as the earlier `n_b = 24` runs.
+- There were 8 restarts per genus:
+  - restart 0 starts from the plain hemisphere or handle profile;
+  - restarts 1–7 jitter that start by 8 %;
+  - for genus ≥ 1, restarts 4–7 use the smooth collar start from the adversarial hunt.
+- Each restart ran L-BFGS-B plus subgradient stages `w = 10², 10³, 10⁴` on a `k = 8` training
+  graph, with a 2100 s stage budget.
+- Each restart then ran a bounded feasibility restore.
+- Every final metric was certified on the `k = 64` Steiner graph at tolerance `1e-10`.
+
+**Results**
+
+| genus | best `A/2π` (primary) | median | certified | baseline best | project best (`k = 48`, `n_b = 24`) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 1.0848 | 3.193 | 8/8 | 1.1726 | **1.0094** |
+| 1 | 1.1766 | 2.829 | 8/8 | 1.2599 | **1.0431** |
+| 2 | 1.2333 | 3.989 | 8/8 | 1.3019 | **1.0942** |
+
+- **All 24 primary finals (and all 18 baseline finals) are certified strictly feasible on
+  `k = 64`.** No restore hit its time cap, and no certified metric came in below `A/2π = 1`.
+- **None of these values beats the project's best.** Doubling the boundary resolution made
+  every iteration about 3× more expensive. The stage budget, not the 3000-iteration cap, was
+  binding: stage 1 never got more than 1399 iterations. Even with 2.8× the baseline budget,
+  the best values only fell by 0.07–0.09. Genus 0 still stops 8.5 % above its known optimum
+  `1`. The `N = 48` problem is under-converged, not a sharper estimate.
+- **The medians are not informative.** In 12 of 24 primary runs the restore could not repair
+  the optimized iterate within budget. It fell back to the certified feasible start, which
+  keeps certification but throws the optimization away. Most jittered starts also stalled in
+  their first stage (0–56 iterations). The competitive values all come from the unjittered
+  restart 0, plus genus-0 restart 6 (1.193).
+
+### Experiment B — `L^∞_n` ceilings for odd `n = 3, …, 19` at `N_b ≈ 192`
+
+**Setup**
+- The anchors are equidistant.
+- The mesh has `M = 2n·round(192/2n)` boundary vertices (180–204), double the overnight
+  run's.
+- It has 4 rings, giving 577 interior vertices; this is the constant-ring mesh nearest the
+  requested 512.
+- There were 6 restarts per `n`, alternating hemisphere and cone starts, with a 900 s cap
+  (600 s in the baseline).
+
+**Results**
+
+| `n` | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ceiling, `N_b ≈ 192` (primary) | 6.0014 | 6.8684 | 7.2507 | 7.4679 | 7.6184 | 7.7071 | 7.7859 | 7.8527 | 7.8807 |
+| ceiling, `N_b ≈ 192` (baseline) | — | — | — | — | 7.6245 | 7.7102 | 7.7871 | 7.8731 | 7.9014 |
+| ceiling, `N_b ≈ 96` (overnight) | 6.0007 | 6.8550 | 7.2475 | 7.4643 | 7.6024 | 7.7023 | 7.7720 | — | — |
+
+- **The fits barely move.** `a + b/n` gives `a = 8.229` on all `n` (max residual 0.020) and
+  `a = 8.258` on `n ≥ 7` (residual 0.011). `a + b/n²` still fits badly (residual 0.23).
+- The first two data points beyond the overnight range, `n = 17` and `n = 19`, are 7.853
+  and 7.881. They continue the monotone rise toward `8`. All ceilings from `n = 5` on exceed
+  `14ζ(3)/π ↦ 6.820`.
+- **Caveat.** All 54 primary runs (and all 36 baseline runs) stopped at the time cap, so
+  none converged.
+  - The extra 300 s lowered ceilings by at most 0.02.
+  - The `N_b ≈ 192` ceilings are slightly *above* the `N_b ≈ 96` ones. With only 4 rings,
+    refining the boundary alone enlarges the problem faster than the budget can absorb.
+  - The extrapolated `8.2–8.3` therefore still overshoots. The true limit is at most `8`,
+    because the hemisphere is a competitor.
+  - As before, ceilings are upper bounds for `c_n`. They prove nothing about `μH[2]`.
+
+### Deviations from the planned spec
+
+| Item | Planned | Run |
+| :--- | :--- | :--- |
+| Training graph | — | `k = 8` (certification is always `k = 64`) |
+| Experiment A iterations | 3000 per stage | wall-clock-sliced; never reached |
+| Experiment B interior vertices | ~512 | 577 |
+| Experiment B per-job cap | 600 s | 900 s |
+
+The baseline run used 6 Experiment A restarts per genus, a 750 s stage budget, 4
+Experiment B restarts and a 600 s cap. Both runs completed with 0 job failures.
+
+**Bottom line.** Neither experiment changes the picture:
+- doubling the resolution under a few-hour budget lowers no best value;
+- every certified metric stays above `2π`;
+- the `n`-anchor ceilings keep rising toward `8`.
+
+Higher resolution only pays off with substantially longer per-run budgets, or with
+warm-starting from converged `n_b = 24` metrics, which these runs did not do.
+
 ## Reproducing
 
 ```bash
@@ -2359,6 +2458,7 @@ scripts/
   analyze_angular_caps.py # angular caps cap_frac(x), π/2-collar, Tonelli check on g0–g2
   hunt_counterexample_g2_g3.py # adversarial genus 2/3 starts (neck/collar/shortcut), k = 32 certified
   overnight_systolic_discovery.py # L^∞_n ceilings (odd n ≤ 15) + genus 0–3 areas, k = 64 certified
+  intense_two_hour_discovery.py # N_b = 48 genus 0–2 (k = 64) + L^∞_n at N_b ≈ 192 (odd n ≤ 19)
 benchmarks/results.jsonl
 benchmarks/genus_search.json
 benchmarks/extremal_discovery.json
@@ -2371,6 +2471,8 @@ benchmarks/overnight_convergence.json
 benchmarks/extremal_bound_discovery.json
 benchmarks/counterexample_hunt_g2_g3.json
 benchmarks/overnight_systolic_discovery.json
+benchmarks/intense_two_hour_discovery.json   # baseline run
+benchmarks/intense_four_hour_discovery.json  # primary run
 .github/workflows/lean_action_ci.yml
 ```
 

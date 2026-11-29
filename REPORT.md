@@ -334,6 +334,37 @@ edge, at tolerance `1e-10`.
 - Distance-sphere slice profiles show that pointwise slice hypotheses of the form
   `c sin t ≤ L(t)` fail at every genus. This rules out a natural coarea route to `8`.
 
+### 4.5 High-resolution convergence: `N = 48`, `k = 64` and `N_b ≈ 192`
+
+A primary run of 3 h 25 min (8 workers, `benchmarks/intense_four_hour_discovery.json`)
+doubled the resolution of both searches. A shorter baseline run
+(`intense_two_hour_discovery.json`) is kept for comparison.
+
+| genus | best `A/2π`, `N_b = 48` (8 runs) | certified | project best (`N_b = 24`) |
+| :---: | :---: | :---: | :---: |
+| 0 | 1.0848 | 8/8 | **1.0094** |
+| 1 | 1.1766 | 8/8 | **1.0431** |
+| 2 | 1.2333 | 8/8 | **1.0942** |
+
+| odd `n` | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `L^∞_n` ceiling, `N_b ≈ 192` | 6.001 | 6.868 | 7.251 | 7.468 | 7.618 | 7.707 | 7.786 | 7.853 | 7.881 |
+
+- **Genus search.** All 24 metrics are certified strictly feasible on `k = 64`, and none is
+  below `2π`. The finer mesh did *not* improve on the `N_b = 24` bests. Each iteration costs
+  about 3× more, so the stage budget rather than the iteration cap was binding. Half the
+  restores fell back to the certified start. The result is under-converged, not sharper.
+- **`L^∞_n` ceilings.**
+  - `n = 17` and `n = 19` extend the monotone rise toward `8`.
+  - The fit `a + b/n` gives `a = 8.23` (all `n`) and `8.26` (`n ≥ 7`). Both are essentially
+    unchanged from §4.3.
+  - All 54 runs hit the 900 s cap.
+  - With 4 rings, the doubled boundary leaves the ceilings slightly *above* the `N_b ≈ 96`
+    values. The overshoot past `8` is therefore a resolution/budget artefact.
+- **Conclusion.** The higher resolution confirms §4.3–4.4 qualitatively: there is no
+  counterexample, and the anchor limit is consistent with `8`. It does not sharpen any
+  number. That would need much longer runs, or warm starts from converged coarse metrics.
+
 ---
 
 ## 5. What is and is not established
@@ -382,8 +413,12 @@ edge, at tolerance `1e-10`.
 lake build                                                   # full library (64 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
+.venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
+    --genus-stage-budget 2100 --restore-timeout 300 --confirm-timeout 600 \
+    --linf-restarts 6 --linf-timeout 900 --out benchmarks/intense_four_hour_discovery.json
 ```
 
 Data: `benchmarks/results.jsonl` (verification telemetry),
 `benchmarks/linf_multi_point.json`, `benchmarks/extremal_bound_discovery.json`,
-`benchmarks/counterexample_hunt_g2_g3.json` and `benchmarks/overnight_systolic_discovery.json`.
+`benchmarks/counterexample_hunt_g2_g3.json`, `benchmarks/overnight_systolic_discovery.json`
+and `benchmarks/intense_{two,four}_hour_discovery.json`.
