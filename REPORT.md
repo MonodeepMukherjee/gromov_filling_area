@@ -322,6 +322,22 @@ def PlanarIsodiametricInequality : Prop :=
   bound. It is the natural candidate to compose with a chart when testing whether a
   filling admits a `1`-Lipschitz map onto the `√2` square of §3.12.
 
+### 3.14 `BrouwerDiskFilling`: no retraction, and `π²/2` on every topological disk
+
+- `no_retraction_closedBall_to_sphere`: the closed unit disk in `ℂ` does not retract onto
+  its boundary circle. Mathlib lacks a `2`-dimensional Brouwer theorem; the proof uses
+  `AddCircle.windingNumber` (winding `1` for the boundary loop, `0` for the constant loop)
+  and simple connectivity of the convex disk.
+- `no_retraction_of_disk_homeomorph` transports this along a homeomorphism
+  `M ≃ₜ closedBall 0 1` that carries a continuous `ι` onto the boundary circle.
+- `IsometricFilling.ofDiskHomeomorph` builds an `IsometricFilling` from an isometric
+  boundary circle on a topological disk, proving the `no_boundary_retraction` field.
+  `disk_filling_area_ge_pi_sq_div_two` then gives `π²/2 ≤ μH[2] univ` with no topological
+  hypothesis beyond "homeomorphic to the disk".
+- Caveat: `IsTopologicalFilling F` was already derivable from the structure field, so the
+  earlier theorems were not conditional as stated. The new fact is that the field is true
+  for disks. Fillings of higher genus still need their own no-retraction argument.
+
 ---
 
 ## 4. Key mathematical and numerical findings

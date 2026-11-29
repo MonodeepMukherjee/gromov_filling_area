@@ -69,3 +69,4 @@ public import GromovFillingArea.ConformalChartArea
 public import GromovFillingArea.RadialIsodiametric
 public import GromovFillingArea.DiskToSquareContraction
 public import GromovFillingArea.SquareToDiskChart
+public import GromovFillingArea.BrouwerDiskFilling
