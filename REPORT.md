@@ -338,6 +338,17 @@ def PlanarIsodiametricInequality : Prop :=
   earlier theorems were not conditional as stated. The new fact is that the field is true
   for disks. Fillings of higher genus still need their own no-retraction argument.
 
+### 3.15 `HandleExcessBound`: collar plus handle core
+
+- `hausdorffMeasure_handle_decomposition`: a measurable disjoint split `U ∪ H = univ` gives
+  `μH[2] univ = μH[2] U + μH[2] H`.
+- `gromov_eight_add_handle_excess`: `8 ≤ μH[2] U` and `c ≤ μH[2] H` give
+  `8 + c ≤ μH[2] univ`, strictly above `8` when `c > 0`.
+- `mean_ball_add_deficit_ge_of_handle_excess`: in the conservation law of §3.4 the same
+  hypotheses give `4 + c/2 ≤ mean ball + cap deficit`.
+- The collar bound is a hypothesis. These lemmas only fix how a collar bound and a
+  handle-core area add up.
+
 ---
 
 ## 4. Key mathematical and numerical findings
