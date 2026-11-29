@@ -66,3 +66,4 @@ public import GromovFillingArea.PlanarIsodiametric
 public import GromovFillingArea.TopologicalDiskFilling
 public import GromovFillingArea.ConformalDiskFilling
 public import GromovFillingArea.ConformalChartArea
+public import GromovFillingArea.RadialIsodiametric

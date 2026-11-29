@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **66 Lean modules plus a root module**. All
-**67 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**185 logged verification attempts**, 35 failed and were repaired from compiler
+correctness. The result is a library of **67 Lean modules plus a root module**. All
+**68 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**188 logged verification attempts**, 36 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,10 +70,10 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (66 modules + root `GromovFillingArea`) | **67 / 67 passing** |
+| Build targets (67 modules + root `GromovFillingArea`) | **68 / 68 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 185 (26 Nov 16:39 UTC – 29 Nov UTC) |
-| Failed attempts, all repaired or re-run | 35 |
+| Logged verification attempts | 188 (26 Nov 16:39 UTC – 29 Nov UTC) |
+| Failed attempts, all repaired or re-run | 36 |
 | Median successful compile time | 47.3 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
 
@@ -141,6 +141,7 @@ assumed beyond `IsometricFilling`.
 | `PlanarIsodiametric` | `diamond_sublevel_breaks_four_div_pi` | `π²/4 ≤ mean ball + totalCapDeficit` | `SFinite μH[2]`, `μH[2] univ ≠ ⊤` |
 | `TopologicalDiskFilling` | `gromov_eight_iff_residual_surplus` | `8 ≤ μH ↔ π²/2 + (8 − π²/2) ≤ μH` | none |
 | `ConformalDiskFilling` | `gromov_conjecture_for_conformal_disk` | `8 ≤ μH[2] univ` | tail-inradius condition, `(4/π)·conformalArea ≤ μH[2]` |
+| `RadialIsodiametric` | `gromov_eight_of_lipschitz_area_eight_disk` | `8 ≤ μH[2] univ` | `1`-Lipschitz `ψ : M → ℂ` covering a disk of Lebesgue area `8` |
 | `ConformalChartArea` | `gromov_eight_of_uniformized_conformal_disk` | `8 ≤ μH[2] univ` | `PlanarIsodiametricInequality`, `1`-Lipschitz chart with image area `≥ conformalArea`, ray tails |
 
 ### 3.1 `UniversalAreaBound`: the `4/π` bound
@@ -284,6 +285,19 @@ def PlanarIsodiametricInequality : Prop :=
   the isodiametric inequality, such a chart and ray-tail bounds, it proves `8 ≤ μH[2] univ`.
 - The remaining hypotheses are concrete, but none is discharged. Neither the isodiametric
   inequality nor the existence of a chart has been proved, even for genus 0.
+
+### 3.11 `RadialIsodiametric`: charts of area `8` need no isodiametric hypothesis
+
+- `planar_isodiametric_scale_closedBall`: `(4/π)·volume(closedBall z R) = 4R²` for every
+  disk. This is the area of the sup-square of the same diameter.
+- `gromov_eight_of_lipschitz_area_eight_disk`: a `1`-Lipschitz `ψ : M → ℂ` whose image
+  contains the disk of radius `2√(2/π)` (Lebesgue area `8`) gives `8 ≤ μH[2] univ`, using
+  only `volume ≤ μH[2]`.
+- `gromov_eight_of_sup_square_chart`: the same conclusion from a `1`-Lipschitz map to the
+  sup plane whose image contains `[-√2, √2]²`.
+- These are unconditional implications, but the covering hypotheses ask for image area `8`.
+  A Riemannian filling of area `2π` gives no such chart, so the conjecture is not reduced
+  to anything already known.
 
 ---
 
@@ -446,7 +460,7 @@ doubled the resolution of both searches. A shorter baseline run
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (67 targets)
+lake build                                                   # full library (68 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
