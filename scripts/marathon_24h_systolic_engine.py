@@ -358,15 +358,27 @@ def log(msg: str) -> None:
     print(f"[{now()}] {msg}", flush=True)
 
 
-def run_campaign(cfg: dict, tmpdir: Path) -> None:
+def run_campaign(cfg: dict, tmpdir: Path, rerun_killed: bool = False,
+                 dry_run: bool = False) -> None:
     cfg = cfg | {"cap_a": CAP_A, "cap_b": CAP_B}
-    done = {job_key(r) for r in load_records() if r.get("part") in ("A", "B")}
+    recs = [r for r in load_records() if r.get("part") in ("A", "B")]
+    done = {job_key(r) for r in recs}
+    if rerun_killed:  # retry every job whose only outcomes so far are kills / crashes
+        ok = {job_key(r) for r in recs if r.get("status") == "ok"}
+        done = ok
     jobs_a = [("A", n, r) for r in range(A_RESTARTS) for n in sorted(NS, reverse=True)]
     jobs_b = [("B", g, t) for t in range(B_TRAJECTORIES) for g in GENERA]
     jobs_a = [j for j in jobs_a if j not in done]
     jobs_b = [j for j in jobs_b if j not in done]
+    attempt = {}
+    for r in recs:
+        attempt[job_key(r)] = attempt.get(job_key(r), 0) + 1
     log(f"{len(jobs_a)} Part A + {len(jobs_b)} Part B jobs pending "
-        f"({len(done)} already recorded); MAX_WORKERS={MAX_WORKERS}")
+        f"({len(done)} already recorded); MAX_WORKERS={MAX_WORKERS} "
+        f"caps A={CAP_A:.0f}s B={CAP_B:.0f}s B reserve={cfg['b_reserve_s']:.0f}s")
+    if dry_run:
+        log(f"pending: {jobs_a + jobs_b}")
+        return
     ctx = mp.get_context("spawn")
     running: dict[tuple, tuple] = {}  # key -> (process, start, cap, out_path)
     peak_rss = 0.0
@@ -388,7 +400,7 @@ def run_campaign(cfg: dict, tmpdir: Path) -> None:
             p = ctx.Process(target=_child, args=(kind, a, r, cfg, str(out_path)), daemon=True)
             p.start()
             cap = CAP_A if kind == "A" else CAP_B
-            running[job] = (p, time.time(), cap, out_path)
+            running[job] = (p, time.monotonic(), cap, out_path)
             log(f"start {job} pid={p.pid} cap={cap:.0f}s")
         time.sleep(5)
         pids = [v[0].pid for v in running.values() if v[0].is_alive()]
@@ -397,7 +409,7 @@ def run_campaign(cfg: dict, tmpdir: Path) -> None:
             peak_rss = max(peak_rss, cur)
         # reap / enforce caps
         for job, (p, t0, cap, out_path) in list(running.items()):
-            elapsed = time.time() - t0
+            elapsed = time.monotonic() - t0  # excludes host sleep on macOS
             if p.is_alive() and elapsed <= cap:
                 continue
             kind, a, r = job
@@ -421,6 +433,8 @@ def run_campaign(cfg: dict, tmpdir: Path) -> None:
                            "status": "crashed", "exitcode": p.exitcode,
                            "seconds": round(elapsed, 1)}
             rec["finished_utc"] = now()
+            rec["attempt"] = attempt.get(job, 0) + 1
+            rec["cap_s"] = cap
             rec["system_peak_rss_mb_so_far"] = round(peak_rss, 1)
             append_record(rec)
             del running[job]
@@ -455,7 +469,20 @@ def fit(ms, ys, power: int = 1) -> dict:
             "max_abs_residual": float(np.abs(resid).max()), "points": len(ms)}
 
 
-def summarize(records: list[dict]) -> dict:
+def latest_per_job(records: list[dict]) -> list[dict]:
+    """One record per job key: the last ok record if any, else the last record."""
+    best: dict[tuple, dict] = {}
+    for r in records:
+        if r.get("part") not in ("A", "B"):
+            continue
+        k = job_key(r)
+        if k not in best or r.get("status") == "ok" or best[k].get("status") != "ok":
+            best[k] = r
+    return list(best.values())
+
+
+def summarize(all_records: list[dict]) -> dict:
+    records = latest_per_job(all_records)
     a_ok = [r for r in records if r.get("part") == "A" and r.get("status") == "ok"]
     b_all = [r for r in records if r.get("part") == "B"]
     by_n = {}
@@ -515,8 +542,8 @@ def summarize(records: list[dict]) -> dict:
         handle = {"free_intercept": {"intercept": float(c0), "slope_per_handle": float(c_free)},
                   "excess_over_genus0": excess,
                   "note": "g = 3 uses N_b = 24 (no subdivision); g = 0-2 use N_b = 48"}
-    rss = [r.get("max_rss_mb") for r in records if r.get("max_rss_mb")]
-    sys_peak = [r.get("system_peak_rss_mb_so_far") for r in records
+    rss = [r.get("max_rss_mb") for r in all_records if r.get("max_rss_mb")]
+    sys_peak = [r.get("system_peak_rss_mb_so_far") for r in all_records
                 if r.get("system_peak_rss_mb_so_far")]
     return {
         "description": __doc__.split("\n\n")[0],
@@ -542,7 +569,10 @@ def summarize(records: list[dict]) -> dict:
                           for s in sorted({str(r.get("status")) for r in records})},
         "max_job_rss_mb": max(rss) if rss else None,
         "peak_process_tree_rss_mb": max(sys_peak) if sys_peak else None,
-        "total_job_seconds": round(sum(r.get("seconds", 0) for r in records), 1),
+        "total_job_seconds": round(sum(r.get("seconds", 0) for r in all_records), 1),
+        "attempts_total": len(all_records),
+        "jobs_recovered_by_rerun": sum(r.get("status") == "ok" and r.get("attempt", 1) > 1
+                                       for r in records),
     }
 
 
@@ -553,9 +583,23 @@ def main():
     ap.add_argument("--smoke", action="store_true",
                     help="tiny test: n = 3, genus 0, short caps, scratch output paths")
     ap.add_argument("--smoke-dir", default="benchmarks/.marathon_smoke")
+    ap.add_argument("--rerun-killed", action="store_true",
+                    help="retry jobs with no ok record (killed_at_cap / crashed / error)")
+    ap.add_argument("--cap-a", type=float, help="override the Part A wall-clock cap (s)")
+    ap.add_argument("--cap-b", type=float, help="override the Part B wall-clock cap (s)")
+    ap.add_argument("--b-reserve", type=float,
+                    help="override the Part B restore + certification reserve (s)")
+    ap.add_argument("--dry-run", action="store_true", help="list pending jobs and exit")
     args = ap.parse_args()
+    global CAP_A, CAP_B
+    if args.cap_a:
+        CAP_A = args.cap_a
+    if args.cap_b:
+        CAP_B = args.cap_b
+    if args.b_reserve:
+        CFG["b_reserve_s"] = args.b_reserve
     if args.smoke:
-        global NS, A_RESTARTS, GENERA, B_TRAJECTORIES, CAP_A, CAP_B, JSONL, SUMMARY
+        global NS, A_RESTARTS, GENERA, B_TRAJECTORIES, JSONL, SUMMARY
         NS, A_RESTARTS, GENERA, B_TRAJECTORIES = (3, 21), 1, (0, 3), 1
         CAP_A, CAP_B = 240.0, 900.0
         CFG.update({"b_reserve_s": 600.0, "a_margin_s": 30.0})
@@ -563,8 +607,11 @@ def main():
         JSONL = Path(args.smoke_dir) / "smoke.jsonl"
         SUMMARY = Path(args.smoke_dir) / "smoke_summary.json"
         args.tmpdir = str(Path(args.smoke_dir) / "tmp")
+    if args.dry_run:
+        run_campaign(CFG, Path(args.tmpdir), args.rerun_killed, dry_run=True)
+        return
     if not args.summarize_only:
-        run_campaign(CFG, Path(args.tmpdir))
+        run_campaign(CFG, Path(args.tmpdir), args.rerun_killed)
     out = summarize(load_records())
     SUMMARY.write_text(json.dumps(out, indent=1) + "\n")
     log(f"wrote {SUMMARY}")
