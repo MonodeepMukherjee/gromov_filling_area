@@ -1,0 +1,42 @@
+[2026-11-30T15:29:08+00:00] 5 Part A + 7 Part B jobs pending (44 already recorded); MAX_WORKERS=3 caps A=3600s B=5400s B reserve=1500s
+[2026-11-30T15:29:08+00:00] start ('B', 1, 1) pid=39147 cap=5400s
+[2026-11-30T15:29:08+00:00] start ('A', 11, 1) pid=39148 cap=3600s
+[2026-11-30T15:29:08+00:00] start ('A', 9, 1) pid=39149 cap=3600s
+[2026-11-30T16:27:47+00:00] done  ('A', 11, 1) status=ok n=11 M=198 area 8.9724 -> 7.4909 TIMEOUT (3518s, peak tree RSS 1338 MB)
+[2026-11-30T16:27:47+00:00] done  ('A', 9, 1) status=ok n=9 M=198 area 8.7730 -> 7.3629 TIMEOUT (3519s, peak tree RSS 1338 MB)
+[2026-11-30T16:27:47+00:00] start ('A', 21, 2) pid=42466 cap=3600s
+[2026-11-30T16:27:47+00:00] start ('A', 17, 2) pid=42467 cap=3600s
+[2026-11-30T16:45:36+00:00] done  ('B', 1, 1) status=ok g=1 start 1.05373 -> k64 optimized A/2pi=1.03961 strict=True (4587s, peak tree RSS 1405 MB)
+[2026-11-30T16:45:36+00:00] start ('B', 2, 1) pid=43125 cap=5400s
+[2026-11-30T17:26:27+00:00] done  ('A', 21, 2) status=ok n=21 M=210 area 34.8423 -> 7.7547 TIMEOUT (3520s, peak tree RSS 1627 MB)
+[2026-11-30T17:26:27+00:00] done  ('A', 17, 2) status=ok n=17 M=204 area 37.4969 -> 7.6784 TIMEOUT (3520s, peak tree RSS 1627 MB)
+[2026-11-30T17:26:27+00:00] start ('A', 21, 3) pid=45253 cap=3600s
+[2026-11-30T18:01:29+00:00] done  ('B', 2, 1) status=ok g=2 start 1.09971 -> k64 optimized A/2pi=1.08878 strict=True (4554s, peak tree RSS 1646 MB)
+[2026-11-30T18:01:29+00:00] start ('B', 3, 1) pid=48926 cap=5400s
+[2026-11-30T18:25:04+00:00] done  ('A', 21, 3) status=ok n=21 M=210 area 61.7390 -> 7.7794 TIMEOUT (3517s, peak tree RSS 1646 MB)
+[2026-11-30T19:08:17+00:00] done  ('B', 3, 1) status=ok g=3 start 1.25837 -> k64 optimized A/2pi=1.19405 strict=True (4008s, peak tree RSS 1646 MB)
+[2026-11-30T19:08:17+00:00] start ('B', 0, 2) pid=52005 cap=5400s
+[2026-11-30T20:19:40+00:00] done  ('B', 0, 2) status=ok g=0 start 1.03597 -> k64 optimized A/2pi=1.00593 strict=True (4283s, peak tree RSS 1685 MB)
+[2026-11-30T20:19:40+00:00] start ('B', 1, 2) pid=53745 cap=5400s
+[2026-11-30T21:31:32+00:00] done  ('B', 1, 2) status=ok g=1 start 1.06277 -> k64 optimized A/2pi=1.04849 strict=True (4313s, peak tree RSS 1830 MB)
+[2026-11-30T21:31:32+00:00] start ('B', 2, 2) pid=55673 cap=5400s
+[2026-11-30T22:44:21+00:00] done  ('B', 2, 2) status=ok g=2 start 1.11186 -> k64 optimized A/2pi=1.08844 strict=True (4368s, peak tree RSS 1842 MB)
+[2026-11-30T22:44:21+00:00] start ('B', 3, 2) pid=58578 cap=5400s
+[2026-11-30T23:51:07+00:00] done  ('B', 3, 2) status=ok g=3 start 1.26659 -> k64 optimized A/2pi=1.19447 strict=True (4007s, peak tree RSS 1842 MB)
+[2026-11-30T23:51:07+00:00] campaign finished; peak tree RSS 1842 MB
+[2026-11-30T23:51:07+00:00] wrote benchmarks/marathon_24h_summary.json
+[2026-11-30T23:51:07+00:00] A n=3: ceiling 5.9926 median 5.9949 M=192
+[2026-11-30T23:51:07+00:00] A n=5: ceiling 6.8079 median 6.8138 M=190
+[2026-11-30T23:51:07+00:00] A n=7: ceiling 7.1572 median 7.1646 M=196
+[2026-11-30T23:51:07+00:00] A n=9: ceiling 7.3519 median 7.3620 M=198
+[2026-11-30T23:51:07+00:00] A n=11: ceiling 7.4770 median 7.4892 M=198
+[2026-11-30T23:51:07+00:00] A n=13: ceiling 7.5626 median 7.5812 M=182
+[2026-11-30T23:51:07+00:00] A n=15: ceiling 7.6284 median 7.6500 M=180
+[2026-11-30T23:51:07+00:00] A n=17: ceiling 7.6784 median 7.6963 M=204
+[2026-11-30T23:51:07+00:00] A n=19: ceiling 7.7214 median 7.7450 M=190
+[2026-11-30T23:51:07+00:00] A n=21: ceiling 7.7547 median 7.7676 M=210
+[2026-11-30T23:51:07+00:00] A fits: {"a_plus_b_over_n_all": {"a_limit": 8.039772128892169, "b": -6.1526778703804, "max_abs_residual": 0.00796121892910584, "points": 10}, "a_plus_b_over_n2_all": {"a_limit": 7.648020036787844, "b": -15.868229097686362, "max_abs_residual": 0.20534764324558186, "points": 10}, "a_plus_b_over_n_n_ge_7": {"a_limit": 8.047973232861912, "b": -6.257740939466342, "max_abs_residual": 0.004763118249169196, "points": 8}, "a_plus_b_over_n_n_ge_11": {"a_limit": 8.058242609050819, "b": -6.420542657863232, "max_abs_residual": 0.002463330779441719, "points": 6}}
+[2026-11-30T23:51:07+00:00] B g=0: best 1.0053711563125551 (4/4 strict)
+[2026-11-30T23:51:07+00:00] B g=1: best 1.0364227910286616 (4/4 strict)
+[2026-11-30T23:51:07+00:00] B g=2: best 1.0862852930975813 (4/4 strict)
+[2026-11-30T23:51:07+00:00] B g=3: best 1.1912719352542105 (4/4 strict)

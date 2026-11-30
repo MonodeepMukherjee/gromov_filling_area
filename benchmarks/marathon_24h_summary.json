@@ -1,6 +1,6 @@
 {
  "description": "Checkpointed marathon: R = 12 L^inf_n ceilings and k = 32 -> k = 64 genus 0-3 areas.",
- "generated_utc": "2026-11-30T15:13:34+00:00",
+ "generated_utc": "2026-11-30T23:51:07+00:00",
  "config": {
   "boundary_target": 192,
   "rings": 12,
@@ -19,7 +19,7 @@
   "max_cycles": 40,
   "restore_timeout": 240.0,
   "cert_timeout": 480.0,
-  "b_reserve_s": 900.0,
+  "b_reserve_s": 1500.0,
   "jitters": [
    0.0,
    0.002,
@@ -28,8 +28,8 @@
   ],
   "max_workers": 3,
   "max_b_concurrent": 1,
-  "cap_a_s": 2400.0,
-  "cap_b_s": 3600.0,
+  "cap_a_s": 3600.0,
+  "cap_b_s": 5400.0,
   "ns": [
    3,
    5,
@@ -106,22 +106,22 @@
     "max_fast_vs_reference_abs_diff": 7.674394453260902e-10
    },
    "9": {
-    "restarts": 3,
+    "restarts": 4,
     "ceiling": 7.351946826368688,
-    "median": 7.36104988746474,
+    "median": 7.361953311065841,
     "spread": 0.01693625858280967,
-    "timeouts": 3,
+    "timeouts": 4,
     "M": 198,
     "R": 12,
     "vertices": 2377,
     "max_fast_vs_reference_abs_diff": 2.1316282072803006e-14
    },
    "11": {
-    "restarts": 3,
+    "restarts": 4,
     "ceiling": 7.477020243660876,
-    "median": 7.487398810322659,
+    "median": 7.489165467193192,
     "spread": 0.04239685938906579,
-    "timeouts": 3,
+    "timeouts": 4,
     "M": 198,
     "R": 12,
     "vertices": 2377,
@@ -150,11 +150,11 @@
     "max_fast_vs_reference_abs_diff": 7.105427357601002e-15
    },
    "17": {
-    "restarts": 3,
-    "ceiling": 7.680048029336361,
-    "median": 7.71256959576155,
-    "spread": 0.11807359499703463,
-    "timeouts": 3,
+    "restarts": 4,
+    "ceiling": 7.678388797895171,
+    "median": 7.696308812548955,
+    "spread": 0.11973282643822447,
+    "timeouts": 4,
     "M": 204,
     "R": 12,
     "vertices": 2449,
@@ -172,11 +172,11 @@
     "max_fast_vs_reference_abs_diff": 1.7763568394002505e-14
    },
    "21": {
-    "restarts": 2,
-    "ceiling": 7.755757636595979,
-    "median": 7.774638092631239,
-    "spread": 0.03776091207052179,
-    "timeouts": 2,
+    "restarts": 4,
+    "ceiling": 7.75474868732697,
+    "median": 7.767574851788495,
+    "spread": 0.03876986133953064,
+    "timeouts": 4,
     "M": 210,
     "R": 12,
     "vertices": 2521,
@@ -185,46 +185,46 @@
   },
   "fits": {
    "a_plus_b_over_n_all": {
-    "a_limit": 8.040318609758092,
-    "b": -6.155046138782206,
-    "max_abs_residual": 0.008536462017991298,
+    "a_limit": 8.039772128892169,
+    "b": -6.1526778703804,
+    "max_abs_residual": 0.00796121892910584,
     "points": 10
    },
    "a_plus_b_over_n2_all": {
-    "a_limit": 7.64838658927286,
-    "b": -15.872956096176528,
-    "max_abs_residual": 0.20552511579099164,
+    "a_limit": 7.648020036787844,
+    "b": -15.868229097686362,
+    "max_abs_residual": 0.20534764324558186,
     "points": 10
    },
    "a_plus_b_over_n_n_ge_7": {
-    "a_limit": 8.049069355416544,
-    "b": -6.267162423856994,
-    "max_abs_residual": 0.005124587077387055,
+    "a_limit": 8.047973232861912,
+    "b": -6.257740939466342,
+    "max_abs_residual": 0.004763118249169196,
     "points": 8
    },
    "a_plus_b_over_n_n_ge_11": {
-    "a_limit": 8.060161147557931,
-    "b": -6.443011299122823,
-    "max_abs_residual": 0.0025873960232010162,
+    "a_limit": 8.058242609050819,
+    "b": -6.420542657863232,
+    "max_abs_residual": 0.002463330779441719,
     "points": 6
    }
   },
   "jobs": 40,
-  "ok": 35
+  "ok": 40
  },
  "part_b_genus": {
   "by_genus": {
    "0": {
     "trajectories": 4,
     "status_counts": {
-     "killed_at_cap": 1,
-     "ok": 3
+     "ok": 4
     },
-    "strictly_feasible_k64": 3,
+    "strictly_feasible_k64": 4,
     "best_area_over_2pi": 1.0053711563125551,
-    "median_area_over_2pi": 1.0063070208944607,
+    "median_area_over_2pi": 1.0061175340537254,
     "areas_over_2pi": [
      1.0053711563125551,
+     1.0059280472129903,
      1.0063070208944607,
      1.1828730065003163
     ],
@@ -237,15 +237,16 @@
    "1": {
     "trajectories": 4,
     "status_counts": {
-     "killed_at_cap": 2,
-     "ok": 2
+     "ok": 4
     },
-    "strictly_feasible_k64": 2,
+    "strictly_feasible_k64": 4,
     "best_area_over_2pi": 1.0364227910286616,
-    "median_area_over_2pi": 1.03649210678236,
+    "median_area_over_2pi": 1.0380870254151806,
     "areas_over_2pi": [
      1.0364227910286616,
-     1.0365614225360584
+     1.0365614225360584,
+     1.039612628294303,
+     1.048491287224546
     ],
     "source_area_over_2pi": 1.0431497486280812,
     "source": "benchmarks/extremal_bound_discovery.json (N_b = 24, k = 48), 1-to-4 midpoint subdivision",
@@ -256,14 +257,15 @@
    "2": {
     "trajectories": 4,
     "status_counts": {
-     "killed_at_cap": 2,
-     "ok": 2
+     "ok": 4
     },
-    "strictly_feasible_k64": 2,
+    "strictly_feasible_k64": 4,
     "best_area_over_2pi": 1.0862852930975813,
-    "median_area_over_2pi": 1.1041922146917416,
+    "median_area_over_2pi": 1.0886082161758315,
     "areas_over_2pi": [
      1.0862852930975813,
+     1.0884352668427406,
+     1.0887811655089223,
      1.1220991362859019
     ],
     "source_area_over_2pi": 1.094167000811999,
@@ -275,14 +277,15 @@
    "3": {
     "trajectories": 4,
     "status_counts": {
-     "killed_at_cap": 2,
-     "ok": 2
+     "ok": 4
     },
-    "strictly_feasible_k64": 2,
+    "strictly_feasible_k64": 4,
     "best_area_over_2pi": 1.1912719352542105,
-    "median_area_over_2pi": 1.1991650444029462,
+    "median_area_over_2pi": 1.194258902353503,
     "areas_over_2pi": [
      1.1912719352542105,
+     1.1940500865172154,
+     1.194467718189791,
      1.207058153551682
     ],
     "source_area_over_2pi": 1.2562286232581574,
@@ -308,10 +311,11 @@
  },
  "jobs_total": 56,
  "status_counts": {
-  "killed_at_cap": 12,
-  "ok": 44
+  "ok": 56
  },
  "max_job_rss_mb": 1979.1,
- "peak_process_tree_rss_mb": 1802.2,
- "total_job_seconds": 216581.0
+ "peak_process_tree_rss_mb": 1842.0,
+ "total_job_seconds": 264238.2,
+ "attempts_total": 68,
+ "jobs_recovered_by_rerun": 12
 }

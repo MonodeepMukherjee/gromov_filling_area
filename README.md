@@ -2647,7 +2647,8 @@ about 1 000 vertices), instead of `R = 4` at `M ≈ 192`. There are 2 restarts p
 
 The marathon added three kernel-checked modules and ran a checkpointed numerical campaign. The
 campaign used 56 jobs, 21 h 27 min wall clock (29 Nov 17:46 UTC – 30 Nov 15:13 UTC) and
-60.2 job-hours. Lean builds and Python compute never overlapped.
+60.2 job-hours. A rerun of the 12 killed jobs (30 Nov 15:29–23:51 UTC, 73.4 job-hours in
+total over 68 attempts) completed all 56. Lean builds and Python compute never overlapped.
 
 ### Formal results (Milestones 1–3)
 
@@ -2673,7 +2674,7 @@ Script: `scripts/marathon_24h_systolic_engine.py`, using the vectorized area in
 
 - **Runtime setup.** Each job ran in its own process with a hard wall-clock cap (A: 2400 s,
   B: 3600 s). There were at most 3 workers and 1 Part B job at a time, with single-threaded BLAS.
-  Peak process-tree RSS was 1.80 GB, under the 3.5 GB limit.
+  Peak process-tree RSS was 1.84 GB (including the rerun), under the 3.5 GB limit.
 - **Area check.** The vectorized area agrees with the reference `surface_muh` to within
   `6e-9`, and to within `1e-13` on most meshes. Every reported area is re-evaluated with the
   reference code.
@@ -2684,15 +2685,15 @@ hemisphere has `8`.
 
 | `n` | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ceiling (`R = 12`) | **5.9926** | **6.8079** | **7.1572** | **7.3519** | **7.4770** | **7.5626** | **7.6284** | 7.6800 | 7.7214 | 7.7558 |
-| median of restarts | 5.9949 | 6.8138 | 7.1646 | 7.3610 | 7.4874 | 7.5812 | 7.6500 | 7.7126 | 7.7450 | 7.7746 |
+| ceiling (`R = 12`) | **5.9926** | **6.8079** | **7.1572** | **7.3519** | **7.4770** | **7.5626** | **7.6284** | 7.6784 | 7.7214 | 7.7547 |
+| median of restarts | 5.9949 | 6.8138 | 7.1646 | 7.3620 | 7.4892 | 7.5812 | 7.6500 | 7.6963 | 7.7450 | 7.7676 |
 | previous ceiling (`R = 8`) | 5.997 | 6.8204 | 7.1822 | 7.3865 | 7.5178 | 7.6106 | 7.6788 | — | — | — |
 
 | fit | limit `a` | `b` | max residual |
 | :--- | :---: | :---: | :---: |
-| `a + b/n`, all 10 points | **8.040** | −6.155 | 0.0085 |
-| `a + b/n`, `n ≥ 7` | 8.049 | −6.267 | 0.0051 |
-| `a + b/n`, `n ≥ 11` | 8.060 | −6.443 | 0.0026 |
+| `a + b/n`, all 10 points | **8.040** | −6.153 | 0.0080 |
+| `a + b/n`, `n ≥ 7` | 8.048 | −6.258 | 0.0048 |
+| `a + b/n`, `n ≥ 11` | 8.058 | −6.421 | 0.0025 |
 | `a + b/n²`, all points | 7.648 | −15.87 | 0.21 (rejected) |
 
 - **Ceilings.** Every ceiling from `n = 3` to `n = 15` is below the previous `R = 8` value.
@@ -2711,10 +2712,10 @@ hemisphere has `8`.
 
 | genus | `N_b` | previous best certified | **marathon best** (`A / 2π`) | median certified | certified / 4 |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | 48 | 1.0139 (`N_b = 48`), 1.0094 (`N_b = 24`) | **1.00537** | 1.0063 | 3 |
-| 1 | 48 | 1.0459 (`N_b = 48`), 1.0431 (`N_b = 24`) | **1.03642** | 1.0365 | 2 |
-| 2 | 48 | 1.0959 (`N_b = 48`), 1.0942 (`N_b = 24`) | **1.08629** | 1.1042 | 2 |
-| 3 | 24 | 1.2562 | **1.19127** | 1.1992 | 2 |
+| 0 | 48 | 1.0139 (`N_b = 48`), 1.0094 (`N_b = 24`) | **1.00537** | 1.0061 | 4 |
+| 1 | 48 | 1.0459 (`N_b = 48`), 1.0431 (`N_b = 24`) | **1.03642** | 1.0381 | 4 |
+| 2 | 48 | 1.0959 (`N_b = 48`), 1.0942 (`N_b = 24`) | **1.08629** | 1.0886 | 4 |
+| 3 | 24 | 1.2562 | **1.19127** | 1.1943 | 4 |
 
 - **Below the coarse values.** For the first time the `N_b = 48` metrics go below the coarse
   `N_b = 24` values, by 0.4 %, 0.6 % and 0.7 % for genus 0, 1 and 2.
@@ -2736,14 +2737,20 @@ Genus 3 is inflated by its coarser mesh. These are areas of the best metrics the
 They are upper bounds on the infimum for each genus, not lower bounds, so the "excess" measures
 optimizer behaviour and does not prove that a handle costs area.
 
-**Job outcomes.** 44 of 56 jobs finished and 12 were killed at their cap. A killed job writes no
-area, so its partial progress is lost.
-- **Host suspension.** Three kills (A `n = 9` and `n = 11` restart 1, B genus 1 trajectory 1)
-  were caused by the host suspending from 22:27 to 05:54 UTC. `caffeinate -i` does not block
-  lid-close sleep, and wall time across the suspension counted against the cap.
-- **Other kills.** Three Part A restarts (`n = 17` and `n = 21` restart 2, `n = 21` restart 3)
-  hit their cap. So did six Part B trajectories: genus 2 and 3 at jitter `0.002`, and every
-  genus at jitter `0.006`. The phase each one was in when killed is not recorded.
+**Job outcomes.** The first pass finished 44 of 56 jobs; 12 were killed at their cap, and a
+killed job writes no area.
+- **First-pass kills.** Three (A `n = 9` and `n = 11` restart 1, B genus 1 trajectory 1) were
+  caused by the host suspending from 22:27 to 05:54 UTC: `caffeinate -i` does not block lid-close
+  sleep, and wall time across the suspension counted against the cap. Three more Part A restarts
+  (`n = 17` and `n = 21` restart 2, `n = 21` restart 3) and six Part B trajectories (genus 2 and 3
+  at jitter `0.002`, every genus at jitter `0.006`) hit their cap.
+- **Rerun.** `--rerun-killed` reran exactly those 12 with longer caps (A: 3600 s, B: 5400 s) and a
+  monotonic-clock watchdog that excludes host sleep. All 12 finished (`jobs_recovered_by_rerun =
+  12`). The Part A restarts again stopped at their time budget, but two of them lowered the
+  ceiling: `n = 17` to `7.6784` and `n = 21` to `7.7547`. The seven Part B trajectories certified
+  at `1.00593` (g0), `1.03961`, `1.04849` (g1), `1.08878`, `1.08844` (g2), `1.19405`, `1.19447` (g3).
+  None beat the first-pass bests, so the best-per-genus column is unchanged; the medians now use
+  all 4 trajectories. Log: `benchmarks/marathon_24h_rerun.log`.
 - **Outlier.** One certified genus-0 trajectory (jitter `0.012`) ended at `1.183`. It is a poor
   local optimum and is included in the medians above.
 
