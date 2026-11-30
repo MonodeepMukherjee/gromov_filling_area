@@ -1,0 +1,130 @@
+[2026-11-29T17:46:40+00:00] 40 Part A + 16 Part B jobs pending (0 already recorded); MAX_WORKERS=3
+[2026-11-29T17:46:40+00:00] start ('B', 0, 0) pid=18918 cap=3600s
+[2026-11-29T17:46:40+00:00] start ('A', 21, 0) pid=18919 cap=2400s
+[2026-11-29T17:46:40+00:00] start ('A', 19, 0) pid=18920 cap=2400s
+[2026-11-29T18:25:18+00:00] done  ('A', 21, 0) status=ok n=21 M=210 area 7.7970 -> 7.7558 TIMEOUT (2318s, peak tree RSS 1235 MB)
+[2026-11-29T18:25:18+00:00] done  ('A', 19, 0) status=ok n=19 M=190 area 7.7613 -> 7.7214 TIMEOUT (2318s, peak tree RSS 1235 MB)
+[2026-11-29T18:25:19+00:00] start ('A', 17, 0) pid=20025 cap=2400s
+[2026-11-29T18:25:19+00:00] start ('A', 15, 0) pid=20026 cap=2400s
+[2026-11-29T18:39:55+00:00] done  ('B', 0, 0) status=ok g=0 start 1.01211 -> k64 optimized A/2pi=1.00537 strict=True (3195s, peak tree RSS 1349 MB)
+[2026-11-29T18:39:55+00:00] start ('B', 1, 0) pid=20688 cap=3600s
+[2026-11-29T19:03:53+00:00] done  ('A', 17, 0) status=ok n=17 M=204 area 7.7177 -> 7.6800 TIMEOUT (2314s, peak tree RSS 1349 MB)
+[2026-11-29T19:03:53+00:00] done  ('A', 15, 0) status=ok n=15 M=180 area 7.6649 -> 7.6284 TIMEOUT (2314s, peak tree RSS 1349 MB)
+[2026-11-29T19:03:53+00:00] start ('A', 13, 0) pid=22650 cap=2400s
+[2026-11-29T19:03:53+00:00] start ('A', 11, 0) pid=22651 cap=2400s
+[2026-11-29T19:34:49+00:00] done  ('B', 1, 0) status=ok g=1 start 1.04548 -> k64 optimized A/2pi=1.03656 strict=True (3293s, peak tree RSS 1350 MB)
+[2026-11-29T19:34:49+00:00] start ('B', 2, 0) pid=23482 cap=3600s
+[2026-11-29T19:42:27+00:00] done  ('A', 13, 0) status=ok n=13 M=182 area 7.5974 -> 7.5626 TIMEOUT (2314s, peak tree RSS 1447 MB)
+[2026-11-29T19:42:27+00:00] done  ('A', 11, 0) status=ok n=11 M=198 area 7.5081 -> 7.4770 TIMEOUT (2314s, peak tree RSS 1447 MB)
+[2026-11-29T19:42:27+00:00] start ('A', 9, 0) pid=23698 cap=2400s
+[2026-11-29T19:42:27+00:00] start ('A', 7, 0) pid=23699 cap=2400s
+[2026-11-29T20:21:01+00:00] done  ('A', 9, 0) status=ok n=9 M=198 area 7.3826 -> 7.3519 TIMEOUT (2314s, peak tree RSS 1447 MB)
+[2026-11-29T20:21:01+00:00] done  ('A', 7, 0) status=ok n=7 M=196 area 7.1893 -> 7.1572 TIMEOUT (2314s, peak tree RSS 1447 MB)
+[2026-11-29T20:21:01+00:00] start ('A', 5, 0) pid=24825 cap=2400s
+[2026-11-29T20:21:01+00:00] start ('A', 3, 0) pid=24826 cap=2400s
+[2026-11-29T20:31:16+00:00] done  ('B', 2, 0) status=ok g=2 start 1.09417 -> k64 optimized A/2pi=1.08629 strict=True (3387s, peak tree RSS 1593 MB)
+[2026-11-29T20:31:16+00:00] done  ('A', 3, 0) status=ok n=3 M=192 area 6.0258 -> 5.9926 (615s, peak tree RSS 1593 MB)
+[2026-11-29T20:31:16+00:00] start ('B', 3, 0) pid=25051 cap=3600s
+[2026-11-29T20:31:16+00:00] start ('A', 21, 1) pid=25052 cap=2400s
+[2026-11-29T20:56:12+00:00] done  ('A', 5, 0) status=ok n=5 M=190 area 6.8443 -> 6.8079 (2111s, peak tree RSS 1593 MB)
+[2026-11-29T20:56:12+00:00] start ('A', 19, 1) pid=25806 cap=2400s
+[2026-11-29T21:09:50+00:00] done  ('A', 21, 1) status=ok n=21 M=210 area 9.3996 -> 7.7935 TIMEOUT (2314s, peak tree RSS 1593 MB)
+[2026-11-29T21:09:50+00:00] start ('A', 17, 1) pid=26124 cap=2400s
+[2026-11-29T21:18:50+00:00] done  ('B', 3, 0) status=ok g=3 start 1.25623 -> k64 optimized A/2pi=1.20706 strict=True (2854s, peak tree RSS 1593 MB)
+[2026-11-29T21:18:50+00:00] start ('B', 0, 1) pid=26329 cap=3600s
+[2026-11-29T21:34:49+00:00] done  ('A', 19, 1) status=ok n=19 M=190 area 9.3502 -> 7.7544 TIMEOUT (2317s, peak tree RSS 1593 MB)
+[2026-11-29T21:34:49+00:00] start ('A', 15, 1) pid=26715 cap=2400s
+[2026-11-29T21:48:26+00:00] done  ('A', 17, 1) status=ok n=17 M=204 area 9.2890 -> 7.7126 TIMEOUT (2316s, peak tree RSS 1593 MB)
+[2026-11-29T21:48:26+00:00] start ('A', 13, 1) pid=28184 cap=2400s
+[2026-11-29T22:12:24+00:00] done  ('B', 0, 1) status=ok g=0 start 1.01465 -> k64 optimized A/2pi=1.00631 strict=True (3213s, peak tree RSS 1634 MB)
+[2026-11-29T22:12:24+00:00] start ('B', 1, 1) pid=28978 cap=3600s
+[2026-11-29T22:13:25+00:00] done  ('A', 15, 1) status=ok n=15 M=180 area 9.2116 -> 7.6549 TIMEOUT (2316s, peak tree RSS 1634 MB)
+[2026-11-29T22:13:25+00:00] start ('A', 11, 1) pid=29036 cap=2400s
+[2026-11-29T22:27:04+00:00] done  ('A', 13, 1) status=ok n=13 M=182 area 9.1104 -> 7.5863 TIMEOUT (2318s, peak tree RSS 1634 MB)
+[2026-11-29T22:27:04+00:00] start ('A', 9, 1) pid=29525 cap=2400s
+[2026-11-30T05:54:02+00:00] done  ('B', 1, 1) status=killed_at_cap  (27697s, peak tree RSS 1634 MB)
+[2026-11-30T05:54:02+00:00] done  ('A', 11, 1) status=killed_at_cap  (27636s, peak tree RSS 1634 MB)
+[2026-11-30T05:54:02+00:00] done  ('A', 9, 1) status=killed_at_cap  (26818s, peak tree RSS 1634 MB)
+[2026-11-30T05:54:02+00:00] start ('B', 2, 1) pid=30350 cap=3600s
+[2026-11-30T05:54:02+00:00] start ('A', 7, 1) pid=30351 cap=2400s
+[2026-11-30T05:54:02+00:00] start ('A', 5, 1) pid=30352 cap=2400s
+[2026-11-30T06:07:18+00:00] done  ('A', 5, 1) status=ok n=5 M=190 area 7.8957 -> 6.8141 (796s, peak tree RSS 1634 MB)
+[2026-11-30T06:07:18+00:00] start ('A', 3, 1) pid=30972 cap=2400s
+[2026-11-30T06:20:44+00:00] done  ('A', 3, 1) status=ok n=3 M=192 area 6.5797 -> 5.9945 (806s, peak tree RSS 1634 MB)
+[2026-11-30T06:20:44+00:00] start ('A', 21, 2) pid=31350 cap=2400s
+[2026-11-30T06:32:40+00:00] done  ('A', 7, 1) status=ok n=7 M=196 area 8.4597 -> 7.1662 TIMEOUT (2318s, peak tree RSS 1634 MB)
+[2026-11-30T06:32:40+00:00] start ('A', 19, 2) pid=31675 cap=2400s
+[2026-11-30T06:54:07+00:00] done  ('B', 2, 1) status=killed_at_cap  (3605s, peak tree RSS 1634 MB)
+[2026-11-30T06:54:07+00:00] start ('B', 3, 1) pid=31889 cap=3600s
+[2026-11-30T07:06:07+00:00] done  ('A', 21, 2) status=killed_at_cap  (2723s, peak tree RSS 1634 MB)
+[2026-11-30T07:06:07+00:00] start ('A', 17, 2) pid=31914 cap=2400s
+[2026-11-30T07:17:15+00:00] done  ('A', 19, 2) status=ok n=19 M=190 area 316.0288 -> 7.7357 TIMEOUT (2674s, peak tree RSS 1634 MB)
+[2026-11-30T07:17:15+00:00] start ('A', 15, 2) pid=31938 cap=2400s
+[2026-11-30T07:49:33+00:00] done  ('A', 17, 2) status=killed_at_cap  (2606s, peak tree RSS 1634 MB)
+[2026-11-30T07:49:33+00:00] start ('A', 13, 2) pid=31996 cap=2400s
+[2026-11-30T07:55:02+00:00] done  ('B', 3, 1) status=killed_at_cap  (3656s, peak tree RSS 1634 MB)
+[2026-11-30T07:55:02+00:00] start ('B', 0, 2) pid=32048 cap=3600s
+[2026-11-30T08:00:53+00:00] done  ('A', 15, 2) status=ok n=15 M=180 area 135.5848 -> 7.6452 TIMEOUT (2618s, peak tree RSS 1634 MB)
+[2026-11-30T08:00:53+00:00] start ('A', 11, 2) pid=32073 cap=2400s
+[2026-11-30T08:33:26+00:00] done  ('A', 13, 2) status=ok n=13 M=182 area 97.0958 -> 7.5762 TIMEOUT (2633s, peak tree RSS 1634 MB)
+[2026-11-30T08:33:26+00:00] start ('A', 9, 2) pid=32142 cap=2400s
+[2026-11-30T08:44:13+00:00] done  ('A', 11, 2) status=ok n=11 M=198 area 27.2478 -> 7.4874 TIMEOUT (2601s, peak tree RSS 1634 MB)
+[2026-11-30T08:44:13+00:00] start ('A', 7, 2) pid=32165 cap=2400s
+[2026-11-30T08:55:07+00:00] done  ('B', 0, 2) status=killed_at_cap  (3604s, peak tree RSS 1779 MB)
+[2026-11-30T08:55:07+00:00] start ('B', 1, 2) pid=32193 cap=3600s
+[2026-11-30T09:17:45+00:00] done  ('A', 9, 2) status=ok n=9 M=198 area 154.1651 -> 7.3610 TIMEOUT (2659s, peak tree RSS 1779 MB)
+[2026-11-30T09:17:45+00:00] start ('A', 5, 2) pid=32237 cap=2400s
+[2026-11-30T09:33:21+00:00] done  ('A', 7, 2) status=ok n=7 M=196 area 129.0515 -> 7.1630 TIMEOUT (2947s, peak tree RSS 1779 MB)
+[2026-11-30T09:33:21+00:00] start ('A', 3, 2) pid=32246 cap=2400s
+[2026-11-30T09:56:04+00:00] done  ('B', 1, 2) status=killed_at_cap  (3657s, peak tree RSS 1779 MB)
+[2026-11-30T09:56:04+00:00] start ('B', 2, 2) pid=32254 cap=3600s
+[2026-11-30T09:56:19+00:00] done  ('A', 5, 2) status=ok n=5 M=190 area 22.4904 -> 6.8135 TIMEOUT (2314s, peak tree RSS 1779 MB)
+[2026-11-30T09:56:19+00:00] start ('A', 21, 3) pid=32262 cap=2400s
+[2026-11-30T10:17:49+00:00] done  ('A', 3, 2) status=ok n=3 M=192 area 103.0155 -> 5.9953 TIMEOUT (2669s, peak tree RSS 1779 MB)
+[2026-11-30T10:17:49+00:00] start ('A', 19, 3) pid=32327 cap=2400s
+[2026-11-30T10:39:28+00:00] done  ('A', 21, 3) status=killed_at_cap  (2589s, peak tree RSS 1779 MB)
+[2026-11-30T10:39:28+00:00] start ('A', 17, 3) pid=32411 cap=2400s
+[2026-11-30T10:57:07+00:00] done  ('B', 2, 2) status=killed_at_cap  (3662s, peak tree RSS 1779 MB)
+[2026-11-30T10:57:07+00:00] done  ('A', 19, 3) status=ok n=19 M=190 area 69.0125 -> 7.8546 TIMEOUT (2357s, peak tree RSS 1779 MB)
+[2026-11-30T10:57:07+00:00] start ('B', 3, 2) pid=32481 cap=3600s
+[2026-11-30T10:57:07+00:00] start ('A', 15, 3) pid=32482 cap=2400s
+[2026-11-30T11:18:47+00:00] done  ('A', 17, 3) status=ok n=17 M=204 area 81.1117 -> 7.7981 TIMEOUT (2359s, peak tree RSS 1779 MB)
+[2026-11-30T11:18:47+00:00] start ('A', 13, 3) pid=32532 cap=2400s
+[2026-11-30T11:40:22+00:00] done  ('A', 15, 3) status=ok n=15 M=180 area 81.7892 -> 7.6884 TIMEOUT (2595s, peak tree RSS 1779 MB)
+[2026-11-30T11:40:22+00:00] start ('A', 11, 3) pid=32572 cap=2400s
+[2026-11-30T11:58:04+00:00] done  ('B', 3, 2) status=killed_at_cap  (3657s, peak tree RSS 1779 MB)
+[2026-11-30T11:58:04+00:00] start ('B', 0, 3) pid=32617 cap=3600s
+[2026-11-30T11:58:09+00:00] done  ('A', 13, 3) status=ok n=13 M=182 area 238.7931 -> 7.6135 TIMEOUT (2362s, peak tree RSS 1779 MB)
+[2026-11-30T11:58:09+00:00] start ('A', 9, 3) pid=32622 cap=2400s
+[2026-11-30T12:19:42+00:00] done  ('A', 11, 3) status=ok n=11 M=198 area 210.5469 -> 7.5194 TIMEOUT (2360s, peak tree RSS 1779 MB)
+[2026-11-30T12:19:42+00:00] start ('A', 7, 3) pid=32701 cap=2400s
+[2026-11-30T12:36:42+00:00] done  ('A', 9, 3) status=ok n=9 M=198 area 215.1071 -> 7.3689 TIMEOUT (2313s, peak tree RSS 1779 MB)
+[2026-11-30T12:36:42+00:00] start ('A', 5, 3) pid=33217 cap=2400s
+[2026-11-30T12:46:41+00:00] done  ('B', 0, 3) status=ok g=0 start 1.23559 -> k64 optimized A/2pi=1.18287 strict=True (2917s, peak tree RSS 1789 MB)
+[2026-11-30T12:46:41+00:00] start ('B', 1, 3) pid=33473 cap=3600s
+[2026-11-30T12:58:16+00:00] done  ('A', 7, 3) status=ok n=7 M=196 area 167.7340 -> 7.1672 TIMEOUT (2314s, peak tree RSS 1789 MB)
+[2026-11-30T12:58:16+00:00] start ('A', 3, 3) pid=33939 cap=2400s
+[2026-11-30T13:11:43+00:00] done  ('A', 3, 3) status=ok n=3 M=192 area 84.9747 -> 5.9957 (806s, peak tree RSS 1789 MB)
+[2026-11-30T13:12:13+00:00] done  ('A', 5, 3) status=ok n=5 M=190 area 57.5290 -> 6.8144 (2131s, peak tree RSS 1789 MB)
+[2026-11-30T13:38:43+00:00] done  ('B', 1, 3) status=ok g=1 start 1.04548 -> k64 optimized A/2pi=1.03642 strict=True (3121s, peak tree RSS 1789 MB)
+[2026-11-30T13:38:43+00:00] start ('B', 2, 3) pid=36205 cap=3600s
+[2026-11-30T14:26:51+00:00] done  ('B', 2, 3) status=ok g=2 start 1.13507 -> k64 optimized A/2pi=1.1221 strict=True (2888s, peak tree RSS 1802 MB)
+[2026-11-30T14:26:51+00:00] start ('B', 3, 3) pid=37387 cap=3600s
+[2026-11-30T15:13:34+00:00] done  ('B', 3, 3) status=ok g=3 start 1.25623 -> k64 optimized A/2pi=1.19127 strict=True (2803s, peak tree RSS 1802 MB)
+[2026-11-30T15:13:34+00:00] campaign finished; peak tree RSS 1802 MB
+[2026-11-30T15:13:34+00:00] wrote benchmarks/marathon_24h_summary.json
+[2026-11-30T15:13:34+00:00] A n=3: ceiling 5.9926 median 5.9949 M=192
+[2026-11-30T15:13:34+00:00] A n=5: ceiling 6.8079 median 6.8138 M=190
+[2026-11-30T15:13:34+00:00] A n=7: ceiling 7.1572 median 7.1646 M=196
+[2026-11-30T15:13:34+00:00] A n=9: ceiling 7.3519 median 7.3610 M=198
+[2026-11-30T15:13:34+00:00] A n=11: ceiling 7.4770 median 7.4874 M=198
+[2026-11-30T15:13:34+00:00] A n=13: ceiling 7.5626 median 7.5812 M=182
+[2026-11-30T15:13:34+00:00] A n=15: ceiling 7.6284 median 7.6500 M=180
+[2026-11-30T15:13:34+00:00] A n=17: ceiling 7.6800 median 7.7126 M=204
+[2026-11-30T15:13:34+00:00] A n=19: ceiling 7.7214 median 7.7450 M=190
+[2026-11-30T15:13:34+00:00] A n=21: ceiling 7.7558 median 7.7746 M=210
+[2026-11-30T15:13:34+00:00] A fits: {"a_plus_b_over_n_all": {"a_limit": 8.040318609758092, "b": -6.155046138782206, "max_abs_residual": 0.008536462017991298, "points": 10}, "a_plus_b_over_n2_all": {"a_limit": 7.64838658927286, "b": -15.872956096176528, "max_abs_residual": 0.20552511579099164, "points": 10}, "a_plus_b_over_n_n_ge_7": {"a_limit": 8.049069355416544, "b": -6.267162423856994, "max_abs_residual": 0.005124587077387055, "points": 8}, "a_plus_b_over_n_n_ge_11": {"a_limit": 8.060161147557931, "b": -6.443011299122823, "max_abs_residual": 0.0025873960232010162, "points": 6}}
+[2026-11-30T15:13:34+00:00] B g=0: best 1.0053711563125551 (3/4 strict)
+[2026-11-30T15:13:34+00:00] B g=1: best 1.0364227910286616 (2/4 strict)
+[2026-11-30T15:13:34+00:00] B g=2: best 1.0862852930975813 (2/4 strict)
+[2026-11-30T15:13:34+00:00] B g=3: best 1.1912719352542105 (2/4 strict)

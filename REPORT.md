@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **68 Lean modules plus a root module**. All
-**69 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**193 logged verification attempts**, 36 failed and were repaired from compiler
+correctness. The result is a library of **71 Lean modules plus a root module**. All
+**72 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**203 logged verification attempts**, 38 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,11 +70,11 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (68 modules + root `GromovFillingArea`) | **69 / 69 passing** |
+| Build targets (71 modules + root `GromovFillingArea`) | **72 / 72 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 193 (26 Nov 16:39 UTC – 29 Nov UTC) |
-| Failed attempts, all repaired or re-run | 36 |
-| Median successful compile time | 47.3 s (min 11.0 s) |
+| Logged verification attempts | 203 (26 Nov 16:39 UTC – 29 Nov 17:10 UTC) |
+| Failed attempts, all repaired or re-run | 38 |
+| Median successful compile time | 46.6 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
 
 The failures are informative. They include type mismatches, deprecated Mathlib names
@@ -518,7 +518,7 @@ doubled the resolution of both searches. A shorter baseline run
 - The conjecture itself, for any genus, in the general `IsometricFilling` setting.
 - Any unconditional bound above `π²/2`. §4.2 shows the current definitions cannot give one
   along the projection route.
-- The numerical findings in §4.3 and §4.4. These are evidence, not proof.
+- The numerical findings in §4.3–§4.6 and §7. These are evidence, not proof.
 
 ---
 
@@ -537,10 +537,124 @@ doubled the resolution of both searches. A shorter baseline run
 
 ---
 
+## 7. 24-Hour Marathon Discovery & Formalization Synthesis
+
+The marathon added three kernel-checked modules and ran a checkpointed numerical campaign. The
+campaign used 56 jobs, 21 h 27 min wall clock (29 Nov 17:46 UTC – 30 Nov 15:13 UTC) and
+60.2 job-hours. Lean builds and Python compute never overlapped.
+
+### Formal results (Milestones 1–3)
+
+All three modules pass with **0 `sorry`, 0 `admit`, 0 custom axioms**. `#print axioms` reports only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+| Module | Headline declarations | What it proves |
+| :--- | :--- | :--- |
+| `SquareToDiskChart` | `diskToSupSquare`, `diskToSupSquare_norm_eq`, `diskToSupSquare_surjOn_closedBall`, `supSquareToDisk`, `diskSupSquareEquiv` | An explicit radial bijection `ℂ ≃ (Fin 2 → ℝ)` with `‖diskToSupSquare z‖∞ = ‖z‖₂`. It maps `closedBall 0 R` onto the sup-norm square of radius `R`. |
+| `BrouwerDiskFilling` | `no_retraction_closedBall_to_sphere`, `isTopologicalFilling_of_disk_homeomorph`, `disk_filling_area_ge_pi_sq_div_two` | The closed unit disk does not retract onto its boundary circle. The proof uses winding numbers of `AddCircle` lifts, since Mathlib has no 2-D Brouwer theorem. Every filling homeomorphic to the disk is a topological filling, so it satisfies `π²/2 ≤ μH[2]`. |
+| `HandleExcessBound` | `hausdorffMeasure_handle_decomposition`, `gromov_eight_add_handle_excess`, `mean_ball_add_deficit_ge_of_handle_excess` | Area splits additively into a collar `U` and a measurable handle core `H`. `8 ≤ μH[2] U` and `c ≤ μH[2] H` give `8 + c ≤ μH[2] univ`, which equals `4 + c/2 ≤ mean ball + cap deficit`. |
+
+**Scope.** `IsometricFilling` already carries a `no_boundary_retraction` field, so on that class
+`IsTopologicalFilling` is immediate. The new content is that the hypothesis holds for every
+disk-homeomorphic surface. The collar bound `8 ≤ μH[2] U` in `HandleExcessBound` is an assumption:
+it is Gromov's bound restricted to the collar.
+
+### Numerical campaign (Milestone 4)
+
+Script: `scripts/marathon_24h_systolic_engine.py`, using the vectorized area in
+`scripts/fast_linf_area.py`. Data: `benchmarks/marathon_24h_discovery.jsonl` (one record per job),
+`benchmarks/marathon_24h_summary.json` and `benchmarks/marathon_24h_discovery.log`.
+
+- **Runtime setup.** Each job ran in its own process with a hard wall-clock cap (A: 2400 s,
+  B: 3600 s). There were at most 3 workers and 1 Part B job at a time, with single-threaded BLAS.
+  Peak process-tree RSS was 1.80 GB, under the 3.5 GB limit.
+- **Area check.** The vectorized area agrees with the reference `surface_muh` to within
+  `6e-9`, and to within `1e-13` on most meshes. Every reported area is re-evaluated with the
+  reference code.
+
+**Part A — `L^∞_n` ceilings at `R = 12` rings and `M ≈ 192` boundary points.** Each value is an
+upper bound on the minimal discrete `μH[2]` of an `n`-anchor filling. Lower is better, and the
+hemisphere has `8`.
+
+| `n` | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ceiling (`R = 12`) | **5.9926** | **6.8079** | **7.1572** | **7.3519** | **7.4770** | **7.5626** | **7.6284** | 7.6800 | 7.7214 | 7.7558 |
+| median of restarts | 5.9949 | 6.8138 | 7.1646 | 7.3610 | 7.4874 | 7.5812 | 7.6500 | 7.7126 | 7.7450 | 7.7746 |
+| previous ceiling (`R = 8`) | 5.997 | 6.8204 | 7.1822 | 7.3865 | 7.5178 | 7.6106 | 7.6788 | — | — | — |
+
+| fit | limit `a` | `b` | max residual |
+| :--- | :---: | :---: | :---: |
+| `a + b/n`, all 10 points | **8.040** | −6.155 | 0.0085 |
+| `a + b/n`, `n ≥ 7` | 8.049 | −6.267 | 0.0051 |
+| `a + b/n`, `n ≥ 11` | 8.060 | −6.443 | 0.0026 |
+| `a + b/n²`, all points | 7.648 | −15.87 | 0.21 (rejected) |
+
+- **Ceilings.** Every ceiling from `n = 3` to `n = 15` is below the previous `R = 8` value.
+- **Fit.** The `a + b/n` extrapolation falls from `8.09` to `8.04`, within `0.5 %` of the
+  hemisphere value `8`. The `1/n²` model fits far worse.
+- **Caveat.** The fitted limit rises slightly as small `n` are dropped. Restarts for `n ≥ 7` all
+  stopped at their time budget, so the large-`n` ceilings are the least converged. A limit of
+  exactly `8` is consistent with the data but not shown.
+
+**Part B — certified genus 0–3 metrics.** The pipeline:
+1. Train on the `k = 32` Steiner graph.
+2. Certify on `k = 64` with strict feasibility tolerance `1e-10`, using barrier weight `1e-2/16`.
+3. Warm-start genus 0–2 from the 1-to-4 midpoint subdivision of the best `N_b = 24` metric
+   (`N_b = 48`).
+4. Run genus 3 at `N_b = 24`.
+
+| genus | `N_b` | previous best certified | **marathon best** (`A / 2π`) | median certified | certified / 4 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 48 | 1.0139 (`N_b = 48`), 1.0094 (`N_b = 24`) | **1.00537** | 1.0063 | 3 |
+| 1 | 48 | 1.0459 (`N_b = 48`), 1.0431 (`N_b = 24`) | **1.03642** | 1.0365 | 2 |
+| 2 | 48 | 1.0959 (`N_b = 48`), 1.0942 (`N_b = 24`) | **1.08629** | 1.1042 | 2 |
+| 3 | 24 | 1.2562 | **1.19127** | 1.1992 | 2 |
+
+- **Below the coarse values.** For the first time the `N_b = 48` metrics go below the coarse
+  `N_b = 24` values, by 0.4 %, 0.6 % and 0.7 % for genus 0, 1 and 2.
+- **Genus-0 target.** The target was `A < 1.005 · 2π`. It was **missed by `3.7e-4`**: the best
+  value is `1.00537`.
+- **Certification losses.** The `k = 32 → k = 64` rescale cost only `0.16–0.26 %` in length.
+  That is down from `0.8–1.3 %` with the `k = 16` training graph.
+- **Feasibility.** Every certified metric is strictly feasible, with `k = 64` violation below
+  `6e-14`. All areas stay above `2π`.
+
+**Handle excess.** Excess over the best genus-0 value, `A_min(g)/2π − A_min(0)/2π`:
+
+| `g` | 1 | 2 | 3 |
+| :---: | :---: | :---: | :---: |
+| excess | 0.0311 | 0.0809 | 0.1859 (at the coarser `N_b = 24`) |
+
+A linear fit gives `A_min(g)/2π ≈ 0.989 + 0.061 g`. The increments grow: `0.031`, `0.050`, `0.105`.
+Genus 3 is inflated by its coarser mesh. These are areas of the best metrics the optimizer found.
+They are upper bounds on the infimum for each genus, not lower bounds, so the "excess" measures
+optimizer behaviour and does not prove that a handle costs area.
+
+**Job outcomes.** 44 of 56 jobs finished and 12 were killed at their cap. A killed job writes no
+area, so its partial progress is lost.
+- **Host suspension.** Three kills (A `n = 9` and `n = 11` restart 1, B genus 1 trajectory 1)
+  were caused by the host suspending from 22:27 to 05:54 UTC. `caffeinate -i` does not block
+  lid-close sleep, and wall time across the suspension counted against the cap.
+- **Other kills.** Three Part A restarts (`n = 17` and `n = 21` restart 2, `n = 21` restart 3)
+  hit their cap. So did six Part B trajectories: genus 2 and 3 at jitter `0.002`, and every
+  genus at jitter `0.006`. The phase each one was in when killed is not recorded.
+- **Outlier.** One certified genus-0 trajectory (jitter `0.012`) ended at `1.183`. It is a poor
+  local optimum and is included in the medians above.
+
+**Takeaways.**
+1. The `L^∞_n` route keeps pointing to `8`, the hemisphere value, as the limit. It moved from
+   `8.09` to `8.04` with finer rings.
+2. Longer warm-started optimization lowers every genus value by 0.8–5 %. Genus 0 is now 0.54 %
+   above `2π`, with no metric found below it.
+3. The handle excess is positive and growing in every run so far. This is consistent with the
+   conjecture, and is evidence, not proof.
+
+---
+
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (69 targets)
+lake build                                                   # full library (72 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \
@@ -548,10 +662,12 @@ python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claud
     --linf-restarts 6 --linf-timeout 900 --out benchmarks/intense_four_hour_discovery.json
 .venv/bin/python3 scripts/midpoint_subdivision_sprint.py --workers 7 --trajectories 3 \
     --linf-restarts 2 --cert-slots 2
+caffeinate -i .venv/bin/python3 scripts/marathon_24h_systolic_engine.py  # resumable
 ```
 
 Data: `benchmarks/results.jsonl` (verification telemetry),
 `benchmarks/linf_multi_point.json`, `benchmarks/extremal_bound_discovery.json`,
 `benchmarks/counterexample_hunt_g2_g3.json`, `benchmarks/overnight_systolic_discovery.json`
-`benchmarks/intense_{two,four}_hour_discovery.json` and
-`benchmarks/midpoint_subdivision_sprint.json`.
+`benchmarks/intense_{two,four}_hour_discovery.json`,
+`benchmarks/midpoint_subdivision_sprint.json` and
+`benchmarks/marathon_24h_{discovery.jsonl,summary.json}`.
