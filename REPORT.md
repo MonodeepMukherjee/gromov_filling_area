@@ -15,9 +15,9 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **71 Lean modules plus a root module**. All
-**72 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**203 logged verification attempts**, 38 failed and were repaired from compiler
+correctness. The result is a library of **72 Lean modules plus a root module**. All
+**73 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
+**208 logged verification attempts**, 41 failed and were repaired from compiler
 diagnostics.
 
 The strongest unconditional theorem is
@@ -70,11 +70,11 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (71 modules + root `GromovFillingArea`) | **72 / 72 passing** |
+| Build targets (72 modules + root `GromovFillingArea`) | **73 / 73 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 203 (26 Nov 16:39 UTC – 29 Nov 17:10 UTC) |
-| Failed attempts, all repaired or re-run | 38 |
-| Median successful compile time | 46.6 s (min 11.0 s) |
+| Logged verification attempts | 208 (26 Nov 16:39 UTC – 1 Dec 00:01 UTC) |
+| Failed attempts, all repaired or re-run | 41 |
+| Median successful compile time | 46.5 s (min 11.0 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
 
 The failures are informative. They include type mismatches, deprecated Mathlib names
@@ -350,6 +350,18 @@ def PlanarIsodiametricInequality : Prop :=
   handle-core area add up.
 
 ---
+
+### 3.16 `CubeSectionProjection`: the sharp `9/4` cube-section inequality
+
+- `cubeStrip_projection_sum_le`: for `|a|, |b| ≤ 1` and any `c`,
+  `(1 + |a| + |b|) · λ{(x, y) ∈ [0,1]² : 0 ≤ a x + b y + c ≤ 1} ≤ 9/4`. The left side is the
+  total area of the three coordinate projections of the plane `z = a x + b y + c` cut by the
+  unit cube.
+- Proof: reflections reduce to `a, b ≥ 0`. For `a + b > 1`, two corner triangles with legs inside
+  the square lie outside the strip and have total area at least `(a + b - 1)² / (4ab)`. The rest
+  is `(a + b - 2)² ≥ 0`.
+- The constant is sharp (hexagonal section at `a = b = 1`, `c = -1/2`); the equality case is
+  not formalized. This is step (a) of the `16π²/27` plan in `plans/sixteen_pi_sq_27.md`.
 
 ## 4. Key mathematical and numerical findings
 
@@ -661,7 +673,7 @@ killed job writes no area.
 ## Appendix: reproducing
 
 ```bash
-lake build                                                   # full library (72 targets)
+lake build                                                   # full library (73 targets)
 python3 scripts/verify_and_log.py GromovFillingArea GromovFillingArea.lean claude-app
 .venv/bin/python3 scripts/overnight_systolic_discovery.py --workers 7 --linf-timeout 420
 .venv/bin/python3 scripts/intense_two_hour_discovery.py --workers 8 --genus-restarts 8 \

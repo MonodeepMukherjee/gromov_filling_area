@@ -71,3 +71,4 @@ public import GromovFillingArea.DiskToSquareContraction
 public import GromovFillingArea.SquareToDiskChart
 public import GromovFillingArea.BrouwerDiskFilling
 public import GromovFillingArea.HandleExcessBound
+public import GromovFillingArea.CubeSectionProjection
