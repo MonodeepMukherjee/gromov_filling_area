@@ -72,3 +72,4 @@ public import GromovFillingArea.SquareToDiskChart
 public import GromovFillingArea.BrouwerDiskFilling
 public import GromovFillingArea.HandleExcessBound
 public import GromovFillingArea.CubeSectionProjection
+public import GromovFillingArea.ThreeAnchorRectangle
