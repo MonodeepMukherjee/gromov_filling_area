@@ -1,0 +1,8 @@
+[2026-12-01T02:15:38+00:00] stage genus: 8 jobs pending, 0 recorded; caps {'G3F': 9000.0, 'G4': 7200.0}
+[2026-12-01T02:15:38+00:00] start ('G3F', 3, 0) pid=66566 cap=9000s
+[2026-12-01T04:33:43+00:00] done  ('G3F', 3, 0) status=ok G3F g=3 start 1.19773 -> A/2pi=1.20778 strict=True (8285s, peak tree RSS 1871 MB)
+[2026-12-01T04:33:43+00:00] start ('G3F', 3, 1) pid=71641 cap=9000s
+[2026-12-01T13:52:26+00:00] stage genus: 7 jobs pending, 1 recorded; caps {'G3F': 9000.0, 'G4': 7200.0}
+[2026-12-01T13:52:27+00:00] start ('G3F', 3, 1) pid=1941 cap=9000s
+[2026-12-01T16:07:07+00:00] done  ('G3F', 3, 1) status=ok G3F g=3 start 1.19773 -> A/2pi=1.20778 strict=True (8079s, peak tree RSS 1858 MB)
+[2026-12-01T16:07:07+00:00] start ('G3F', 3, 2) pid=10914 cap=9000s

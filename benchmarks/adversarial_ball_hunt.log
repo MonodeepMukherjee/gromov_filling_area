@@ -1,0 +1,45 @@
+6 jobs on 6 workers
+  [g=0 r=0] start ball/pi=0.99978 A/2pi=1.00940 strict=True
+  [g=0 r=1] start ball/pi=0.99978 A/2pi=1.00940 strict=True
+  [g=1 r=0] start ball/pi=1.01504 A/2pi=1.04315 strict=True
+  [g=1 r=1] start ball/pi=1.01504 A/2pi=1.04315 strict=True
+  [g=0 r=0] w=1e+02 ball~=3.11972 A=6.3422 ang=1.0018pi nit=1 (7.77 s)
+  [g=2 r=0] start ball/pi=1.07141 A/2pi=1.09417 strict=True
+  [g=2 r=1] start ball/pi=1.07141 A/2pi=1.09417 strict=True
+  [g=1 r=1] w=1e+02 ball~=3.21538 A=6.8821 ang=1.0005pi nit=60 (72.92 s)
+  [g=0 r=1] w=1e+02 ball~=3.11000 A=6.3192 ang=1.0003pi nit=1500 (1288.5 s)
+  [g=0 r=0] w=1e+03 ball~=3.11392 A=6.3250 ang=1.0003pi nit=1500 (1398.08 s)
+  [g=1 r=0] w=1e+02 ball~=3.12620 A=6.8267 ang=1.0002pi nit=1500 (1679.16 s)
+  [g=2 r=1] w=1e+02 ball~=3.17059 A=6.5363 ang=1.0003pi nit=1500 (2015.31 s)
+  [g=2 r=0] w=1e+02 ball~=3.16971 A=6.5382 ang=1.0003pi nit=1500 (2023.43 s)
+  [g=1 r=1] w=1e+03 ball~=3.15556 A=6.8928 ang=1.0003pi nit=1500 (2326.67 s)
+  [g=0 r=1] w=1e+03 ball~=3.10872 A=6.3200 ang=1.0003pi nit=1500 (1214.25 s)
+  [g=0 r=0] w=1e+04 ball~=3.11379 A=6.3237 ang=1.0003pi nit=1363 (1206.59 s)
+  [g=0 r=0] subgradient ball~=3.11379 (188.37 s)
+  [g=0 r=0] final ball/pi=0.99918 A/2pi=1.00925 k48=1.0e-10 strict=True (3081 s)
+  [g=1 r=0] w=1e+03 ball~=3.11738 A=6.8316 ang=1.0003pi nit=1500 (1540.29 s)
+  [g=0 r=1] w=1e+04 ball~=3.10838 A=6.3178 ang=1.0003pi nit=1500 (1033.58 s)
+  [g=2 r=0] w=1e+03 ball~=3.16428 A=6.5325 ang=1.0003pi nit=1500 (1625.18 s)
+  [g=2 r=1] w=1e+03 ball~=3.16685 A=6.5244 ang=1.0003pi nit=1500 (1636.33 s)
+  [g=0 r=1] subgradient ball~=3.10838 (129.1 s)
+  [g=0 r=1] final ball/pi=0.99898 A/2pi=1.00929 k48=1.0e-10 strict=True (3898 s)
+  [g=2 r=1] w=1e+04 ball~=3.16681 A=6.5255 ang=1.0003pi nit=345 (336.92 s)
+  [g=1 r=1] w=1e+04 ball~=3.15298 A=6.8950 ang=1.0003pi nit=1500 (1655.93 s)
+  [g=2 r=1] subgradient ball~=3.16679 (158.05 s)
+  [g=1 r=1] subgradient ball~=3.15281 (123.18 s)
+  [g=1 r=1] final ball/pi=1.01227 A/2pi=1.10111 k48=1.0e-10 strict=True (4414 s)
+  [g=2 r=0] w=1e+04 ball~=3.16410 A=6.5300 ang=1.0003pi nit=804 (739.65 s)
+  [g=2 r=1] final ball/pi=1.01887 A/2pi=1.04602 k48=1.0e-10 strict=True (4456 s)
+  [g=1 r=0] w=1e+04 ball~=3.11594 A=6.7999 ang=1.0003pi nit=1500 (1205.28 s)
+  [g=1 r=0] subgradient ball~=3.11575 (128.85 s)
+  [g=2 r=0] subgradient ball~=3.16415 (165.25 s)
+  [g=1 r=0] final ball/pi=1.00353 A/2pi=1.08756 k48=1.0e-10 strict=True (4826 s)
+  [g=2 r=0] final ball/pi=1.01884 A/2pi=1.04845 k48=1.0e-10 strict=True (4897 s)
+
+ g  r strict | ball/pi before     after | A/2pi before     after | cap_def before     after
+-------------------------------------------------------------------------------------------
+ 0  1   True |       0.999779  0.998976 |     1.009398  1.009292 |       0.030220  0.032409
+ 1  0   True |       1.015036  1.003526 |     1.043150  1.087560 |       0.088323  0.264001
+ 2  0   True |       1.071415  1.018835 |     1.094167  1.048454 |       0.071479  0.093052
+
+Saved benchmarks/adversarial_ball_hunt.json (4903.1 s)

@@ -73,3 +73,6 @@ public import GromovFillingArea.BrouwerDiskFilling
 public import GromovFillingArea.HandleExcessBound
 public import GromovFillingArea.CubeSectionProjection
 public import GromovFillingArea.ThreeAnchorRectangle
+public import GromovFillingArea.RectifiableFilling
+public import GromovFillingArea.PlanarProjectionBound
+public import GromovFillingArea.ThreeAnchorAreaBound

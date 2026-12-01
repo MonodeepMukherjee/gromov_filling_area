@@ -1,0 +1,541 @@
+{
+  "description": "State-dependent 2-form calibrations omega = sum_{i<j} W_ij phi(x_i + x_j) dx_i ^ dx_j, x_i = d(., b_i), with circulant W and phi Gaussian / tent peaked at s = pi, optimized over (alpha, a_s) on the 212 certified meshes (genus 0-2).",
+  "config": {
+    "input": "benchmarks/extremal_discovery.json",
+    "reference": "benchmarks/conjecture_discovery.json",
+    "n_perturb": 200,
+    "strict_tol": 1e-10,
+    "seed": 2026,
+    "level": 3,
+    "dense_level": 8,
+    "brent_iter": 15,
+    "workers": 8,
+    "out": "benchmarks/nonlinear_calibrations.json",
+    "n_boundary": 16,
+    "grids": {
+      "gauss": [
+        0.0,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0,
+        8.0,
+        12.0,
+        20.0
+      ],
+      "tent": [
+        0.0,
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0
+      ]
+    }
+  },
+  "conventions": {
+    "weights": "W_ij = a_{(j-i) mod n}, a_{n-s} = -a_s, s = 1..n/2-1",
+    "comass": "c(W) = max_{|z_i|=1} z^*(-iW)z/2 (coordinates 1-Lipschitz); normalization uses the sound upper bound (n/2)||W||_2",
+    "normalization": "global max over every sampled state of all 212 meshes",
+    "closedness": "each term is closed (coefficient depends on x_i + x_j only); int_M omega is the same for every filling (Stokes)"
+  },
+  "reference": {
+    "fourteen_zeta3_over_pi": 5.356772344436385,
+    "two_pi": 6.283185307179586,
+    "constant_coefficient_lp_n16": 5.3246152592793505
+  },
+  "meshes": {
+    "count": 212,
+    "by_genus": {
+      "0": 72,
+      "1": 72,
+      "2": 68
+    },
+    "min_area": 6.357256099075918,
+    "max_area": 7.680454791018718,
+    "comass_states_search": 101734,
+    "comass_states_dense": 737158,
+    "hemisphere_states": 14640
+  },
+  "checks": {
+    "regenerated_area_max_abs_diff_vs_conjecture_discovery": 0.0,
+    "boundary_row_max_error": 9.999956418482725e-11,
+    "alpha0_boundary_vs_continuum_pair_invariants": 2.6645352591003757e-15,
+    "stokes_face_vs_boundary_max_abs_error": {
+      "gauss_0": 3.929301328753354e-11,
+      "gauss_0.5": 3.732791853394701e-11,
+      "gauss_5": 2.8796993217783395e-07,
+      "tent_0.3": 3.580780116863025e-11,
+      "tent_2": 1.614242073344485e-11
+    }
+  },
+  "scans": {
+    "gauss": [
+      {
+        "alpha": 0.0,
+        "bound": 5.324615259261187,
+        "iterations": 11,
+        "hit_box": false
+      },
+      {
+        "alpha": 6.211240030283721e-05,
+        "bound": 5.324478433105475,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.00010049997481282986,
+        "bound": 5.324393877992416,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.00016261237511566707,
+        "bound": 5.324257078052147,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0002631123499284969,
+        "bound": 5.324035765405175,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0004257247250441639,
+        "bound": 5.32367776380308,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0006888370749726608,
+        "bound": 5.323098739964037,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0011145618000168245,
+        "bound": 5.322162474179452,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0018033988749894848,
+        "bound": 5.320649170627146,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.002917960675006309,
+        "bound": 5.318204789334816,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.004721359549995793,
+        "bound": 5.314264957880854,
+        "iterations": 10,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.007639320225002102,
+        "bound": 5.307915177515355,
+        "iterations": 11,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.012360679774997895,
+        "bound": 5.2977161667263655,
+        "iterations": 13,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.02,
+        "bound": 5.281403134581652,
+        "iterations": 21,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.05,
+        "bound": 5.219506262646792,
+        "iterations": 26,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.1,
+        "bound": 5.1233816524751585,
+        "iterations": 24,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.2,
+        "bound": 4.953319654991744,
+        "iterations": 28,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.35,
+        "bound": 4.740764870929851,
+        "iterations": 26,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.5,
+        "bound": 4.56520489824291,
+        "iterations": 28,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.75,
+        "bound": 4.328746633450002,
+        "iterations": 26,
+        "hit_box": false
+      },
+      {
+        "alpha": 1.0,
+        "bound": 4.140042111788208,
+        "iterations": 27,
+        "hit_box": false
+      },
+      {
+        "alpha": 1.5,
+        "bound": 3.851091707654221,
+        "iterations": 21,
+        "hit_box": false
+      },
+      {
+        "alpha": 2.0,
+        "bound": 3.6344163108767678,
+        "iterations": 26,
+        "hit_box": false
+      },
+      {
+        "alpha": 3.0,
+        "bound": 3.3186641641746415,
+        "iterations": 22,
+        "hit_box": false
+      },
+      {
+        "alpha": 5.0,
+        "bound": 2.906865219258235,
+        "iterations": 19,
+        "hit_box": false
+      },
+      {
+        "alpha": 8.0,
+        "bound": 2.5111297095783924,
+        "iterations": 21,
+        "hit_box": false
+      },
+      {
+        "alpha": 12.0,
+        "bound": 2.160375544451708,
+        "iterations": 26,
+        "hit_box": false
+      },
+      {
+        "alpha": 20.0,
+        "bound": 1.7312182778562657,
+        "iterations": 27,
+        "hit_box": false
+      }
+    ],
+    "tent": [
+      {
+        "alpha": 0.0,
+        "bound": 5.324615259261187,
+        "iterations": 11,
+        "hit_box": false
+      },
+      {
+        "alpha": 4.7972853018534545e-05,
+        "bound": 5.324499576328616,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 8.130618755783353e-05,
+        "bound": 5.324419277790633,
+        "iterations": 8,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.00013155617496424845,
+        "bound": 5.324299071677286,
+        "iterations": 9,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.00021286236252208196,
+        "bound": 5.324106937664795,
+        "iterations": 10,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0003444185374863304,
+        "bound": 5.323795710686964,
+        "iterations": 13,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0005572809000084123,
+        "bound": 5.323293262957488,
+        "iterations": 26,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0009016994374947424,
+        "bound": 5.32247739519077,
+        "iterations": 21,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0014589803375031545,
+        "bound": 5.321156539593488,
+        "iterations": 32,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.0023606797749978967,
+        "bound": 5.3190193765397975,
+        "iterations": 47,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.003819660112501051,
+        "bound": 5.315560069068621,
+        "iterations": 50,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.006180339887498948,
+        "bound": 5.309958912714943,
+        "iterations": 49,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.01,
+        "bound": 5.300892393220533,
+        "iterations": 46,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.02,
+        "bound": 5.277135006734976,
+        "iterations": 59,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.05,
+        "bound": 5.205710876053697,
+        "iterations": 55,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.1,
+        "bound": 5.086281684307766,
+        "iterations": 64,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.15,
+        "bound": 4.966440015254963,
+        "iterations": 66,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.2,
+        "bound": 4.846237562248593,
+        "iterations": 67,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.3,
+        "bound": 4.604848494986467,
+        "iterations": 68,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.4,
+        "bound": 4.36276642877526,
+        "iterations": 59,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.5,
+        "bound": 4.124191687251151,
+        "iterations": 50,
+        "hit_box": false
+      },
+      {
+        "alpha": 0.75,
+        "bound": 3.5953010675042907,
+        "iterations": 38,
+        "hit_box": false
+      },
+      {
+        "alpha": 1.0,
+        "bound": 3.1613443548033917,
+        "iterations": 59,
+        "hit_box": false
+      },
+      {
+        "alpha": 1.5,
+        "bound": 2.579929879653891,
+        "iterations": 43,
+        "hit_box": false
+      },
+      {
+        "alpha": 2.0,
+        "bound": 2.1568033807345923,
+        "iterations": 37,
+        "hit_box": false
+      },
+      {
+        "alpha": 3.0,
+        "bound": 1.5030966853749979,
+        "iterations": 35,
+        "hit_box": false
+      },
+      {
+        "alpha": 5.0,
+        "bound": 0.9164924325900664,
+        "iterations": 41,
+        "hit_box": false
+      }
+    ]
+  },
+  "families": {
+    "gauss": {
+      "alpha": 0.0,
+      "a_s": [
+        0.03435800574030716,
+        -0.0,
+        -0.020809708782510927,
+        -0.0,
+        0.05463446504164822,
+        -0.0,
+        0.04730217956446632
+      ],
+      "bound_sound_spectral_dense": 5.324615259261187,
+      "bound_search_grid": 5.324615259261187,
+      "bound_if_exact_comass_at_phase_search_lower": 5.324615259377252,
+      "min_ratio_integral_over_area": 0.6932682248850373,
+      "worst_mesh": "perturb 46 of g2 r2 (sigma 0.137)",
+      "ratio_to_14zeta3_over_pi": 0.9939969289139949,
+      "ratio_to_2pi": 0.8474388385739519,
+      "gain_over_constant_lp_n16": -1.816324868286756e-11,
+      "dense_over_search_comass": 1.0,
+      "exact_comass_bracket_after_normalization": {
+        "spectral_upper": 1.0,
+        "phase_search_lower": 0.9999999999782023,
+        "next_state_spectral": 1.0,
+        "max_is_certified_up_to_local_search": false
+      },
+      "hemisphere_max_spectral_comass": 1.0,
+      "hemisphere_states_within_unit_comass": true,
+      "bound_renormalized_to_include_hemisphere": 5.324615259261187,
+      "by_genus": {
+        "0": {
+          "meshes": 72,
+          "min_integral": 5.324615259261187,
+          "min_ratio_integral_over_area": 0.7937887740832299,
+          "max_ratio_integral_over_area": 0.8375650085946988
+        },
+        "1": {
+          "meshes": 72,
+          "min_integral": 5.324615259261187,
+          "min_ratio_integral_over_area": 0.7722446673079814,
+          "max_ratio_integral_over_area": 0.7999873217841503
+        },
+        "2": {
+          "meshes": 68,
+          "min_integral": 5.324615259261187,
+          "min_ratio_integral_over_area": 0.6932682248850373,
+          "max_ratio_integral_over_area": 0.7598802277391742
+        }
+      }
+    },
+    "tent": {
+      "alpha": 0.0,
+      "a_s": [
+        0.03435800574030716,
+        -0.0,
+        -0.020809708782510927,
+        -0.0,
+        0.05463446504164822,
+        -0.0,
+        0.04730217956446632
+      ],
+      "bound_sound_spectral_dense": 5.324615259261187,
+      "bound_search_grid": 5.324615259261187,
+      "bound_if_exact_comass_at_phase_search_lower": 5.324615259377252,
+      "min_ratio_integral_over_area": 0.6932682248850373,
+      "worst_mesh": "perturb 46 of g2 r2 (sigma 0.137)",
+      "ratio_to_14zeta3_over_pi": 0.9939969289139949,
+      "ratio_to_2pi": 0.8474388385739519,
+      "gain_over_constant_lp_n16": -1.816324868286756e-11,
+      "dense_over_search_comass": 1.0,
+      "exact_comass_bracket_after_normalization": {
+        "spectral_upper": 1.0,
+        "phase_search_lower": 0.9999999999782023,
+        "next_state_spectral": 1.0,
+        "max_is_certified_up_to_local_search": false
+      },
+      "hemisphere_max_spectral_comass": 1.0,
+      "hemisphere_states_within_unit_comass": true,
+      "bound_renormalized_to_include_hemisphere": 5.324615259261187,
+      "by_genus": {
+        "0": {
+          "meshes": 72,
+          "min_integral": 5.324615259261187,
+          "min_ratio_integral_over_area": 0.7937887740832299,
+          "max_ratio_integral_over_area": 0.8375650085946988
+        },
+        "1": {
+          "meshes": 72,
+          "min_integral": 5.324615259261187,
+          "min_ratio_integral_over_area": 0.7722446673079814,
+          "max_ratio_integral_over_area": 0.7999873217841503
+        },
+        "2": {
+          "meshes": 68,
+          "min_integral": 5.324615259261187,
+          "min_ratio_integral_over_area": 0.6932682248850373,
+          "max_ratio_integral_over_area": 0.7598802277391742
+        }
+      }
+    }
+  },
+  "best": {
+    "family": "gauss",
+    "alpha": 0.0,
+    "bound_sound_spectral_dense": 5.324615259261187,
+    "ratio_to_14zeta3_over_pi": 0.9939969289139949,
+    "ratio_to_2pi": 0.8474388385739519,
+    "gain_over_constant_lp_n16": -1.816324868286756e-11,
+    "min_ratio_integral_over_area": 0.6932682248850373,
+    "worst_mesh": "perturb 46 of g2 r2 (sigma 0.137)",
+    "hemisphere_states_within_unit_comass": true,
+    "bound_renormalized_to_include_hemisphere": 5.324615259261187
+  },
+  "total_seconds": 2283.27
+}
