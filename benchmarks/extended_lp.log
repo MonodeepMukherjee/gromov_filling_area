@@ -1,0 +1,13 @@
+[2026-12-01T00:12:08+00:00] stage lp: 5 jobs pending, 0 recorded; caps {'LP': 18000.0}
+[2026-12-01T00:12:08+00:00] start ('LP', 5, 0) pid=61811 cap=18000s
+[2026-12-01T00:12:08+00:00] start ('LP', 7, 0) pid=61812 cap=18000s
+[2026-12-01T00:12:08+00:00] start ('LP', 9, 0) pid=61813 cap=18000s
+[2026-12-01T00:31:42+00:00] done  ('LP', 5, 0) status=ok n=5 rectifiable bound 6.3165 converged=True rounds=89 (1174s, peak tree RSS 230 MB)
+[2026-12-01T00:31:42+00:00] start ('LP', 11, 0) pid=62442 cap=18000s
+[2026-12-01T01:37:42+00:00] done  ('LP', 7, 0) status=ok n=7 rectifiable bound 6.4455 converged=True rounds=288 (5134s, peak tree RSS 230 MB)
+[2026-12-01T01:37:42+00:00] start ('LP', 3, 0) pid=65495 cap=18000s
+[2026-12-01T01:39:38+00:00] done  ('LP', 3, 0) status=ok n=3 rectifiable bound 5.8487 converged=True rounds=21 (116s, peak tree RSS 230 MB)
+[2026-12-01T01:54:54+00:00] done  ('LP', 9, 0) status=ok n=9 rectifiable bound 6.4981 converged=False rounds=300 (6166s, peak tree RSS 230 MB)
+[2026-12-01T02:14:47+00:00] done  ('LP', 11, 0) status=ok n=11 rectifiable bound 6.5283 converged=False rounds=300 (6185s, peak tree RSS 230 MB)
+[2026-12-01T02:14:47+00:00] stage lp finished; peak tree RSS 230 MB
+[2026-12-01T02:14:47+00:00] wrote benchmarks/extended_lp_summary.json: {"stage": "lp", "jobs": 5, "attempts": 5, "status_counts": {"ok": 5}, "peak_process_tree_rss_mb": 229.9, "lp": {"5": {"rectifiable_bound": 6.316546650454725, "converged": true, "rounds": 89, "max_ratio": 1.0000000498958894, "unconditional_max_pair": 4.737410112522892}, "7": {"rectifiable_bound": 6.445455893108363, "converged": true, "rounds": 288, "max_ratio": 1.000000101622212, "unconditional_max_pair": 4.8340919515539715}, "3": {"rectifiable_bound": 5.848654351703264, "converged": true, "rounds": 21, "max_ratio": 1.0000000856773048, "unconditional_max_pair": 4.386490844928604}, "9": {"rectifiable_bound": 6.498072780984453, "converged": false, "rounds": 300, "max_ratio": 1.0002292147719716, "unconditional_max_pair": 4.873878716587337}, "11": {"rectifiable_bound": 6.52833676467074, "converged": false, "rounds": 300, "max_ratio": 1.0012797404005214, "unconditional_max_pair": 4.894018711283979}}, "lp_reference": {"sixteen_pi_sq_over_27": 5.848654459904805, "pi_sq_over_2": 4.934802200544679, "hemisphere_muH": 8.0}}

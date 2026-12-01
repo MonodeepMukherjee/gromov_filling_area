@@ -399,7 +399,7 @@ With three equidistant anchors, `q₃ : M → L^∞_3` sends `∂M` to a space c
   This gives `μH[2] ≥ 16π²/27 ≈ 5.849`, which is 18.5 % above `π²/2` and within 2.4 % of the
   numerical `L^∞_3` ceiling `5.993`.
 - A semi-infinite LP over pair calibrations (`discover_extremal_bound.py`) reproduces
-  `16π²/27` at `n = 3`. It peaks at `6.316` for `n = 5`.
+  `16π²/27` at `n = 3`. With 300 rounds it rises to `6.528` at `n = 11` (§7).
 - Formalizing this route needs a rectifiability field and the area formula in normed
   spaces, neither of which is in Mathlib yet.
 
@@ -677,6 +677,35 @@ killed job writes no area.
    above `2π`, with no metric found below it.
 3. The handle excess is positive and growing in every run so far. This is consistent with the
    conjecture, and is evidence, not proof.
+
+### Extended campaign, stage 1: rectifiable pair-calibration LP
+
+`scripts/extended_campaign.py --stage lp` reran the pair-calibration LP from
+`discover_extremal_bound.projection_bound` with odd `n` (no antipodal pairs drop out), up to 300
+cutting-plane rounds (previously 60), and a 5 h cap per job. Run: 1 Dec 00:12–02:15 UTC, 5 jobs,
+all `ok`, peak process-tree RSS 230 MB. Log: `benchmarks/extended_lp.log`; records:
+`benchmarks/extended_lp.jsonl`; summary: `benchmarks/extended_lp_summary.json`.
+
+| `n` | rounds | converged | final ratio | best single pair | rectifiable bound | `/ 8` |
+|---:|---:|:---:|---:|---:|---:|---:|
+| 3  | 21  | yes | 1.0000001 | 4.3865 | **5.8487** (= 16π²/27 to 1e-7) | 0.731 |
+| 5  | 89  | yes | 1.0000000 | 4.7374 | **6.3165** | 0.790 |
+| 7  | 288 | yes | 1.0000001 | 4.8341 | **6.4455** | 0.806 |
+| 9  | 300 | no  | 1.00023   | 4.8739 | **6.4981** | 0.812 |
+| 11 | 300 | no  | 1.00128   | 4.8940 | **6.5283** | 0.816 |
+
+- **The earlier "peak at `n = 5`" was an artefact of too few rounds.** With converged or nearly
+  converged LPs the bound keeps rising with `n`: `5.849 → 6.317 → 6.446 → 6.498 → 6.528`.
+- **Rows `n = 9, 11` are valid but conservative.** The plane search still found a violation of
+  `0.02 %` and `0.13 %`; the weights are rescaled by that ratio, so the reported value is the LP
+  value divided by the worst ratio found. The true LP optima are slightly higher.
+- **Increments shrink fast:** `+0.468, +0.129, +0.053, +0.030`. The values are consistent with a
+  limit near `6.6`, still below `14ζ(3)/π ≈ 6.820` and well below `8`. Pair projections alone
+  cannot reach the conjecture.
+- **Status.** These are numerical certificates with a heuristic (Nelder–Mead) search for the
+  worst plane, not proofs. Only `n = 3` (`16π²/27`) has a paper proof, which is the target of
+  `plans/sixteen_pi_sq_27.md`. A Lean `n = 5` analogue would need the same rectifiable machinery
+  plus a 10-weight calibration, and would give `≈ 6.316`.
 
 ---
 
