@@ -738,6 +738,16 @@ recorded for it); it was resumed at 13:52 UTC and reran that trajectory from scr
   2.5 h before it beats the coarse record; future refinement runs should certify on the coarse
   graph first and refine only with a budget that lets the penalty stages finish.
 
+### Adversarial half-ball hunt (correction to `d9ea0bc`)
+
+`scripts/adversarial_ball_hunt.py` minimizes the mean half-ball area `mean_i Area(B(b_i, π/2))`
+on the certified `n_b = 24` genus 0–2 metrics. All results are certified at `k = 48`. The
+commit message of `d9ea0bc` says "no filling found below π", which is too strong. Genus 0 ends at
+`0.99898π` (it started at `0.99978π`). That is within Steiner discretization, since Steiner
+ball areas are underestimates, so it is not a counterexample. Genus 1 and 2 end at `1.0035π` and
+`1.0188π`. As a side effect, the hunt found a certified genus-2 metric with `A/2π = 1.04845`,
+below the earlier `1.09417`. Details are in the README section "Adversarial Half-Ball Hunt".
+
 ---
 
 ## Appendix: reproducing

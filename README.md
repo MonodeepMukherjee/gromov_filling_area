@@ -2344,6 +2344,42 @@ and the same Steiner-graph distance field as the slice profile, with `K = 23`. T
 
 Results are in `benchmarks/angular_cap_analysis.json`. Units are Riemannian.
 
+### Adversarial Half-Ball Hunt (`g = 0..2`)
+
+`scripts/adversarial_ball_hunt.py` (about 82 min, 6 jobs) starts from the same three certified
+`n_b = 24` metrics and **minimizes** `mean_i Area(B(b_i, π/2))` instead of total area. It uses
+L-BFGS-B followed by a subgradient polish on a smooth surrogate (a smoothstep ramp of half-width
+`0.05` at `t = π/2`). The feasibility penalties are the ones from the total-area search: boundary
+cone angles `≥ π` and `k = 16` Steiner boundary distances. The triangle barrier keeps the `1e-3`
+slack floor but drops to zero, smoothly, at slack `≥ 0.05`. An uncapped `-log` barrier would reward
+inflating the whole metric. All 6 results are strictly feasible and certified at `k = 48`
+(violation `1e-10`). The values below are the exact piecewise-linear ball areas at `K = 24`, and
+`cap_deficit = Area/2 − mean ball = ∫ (1/2 − cap_frac) dA`.
+
+| genus | mean ball / π (before → after) | Area / 2π (before → after) | cap_deficit (before → after) |
+| :---: | :---: | :---: | :---: |
+| 0 | 0.99978 → **0.99898** | 1.00940 → 1.00929 | 0.0302 → 0.0324 |
+| 1 | 1.01504 → 1.00353 | 1.04315 → 1.08756 | 0.0883 → 0.2640 |
+| 2 | 1.07141 → 1.01884 | 1.09417 → **1.04845** | 0.0715 → 0.0931 |
+
+**Findings.**
+- **Genus 0 sits slightly below `π`, but only at discretization level.** The mean ball is
+  `0.999π` after optimization and was already `0.9998π` before. Steiner-graph distances
+  overestimate intrinsic distance, so these ball areas are underestimates. A gap of `0.1 %` is
+  not a counterexample to `mean ball ≥ π`, but it is not evidence of a margin either. (Commit
+  `d9ea0bc` summarized this run as "no filling found below π". That is accurate for genus 1 and 2
+  only.)
+- **Genus 1 and 2 stay above `π`.** After optimization the smallest single-anchor ball is `0.998π`
+  for genus 1 and `1.004π` for genus 2.
+- **On genus 1, smaller balls cost total area.** `cap_deficit` triples. The optimizer moves area
+  out of the half-balls instead of removing it.
+- **Genus 2 side result.** Minimizing the ball area found a certified genus-2 metric with
+  `A/2π = 1.04845`, below the total-area search's `1.09417`. The genus-2 area search had stalled
+  in a poor local minimum.
+
+Results are in `benchmarks/adversarial_ball_hunt.json`, with the log in
+`benchmarks/adversarial_ball_hunt.log`.
+
 ### What is formal, what is conditional, what is numerical
 
 | claim | status |
