@@ -6,3 +6,16 @@
 [2026-12-01T13:52:27+00:00] start ('G3F', 3, 1) pid=1941 cap=9000s
 [2026-12-01T16:07:07+00:00] done  ('G3F', 3, 1) status=ok G3F g=3 start 1.19773 -> A/2pi=1.20778 strict=True (8079s, peak tree RSS 1858 MB)
 [2026-12-01T16:07:07+00:00] start ('G3F', 3, 2) pid=10914 cap=9000s
+[2026-12-01T18:24:59+00:00] done  ('G3F', 3, 2) status=ok G3F g=3 start 1.19773 -> A/2pi=1.21031 strict=True (8272s, peak tree RSS 1858 MB)
+[2026-12-01T18:24:59+00:00] start ('G3F', 3, 3) pid=17490 cap=9000s
+[2026-12-01T20:42:57+00:00] done  ('G3F', 3, 3) status=ok G3F g=3 start 1.19773 -> A/2pi=1.20778 strict=True (8279s, peak tree RSS 2008 MB)
+[2026-12-01T20:42:57+00:00] start ('G4', 4, 0) pid=24071 cap=7200s
+[2026-12-01T22:20:20+00:00] done  ('G4', 4, 0) status=ok G4 g=4 start 3.79448 -> A/2pi=1.2131 strict=True (5843s, peak tree RSS 2008 MB)
+[2026-12-01T22:20:20+00:00] start ('G4', 4, 1) pid=27140 cap=7200s
+[2026-12-01T23:56:27+00:00] done  ('G4', 4, 1) status=ok G4 g=4 start 4.82816 -> A/2pi=1.71995 strict=True (5767s, peak tree RSS 2008 MB)
+[2026-12-01T23:56:27+00:00] start ('G4', 4, 2) pid=31249 cap=7200s
+[2026-12-02T01:32:38+00:00] done  ('G4', 4, 2) status=ok G4 g=4 start 5.59654 -> A/2pi=2.26484 strict=True (5772s, peak tree RSS 2008 MB)
+[2026-12-02T01:32:38+00:00] start ('G4', 4, 3) pid=33804 cap=7200s
+[2026-12-02T03:09:00+00:00] done  ('G4', 4, 3) status=ok G4 g=4 start 3.93439 -> A/2pi=1.69617 strict=True (5782s, peak tree RSS 2008 MB)
+[2026-12-02T03:09:00+00:00] stage genus finished; peak tree RSS 2008 MB
+[2026-12-02T03:09:00+00:00] wrote benchmarks/extended_genus_summary.json: {"stage": "genus", "jobs": 8, "attempts": 8, "status_counts": {"ok": 8}, "peak_process_tree_rss_mb": 2008.2, "genus": {"G3F": {"best_area_over_2pi": 1.207780932964081, "certified": 4, "areas_over_2pi": [1.207780932964081, 1.207780932964081, 1.207780932964081, 1.2103108051006792]}, "G4": {"best_area_over_2pi": 1.2131019568527757, "certified": 4, "areas_over_2pi": [1.2131019568527757, 1.6961672700692727, 1.7199514170057515, 2.264838826126994]}}}

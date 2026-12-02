@@ -707,6 +707,37 @@ all `ok`, peak process-tree RSS 230 MB. Log: `benchmarks/extended_lp.log`; recor
   `plans/sixteen_pi_sq_27.md`. A Lean `n = 5` analogue would need the same rectifiable machinery
   plus a 10-weight calibration, and would give `≈ 6.316`.
 
+### Extended campaign, stage 2: genus 3 at `N_b = 48` and first genus-4 data
+
+`scripts/extended_campaign.py --stage genus`: 8 jobs, one genus process at a time, all `ok`, all
+4 + 4 trajectories Steiner-certified at `k = 64` (violation `< 6e-14`, strictly feasible). Peak
+process-tree RSS 2.0 GB. Run: 1 Dec 02:15 UTC – 2 Dec 03:09 UTC. The runner was killed with its
+Claude session at about 04:40 UTC on 1 Dec while trajectory 1 was in progress (nothing was
+recorded for it); it was resumed at 13:52 UTC and reran that trajectory from scratch. Log:
+`benchmarks/extended_genus.log`; records: `benchmarks/extended_genus.jsonl`; summary:
+`benchmarks/extended_genus_summary.json`.
+
+| task | start | trajectories `A/2π` (certified) | best | previous best |
+| :--- | :--- | :--- | ---: | ---: |
+| genus 3, `N_b = 48` | 1-to-4 subdivision of the `N_b = 24` record, `A/2π = 1.19773` | 1.20778, 1.20778, 1.21031, 1.20778 | 1.20778 | **1.19127** (`N_b = 24`) |
+| genus 4, `N_b = 24` | hemisphere profile, `A/2π = 3.79–5.60` | 1.21310, 1.71995, 2.26484, 1.69617 | **1.21310** | none (first data) |
+
+- **Genus 3 got worse, not better.** The subdivided start must be rescaled by `c = 1.00274` to
+  be feasible on the finer graph, which costs `0.55 %` (`1.19127 → 1.19773`). Training at
+  `k = 32` reached `1.1967–1.2030`, but every penalty stage hit its time budget, and the `k = 64`
+  certification rescale (`1.0043–1.0054`) undid the gain. In two trajectories the certified
+  candidate was the start itself.
+- **The jitters did nothing for genus 3.** Jitters `0.002, 0.006, 0.012` had no feasible scale
+  on the refined start, so trajectories 1–3 fell back to the exact start; three of the four
+  results are identical. The `N_b = 24` record `1.19127` stands.
+- **Genus 4 is far from converged.** Each run started from the hemisphere profile at
+  `A/2π ≈ 3.8–5.6`, and every stage timed out while still descending. The spread
+  (`1.21–2.26`) is optimizer noise. The best value, `1.2131`, is an upper bound on the genus-4
+  infimum, `0.0218` above the genus-3 record; this is too unconverged to read as a handle cost.
+- **What it says.** No metric below `2π` was found. A finer mesh needs a longer budget than
+  2.5 h before it beats the coarse record; future refinement runs should certify on the coarse
+  graph first and refine only with a budget that lets the penalty stages finish.
+
 ---
 
 ## Appendix: reproducing
