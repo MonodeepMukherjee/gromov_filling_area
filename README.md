@@ -2904,6 +2904,60 @@ recorded for it); it was resumed at 13:52 UTC and reran that trajectory from scr
   2.5 h before it beats the coarse record; future refinement runs should certify on the coarse
   graph first and refine only with a budget that lets the penalty stages finish.
 
+### Extended campaign, stage 3: `L^∞_n` up to `n = 29`, genus 0 at `N_b = 96`, adversarial starts
+
+`scripts/extended_campaign.py --stage long`: 31 jobs, all `ok`, peak process-tree RSS 2.9 GB.
+Run: 2 Dec 03:09 UTC – 3 Dec 18:42 UTC. The runner was killed with its Claude session twice
+(about 03:15 UTC on 2 Dec and about 15:40 UTC on 3 Dec); each time the in-progress jobs were lost
+and rerun from scratch on resume, and no recorded job was affected. Log:
+`benchmarks/extended_long.log`; records: `benchmarks/extended_long.jsonl`; summary:
+`benchmarks/extended_long_summary.json`.
+
+**`L^∞_n` ceilings** (`R = 16` rings, `M ≈ 232–272` boundary points, 4 restarts, 3 h each):
+
+| `n` | 13 | 17 | 21 | 25 | 29 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ceiling (`R = 16`) | **7.5542** | **7.6658** | **7.7369** | **7.7881** | **7.8239** |
+| median of restarts | 7.5615 | 7.6765 | 7.7494 | 7.8022 | 7.8390 |
+| previous ceiling (`R = 12`) | 7.5626 | 7.6784 | 7.7547 | — | — |
+
+| fit `a + b/n` | limit `a` | `b` | max residual |
+| :--- | :---: | :---: | :---: |
+| the 5 `R = 16` points | **8.042** | −6.357 | 0.0020 |
+| best ceiling at every odd `n ≤ 21` plus 25, 29 (12 points, mixed `R`) | 8.033 | −6.123 | 0.0110 |
+| same, `n ≥ 13` (7 points) | 8.040 | −6.269 | 0.0109 |
+
+- The finer rings lower every overlapping ceiling by `0.008–0.018`, and the two new points
+  `n = 25, 29` sit on the same `a + b/n` curve. The limit stays at `8.03–8.04`, so the
+  extrapolation still points to the hemisphere value `8`. Ceilings are upper bounds on the
+  `L^∞_n` filling area; the extrapolation is evidence, not a proof.
+
+**Genus 0 at `N_b = 96`.** The memory probe found that the `k = 64` graph fits (2.2 GB peak,
+38.8 M segments), so the four trajectories ran on an exact 1-to-4 subdivision of the best
+`N_b = 48` metric. Unlike genus 3, no rescale was needed (scale `1.0`).
+
+| trajectory (jitter) | 0 (0) | 1 (0.002) | 2 (0.006) | 3 (0.012) |
+| :--- | :---: | :---: | :---: | :---: |
+| start `A/2π` | 1.00537 | 1.01060 | 1.03761 | 1.14333 |
+| certified `A/2π` | **1.00537** | 1.00971 | 1.02696 | 1.11267 |
+
+Training at `k = 32` reached `1.00297` on trajectory 0, but both penalty stages hit their time
+budget and the restore step returned the start, so the certified value equals the record
+`1.00537` (unchanged). The jittered trajectories improved on their own starts but not on the
+record. No genus-0 metric below `2π` was found.
+
+**Adversarial starts** (`N_b = 48`, one trajectory each, all certified):
+
+| start | genus 2: start → `A/2π` | genus 3: start → `A/2π` |
+| :--- | :---: | :---: |
+| neck | 2.707 → **1.4556** | 4.604 → **2.3698** |
+| collar | 3.316 → 1.8801 | 6.929 → 3.3267 |
+| shortcut | 2.930 → 2.4465 | 5.003 → 4.9414 |
+
+All six stayed far above the genus records (`1.08629`, `1.19127`) and far above `2π`. Every
+penalty stage timed out while still descending, so these are not converged; but none of the
+deliberately bad starts found a lower-area basin. The hunt found no counterexample.
+
 ## Reproducing
 
 ```bash

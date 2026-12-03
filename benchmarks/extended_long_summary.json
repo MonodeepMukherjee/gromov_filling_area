@@ -1,0 +1,104 @@
+{
+ "stage": "long",
+ "generated_utc": "2026-12-03T18:42:05+00:00",
+ "jobs": 31,
+ "attempts": 31,
+ "status_counts": {
+  "ok": 31
+ },
+ "peak_process_tree_rss_mb": 2885.8,
+ "genus": {
+  "G0_nb96": {
+   "best_area_over_2pi": 1.0053711563127403,
+   "certified": 4,
+   "areas_over_2pi": [
+    1.0053711563127403,
+    1.0097082171958525,
+    1.026959445068545,
+    1.1126679073551398
+   ]
+  },
+  "ADV_neck_g2": {
+   "best_area_over_2pi": 1.455590006681882,
+   "certified": 1,
+   "areas_over_2pi": [
+    1.455590006681882
+   ]
+  },
+  "ADV_collar_g2": {
+   "best_area_over_2pi": 1.8801186849848213,
+   "certified": 1,
+   "areas_over_2pi": [
+    1.8801186849848213
+   ]
+  },
+  "ADV_shortcut_g2": {
+   "best_area_over_2pi": 2.446483107267175,
+   "certified": 1,
+   "areas_over_2pi": [
+    2.446483107267175
+   ]
+  },
+  "ADV_neck_g3": {
+   "best_area_over_2pi": 2.3697740375579315,
+   "certified": 1,
+   "areas_over_2pi": [
+    2.3697740375579315
+   ]
+  },
+  "ADV_collar_g3": {
+   "best_area_over_2pi": 3.326661125125596,
+   "certified": 1,
+   "areas_over_2pi": [
+    3.326661125125596
+   ]
+  },
+  "ADV_shortcut_g3": {
+   "best_area_over_2pi": 4.941354345162158,
+   "certified": 1,
+   "areas_over_2pi": [
+    4.941354345162158
+   ]
+  }
+ },
+ "probe": {
+  "peak_rss_mb": 2155.1,
+  "fits": true,
+  "segments_k64": 38781600
+ },
+ "linf": {
+  "by_n": {
+   "13": {
+    "ceiling": 7.554193955759094,
+    "median": 7.561484874289504,
+    "restarts": 4
+   },
+   "17": {
+    "ceiling": 7.665835725163572,
+    "median": 7.676535542069912,
+    "restarts": 4
+   },
+   "21": {
+    "ceiling": 7.736928267845242,
+    "median": 7.7493731421843925,
+    "restarts": 4
+   },
+   "25": {
+    "ceiling": 7.788067712531173,
+    "median": 7.802226678422244,
+    "restarts": 4
+   },
+   "29": {
+    "ceiling": 7.823925377048689,
+    "median": 7.838985723210554,
+    "restarts": 4
+   }
+  },
+  "fit_a_plus_b_over_n": {
+   "a_limit": 8.041614677111896,
+   "b": -6.356922390350666,
+   "max_abs_residual": 0.0019758192499566007,
+   "points": 5
+  }
+ }
+}

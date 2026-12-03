@@ -1,0 +1,73 @@
+[2026-12-02T03:09:44+00:00] stage long: 31 jobs pending, 0 recorded; caps {'PROBE': 1500.0, 'G0': 10800.0, 'ADV': 7200.0, 'LINF': 10800.0}
+[2026-12-02T03:09:44+00:00] start ('PROBE', 0, 0) pid=37406 cap=1500s
+[2026-12-02T03:09:44+00:00] start ('LINF', 29, 0) pid=37407 cap=10800s
+[2026-12-02T03:09:44+00:00] start ('LINF', 25, 0) pid=37408 cap=10800s
+[2026-12-02T03:13:32+00:00] done  ('PROBE', 0, 0) status=ok N_b=96 k64 peak RSS 2155 MB fits=True (227s, peak tree RSS 1861 MB)
+[2026-12-02T03:13:32+00:00] start ('G0', 0, 0) pid=37510 cap=10800s
+[2026-12-02T13:44:51+00:00] stage long: 30 jobs pending, 1 recorded; caps {'PROBE': 1500.0, 'G0': 10800.0, 'ADV': 7200.0, 'LINF': 10800.0}
+[2026-12-02T13:44:52+00:00] start ('G0', 0, 0) pid=2256 cap=10800s
+[2026-12-02T13:44:52+00:00] start ('LINF', 29, 0) pid=2257 cap=10800s
+[2026-12-02T13:44:52+00:00] start ('LINF', 25, 0) pid=2258 cap=10800s
+[2026-12-02T16:32:29+00:00] done  ('G0', 0, 0) status=ok G0 g=0 start 1.00537 -> A/2pi=1.00537 strict=True (10057s, peak tree RSS 2456 MB)
+[2026-12-02T16:32:29+00:00] start ('G0', 0, 1) pid=10275 cap=10800s
+[2026-12-02T16:42:34+00:00] done  ('LINF', 29, 0) status=ok n=29 M=232 area -> 7.8239 (10663s, peak tree RSS 2849 MB)
+[2026-12-02T16:42:34+00:00] done  ('LINF', 25, 0) status=ok n=25 M=250 area -> 7.7881 (10663s, peak tree RSS 2849 MB)
+[2026-12-02T16:42:34+00:00] start ('LINF', 21, 0) pid=10523 cap=10800s
+[2026-12-02T16:42:34+00:00] start ('LINF', 17, 0) pid=10524 cap=10800s
+[2026-12-02T19:20:54+00:00] done  ('G0', 0, 1) status=ok G0 g=0 start 1.01060 -> A/2pi=1.00971 strict=True (10106s, peak tree RSS 2849 MB)
+[2026-12-02T19:20:54+00:00] start ('G0', 0, 2) pid=18430 cap=10800s
+[2026-12-02T19:40:10+00:00] done  ('LINF', 17, 0) status=ok n=17 M=272 area -> 7.6658 (10657s, peak tree RSS 2886 MB)
+[2026-12-02T19:40:10+00:00] start ('LINF', 13, 0) pid=18999 cap=10800s
+[2026-12-02T19:40:15+00:00] done  ('LINF', 21, 0) status=ok n=21 M=252 area -> 7.7369 (10662s, peak tree RSS 2886 MB)
+[2026-12-02T19:40:15+00:00] start ('LINF', 29, 1) pid=19003 cap=10800s
+[2026-12-02T22:08:39+00:00] done  ('G0', 0, 2) status=ok G0 g=0 start 1.03761 -> A/2pi=1.02696 strict=True (10065s, peak tree RSS 2886 MB)
+[2026-12-02T22:08:39+00:00] start ('G0', 0, 3) pid=26873 cap=10800s
+[2026-12-02T22:37:49+00:00] done  ('LINF', 13, 0) status=ok n=13 M=260 area -> 7.5542 (10659s, peak tree RSS 2886 MB)
+[2026-12-02T22:37:49+00:00] start ('LINF', 25, 1) pid=27750 cap=10800s
+[2026-12-02T22:37:59+00:00] done  ('LINF', 29, 1) status=ok n=29 M=232 area -> 7.8631 (10664s, peak tree RSS 2886 MB)
+[2026-12-02T22:37:59+00:00] start ('LINF', 21, 1) pid=27761 cap=10800s
+[2026-12-03T00:55:35+00:00] done  ('G0', 0, 3) status=ok G0 g=0 start 1.14333 -> A/2pi=1.11267 strict=True (10016s, peak tree RSS 2886 MB)
+[2026-12-03T00:55:35+00:00] start ('ADV', 20, 0) pid=34600 cap=7200s
+[2026-12-03T01:35:30+00:00] done  ('LINF', 25, 1) status=ok n=25 M=250 area -> 7.8207 (10662s, peak tree RSS 2886 MB)
+[2026-12-03T01:35:30+00:00] start ('LINF', 17, 1) pid=35596 cap=10800s
+[2026-12-03T01:35:35+00:00] done  ('LINF', 21, 1) status=ok n=21 M=252 area -> 7.7653 (10657s, peak tree RSS 2886 MB)
+[2026-12-03T01:35:35+00:00] start ('LINF', 13, 1) pid=35599 cap=10800s
+[2026-12-03T02:37:05+00:00] done  ('ADV', 20, 0) status=ok ADV g=2 start 2.70712 -> A/2pi=1.45559 strict=True (6090s, peak tree RSS 2886 MB)
+[2026-12-03T02:37:05+00:00] start ('ADV', 21, 0) pid=38188 cap=7200s
+[2026-12-03T04:17:30+00:00] done  ('ADV', 21, 0) status=ok ADV g=2 start 3.31637 -> A/2pi=1.88012 strict=True (6026s, peak tree RSS 2886 MB)
+[2026-12-03T04:17:30+00:00] start ('ADV', 22, 0) pid=42112 cap=7200s
+[2026-12-03T04:33:06+00:00] done  ('LINF', 17, 1) status=ok n=17 M=272 area -> 7.6863 (10657s, peak tree RSS 2886 MB)
+[2026-12-03T04:33:06+00:00] start ('LINF', 29, 2) pid=42611 cap=10800s
+[2026-12-03T04:33:11+00:00] done  ('LINF', 13, 1) status=ok n=13 M=260 area -> 7.5680 (10657s, peak tree RSS 2886 MB)
+[2026-12-03T04:33:11+00:00] start ('LINF', 25, 2) pid=42623 cap=10800s
+[2026-12-03T05:56:42+00:00] done  ('ADV', 22, 0) status=ok ADV g=2 start 2.92977 -> A/2pi=2.44648 strict=True (5952s, peak tree RSS 2886 MB)
+[2026-12-03T05:56:42+00:00] start ('ADV', 30, 0) pid=47245 cap=7200s
+[2026-12-03T07:30:47+00:00] done  ('LINF', 29, 2) status=ok n=29 M=232 area -> 7.8254 (10661s, peak tree RSS 2886 MB)
+[2026-12-03T07:30:47+00:00] start ('LINF', 21, 2) pid=51320 cap=10800s
+[2026-12-03T07:30:52+00:00] done  ('LINF', 25, 2) status=ok n=25 M=250 area -> 7.7881 (10661s, peak tree RSS 2886 MB)
+[2026-12-03T07:30:52+00:00] start ('LINF', 17, 2) pid=51322 cap=10800s
+[2026-12-03T07:36:35+00:00] done  ('ADV', 30, 0) status=ok ADV g=3 start 4.60396 -> A/2pi=2.36977 strict=True (5993s, peak tree RSS 2886 MB)
+[2026-12-03T07:36:35+00:00] start ('ADV', 31, 0) pid=51445 cap=7200s
+[2026-12-03T09:18:14+00:00] done  ('ADV', 31, 0) status=ok ADV g=3 start 6.92910 -> A/2pi=3.32666 strict=True (6099s, peak tree RSS 2886 MB)
+[2026-12-03T09:18:14+00:00] start ('ADV', 32, 0) pid=55201 cap=7200s
+[2026-12-03T10:28:27+00:00] done  ('LINF', 21, 2) status=ok n=21 M=252 area -> 7.7372 (10660s, peak tree RSS 2886 MB)
+[2026-12-03T10:28:27+00:00] start ('LINF', 13, 2) pid=57139 cap=10800s
+[2026-12-03T10:28:32+00:00] done  ('LINF', 17, 2) status=ok n=17 M=272 area -> 7.6668 (10660s, peak tree RSS 2886 MB)
+[2026-12-03T10:28:32+00:00] start ('LINF', 29, 3) pid=57141 cap=10800s
+[2026-12-03T10:54:41+00:00] done  ('ADV', 32, 0) status=ok ADV g=3 start 5.00290 -> A/2pi=4.94135 strict=True (5787s, peak tree RSS 2886 MB)
+[2026-12-03T10:54:41+00:00] start ('LINF', 25, 3) pid=58845 cap=10800s
+[2026-12-03T13:26:04+00:00] done  ('LINF', 13, 2) status=ok n=13 M=260 area -> 7.5550 (10658s, peak tree RSS 2886 MB)
+[2026-12-03T13:26:04+00:00] start ('LINF', 21, 3) pid=63202 cap=10800s
+[2026-12-03T13:26:15+00:00] done  ('LINF', 29, 3) status=ok n=29 M=232 area -> 7.8526 (10663s, peak tree RSS 2886 MB)
+[2026-12-03T13:26:15+00:00] start ('LINF', 17, 3) pid=63221 cap=10800s
+[2026-12-03T13:52:26+00:00] done  ('LINF', 25, 3) status=ok n=25 M=250 area -> 7.8163 (10666s, peak tree RSS 2886 MB)
+[2026-12-03T13:52:26+00:00] start ('LINF', 13, 3) pid=65052 cap=10800s
+[2026-12-03T15:44:19+00:00] stage long: 3 jobs pending, 28 recorded; caps {'PROBE': 1500.0, 'G0': 10800.0, 'ADV': 7200.0, 'LINF': 10800.0}
+[2026-12-03T15:44:20+00:00] start ('LINF', 21, 3) pid=2652 cap=10800s
+[2026-12-03T15:44:20+00:00] start ('LINF', 17, 3) pid=2653 cap=10800s
+[2026-12-03T15:44:20+00:00] start ('LINF', 13, 3) pid=2654 cap=10800s
+[2026-12-03T18:42:04+00:00] done  ('LINF', 21, 3) status=ok n=21 M=252 area -> 7.7615 (10664s, peak tree RSS 530 MB)
+[2026-12-03T18:42:04+00:00] done  ('LINF', 17, 3) status=ok n=17 M=272 area -> 7.6880 (10665s, peak tree RSS 530 MB)
+[2026-12-03T18:42:04+00:00] done  ('LINF', 13, 3) status=ok n=13 M=260 area -> 7.5707 (10665s, peak tree RSS 530 MB)
+[2026-12-03T18:42:04+00:00] stage long finished; peak tree RSS 530 MB
+[2026-12-03T18:42:05+00:00] wrote benchmarks/extended_long_summary.json: {"stage": "long", "jobs": 31, "attempts": 31, "status_counts": {"ok": 31}, "peak_process_tree_rss_mb": 2885.8, "genus": {"G0_nb96": {"best_area_over_2pi": 1.0053711563127403, "certified": 4, "areas_over_2pi": [1.0053711563127403, 1.0097082171958525, 1.026959445068545, 1.1126679073551398]}, "ADV_neck_g2": {"best_area_over_2pi": 1.455590006681882, "certified": 1, "areas_over_2pi": [1.455590006681882]}, "ADV_collar_g2": {"best_area_over_2pi": 1.8801186849848213, "certified": 1, "areas_over_2pi": [1.8801186849848213]}, "ADV_shortcut_g2": {"best_area_over_2pi": 2.446483107267175, "certified": 1, "areas_over_2pi": [2.446483107267175]}, "ADV_neck_g3": {"best_area_over_2pi": 2.3697740375579315, "certified": 1, "areas_over_2pi": [2.3697740375579315]}, "ADV_collar_g3": {"best_area_over_2pi": 3.326661125125596, "certified": 1, "areas_over_2pi": [3.326661125125596]}, "ADV_shortcut_g3": {"best_area_over_2pi": 4.941354345162158, "certified": 1, "areas_over_2pi": [4.941354345162158]}}, "probe": {"peak_rss_mb": 2155.1, "fits": true, "segments_k64": 38781600}, "linf": {"by_n": {"13": {"ceiling": 7.554193955759094, "median": 7.561484874289504, "restarts": 4}, "17": {"ceiling": 7.665835725163572, "median": 7.676535542069912, "restarts": 4}, "21": {"ceiling": 7.736928267845242, "median": 7.7493731421843925, "restarts": 4}, "25": {"ceiling": 7.788067712531173, "median": 7.802226678422244, "restarts": 4}, "29": {"ceiling": 7.823925377048689, "median": 7.838985723210554, "restarts": 4}}, "fit_a_plus_b_over_n": {"a_limit": 8.041614677111896, "b": -6.356922390350666, "max_abs_residual": 0.0019758192499566007, "points": 5}}}
