@@ -74,6 +74,38 @@ then formalized in four modules: `QuarterCircleSquare`, `DiamondGeometry`,
   - Ratios such as "`π/2π`" or "`4/π` vs `2π`" quoted elsewhere in this README compare
     `μH[2]` with a Riemannian area. Compare `μH[2]` bounds against `8`.
 
+### Above `π²/2` for Lipschitz-parametrized fillings: `16π²/27`
+
+```lean
+theorem gromov_lipschitz_sixteen_pi_sq_div_27 (F : LipschitzParamFilling M) :
+    ENNReal.ofReal (16 * Real.pi ^ 2 / 27) ≤
+      MeasureTheory.Measure.hausdorffMeasure 2 (Set.univ : Set M)
+```
+
+A `LipschitzParamFilling` is an `IsometricFilling` with a Lipschitz surjection
+`param : (Fin 2 → ℝ) → M` from a compact parameter domain. Every compact Riemannian surface
+with boundary has one. The structure carries **no analytic hypothesis**. In particular, unlike
+`RectifiableIsometricFilling`, it does not assume Kirchheim's area formula. The bound is
+`μH[2](M) ≥ 16π²/27 ≈ 5.849`, Riemannian area `≥ 4π³/27 ≈ 0.731 · 2π`, against `π²/2` for
+general `IsometricFilling`s. `#print axioms` reports only `propext`, `Classical.choice` and
+`Quot.sound`.
+
+- **Key inequality** (`NearlyLinear.sum_volume_pairProj_le_hausdorff`). For
+  `g : ℝ² → ℓ^∞_3` Lipschitz on a compact `K`:
+  `Σ_k λ(π_{k+1,k+2}(g K)) ≤ (9/4) · μH[2](g K)`.
+- **Proof.** Rademacher's theorem and Mathlib's change-of-variables partition
+  (`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`) split `K` into pieces on
+  which `g` is close to a linear map `A`. The scale is chosen so that each `π_k ∘ g` expands
+  area by at most `|det π_k A| + slack` (`addHaar_image_le_mul_of_det_lt`).
+  - On pieces whose minors sum to more than `η`, `g` is injective. The linear bound
+    (`LinearImageProjection`) applied to the preimage of each set in a cover gives
+    `(9/4 + 60η) · μH[2]`.
+  - The other pieces contribute `≤ 5η · λ(K)`.
+  - The images are made disjoint through Lusin–Souslin measurability, and the result
+    follows as `η → 0`.
+- **Caveat.** No concrete `LipschitzParamFilling` has been built in Lean yet, so the theorem
+  could still be vacuous inside the library. The hemisphere witness is the next step.
+
 ---
 
 ## Project Overview
@@ -1577,6 +1609,18 @@ antipodes, and `π/3` at the midpoints `ψ = π/6`. `#print axioms` on the four 
 reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 ---
+
+### `GromovFillingArea.LipschitzSixteenPiSq` — unconditional `16π²/27` for Lipschitz-parametrized fillings
+
+Steps (c)–(d) of `plans/sixteen_pi_sq_27.md`, with no area-formula hypothesis, in five modules:
+
+| Module | Declaration | Statement |
+| :--- | :--- | :--- |
+| `LipschitzParamFilling` | `LipschitzParamFilling`, `exists_lipschitzWith_threeParam` | a filling with a Lipschitz parametrization by compact `K ⊂ ℝ²`; `threePointMap ∘ param` extends to a global Lipschitz map with image `range threePointMap` |
+| `NearlyLinearPieceBound` | `sum_volume_le_deg`, `sum_volume_le_nondeg`, `injOn_of_goodScale` | if `g` approximates `A` on `B` at a good scale: `Σ_k λ(π_k gB) ≤ 5η λ(B)` when `S(A) ≤ η`, and `≤ (9/4 + 60η) d²` when `S(A) > η` and `gB` has sup-diameter `≤ d`, with `g` then injective on `B` |
+| `LinearApproxPieces` | `exists_goodScale`, `exists_pieces`, `volume_image_eq_zero` | every `A` has a good scale; Mathlib's partition gives disjoint measurable pieces covering `K` up to a null set; Lipschitz maps `ℝ² → ℝ²` preserve null sets |
+| `PieceAreaLowerBound` | `projSum_le_hausdorff`, `projSum_image_le_eta` | cover argument on one piece; `Σ_k λ(π_k gK) ≤ 5η λ(K) + (9/4 + 60η) μH[2](gK)` |
+| `LipschitzSixteenPiSq` | `sum_volume_pairProj_le_hausdorff`, `gromov_lipschitz_sixteen_pi_sq_div_27` | `Σ_k λ(π_k gK) ≤ (9/4) μH[2](gK)`; `16π²/27 ≤ μH[2] univ` for every `LipschitzParamFilling` |
 
 ## Numerical Exploration (Genus 0–2)
 

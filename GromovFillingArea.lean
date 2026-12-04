@@ -77,3 +77,8 @@ public import GromovFillingArea.RectifiableFilling
 public import GromovFillingArea.PlanarProjectionBound
 public import GromovFillingArea.LinearImageProjection
 public import GromovFillingArea.ThreeAnchorAreaBound
+public import GromovFillingArea.LipschitzParamFilling
+public import GromovFillingArea.NearlyLinearPieceBound
+public import GromovFillingArea.LinearApproxPieces
+public import GromovFillingArea.PieceAreaLowerBound
+public import GromovFillingArea.LipschitzSixteenPiSq

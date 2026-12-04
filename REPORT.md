@@ -28,7 +28,10 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 ```
 
 That is `μH[2](M) ≥ π²/2 ≈ 4.935`, or Riemannian area `≥ π³/8 ≈ 0.617 · 2π`. In Mathlib's
-units the conjectured value is `μH[2] = 8`. Alongside it, the library proves sharp results
+units the conjectured value is `μH[2] = 8`. Fillings with a Lipschitz parametrization by a
+compact subset of `ℝ²` (every compact Riemannian surface has one) satisfy the stronger
+`gromov_lipschitz_sixteen_pi_sq_div_27`: `μH[2](M) ≥ 16π²/27 ≈ 5.849`, or area
+`≥ 0.731 · 2π`, with no area-formula hypothesis (§3.18). Alongside it, the library proves sharp results
 under explicit hypotheses: the conformal `2π` bound, an exact area-deficit conservation
 law, a core/annulus decomposition, and a bridge from Riemannian `2π` to `μH[2] ≥ 8`.
 
@@ -118,7 +121,7 @@ after a units-hygiene fix replaced an earlier, weaker `2π ≤ μH[2]`.
 | :--- | :---: | :---: |
 | Round hemisphere (conjectured optimum) | `2π ≈ 6.283` | `8` |
 | Optimal pair calibration `14ζ(3)/π` | `5.357` | `6.820` |
-| Rectifiable 3-anchor bound | `4π³/27 ≈ 4.593` | `16π²/27 ≈ 5.849` |
+| **Lipschitz-parametrized 3-anchor bound** (§3.18) | `4π³/27 ≈ 4.593` | **`16π²/27 ≈ 5.849`** |
 | **Formal main theorem** | `π³/8 ≈ 3.876` | **`π²/2 ≈ 4.935`** |
 | Single fundamental mode (`UniversalAreaBound`) | `1` | `4/π ≈ 1.273` |
 
@@ -373,6 +376,36 @@ def PlanarIsodiametricInequality : Prop :=
 - On its own `anchorRect_area_le` gives at most `π²/2` (at `φ = π/2`). The gain toward `16π²/27`
   needs the rectifiable inequality `μH[2](S) ≥ (4/9) Σ λ(π_ij S)`, steps (b)–(d) of the plan.
 
+### 3.18 `LipschitzSixteenPiSq`: `16π²/27` without the area formula
+
+- `LipschitzParamFilling` adds a compact domain `K ⊂ ℝ²` and a Lipschitz surjection
+  `param : K → M` to `IsometricFilling`, and nothing else. It assumes no area formula.
+- Key inequality `sum_volume_pairProj_le_hausdorff`: for `g : ℝ² → ℓ^∞_3` Lipschitz on compact
+  `K`, `Σ_k λ(π_{k+1,k+2}(g K)) ≤ (9/4) · μH[2](g K)`. Applied to
+  `g = threePointMap ∘ param`, together with `ThreeAnchorArea.le_volume_pairProj`, it gives
+  `gromov_lipschitz_sixteen_pi_sq_div_27`.
+- Proof of the key inequality, steps (c)–(d) of `plans/sixteen_pi_sq_27.md`. Mathlib already
+  contains the needed decomposition, so no Jacobian integrals are needed.
+  - **Pieces.** Rademacher gives a.e. differentiability.
+    `exists_partition_approximatesLinearOn_of_hasFDerivWithinAt` then splits the
+    differentiability set into disjoint measurable pieces on which `g` is `r(A)`-close to a
+    linear `A`. The scale `r(A)` is chosen *good* (`exists_goodScale`):
+    - each `π_k ∘ g` expands area by at most `|m_k(A)| + slack`
+      (`addHaar_image_le_mul_of_det_lt`);
+    - if the minors satisfy `S(A) = Σ|m_k| > η`, then `r‖u‖ ≤ η‖Au‖`.
+  - **Nondegenerate pieces.** On these `g` is injective. For a cover `{E_n}`, the preimages
+    `B_n` satisfy `‖A(x − y)‖ ≤ diam E_n / (1 − η)`, so `LinearImageProjection` gives
+    `Σ_k λ(π_k g B_n) ≤ (9/4 + 60η) diam(E_n)²`. Taking the infimum in
+    `hausdorffMeasure_apply` bounds the projections by `(9/4 + 60η) μH[2]`.
+  - **Assembly.** Images of nondegenerate pieces are Borel (Lusin–Souslin). After
+    disjointing them, `μH[2]` is additive. Degenerate pieces add `≤ 5η λ(K)`, and the null set
+    adds nothing. Then let `η → 0`.
+- Size: five modules (`LipschitzParamFilling`, `NearlyLinearPieceBound`, `LinearApproxPieces`,
+  `PieceAreaLowerBound`, `LipschitzSixteenPiSq`), about 750 lines. `#print axioms` gives only
+  `propext`, `Classical.choice` and `Quot.sound`.
+- **Non-vacuity is open.** No concrete `LipschitzParamFilling` (e.g. the hemisphere) is
+  constructed in Lean yet.
+
 ## 4. Key mathematical and numerical findings
 
 ### 4.1 The `8` vs `2π` normalization
@@ -525,6 +558,9 @@ doubled the resolution of both searches. A shorter baseline run
 - The exact area = half-balls + cap-deficit identity (assuming only `SFinite`).
 - Its real form with the `π²/2` input: `π²/4 ≤ mean ball + cap deficit` (finite area, `SFinite`).
 - The exact two- and three-shell decompositions and the outer-shell bound `320/(81π)`.
+- `μH[2](M) ≥ 16π²/27 ≈ 5.849` (area `≥ 0.731 · 2π`) for every `LipschitzParamFilling`, i.e.
+  every filling with a Lipschitz parametrization by a compact subset of `ℝ²` (§3.18). This
+  class has no analytic hypothesis, but no concrete member is constructed in Lean yet.
 
 **Established conditionally (hypothesis stated in the theorem):**
 
@@ -538,16 +574,17 @@ doubled the resolution of both searches. A shorter baseline run
 **Not established:**
 
 - The conjecture itself, for any genus, in the general `IsometricFilling` setting.
-- Any unconditional bound above `π²/2`. §4.2 shows the current definitions cannot give one
-  along the projection route.
+- Any bound above `π²/2` for general `IsometricFilling`s, which have no parametrization. §4.2
+  shows the projection route cannot give one without rectifiability.
+- A concrete `LipschitzParamFilling` witness, so that §3.18 is provably non-vacuous.
 - The numerical findings in §4.3–§4.6 and §7. These are evidence, not proof.
 
 ---
 
 ## 6. Outlook
 
-1. **Rectifiability.** Add a Lipschitz parametrization field to `IsometricFilling` and
-   formalize the area formula in `Fin 3 → ℝ` (sup norm). This would make `16π²/27` formal.
+1. **Rectifiability.** Done for Lipschitz-parametrized fillings (§3.18). The open steps are
+   a concrete witness (`HemisphereWitness`) and the bridge from `RectifiableIsometricFilling`.
 2. **Planar isodiametric inequality in Mathlib.** This would make `ConformalEightBound`
    unconditional and fix `μH[2] = (4/π)·area` on `ℂ` once and for all.
 3. **Tail-inradius from the boundary condition.** Deriving the hypothesis of §3.3 for

@@ -64,7 +64,7 @@ theorem projSum_iUnion_le (X : ℕ → Set (Fin 3 → ℝ)) :
         Finset.sum_le_sum fun k _ => h k
     _ = ∑' n, projSum (X n) := by
         simp only [projSum, Fin.sum_univ_three]
-        rw [ENNReal.tsum_add, ENNReal.tsum_add]
+        rw [tsum_add, tsum_add]
 
 /-! ### One nondegenerate piece -/
 
@@ -116,7 +116,7 @@ theorem projSum_le_hausdorff (hgood : GoodScale η A δ) (h : ApproximatesLinear
     calc projSum T ≤ projSum (⋃ n, g '' (P ∩ g ⁻¹' t n)) := projSum_mono hsub
       _ ≤ ∑' n, projSum (g '' (P ∩ g ⁻¹' t n)) := projSum_iUnion_le _
       _ ≤ ∑' n, c * ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ (2 : ℝ) :=
-          ENNReal.tsum_le_tsum fun n => projSum_image_le_ediam hgood h hη0 hη1 hS (t n)
+          tsum_le_tsum fun n => projSum_image_le_ediam hgood h hη0 hη1 hS (t n)
       _ = _ := ENNReal.tsum_mul_left
   have : c⁻¹ * projSum T ≤ Measure.hausdorffMeasure 2 T := by
     rw [Measure.hausdorffMeasure_apply]
@@ -171,13 +171,13 @@ theorem projSum_image_le_eta {C : ℝ≥0} (hg : LipschitzWith C g) {K : Set (Fi
         rw [iUnion_disjointed]
         refine mem_iUnion.2 ⟨n, ?_⟩
         change g x ∈ ndegImage g η A P n
-        rw [ndegImage, if_pos hD]
+        rw [ndegImage, ite_eq_left hD]
         exact mem_image_of_mem g hn
       · left
         right
         refine mem_iUnion.2 ⟨n, ?_⟩
         change g x ∈ g '' degPart η A P n
-        rw [degPart, if_neg hD]
+        rw [degPart, ite_eq_right hD]
         exact mem_image_of_mem g hn
     · left
       left
@@ -192,9 +192,9 @@ theorem projSum_image_le_eta {C : ℝ≥0} (hg : LipschitzWith C g) {K : Set (Fi
     intro n
     change projSum (g '' degPart η A P n) ≤ _ * volume (degPart η A P n)
     by_cases hD : η < minorSum (A n)
-    · rw [degPart, if_pos hD, image_empty, projSum_empty]
+    · rw [degPart, ite_eq_left hD, image_empty, projSum_empty]
       exact zero_le
-    · rw [degPart, if_neg hD]
+    · rw [degPart, ite_eq_right hD]
       exact sum_volume_le_deg (hgood n) (happrox n) hη0.le (by linarith) (not_lt.1 hD)
   have hPd_meas : ∀ n, MeasurableSet (Pd n) := by
     intro n
@@ -207,7 +207,7 @@ theorem projSum_image_le_eta {C : ℝ≥0} (hg : LipschitzWith C g) {K : Set (Fi
     (hdisj hmn).mono (degPart_subset A P m) (degPart_subset A P n)
   have hdeg_sum : ∑' n, projSum (g '' Pd n) ≤ ENNReal.ofReal (5 * η) * volume K := by
     calc ∑' n, projSum (g '' Pd n) ≤ ∑' n, ENNReal.ofReal (5 * η) * volume (Pd n) :=
-          ENNReal.tsum_le_tsum hdeg
+          tsum_le_tsum hdeg
       _ = ENNReal.ofReal (5 * η) * volume (⋃ n, Pd n) := by
           rw [ENNReal.tsum_mul_left, measure_iUnion hPd_disj hPd_meas]
       _ ≤ ENNReal.ofReal (5 * η) * volume K := by
@@ -218,10 +218,10 @@ theorem projSum_image_le_eta {C : ℝ≥0} (hg : LipschitzWith C g) {K : Set (Fi
     intro n
     change MeasurableSet (ndegImage g η A P n)
     by_cases hD : η < minorSum (A n)
-    · rw [ndegImage, if_pos hD]
+    · rw [ndegImage, ite_eq_left hD]
       exact (hmeas n).image_of_continuousOn_injOn hg.continuous.continuousOn
         (injOn_of_goodScale (hδ n) (by linarith) ((hgood n).2 hD) (happrox n))
-    · rw [ndegImage, if_neg hD]
+    · rw [ndegImage, ite_eq_right hD]
       exact MeasurableSet.empty
   have hW : ∀ n, projSum (disjointed U n) ≤ c * Measure.hausdorffMeasure 2 (disjointed U n) := by
     intro n
@@ -231,12 +231,12 @@ theorem projSum_image_le_eta {C : ℝ≥0} (hg : LipschitzWith C g) {K : Set (Fi
     · have he : disjointed U n = ∅ := by
         refine subset_empty_iff.1 ((disjointed_subset U n).trans ?_)
         change ndegImage g η A P n ⊆ ∅
-        rw [ndegImage, if_neg hD]
+        rw [ndegImage, ite_eq_right hD]
       rw [he, projSum_empty]
       exact zero_le
   have hndeg_sum : ∑' n, projSum (disjointed U n) ≤ c * Measure.hausdorffMeasure 2 (g '' K) := by
     calc ∑' n, projSum (disjointed U n)
-        ≤ ∑' n, c * Measure.hausdorffMeasure 2 (disjointed U n) := ENNReal.tsum_le_tsum hW
+        ≤ ∑' n, c * Measure.hausdorffMeasure 2 (disjointed U n) := tsum_le_tsum hW
       _ = c * Measure.hausdorffMeasure 2 (⋃ n, disjointed U n) := by
           rw [ENNReal.tsum_mul_left,
             measure_iUnion (disjoint_disjointed U) (MeasurableSet.disjointed hU_meas)]
