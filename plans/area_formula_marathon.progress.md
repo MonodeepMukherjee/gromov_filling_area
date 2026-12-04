@@ -1,0 +1,13 @@
+# Area-formula marathon — progress log
+
+- 2026-12-04 20:50 IST — start. GP angle campaign finishing (done 20:52); LinearImageProjection
+  being verified by another session (not touched here).
+- 2026-12-04 20:55 IST — Mathlib check: `exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`
+  (works for `E → F`, any `r : (E →L F) → ℝ≥0`) plus `addHaar_image_le_mul_of_det_lt`
+  (`ApproximatesLinearOn f A s δ → μ (f '' s) ≤ m μ s` for `m > |det A|`, δ small) replace
+  milestones 2–3: no Jacobian integrals, no hand-made Rademacher decomposition. Revised route:
+  choose `r(A)` so that each `π_k ∘ g` expands area by `≤ |m_k(A)| + η(S/3+1)` and, when
+  `S(A) = Σ|m_k| > η`, `r‖u‖ ≤ η‖Au‖`. Degenerate pieces contribute `≤ 5η λ(K)`; on
+  nondegenerate pieces `g` is injective, images are Borel (Lusin–Souslin), disjointify, and
+  the cover argument against `hausdorffMeasure_apply` gives `Σ_k λ(π_k T) ≤ C_η μH[2](T)`.
+- 2026-12-04 21:00 IST — M1 `LipschitzParamFilling` [PASS].
