@@ -75,4 +75,5 @@ public import GromovFillingArea.CubeSectionProjection
 public import GromovFillingArea.ThreeAnchorRectangle
 public import GromovFillingArea.RectifiableFilling
 public import GromovFillingArea.PlanarProjectionBound
+public import GromovFillingArea.LinearImageProjection
 public import GromovFillingArea.ThreeAnchorAreaBound
