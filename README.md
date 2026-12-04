@@ -103,8 +103,17 @@ general `IsometricFilling`s. `#print axioms` reports only `propext`, `Classical.
   - The other pieces contribute `≤ 5η · λ(K)`.
   - The images are made disjoint through Lusin–Souslin measurability, and the result
     follows as `η → 0`.
-- **Caveat.** No concrete `LipschitzParamFilling` has been built in Lean yet, so the theorem
-  could still be vacuous inside the library. The hemisphere witness is the next step.
+- **Non-vacuity** (`HemisphereWitness`). The closed upper unit hemisphere with its
+  great-circle metric is a `LipschitzParamFilling` (`Hemisphere.hemisphereFilling`).
+  - Its boundary is `(cos θ, sin θ, 0)`.
+  - Vertical projection onto the disk discharges `no_boundary_retraction` through Brouwer.
+  - The parametrization is by spherical coordinates on `[-π, π]²`.
+
+  `Hemisphere.hemisphere_sixteen_pi_sq_div_27` applies the theorem to it. The true value
+  there is `μH[2] = 8`.
+- **Bridge.** `LipschitzParamFilling.sum_volume_pairProj_range_le` proves, for every
+  Lipschitz `f : M → ℓ^∞_3`, the projection inequality. That inequality is the only
+  consequence of `RectifiableIsometricFilling.area_formula` that the old proof uses.
 
 ---
 
@@ -1620,7 +1629,8 @@ Steps (c)–(d) of `plans/sixteen_pi_sq_27.md`, with no area-formula hypothesis,
 | `NearlyLinearPieceBound` | `sum_volume_le_deg`, `sum_volume_le_nondeg`, `injOn_of_goodScale` | if `g` approximates `A` on `B` at a good scale: `Σ_k λ(π_k gB) ≤ 5η λ(B)` when `S(A) ≤ η`, and `≤ (9/4 + 60η) d²` when `S(A) > η` and `gB` has sup-diameter `≤ d`, with `g` then injective on `B` |
 | `LinearApproxPieces` | `exists_goodScale`, `exists_pieces`, `volume_image_eq_zero` | every `A` has a good scale; Mathlib's partition gives disjoint measurable pieces covering `K` up to a null set; Lipschitz maps `ℝ² → ℝ²` preserve null sets |
 | `PieceAreaLowerBound` | `projSum_le_hausdorff`, `projSum_image_le_eta` | cover argument on one piece; `Σ_k λ(π_k gK) ≤ 5η λ(K) + (9/4 + 60η) μH[2](gK)` |
-| `LipschitzSixteenPiSq` | `sum_volume_pairProj_le_hausdorff`, `gromov_lipschitz_sixteen_pi_sq_div_27` | `Σ_k λ(π_k gK) ≤ (9/4) μH[2](gK)`; `16π²/27 ≤ μH[2] univ` for every `LipschitzParamFilling` |
+| `LipschitzSixteenPiSq` | `sum_volume_pairProj_le_hausdorff`, `gromov_lipschitz_sixteen_pi_sq_div_27`, `LipschitzParamFilling.sum_volume_pairProj_range_le` | `Σ_k λ(π_k gK) ≤ (9/4) μH[2](gK)`; `16π²/27 ≤ μH[2] univ` for every `LipschitzParamFilling`; the projection inequality for every Lipschitz `f : M → ℓ^∞_3` |
+| `HemisphereWitness` | `Hemisphere.hemisphereFilling`, `Hemisphere.hemisphere_sixteen_pi_sq_div_27` | the round hemisphere with its angle metric is a `LipschitzParamFilling`, so the class is nonempty |
 
 ## Numerical Exploration (Genus 0–2)
 

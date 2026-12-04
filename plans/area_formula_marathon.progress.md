@@ -17,3 +17,4 @@
 - 2026-12-04 21:26 IST — M5 `LipschitzSixteenPiSq` [PASS]: key inequality + `gromov_lipschitz_sixteen_pi_sq_div_27`; #print axioms = propext, Classical.choice, Quot.sound.
 - 2026-12-04 21:34 IST — root imports added; full `lake build` green (7178 jobs), 0 warnings in new modules; README/REPORT §3.18, §5, §6 updated.
 - 2026-12-04 21:39 IST — M6a bridge `LipschitzParamFilling.sum_volume_pairProj_range_le` [PASS] (the consequence of `area_formula` actually used, now a theorem for any Lipschitz f : M → ℓ^∞_3). Starting M6b HemisphereWitness.
+- 2026-12-04 22:01 IST — M6b `HemisphereWitness` [PASS]: hemisphere (angle metric) is a LipschitzParamFilling; axioms clean; full `lake build` green (7220 jobs). Docs updated. Marathon complete (M1–M6).

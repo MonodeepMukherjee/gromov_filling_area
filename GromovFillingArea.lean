@@ -82,3 +82,4 @@ public import GromovFillingArea.NearlyLinearPieceBound
 public import GromovFillingArea.LinearApproxPieces
 public import GromovFillingArea.PieceAreaLowerBound
 public import GromovFillingArea.LipschitzSixteenPiSq
+public import GromovFillingArea.HemisphereWitness

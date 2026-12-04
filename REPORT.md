@@ -400,11 +400,19 @@ def PlanarIsodiametricInequality : Prop :=
   - **Assembly.** Images of nondegenerate pieces are Borel (Lusin–Souslin). After
     disjointing them, `μH[2]` is additive. Degenerate pieces add `≤ 5η λ(K)`, and the null set
     adds nothing. Then let `η → 0`.
-- Size: five modules (`LipschitzParamFilling`, `NearlyLinearPieceBound`, `LinearApproxPieces`,
-  `PieceAreaLowerBound`, `LipschitzSixteenPiSq`), about 750 lines. `#print axioms` gives only
-  `propext`, `Classical.choice` and `Quot.sound`.
-- **Non-vacuity is open.** No concrete `LipschitzParamFilling` (e.g. the hemisphere) is
-  constructed in Lean yet.
+- **Non-vacuity** (`HemisphereWitness`). The closed upper unit hemisphere with the angle metric
+  is a `LipschitzParamFilling`.
+  - The metric's triangle inequality is `angle_le_angle_add_angle`.
+  - Chord and arc are comparable, so the hemisphere is compact.
+  - The boundary `(cos θ, sin θ, 0)` is an isometry.
+  - Vertical projection is a homeomorphism onto the disk, so Brouwer gives
+    `no_boundary_retraction`.
+  - Spherical coordinates give the Lipschitz parametrization.
+- **Bridge.** `LipschitzParamFilling.sum_volume_pairProj_range_le` proves, for every Lipschitz
+  `f : M → ℓ^∞_3`, the combined projection inequality that `area_formula` was used for.
+- Size: six modules (`LipschitzParamFilling`, `NearlyLinearPieceBound`, `LinearApproxPieces`,
+  `PieceAreaLowerBound`, `LipschitzSixteenPiSq`, `HemisphereWitness`), about 1,200 lines.
+  `#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## 4. Key mathematical and numerical findings
 
@@ -560,7 +568,7 @@ doubled the resolution of both searches. A shorter baseline run
 - The exact two- and three-shell decompositions and the outer-shell bound `320/(81π)`.
 - `μH[2](M) ≥ 16π²/27 ≈ 5.849` (area `≥ 0.731 · 2π`) for every `LipschitzParamFilling`, i.e.
   every filling with a Lipschitz parametrization by a compact subset of `ℝ²` (§3.18). This
-  class has no analytic hypothesis, but no concrete member is constructed in Lean yet.
+  class has no analytic hypothesis and contains the round hemisphere (`HemisphereWitness`).
 
 **Established conditionally (hypothesis stated in the theorem):**
 
@@ -576,15 +584,15 @@ doubled the resolution of both searches. A shorter baseline run
 - The conjecture itself, for any genus, in the general `IsometricFilling` setting.
 - Any bound above `π²/2` for general `IsometricFilling`s, which have no parametrization. §4.2
   shows the projection route cannot give one without rectifiability.
-- A concrete `LipschitzParamFilling` witness, so that §3.18 is provably non-vacuous.
 - The numerical findings in §4.3–§4.6 and §7. These are evidence, not proof.
 
 ---
 
 ## 6. Outlook
 
-1. **Rectifiability.** Done for Lipschitz-parametrized fillings (§3.18). The open steps are
-   a concrete witness (`HemisphereWitness`) and the bridge from `RectifiableIsometricFilling`.
+1. **Rectifiability.** Done for Lipschitz-parametrized fillings (§3.18), with the
+   hemisphere as a witness. Still open: proving Kirchheim's `area_formula` field itself, which
+   the projection route no longer needs.
 2. **Planar isodiametric inequality in Mathlib.** This would make `ConformalEightBound`
    unconditional and fix `μH[2] = (4/π)·area` on `ℂ` once and for all.
 3. **Tail-inradius from the boundary condition.** Deriving the hypothesis of §3.3 for
