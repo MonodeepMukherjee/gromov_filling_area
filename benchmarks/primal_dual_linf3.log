@@ -1,0 +1,68 @@
+[      7s] comass((4/9)(1,1,1)) = 1.000000, comass(e1) = 1.000000
+[      7s] === round 0 ===
+[     39s]     SA s=2 R=4: best 6.005021 (accepted 38/120)
+[     69s]     SA s=2 R=4: best 6.006837 (accepted 41/120)
+[     69s]   dual grid N=3: constant (4/9)(1,1,1) flux 5.848654460 (16pi^2/27 = 5.848654460)
+[     75s]     LP N=3 round 0: cols=16848 flux=5.848654 violations=229 rc_sum=3.22e-01 (6s)
+[     88s]     LP N=3 round 1: cols=19138 flux=5.908077 violations=231 rc_sum=2.06e-01 (9s)
+[    103s]     LP N=3 round 2: cols=21448 flux=5.939380 violations=223 rc_sum=9.28e-02 (11s)
+[    119s]     LP N=3 round 3: cols=23678 flux=5.951571 violations=230 rc_sum=5.25e-02 (11s)
+[    136s]     LP N=3 round 4: cols=25978 flux=5.955981 violations=219 rc_sum=2.17e-02 (12s)
+[    153s]     LP N=3 round 5: cols=28168 flux=5.958654 violations=208 rc_sum=1.32e-02 (13s)
+[    172s]     LP N=3 round 6: cols=30248 flux=5.960295 violations=181 rc_sum=4.95e-03 (14s)
+[    190s]     LP N=3 round 7: cols=32058 flux=5.961340 violations=152 rc_sum=1.87e-03 (14s)
+[    212s]     IPM numerical difficulty; retrying with dual simplex
+[    275s]     LP N=3 round 8: cols=33578 flux=5.961747 violations=123 rc_sum=8.52e-04 (83s)
+[    293s]     LP N=3 round 9: cols=34808 flux=5.961930 violations=97 rc_sum=4.06e-04 (15s)
+[    324s]     LP N=3 round 10: cols=35778 flux=5.962003 violations=66 rc_sum=2.88e-04 (29s)
+[    357s]     IPM numerical difficulty; retrying with dual simplex
+[    411s]     LP N=3 round 11: cols=36438 flux=5.962033 violations=50 rc_sum=2.59e-04 (85s)
+[    428s]     LP N=3 round 12: cols=36938 flux=5.962050 violations=27 rc_sum=1.67e-04 (15s)
+[    445s]     IPM numerical difficulty; retrying with dual simplex
+[    524s]     LP N=3 round 13: cols=37208 flux=5.962057 violations=23 rc_sum=1.50e-04 (96s)
+[    540s]     LP N=3 round 14: cols=37438 flux=5.962061 violations=18 rc_sum=1.45e-04 (16s)
+[    556s]     LP N=3 round 15: cols=37618 flux=5.962062 violations=8 rc_sum=1.27e-04 (16s)
+[    574s]     LP N=3 round 16: cols=37698 flux=5.962063 violations=6 rc_sum=1.24e-04 (17s)
+[    590s]     LP N=3 round 17: cols=37758 flux=5.962064 violations=2 rc_sum=1.21e-04 (16s)
+[    638s]     LP N=3 round 18: cols=37778 flux=5.962064 violations=0 rc_sum=1.18e-04 (48s)
+[    747s]   dual N=3: certified 5.962058 (lp 5.962064, comass 1.000001); surface flux check 5.962099125416364
+[    747s]   bracket: [5.962058, 6.005021] gap 0.042963
+wrote /Users/monodeep77/gromov_filling_area/benchmarks/primal_dual_linf3.json
+[    747s] === round 1 ===
+[    775s]     SA s=4 R=8: best 5.997510 (accepted 25/60)
+[    775s]   dual grid N=4: constant (4/9)(1,1,1) flux 5.848654460 (16pi^2/27 = 5.848654460)
+[    823s]     LP N=4 round 0: cols=39936 flux=5.874039 violations=774 rc_sum=3.20e-01 (48s)
+[    931s]     LP N=4 round 1: cols=47676 flux=5.915877 violations=403 rc_sum=2.34e-01 (91s)
+[   1030s]     LP N=4 round 2: cols=51706 flux=5.948470 violations=444 rc_sum=9.93e-02 (91s)
+[   1129s]     LP N=4 round 3: cols=56146 flux=5.966237 violations=413 rc_sum=4.99e-02 (90s)
+[   1232s]     LP N=4 round 4: cols=60276 flux=5.972715 violations=379 rc_sum=2.25e-02 (95s)
+[   1347s]     LP N=4 round 5: cols=64066 flux=5.975463 violations=343 rc_sum=8.45e-03 (108s)
+[   1457s]     LP N=4 round 6: cols=67496 flux=5.977079 violations=295 rc_sum=2.86e-03 (103s)
+[   1570s]     LP N=4 round 7: cols=70446 flux=5.977731 violations=225 rc_sum=1.10e-03 (107s)
+[   1662s]     LP N=4 round 8: cols=72696 flux=5.977991 violations=157 rc_sum=5.62e-04 (90s)
+[   1730s]     LP N=4 round 9: cols=74266 flux=5.978076 violations=104 rc_sum=3.84e-04 (66s)
+[   1787s]     LP N=4 round 10: cols=75306 flux=5.978129 violations=69 rc_sum=3.12e-04 (56s)
+[   1845s]     LP N=4 round 11: cols=75996 flux=5.978149 violations=31 rc_sum=2.43e-04 (58s)
+[   1903s]     LP N=4 round 12: cols=76306 flux=5.978158 violations=14 rc_sum=2.10e-04 (58s)
+[   1972s]     LP N=4 round 13: cols=76446 flux=5.978160 violations=8 rc_sum=2.04e-04 (68s)
+[   2030s]     LP N=4 round 14: cols=76526 flux=5.978162 violations=1 rc_sum=1.98e-04 (59s)
+[   2092s]     LP N=4 round 15: cols=76536 flux=5.978162 violations=1 rc_sum=1.97e-04 (62s)
+[   2151s]     LP N=4 round 16: cols=76546 flux=5.978162 violations=1 rc_sum=1.99e-04 (59s)
+[   2211s]     LP N=4 round 17: cols=76556 flux=5.978162 violations=1 rc_sum=2.00e-04 (60s)
+[   2268s]     LP N=4 round 18: cols=76566 flux=5.978162 violations=0 rc_sum=1.98e-04 (58s)
+[   2342s]   dual N=4: certified 5.978156 (lp 5.978162, comass 1.000001); surface flux check 5.978171024272987
+[   2342s]   bracket: [5.978156, 5.997510] gap 0.019354
+wrote /Users/monodeep77/gromov_filling_area/benchmarks/primal_dual_linf3.json
+[   2342s] === round 2 ===
+[   2369s]     SA s=8 R=12: best 5.993852 (accepted 9/25)
+[   2369s]   dual grid N=5: constant (4/9)(1,1,1) flux 5.848654460 (16pi^2/27 = 5.848654460)
+[   2527s]     LP N=5 round 0: cols=78000 flux=5.906734 violations=1221 rc_sum=3.40e-01 (158s)
+[   2765s]     IPM numerical difficulty; retrying with dual simplex
+[   3030s]     LP stopped: status 4 (HiGHS Status 0: Not Set)
+[   3043s]   dual N=5: certified 5.906728 (lp 5.906734, comass 1.000001); surface flux check 5.90672867190688
+[   3043s]   bracket: [5.978156, 5.993852] gap 0.015697
+wrote /Users/monodeep77/gromov_filling_area/benchmarks/primal_dual_linf3.json
+[   3043s] === round 3 ===
+[   3126s]     SA s=16 R=24: best 5.992156 (accepted 0/4)
+[   3126s]   bracket: [5.978156, 5.992156] gap 0.014001
+wrote /Users/monodeep77/gromov_filling_area/benchmarks/primal_dual_linf3.json

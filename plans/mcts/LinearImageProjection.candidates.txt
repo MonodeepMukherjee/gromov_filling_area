@@ -1,0 +1,372 @@
+=== hole: minor_eq | id: simp_det
+simp [minor, Matrix.det_fin_two]
+=== hole: minor_eq | id: rw_det
+rw [minor, Matrix.det_fin_two]
+rfl
+=== hole: pairProj_toLin' | id: ext_rfl
+ext k
+fin_cases k <;> rfl
+=== hole: pairProj_toLin' | id: ext_simp
+ext k
+fin_cases k <;> simp [pairProj, Matrix.mulVec, dotProduct]
+=== hole: volume_pairProj_image | id: funext_rw
+have hf : (fun u => pairProj i j (Matrix.toLin' A u)) =
+    Matrix.toLin' (A.submatrix ![i, j] id) := funext (pairProj_toLin' A i j)
+rw [image_image, hf, Measure.addHaar_image_linearMap, LinearMap.det_toLin', minor]
+=== hole: volume_pairProj_image | id: simp_rw
+simp only [image_image, pairProj_toLin']
+rw [Measure.addHaar_image_linearMap, LinearMap.det_toLin']
+rfl
+=== hole: minor_cramer | id: expand_ring
+simp only [minor_eq, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+ring
+=== hole: minor_cramer | id: simp_ring
+simp [minor_eq, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+ring
+=== hole: inv_mul_mem_Icc | id: iff
+exact ⟨mul_nonneg (inv_nonneg.2 hd.le) h0, by rw [inv_mul_le_iff₀ hd]; linarith⟩
+=== hole: inv_mul_mem_Icc | id: calc
+refine ⟨mul_nonneg (inv_nonneg.2 hd.le) h0, ?_⟩
+calc d⁻¹ * t ≤ d⁻¹ * d := by gcongr
+  _ = 1 := inv_mul_cancel₀ hd.ne'
+=== hole: exists_forall_mem_Icc_of_osc | id: csInf
+obtain ⟨p0, hp0⟩ := hs
+have hbdd : BddBelow (f '' s) := ⟨f p0 - d, by
+  rintro _ ⟨q, hq, rfl⟩
+  linarith [h p0 hp0 q hq]⟩
+refine ⟨sInf (f '' s), fun p hp => ⟨csInf_le hbdd ⟨p, hp, rfl⟩, ?_⟩⟩
+have : f p - d ≤ sInf (f '' s) := le_csInf ⟨f p0, p0, hp0, rfl⟩ (by
+  rintro _ ⟨q, hq, rfl⟩
+  linarith [h p hp q hq])
+linarith
+=== hole: mem_cubeStrip2 | id: iff_rfl
+exact Iff.rfl
+=== hole: mem_cubeStrip2 | id: simp
+simp [cubeStrip2, cubeStrip]
+=== hole: volume_cubeStrip2 | id: preimage_equiv
+exact (volume_preserving_finTwoArrow ℝ).measure_preimage_equiv _
+=== hole: volume_cubeStrip2 | id: preimage_null
+exact (volume_preserving_finTwoArrow ℝ).measure_preimage
+  (measurableSet_cubeStrip a b c).nullMeasurableSet
+=== hole: cubeStrip2_bound | id: toReal
+rw [volume_cubeStrip2, ← ENNReal.ofReal_toReal (volume_cubeStrip_ne_top a b c),
+  ← ENNReal.ofReal_mul (by positivity)]
+exact ENNReal.ofReal_le_ofReal (cubeStrip_projection_sum_le c ha hb)
+=== hole: subset_preimage_smul_cubeStrip2 | id: inf_box
+obtain ⟨x0, hx⟩ := exists_forall_mem_Icc_of_osc (f := fun p : Fin 2 → ℝ => p 0) hE h0
+obtain ⟨y0, hy⟩ := exists_forall_mem_Icc_of_osc (f := fun p : Fin 2 → ℝ => p 1) hE h1
+obtain ⟨w0, hw⟩ := exists_forall_mem_Icc_of_osc
+  (f := fun p : Fin 2 → ℝ => a * p 0 + b * p 1) hE h2
+refine ⟨![-x0, -y0], (a * x0 + b * y0 - w0) / d, fun p hp => ?_⟩
+obtain ⟨hx1, hx2⟩ := hx p hp
+obtain ⟨hy1, hy2⟩ := hy p hp
+obtain ⟨hw1, hw2⟩ := hw p hp
+rw [mem_preimage, mem_smul_set_iff_inv_smul_mem₀ hd.ne', mem_cubeStrip2]
+have e0 : (d⁻¹ • (![-x0, -y0] + p)) 0 = d⁻¹ * (p 0 - x0) := by
+  sorry /- @box_e0 -/
+have e1 : (d⁻¹ • (![-x0, -y0] + p)) 1 = d⁻¹ * (p 1 - y0) := by
+  sorry /- @box_e1 -/
+rw [e0, e1]
+have e : a * (d⁻¹ * (p 0 - x0)) + b * (d⁻¹ * (p 1 - y0)) + (a * x0 + b * y0 - w0) / d =
+    d⁻¹ * (a * p 0 + b * p 1 - w0) := by
+  sorry /- @box_e -/
+rw [e]
+have hi := inv_mul_mem_Icc hd (by linarith : 0 ≤ a * p 0 + b * p 1 - w0) (by linarith)
+exact ⟨inv_mul_mem_Icc hd (by linarith) (by linarith),
+  inv_mul_mem_Icc hd (by linarith) (by linarith), hi.1, hi.2⟩
+=== hole: box_e0 | id: simp_ring
+simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, Matrix.cons_val_zero]
+ring
+=== hole: box_e0 | id: simp_full
+simp [sub_eq_neg_add]
+=== hole: box_e1 | id: simp_ring
+simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, Matrix.cons_val_one, Matrix.head_cons]
+ring
+=== hole: box_e1 | id: simp_ring2
+simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, Matrix.cons_val_one]
+ring
+=== hole: box_e1 | id: simp_full
+simp [sub_eq_neg_add]
+=== hole: box_e | id: ring
+ring
+=== hole: box_e | id: field_simp
+field_simp
+ring
+=== hole: volume_mul_le_of_osc | id: split_zero
+rcases E.eq_empty_or_nonempty with rfl | hE
+· simp
+rcases hd.eq_or_lt with rfl | hd'
+· sorry /- @osc_zero -/
+obtain ⟨v, c, hsub⟩ := subset_preimage_smul_cubeStrip2 hd' hE h0 h1 h2
+calc ENNReal.ofReal (1 + |a| + |b|) * volume E
+    ≤ ENNReal.ofReal (1 + |a| + |b|) *
+        volume ((fun z => v + z) ⁻¹' (d • cubeStrip2 a b c)) := by
+      sorry /- @osc_mono -/
+  _ = ENNReal.ofReal (d ^ 2) *
+        (ENNReal.ofReal (1 + |a| + |b|) * volume (cubeStrip2 a b c)) := by
+      sorry /- @osc_scale -/
+  _ ≤ ENNReal.ofReal (d ^ 2) * ENNReal.ofReal (9 / 4) := by
+      gcongr
+      exact cubeStrip2_bound c ha hb
+  _ = ENNReal.ofReal (9 / 4 * d ^ 2) := by
+      rw [← ENNReal.ofReal_mul (by positivity), mul_comm]
+=== hole: osc_zero | id: singleton
+obtain ⟨p, hp⟩ := hE
+have hsub : E ⊆ {p} := by
+  intro q hq
+  rw [mem_singleton_iff]
+  have a0 := h0 q hq p hp
+  have a1 := h0 p hp q hq
+  have b0 := h1 q hq p hp
+  have b1 := h1 p hp q hq
+  funext k
+  fin_cases k
+  · show q 0 = p 0
+    linarith
+  · show q 1 = p 1
+    linarith
+rw [measure_mono_null hsub (measure_singleton p), mul_zero]
+exact zero_le _
+=== hole: osc_mono | id: gcongr
+gcongr
+=== hole: osc_mono | id: mul_le_mul_left'
+exact mul_le_mul_left' (measure_mono hsub) _
+=== hole: osc_mono | id: gcongr_mono
+exact mul_le_mul' le_rfl (measure_mono hsub)
+=== hole: osc_scale | id: rw_ring
+rw [measure_preimage_add, Measure.addHaar_smul, Module.finrank_fin_fun, abs_of_pos hd']
+ring
+=== hole: osc_scale | id: rw_ac
+rw [measure_preimage_add, Measure.addHaar_smul, Module.finrank_fin_fun, abs_of_pos hd',
+  mul_left_comm]
+=== hole: bound_of_relation | id: osc_three
+rw [← volume_pairProj_image]
+apply volume_mul_le_of_osc ha hb hd
+· rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩ _ ⟨_, ⟨v, hv, rfl⟩, rfl⟩
+  simpa [pairProj] using hB u hu v hv i
+· rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩ _ ⟨_, ⟨v, hv, rfl⟩, rfl⟩
+  simpa [pairProj] using hB u hu v hv j
+· rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩ _ ⟨_, ⟨v, hv, rfl⟩, rfl⟩
+  have := hB u hu v hv k
+  rw [hrel u, hrel v] at this
+  simpa [pairProj] using this
+=== hole: ofReal_sum_mul_eq | id: field_simp
+rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+congr 2
+have hr' : |r| ≠ 0 := abs_ne_zero.2 hr
+rw [abs_div, abs_div]
+field_simp
+ring
+=== hole: ofReal_sum_mul_eq | id: cancel
+rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+congr 2
+have hr' : |r| ≠ 0 := abs_ne_zero.2 hr
+rw [add_mul, add_mul, one_mul, abs_div, abs_div, div_mul_cancel₀ _ hr', div_mul_cancel₀ _ hr']
+ring
+=== hole: abs_div_le_one | id: div_le_one
+rw [abs_div, div_le_one (abs_pos.2 hr)]
+exact h
+=== hole: bound_case01 | id: cramer
+rcases eq_or_ne (minor A 0 1) 0 with h0 | h0
+· have hs : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| = 0 := by
+    have := abs_nonneg (minor A 0 2)
+    have := abs_nonneg (minor A 1 2)
+    rw [h0, abs_zero] at h02 h12 ⊢
+    linarith
+  rw [hs, ENNReal.ofReal_zero, zero_mul]
+  exact zero_le _
+have hsum : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| =
+    |minor A 0 1| + |-minor A 1 2| + |minor A 0 2| := by
+  rw [abs_neg]
+  ring
+rw [hsum, ofReal_sum_mul_eq h0]
+refine bound_of_relation A B hd hB (i := 0) (j := 1) (k := 2)
+  (abs_div_le_one h0 (by rwa [abs_neg])) (abs_div_le_one h0 h02) fun u => ?_
+have h := minor_cramer A u
+sorry /- @rel01 -/
+=== hole: rel01 | id: eq_div_pos
+rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_add_div_same, eq_div_iff h0]
+linear_combination h
+=== hole: rel01 | id: field_simp_pos
+field_simp
+linear_combination h
+=== hole: rel01 | id: field_simp_neg
+field_simp
+linear_combination -h
+=== hole: bound_case02 | id: cramer
+rcases eq_or_ne (minor A 0 2) 0 with h0 | h0
+· have hs : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| = 0 := by
+    have := abs_nonneg (minor A 0 1)
+    have := abs_nonneg (minor A 1 2)
+    rw [h0, abs_zero] at h01 h12 ⊢
+    linarith
+  rw [hs, ENNReal.ofReal_zero, zero_mul]
+  exact zero_le _
+have hsum : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| =
+    |minor A 0 2| + |minor A 1 2| + |minor A 0 1| := by
+  ring
+rw [hsum, ofReal_sum_mul_eq h0]
+refine bound_of_relation A B hd hB (i := 0) (j := 2) (k := 1)
+  (abs_div_le_one h0 h12) (abs_div_le_one h0 h01) fun u => ?_
+have h := minor_cramer A u
+sorry /- @rel02 -/
+=== hole: rel02 | id: eq_div_neg
+rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_add_div_same, eq_div_iff h0]
+linear_combination -h
+=== hole: rel02 | id: field_simp_neg
+field_simp
+linear_combination -h
+=== hole: rel02 | id: field_simp_pos
+field_simp
+linear_combination h
+=== hole: bound_case12 | id: cramer
+rcases eq_or_ne (minor A 1 2) 0 with h0 | h0
+· have hs : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| = 0 := by
+    have := abs_nonneg (minor A 0 1)
+    have := abs_nonneg (minor A 0 2)
+    rw [h0, abs_zero] at h01 h02 ⊢
+    linarith
+  rw [hs, ENNReal.ofReal_zero, zero_mul]
+  exact zero_le _
+have hsum : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| =
+    |minor A 1 2| + |minor A 0 2| + |-minor A 0 1| := by
+  rw [abs_neg]
+  ring
+rw [hsum, ofReal_sum_mul_eq h0]
+refine bound_of_relation A B hd hB (i := 1) (j := 2) (k := 0)
+  (abs_div_le_one h0 h02) (abs_div_le_one h0 (by rwa [abs_neg])) fun u => ?_
+have h := minor_cramer A u
+sorry /- @rel12 -/
+=== hole: rel12 | id: eq_div_pos
+rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_add_div_same, eq_div_iff h0]
+linear_combination h
+=== hole: rel12 | id: field_simp_pos
+field_simp
+linear_combination h
+=== hole: rel12 | id: field_simp_neg
+field_simp
+linear_combination -h
+=== hole: sum_abs_minor_mul_volume_le | id: cases_push_neg
+by_cases h1 : |minor A 0 2| ≤ |minor A 0 1| ∧ |minor A 1 2| ≤ |minor A 0 1|
+· exact bound_case01 A B hd hB h1.1 h1.2
+· by_cases h2 : |minor A 1 2| ≤ |minor A 0 2|
+  · refine bound_case02 A B hd hB ?_ h2
+    by_contra hc
+    push_neg at hc
+    exact h1 ⟨hc.le, h2.trans hc.le⟩
+  · push_neg at h2
+    refine bound_case12 A B hd hB ?_ h2.le
+    by_contra hc
+    push_neg at hc
+    exact h1 ⟨(h2.trans hc).le, hc.le⟩
+=== hole: sum_abs_minor_mul_volume_le | id: cases_not_le
+by_cases h1 : |minor A 0 2| ≤ |minor A 0 1| ∧ |minor A 1 2| ≤ |minor A 0 1|
+· exact bound_case01 A B hd hB h1.1 h1.2
+· by_cases h2 : |minor A 1 2| ≤ |minor A 0 2|
+  · refine bound_case02 A B hd hB ?_ h2
+    by_contra hc
+    have hc := lt_of_not_ge hc
+    exact h1 ⟨hc.le, h2.trans hc.le⟩
+  · have h2 := lt_of_not_ge h2
+    refine bound_case12 A B hd hB ?_ h2.le
+    by_contra hc
+    have hc := lt_of_not_ge hc
+    exact h1 ⟨(h2.trans hc).le, hc.le⟩
+=== hole: sum_volume_pairProj_image_le | id: ofReal_add
+rw [volume_pairProj_image, volume_pairProj_image, volume_pairProj_image, ← add_mul,
+  ← add_mul, ← ENNReal.ofReal_add (abs_nonneg _) (abs_nonneg _),
+  ← ENNReal.ofReal_add (by positivity) (abs_nonneg _)]
+exact sum_abs_minor_mul_volume_le A B hd hB
+=== hole: sum_volume_pairProj_image_le_diam | id: dist_pi
+apply sum_volume_pairProj_image_le A B Metric.diam_nonneg
+intro u hu v hv k
+have h := Metric.dist_le_diam_of_mem hbdd (mem_image_of_mem _ hu) (mem_image_of_mem _ hv)
+have hk := dist_le_pi_dist (Matrix.toLin' A u) (Matrix.toLin' A v) k
+rw [Real.dist_eq] at hk
+simp only [Matrix.toLin'_apply] at h hk
+linarith [le_abs_self ((A *ᵥ u) k - (A *ᵥ v) k)]
+=== hole: osc_zero | id: singleton_bot
+obtain ⟨p, hp⟩ := hE
+have hsub : E ⊆ {p} := by
+  intro q hq
+  rw [mem_singleton_iff]
+  have a0 := h0 q hq p hp
+  have a1 := h0 p hp q hq
+  have b0 := h1 q hq p hp
+  have b1 := h1 p hp q hq
+  funext k
+  fin_cases k
+  · show q 0 = p 0
+    linarith
+  · show q 1 = p 1
+    linarith
+rw [measure_mono_null hsub (measure_singleton p), mul_zero]
+exact bot_le
+=== hole: bound_case01 | id: cramer_bot
+rcases eq_or_ne (minor A 0 1) 0 with h0 | h0
+· have hs : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| = 0 := by
+    have := abs_nonneg (minor A 0 2)
+    have := abs_nonneg (minor A 1 2)
+    rw [h0, abs_zero] at h02 h12 ⊢
+    linarith
+  rw [hs, ENNReal.ofReal_zero, zero_mul]
+  exact bot_le
+have hsum : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| =
+    |minor A 0 1| + |-minor A 1 2| + |minor A 0 2| := by
+  rw [abs_neg]
+  ring
+rw [hsum, ofReal_sum_mul_eq h0]
+refine bound_of_relation A B hd hB (i := 0) (j := 1) (k := 2)
+  (abs_div_le_one h0 (by rwa [abs_neg])) (abs_div_le_one h0 h02) fun u => ?_
+have h := minor_cramer A u
+sorry /- @rel01 -/
+=== hole: bound_case02 | id: cramer_bot
+rcases eq_or_ne (minor A 0 2) 0 with h0 | h0
+· have hs : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| = 0 := by
+    have := abs_nonneg (minor A 0 1)
+    have := abs_nonneg (minor A 1 2)
+    rw [h0, abs_zero] at h01 h12 ⊢
+    linarith
+  rw [hs, ENNReal.ofReal_zero, zero_mul]
+  exact bot_le
+have hsum : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| =
+    |minor A 0 2| + |minor A 1 2| + |minor A 0 1| := by
+  ring
+rw [hsum, ofReal_sum_mul_eq h0]
+refine bound_of_relation A B hd hB (i := 0) (j := 2) (k := 1)
+  (abs_div_le_one h0 h12) (abs_div_le_one h0 h01) fun u => ?_
+have h := minor_cramer A u
+sorry /- @rel02 -/
+=== hole: bound_case12 | id: cramer_bot
+rcases eq_or_ne (minor A 1 2) 0 with h0 | h0
+· have hs : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| = 0 := by
+    have := abs_nonneg (minor A 0 1)
+    have := abs_nonneg (minor A 0 2)
+    rw [h0, abs_zero] at h01 h02 ⊢
+    linarith
+  rw [hs, ENNReal.ofReal_zero, zero_mul]
+  exact bot_le
+have hsum : |minor A 0 1| + |minor A 0 2| + |minor A 1 2| =
+    |minor A 1 2| + |minor A 0 2| + |-minor A 0 1| := by
+  rw [abs_neg]
+  ring
+rw [hsum, ofReal_sum_mul_eq h0]
+refine bound_of_relation A B hd hB (i := 1) (j := 2) (k := 0)
+  (abs_div_le_one h0 h02) (abs_div_le_one h0 (by rwa [abs_neg])) fun u => ?_
+have h := minor_cramer A u
+sorry /- @rel12 -/
+=== hole: ofReal_sum_mul_eq | id: field_simp_only
+rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+congr 2
+have hr' : |r| ≠ 0 := abs_ne_zero.2 hr
+rw [abs_div, abs_div]
+field_simp
+=== hole: box_e0 | id: show_ring
+show d⁻¹ * (-x0 + p 0) = d⁻¹ * (p 0 - x0)
+ring
+=== hole: box_e1 | id: show_ring
+show d⁻¹ * (-y0 + p 1) = d⁻¹ * (p 1 - y0)
+ring
+=== hole: box_e1 | id: simp_vecHead
+simp [Matrix.vecHead, Matrix.vecTail]
+ring

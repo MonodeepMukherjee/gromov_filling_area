@@ -1,0 +1,60 @@
+loaded mesh cache benchmarks/.gp_cache/gp_meshes_q1.npz
+212 meshes, 30792 quadrature points; max |area - reference| = 0.00e+00; Stokes max err 3.93e-11
+gen   0  best 2.55159 (closed)  best closed 2.55169  feasible 0.45  >thr 0  267.6s  1
+gen   1  best 2.55159 (closed)  best closed 2.55169  feasible 0.81  >thr 0  174.6s  -0.083
+gen   2  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  91.8s  -1.347
+gen   3  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  46.8s  -1.347
+gen   4  best 2.55159 (closed)  best closed 2.55169  feasible 0.91  >thr 0  50.5s  -1.347
+gen   5  best 2.55159 (closed)  best closed 2.55169  feasible 0.85  >thr 0  51.5s  -1.347
+gen   6  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  74.9s  -1.347
+gen   7  best 2.55159 (closed)  best closed 2.55169  feasible 0.86  >thr 0  52.0s  -1.347
+gen   8  best 2.55159 (closed)  best closed 2.55169  feasible 0.83  >thr 0  58.1s  -1.347
+gen   9  best 2.55159 (closed)  best closed 2.55169  feasible 0.95  >thr 0  71.8s  -1.347
+gen  10  best 2.55159 (closed)  best closed 2.55169  feasible 0.87  >thr 0  69.4s  -1.347
+gen  11  best 2.55159 (closed)  best closed 2.55169  feasible 0.92  >thr 0  67.8s  -1.347
+gen  12  best 2.55159 (closed)  best closed 2.55169  feasible 0.84  >thr 0  64.0s  -1.347
+gen  13  best 2.55159 (closed)  best closed 2.55169  feasible 0.89  >thr 0  38.2s  -1.347
+gen  14  best 2.55159 (closed)  best closed 2.55169  feasible 0.84  >thr 0  57.0s  -1.347
+gen  15  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  53.4s  -1.347
+gen  16  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  49.9s  -1.347
+gen  17  best 2.55159 (closed)  best closed 2.55169  feasible 0.89  >thr 0  24.6s  -1.347
+gen  18  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  58.3s  -1.347
+gen  19  best 2.55159 (closed)  best closed 2.55169  feasible 0.91  >thr 0  31.9s  -1.347
+gen  20  best 2.55159 (closed)  best closed 2.55169  feasible 0.85  >thr 0  29.1s  -1.347
+gen  21  best 2.55159 (closed)  best closed 2.55169  feasible 0.92  >thr 0  23.0s  -1.806
+gen  22  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  19.9s  -1.347
+gen  23  best 2.55159 (closed)  best closed 2.55169  feasible 0.91  >thr 0  31.7s  -1.806
+gen  24  best 2.55159 (closed)  best closed 2.55169  feasible 0.84  >thr 0  40.2s  -1.347
+gen  25  best 2.55159 (closed)  best closed 2.55169  feasible 0.85  >thr 0  21.8s  -1.347
+gen  26  best 2.55159 (closed)  best closed 2.55169  feasible 0.87  >thr 0  28.8s  -1.338
+gen  27  best 2.55159 (closed)  best closed 2.55169  feasible 0.89  >thr 0  29.6s  -1.806
+gen  28  best 2.55159 (closed)  best closed 2.55169  feasible 0.93  >thr 0  22.7s  -1.806
+gen  29  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  15.7s  -1.347
+gen  30  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  22.5s  -1.347
+gen  31  best 2.55159 (closed)  best closed 2.55169  feasible 0.84  >thr 0  19.6s  -1.347
+gen  32  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  29.1s  -1.347
+gen  33  best 2.55159 (closed)  best closed 2.55169  feasible 0.92  >thr 0  25.1s  -1.347
+gen  34  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  24.4s  -1.347
+gen  35  best 2.55159 (closed)  best closed 2.55169  feasible 0.94  >thr 0  28.3s  -1.347
+gen  36  best 2.55159 (closed)  best closed 2.55169  feasible 0.91  >thr 0  24.4s  -1.347
+gen  37  best 2.55159 (closed)  best closed 2.55169  feasible 0.87  >thr 0  29.2s  -1.347
+gen  38  best 2.55159 (closed)  best closed 2.55169  feasible 0.83  >thr 0  22.3s  -1.347
+gen  39  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  32.7s  -1.347
+gen  40  best 2.55159 (closed)  best closed 2.55169  feasible 0.89  >thr 0  16.5s  -1.806
+gen  41  best 2.55159 (closed)  best closed 2.55169  feasible 0.86  >thr 0  24.4s  -1.347
+gen  42  best 2.55159 (closed)  best closed 2.55169  feasible 0.86  >thr 0  40.9s  -1.347
+gen  43  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  31.0s  -1.347
+gen  44  best 2.55159 (closed)  best closed 2.55169  feasible 0.88  >thr 0  26.3s  -1.806
+gen  45  best 2.55159 (closed)  best closed 2.55169  feasible 0.87  >thr 0  19.9s  -1.347
+gen  46  best 2.55159 (closed)  best closed 2.55169  feasible 0.90  >thr 0  26.6s  -1.347
+gen  47  best 2.55159 (closed)  best closed 2.55169  feasible 0.85  >thr 0  30.0s  -1.347
+gen  48  best 2.55159 (closed)  best closed 2.55169  feasible 0.89  >thr 0  30.8s  -1.806
+gen  49  best 2.55159 (closed)  best closed 2.55169  feasible 0.86  >thr 0  33.2s  -1.347
+gen  50  best 2.55159 (closed)  best closed 2.55169  feasible 0.86  >thr 0  29.0s  -1.347
+
+881 feasible functionals; 0 beat 5.3568; logging 0
+  best closed: 2.5517 -1.347
+  best closed: 2.5517 -1.338
+  best closed: 2.5517 -1.03
+
+Saved benchmarks/gp_calibration_results.json (2559.68 s)

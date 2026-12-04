@@ -5,3 +5,4 @@ benchmarks/.marathon_tmp/
 scripts/__pycache__/
 benchmarks/.extended_smoke/
 benchmarks/.extended_tmp/
+benchmarks/.gp_cache/
