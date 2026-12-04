@@ -101,6 +101,19 @@ theorem sum_volume_pairProj_le_hausdorff {g : (Fin 2 → ℝ) → Fin 3 → ℝ}
 
 end NearlyLinear
 
+open NearlyLinear in
+/-- **Bridge to `RectifiableIsometricFilling`.** The two halves of its `area_formula` field are
+only ever used together, as `Σ_k λ(π_k (range f)) ≤ (9/4) μH[2](range f)` for Lipschitz
+`f : M → ℓ^∞_3`. For a `LipschitzParamFilling` this consequence is a theorem. -/
+theorem LipschitzParamFilling.sum_volume_pairProj_range_le {M : Type*} [MetricSpace M]
+    [CompactSpace M] [MeasurableSpace M] [BorelSpace M] (F : LipschitzParamFilling M)
+    {f : M → Fin 3 → ℝ} {C : ℝ≥0} (hf : LipschitzWith C f) :
+    ∑ k : Fin 3, volume (ThreeAnchor.pairProj (k + 1) (k + 2) '' range f) ≤
+      ENNReal.ofReal (9 / 4) * Measure.hausdorffMeasure 2 (range f) := by
+  obtain ⟨K, hK⟩ := F.lipschitz_param
+  have h := sum_volume_pairProj_le_hausdorff (hf.comp_lipschitzOnWith hK) F.isCompact_param_dom
+  rwa [image_comp, F.param_surj, image_univ] at h
+
 open ThreeAnchorArea LipschitzParamFilling in
 /-- **The `16π²/27` bound for Lipschitz-parametrized fillings.** Every isometric filling of
 the circle of length `2π` that admits a Lipschitz parametrization by a compact subset of `ℝ²`
