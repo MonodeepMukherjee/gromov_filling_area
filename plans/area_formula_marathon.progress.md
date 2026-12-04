@@ -11,3 +11,4 @@
   nondegenerate pieces `g` is injective, images are Borel (Lusin–Souslin), disjointify, and
   the cover argument against `hausdorffMeasure_apply` gives `Σ_k λ(π_k T) ≤ C_η μH[2](T)`.
 - 2026-12-04 21:00 IST — M1 `LipschitzParamFilling` [PASS].
+- 2026-12-04 21:13 IST — M2 `NearlyLinearPieceBound` [PASS]: per-piece bounds (degenerate 5η·λ(B), nondegenerate (9/4+60η)d², injectivity).
