@@ -15,7 +15,6 @@ Two pipelines compute distances between points of S^1 for g = e^{2u(r)} |dz|^2:
 
 import numpy as np
 import pytest
-from scipy.sparse.csgraph import dijkstra
 
 from conformal_disk_sanity import (
     GRAPH_SPURIOUS,
@@ -124,8 +123,7 @@ def test_area_matches_closed_form_for_scaled_flat() -> None:
 # --- Dijkstra graph cross-check --------------------------------------------------------------
 
 def graph_distances(g: PolarGraph, u) -> np.ndarray:
-    d = dijkstra(g._graph(u), directed=False, indices=g.bd[g.src])
-    return d[:, g.bd]
+    return g.boundary_distances(u)
 
 
 @pytest.fixture(scope="module")
@@ -197,3 +195,50 @@ def test_graph_refinement_reduces_hemisphere_error() -> None:
         errs.append(np.max(np.abs(d[mask] / g.target[mask] - 1.0)))
     assert errs[2] < errs[0]
     assert errs[2] < 0.02
+
+
+# --- reference values: disk areas and chordal distances on S^1 -------------------------------
+
+def chordal(t: np.ndarray) -> np.ndarray:
+    """Euclidean (chordal) distance between boundary points separated by arc length t."""
+    return 2.0 * np.sin(np.asarray(t) / 2.0)
+
+
+def test_flat_disk_area_is_pi() -> None:
+    assert area(flat) == pytest.approx(np.pi, rel=1e-12)
+
+
+def test_round_hemisphere_area_is_two_pi() -> None:
+    assert area(HEMI) == pytest.approx(TWO_PI, rel=1e-12)
+
+
+def test_flat_boundary_distance_is_chordal_distance() -> None:
+    """In the flat disk the geodesic between p, q in S^1 spanning angle theta is the chord."""
+    m = RadialMetric(flat)
+    theta, length = m.chords(IMPACTS * m.f1)
+    np.testing.assert_allclose(length, chordal(theta), rtol=1e-6)
+
+
+def test_chordal_distance_matches_boundary_node_positions(graph: PolarGraph) -> None:
+    p = graph.pts[graph.bd[graph.src]]
+    q = graph.pts[graph.bd]
+    euclid = np.linalg.norm(p[:, None, :] - q[None, :, :], axis=2)
+    np.testing.assert_allclose(euclid, chordal(graph.target), atol=1e-12)
+
+
+def test_arc_distance_on_s1_is_a_metric_bounded_by_pi(graph: PolarGraph) -> None:
+    t = graph.target
+    assert np.all((t >= 0.0) & (t <= np.pi + 1e-12))
+    rows = np.arange(len(graph.src))
+    np.testing.assert_allclose(t[rows, graph.src], 0.0, atol=1e-12)
+    sub = t[:, graph.src]
+    np.testing.assert_allclose(sub, sub.T, atol=1e-12)
+    assert np.all(sub[:, None, :] <= sub[:, :, None] + sub[None, :, :] + 1e-12)
+
+
+def test_chordal_distance_is_below_arc_and_tangent_at_zero() -> None:
+    t = np.linspace(1e-3, np.pi, 200)
+    assert np.all(chordal(t) < t)
+    assert chordal(np.pi) == pytest.approx(2.0, rel=1e-15)  # antipodes: diameter
+    assert chordal(1e-6) / 1e-6 == pytest.approx(1.0, rel=1e-9)
+    assert np.max(t / chordal(t)) == pytest.approx(np.pi / 2.0, rel=1e-12)  # flat lambda
