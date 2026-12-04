@@ -3012,6 +3012,44 @@ All six stayed far above the genus records (`1.08629`, `1.19127`) and far above 
 penalty stage timed out while still descending, so these are not converged; but none of the
 deliberately bad starts found a lower-area basin. The hunt found no counterexample.
 
+## Python Numerical Pipeline
+
+The Lean library proves bounds. The Python side searches for the metrics and
+calibrations worth proving. It never proves anything itself, and the conjecture is
+still open for genus ≥ 2.
+
+**Setup**
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt   # numpy, scipy, jax, optax, pytest, matplotlib
+pytest tests/                     # boundary-distance and conformal-disk checks
+```
+
+**Stages**
+
+1. **Discrete fillings.** An orientable simplicial surface of genus `g` with one boundary
+   cycle of `n_b` vertices. Its metric is given by intrinsic edge lengths (a piecewise-flat
+   metric), and face areas come from Heron's formula (`explore_genus2.py`).
+2. **Filling constraint.** Boundary distances must satisfy `d_M(p, q) ≥ d_{S¹}(p, q)`. This
+   is enforced through Steiner-refined shortest paths, triangle-inequality barriers and
+   boundary cone-angle hinges.
+3. **Area minimization.** L-BFGS-B with exact analytic subgradients and penalty
+   continuation `1e2 → 1e4`, followed by certification (`discover_extremal_metrics.py`,
+   `hunt_counterexample_g2_g3.py`). `jax` and `optax` are listed for autodiff-based
+   variants of this stage. The current scripts use scipy with hand-written gradients.
+4. **Sanity benchmark.** Radial conformal disk fillings must recover the hemisphere's area
+   `2π` (`conformal_disk_sanity.py`, covered by `tests/`).
+5. **Invariant discovery.** Certified meshes are mined for boundary calibrations that bound
+   area from below (`conjecture_discovery.py`). The quarter-circle pair behind the `π²/2`
+   theorem came from this stage.
+6. **Formalization.** Promising inequalities go to Lean and are checked with
+   `scripts/verify_and_log.py`. `scripts/mcts_lean_prover.py` searches over proof
+   decompositions.
+
+Results are written to `benchmarks/*.json`, and `scripts/generate_report.py` rebuilds the
+benchmark table.
+
 ## Reproducing
 
 ```bash
