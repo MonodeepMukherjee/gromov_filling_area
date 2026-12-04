@@ -13,3 +13,4 @@
 - 2026-12-04 21:00 IST — M1 `LipschitzParamFilling` [PASS].
 - 2026-12-04 21:13 IST — M2 `NearlyLinearPieceBound` [PASS]: per-piece bounds (degenerate 5η·λ(B), nondegenerate (9/4+60η)d², injectivity).
 - 2026-12-04 21:17 IST — M3 `LinearApproxPieces` [PASS]: good scales exist, Mathlib partition gives pieces, Rademacher null remainder, Lipschitz null images.
+- 2026-12-04 21:20 IST — M4 `PieceAreaLowerBound` [PASS]: cover argument + disjointified images; projSum(gK) ≤ 5η λ(K) + (9/4+60η) μH[2](gK).
