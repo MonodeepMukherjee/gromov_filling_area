@@ -89,3 +89,6 @@ public import GromovFillingArea.NearlyLinearN
 public import GromovFillingArea.NAnchorBound
 public import GromovFillingArea.PuCrofton
 public import GromovFillingArea.IsodiametricPlane
+public import GromovFillingArea.ConformalAreaFormula
+public import GromovFillingArea.StereographicPu
+public import GromovFillingArea.ConformalHemisphereFilling

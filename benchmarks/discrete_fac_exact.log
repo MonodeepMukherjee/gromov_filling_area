@@ -1,0 +1,3 @@
+{"n": 4, "hemisphere": 6, "crossings": [8, 8], "max_loops": 8, "pruning_level": 2, "matching_classes": 17, "diagrams_checked": 32182046720, "min_isometric_area_by_genus": {"0": 8, "1": 8}, "isometric_counts": {"C=8,g=0": 6942, "C=8,g=1": 5640}, "lemma_violations": 0, "seconds": 5675.0}
+{"n": 5, "hemisphere": 10, "crossings": [7, 7], "max_loops": 4, "pruning_level": 2, "matching_classes": 79, "diagrams_checked": 1119104, "min_isometric_area_by_genus": {}, "isometric_counts": {}, "lemma_violations": 0, "seconds": 8.9}
+{"n": 5, "hemisphere": 10, "crossings": [8, 8], "max_loops": 6, "pruning_level": 2, "matching_classes": 79, "diagrams_checked": 339549184, "min_isometric_area_by_genus": {}, "isometric_counts": {}, "lemma_violations": 0, "seconds": 112.5}

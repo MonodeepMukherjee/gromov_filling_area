@@ -234,6 +234,48 @@ Riemannian area `2π` into `8 ≤ μH[2]`. It is now proved
   on `ℂ` with `c ≥ 4/π`. The reverse inequality `c ≤ 4/π`, a Vitali covering argument, is not
   formalized.
 
+### `8 ≤ μH[2]` for fillings conformal to the round hemisphere
+
+```lean
+theorem ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere
+    [CompactSpace M] (F : IsometricFilling M) (Φ : ℂ → M) (lam : ℂ → ℝ)
+    (hΦc : ContinuousOn Φ (closedBall 0 1)) (hΦi : InjOn Φ (ball 0 1))
+    (hlc : ContinuousOn lam (ball 0 1)) (hlp : ∀ w ∈ ball (0 : ℂ) 1, 0 < lam w)
+    (hconf : ∀ z ∈ ball (0 : ℂ) 1, ∀ ε > 0, ∃ δ > 0, ∀ w₁ ∈ ball z δ, ∀ w₂ ∈ ball z δ,
+      |dist (Φ w₁) (Φ w₂) - lam z * ‖w₁ - w₂‖| ≤ ε * ‖w₁ - w₂‖)
+    (hbdry : ∀ θ : ℝ, Φ (Circle.exp θ) = F.ι (θ : Circle2Pi)) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M)
+```
+
+This turns `PuCrofton`'s real conformal-area bound into a statement about the Hausdorff measure of
+the metric space itself. Three new modules do it (standard axioms only):
+
+- `ConformalAreaFormula.area_lower_bound`: the lower half of the area formula. For `U ⊆ ℂ` open
+  and `Φ` continuous, injective and locally co-Lipschitz with continuous factor `λ > 0`
+  (`dist (Φ w₁) (Φ w₂) ≥ (1 − ε) λ(z) |w₁ − w₂|` near `z`), `(4/π) ∫_U λ² ≤ μH[2] (Φ '' U)`.
+  The proof uses a Lebesgue number, uniform continuity of `Φ⁻¹` on compacts, the planar
+  isodiametric inequality on small preimages, `Measure.le_mkMetric` for the pushforward of
+  `λ² dz`, then `ε → 0` and a compact exhaustion of `U`.
+- `StereographicPu`: the change from the gnomonic chart to the stereographic disk chart,
+  `z = 2w/(1 − |w|²)`. It proves the Jacobian identity
+  `|det D z(w)| · roundDensity(z(w)) = 4/(1 + |w|²)²` and `conformalArea ρ = ∫_𝔻 λ²` for
+  `ρ = λ(1 + |w|²)/2` (via `lintegral_image_eq_lintegral_abs_det_fderiv_mul`). Each projective
+  line becomes a `C¹` curve in `𝔻` with `|curve'| = speed · (1 + |curve|²)/2`, running from
+  `e^{i(φ − π/2)}` to `e^{i(φ + π/2)}`.
+- `ConformalHemisphereFilling`: a metric mean value inequality
+  (`dist (f a) (f b) ≤ ∫ v` when the upper metric speed is `≤ v`). With it, the boundary
+  distance `dist (ι(φ − π/2)) (ι(φ + π/2)) = π` gives `lineLength ρ p φ ≥ π` for every line.
+  Pu's inequality then gives `∫_𝔻 λ² ≥ 2π`, and the area formula gives `8 ≤ μH[2]`.
+
+**Hypotheses that remain.** The theorem needs a global conformal parametrization of `M` by the
+closed disk: `Φ` continuous on the closed disk, injective on the open disk, metrically conformal
+with a continuous positive factor `λ`, and with boundary values exactly `ι` in the standard
+parametrization (`Φ(e^{iθ}) = ι θ`). Surjectivity of `Φ` is **not** needed. What is still missing
+for the general disk case is the existence of such a `Φ`. By uniformization, every Riemannian
+disk has a conformal parametrization, but its boundary map is only some homeomorphism of the
+circle, not `θ ↦ ι θ`. Gromov's route glues antipodal boundary points and uniformizes `RP²`.
+Neither uniformization theorem is in Mathlib.
+
 ## Project Overview
 
 ### The conjecture
@@ -3129,6 +3171,109 @@ All six stayed far above the genus records (`1.08629`, `1.19127`) and far above 
 penalty stage timed out while still descending, so these are not converged; but none of the
 deliberately bad starts found a lower-area basin. The hunt found no counterexample.
 
+## Discrete Filling Area Conjecture: exact enumeration and counterexample search
+
+**Why the discrete problem.** The continuous `n`-anchor programme stops at `2π²/3`, the limit
+of pair calibrations. Two published results set the context:
+
+- Chen–Li–Zhong ([arXiv:2609.08251](https://arxiv.org/abs/2609.08251)) prove Riemannian
+  area `≥ 14ζ(3)/π ≈ 5.357` for every filling, orientable or not, which is `6.82` in this
+  repo's `μH[2]` units. That is already above the `2π²/3 ≈ 6.580` proved here.
+- Cossarini ([arXiv:2009.02415](https://arxiv.org/abs/2009.02415), Thm 1.1) proves that a
+  *discrete* conjecture is equivalent, topology by topology, to the FAC for self-reverse
+  Finsler metrics with Holmes–Thompson area.
+
+The discrete conjecture is a finite combinatorial problem, so compute can settle cases of it
+outright:
+
+> **Discrete FAC.** Let a *wallsystem* `W` (curves in general position on a compact surface
+> `M` with `∂M` a circle) meet `∂M` in `2n` points. Discrete length is the number of wall
+> crossings, and area is the number of crossings between walls. If the boundary distances
+> are not shortened, then `W` has `≥ n(n−1)/2` crossings. Equality holds for `n` pseudolines
+> in a disk (the "hemisphere").
+
+Cossarini proves it for disks and Möbius bands. It is open for orientable genus `≥ 1`.
+Briggs–Wells ([arXiv:2602.17859](https://arxiv.org/abs/2602.17859)) and He
+([arXiv:2605.08909](https://arxiv.org/abs/2605.08909)) study a different discrete model,
+the vertex count of triangulations, where the hemisphere is *not* optimal (`D* ≤ 1/6 <
+1/(π√3)`). That model is not equivalent to the FAC.
+
+**Encoding** (`src/wallsystem.py`, `scripts/wallenum.c`). By Cossarini's Thm 5.8, a filling
+can be made cellular without increasing area: all regions disks, no crossing-free closed
+walls. A cellular orientable wallsystem is then exactly the following data:
+
+- a matching of the `2n` boundary points into `n` arcs;
+- the cyclic sequence of crossings along each arc and each closed wall;
+- a sign per crossing.
+
+These data form a rotation system, so *every* datum is a filling of some genus, which
+Euler's formula computes. Boundary distances are BFS distances in the dual graph. Checks:
+
+- the `n` pseudolines give genus 0, area `n(n−1)/2` and exact isometry for `n = 2…8`;
+- the C and Python engines agree;
+- `tests/test_wallsystem.py` has 14 tests.
+
+**Two pruning lemmas** (orientable, so walls are two-sided):
+
+1. *Side path.* Walking along one side of an arc from endpoint `a` to endpoint `b` crosses
+   exactly the walls that cross it, and joins boundary segments `s_a` and `s_{b−1}`.
+   - So `deg(w) ≥ L(k)` with `k = circ(a, b)`, where `L(n) = n−1` and `L(k) = k+1` for
+     `k < n`.
+   - Corollary: **if every arc joins antipodal points, the discrete FAC holds**, since
+     `Σ deg ≥ n(n−1)`. A counterexample needs a non-antipodal arc, and these do occur in
+     isometric fillings, e.g. gaps `[1, 3, 1]` for `n = 3`, genus 1.
+2. *Turning path.* Walk along arc `w` to its `i`-th crossing `x` with arc `u`, then along `u`
+   without crossing it, passing `r` more crossings to an endpoint of `u`.
+   - Which direction of `u` lies on which side of `w` depends only on the sign of `x`.
+   - So for some sign, both sides satisfy `i + r ≥ circ(start segment, end segment)`.
+   - This is checked while occurrences are paired, before any sign is fixed.
+
+Both lemmas were verified empirically. The unpruned `n = 3`, `C ≤ 5` enumeration (44.7M
+diagrams) has **0 lemma violations**. The pruned runs reproduce the unpruned isometric counts
+exactly: `n = 3`: 2, 41, 651 at `C = 3, 4, 5` in genus 0 and 288 at `C = 5` in genus 1; `n = 4`,
+`C = 6`: 8. The turning-path rule cuts the `n = 4` search space by `300×`.
+
+**Exact results** (every orientable genus, every number of closed walls that fits, as
+justified by the side-path bound, self-crossings and repeated crossings included):
+
+| `n` | hemisphere `n(n−1)/2` | crossings enumerated | diagrams checked (pruned) | isometric fillings found | minimum |
+| :---: | :---: | :---: | :---: | :--- | :---: |
+| 3 | 3 | `C ≤ 5`, ≤ 1 closed wall | 3.8M (44.7M unpruned) | `C=3`: 2 (g 0); `C=4`: 41 (g 0); `C=5`: 651 (g 0), 288 (g 1) | **3** |
+| 4 | 6 | `C ≤ 7`, all closed-wall counts | 116M | `C=6`: 8 (g 0); `C=7`: 289 (g 0) | **6** |
+| 4 | 6 | `C = 8`, ≤ 8 closed walls | 32.2B | `C=8`: 6942 (g 0), 5640 (g 1) | 8 at g 1 |
+| 5 | 10 | `C = 7`, ≤ 4 closed walls | 1.1M | none | — |
+| 5 | 10 | `C = 8`, ≤ 6 closed walls | 340M | none | — |
+| 5 | 10 | `C = 9` | running | | |
+
+So **the discrete FAC holds for `n ≤ 4` in every orientable topology**: no wallsystem of any
+genus fills the 8-cycle isometrically with fewer than 6 crossings. For `n = 4`, no cellular
+filling of genus `≥ 1` exists with `≤ 7` crossings. The first genus-1 cellular fillings
+appear at `C = 8 = 6 + 2`, matching the `n(n−1)/2 + 2g` pattern; that run took 95 min on 8
+cores with 0 side-path lemma violations. Reproduce with
+`.venv/bin/python3 scripts/discrete_fac_exact.py --n 4 --max-c 7 --loops 6` (about 2 min on
+8 cores). The full campaign is `scripts/run_discrete_fac_campaign.sh`.
+
+**Annealing search** (`scripts/discrete_fac_search.py`). This is simulated annealing over
+the same data. Its moves add, delete, move, flip and swap crossings, rematch endpoints and add
+closed walls. The energy is `crossings + 1.5 · (isometry deficit)`. **No isometric filling
+below `n(n−1)/2` was found.**
+
+A first 30-second-per-chain pilot (`n = 3, 4, 5`) found cellular minima
+`n(n−1)/2 + 2g` for each genus `g` it reached (`n = 3`: 3, 5, 7, 9, 11, 13 for `g = 0…5`).
+That is consistent with the exact data. The 15-minute-per-chain campaign for `n = 4…12`
+writes to `benchmarks/discrete_fac_search.json` and checkpoints after every chain.
+
+**Caveats.**
+
+- Finite `n` is evidence, not a proof of the continuous Finsler FAC. Cossarini's equivalence
+  needs `n → ∞`.
+- The per-genus minima are minima over *cellular* diagrams. In the full problem a handle can
+  be attached inside a region at no cost, so only the minimum over all genera is meaningful
+  for the conjecture.
+- Non-orientable surfaces are not enumerated, because the lemmas need two-sided walls.
+- Novelty: Cossarini lists ILP computation of minimal fillings as future work (§14.1).
+  Checked against the sections of 2009.02415 that were read, the body of §14 was not read.
+
 ## Python Numerical Pipeline
 
 The Lean library proves bounds. The Python side searches for the metrics and
@@ -3264,6 +3409,9 @@ GromovFillingArea/
   ThreePointEmbedding.lean # 1-Lipschitz L^∞_3 map; injective boundary; exact centre distance
   PuCrofton.lean       # Crofton formula on RP²; Pu's inequality; sharp 2π + rigidity (conformal)
   IsodiametricPlane.lean # λ(s) ≤ (π/4)·diam²; PlanarIsodiametricInequality proved
+  ConformalAreaFormula.lean # lower area formula (4/π)∫λ² ≤ μH[2](Φ U), co-Lipschitz Φ
+  StereographicPu.lean # gnomonic ↔ stereographic chart; Jacobian; lines as disk curves
+  ConformalHemisphereFilling.lean # 8 ≤ μH[2] for conformal hemisphere parametrizations
 GromovFillingArea.lean # root module re-exporting all verified modules
 CLAUDE.md              # agent protocol (compiler-in-the-loop rules)
 scripts/
@@ -3319,11 +3467,9 @@ benchmarks/pu_crofton_check.json            # Crofton/Pu numerical cross-check
   `IsometricFilling` does not provide.
 - Extend the telemetry with token counts and attempt-level diffs, so that
   different prover models can be compared on the same harness.
-- Turn `PuCrofton`'s conformal-area bound into `8 ≤ μH[2]` of the induced metric space. This
-  needs the lower half of the area formula for conformal parametrizations: locally, distances
-  are `≥ (1 − ε) ρ ·` round distance, then apply the isodiametric inequality, which is now
-  available. It also needs the stereographic form of `pu_inequality` for the disk-model
-  modules.
+- Done: `PuCrofton`'s bound is now `8 ≤ μH[2]` for fillings conformally parametrized by the
+  hemisphere with standard boundary (`ConformalHemisphereFilling`). Remaining: existence of
+  such a parametrization (uniformization with antipodal-compatible boundary map).
 - Prove `μH[2] ≤ (4/π) · volume` on `ℂ` by Vitali covering, completing `μH[2] = (4/π) · area`.
 
 ## License

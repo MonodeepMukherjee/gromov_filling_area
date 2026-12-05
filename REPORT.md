@@ -505,6 +505,37 @@ antipodal boundary points become the lines `ℓ(p, φ) = {e^{iφ}(p + iτ) : τ 
   bound `c ≤ 4/π` (Vitali) is not formalized.
 - About 330 lines, standard axioms only.
 
+### 3.22 `ConformalAreaFormula`, `StereographicPu`, `ConformalHemisphereFilling`: from `2π` to `8 ≤ μH[2]`
+
+- `ConformalAreaFormula.area_lower_bound` gives `(4/π) ∫_U λ² ≤ μH[2] (Φ '' U)` for `Φ`
+  continuous, injective and locally co-Lipschitz with continuous factor `λ > 0` on an open
+  `U ⊆ ℂ`.
+  - On a compact `K ⊆ U`: a Lebesgue number of the balls where `λ ≤ λ(z)/(1−ε)` and the
+    co-Lipschitz bound holds. A positive minimum of `dist (Φ w₁) (Φ w₂)` on
+    `{|w₁ − w₂| ≥ η}` gives uniform continuity of `Φ⁻¹`.
+  - Small sets `s ⊆ M` then have preimage inside one ball. The isodiametric inequality and
+    `Measure.le_mkMetric` bound the pushforward of `λ² dz|_K` by `(1−ε)^{-4} (π/4) μH[2]`.
+  - `ε → 0` uses `ENNReal.le_of_forall_lt_one_mul_le`, and `U` is exhausted by compacts.
+- `StereographicPu` relates the charts by `z = 2w/(1−|w|²)`.
+  - Jacobian: `det = 4(1+|w|²)/(1−|w|²)³`, computed in the basis `1, i`. Times
+    `roundDensity` this gives `4/(1+|w|²)²`. Hence `conformalArea (gnomonicFactor λ) = ∫_𝔻 λ²`.
+  - Lines `ℓ(p, φ)` become curves with `|curve'| = speed · (1+|curve|²)/2`. The algebraic core
+    is `p²τ² + (s+1+p²)² = (1+p²)(1+s)²` with `s² = 1+p²+τ²`. The curves end at
+    `e^{i(φ ± π/2)}`.
+- `ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere`: for `F : IsometricFilling M`
+  and `Φ` continuous on the closed disk, injective and metrically conformal with factor `λ`
+  (continuous, `> 0`) on `𝔻`, with `Φ(e^{iθ}) = ι θ`, we get `8 ≤ μH[2] univ`.
+  - `dist_le_integral_of_speed`, a metric mean value inequality via
+    `image_le_of_liminf_slope_right_le_deriv_boundary`, bounds `dist(Φγ(−T), Φγ(T))` by the
+    `λ`-length. Letting `T → ∞` and using `dist (ι(φ−π/2)) (ι(φ+π/2)) = π` gives
+    `lineLength ≥ π`. Then `conformal_hemisphere_area_ge_two_pi` applies.
+- **Remaining hypotheses.** A global conformal parametrization by the closed disk with the
+  *standard* boundary map `θ ↦ ι θ` (surjectivity of `Φ` is not needed). For a general
+  Riemannian disk this needs uniformization with an antipodally compatible boundary map, or
+  Gromov's `RP²` gluing. Neither is in Mathlib. The upper area formula, and hence a `μH[2]`
+  rigidity statement, is not formalized.
+- About 290 + 430 + 270 lines, standard axioms only.
+
 ## 4. Key mathematical and numerical findings
 
 ### 4.1 The `8` vs `2π` normalization
