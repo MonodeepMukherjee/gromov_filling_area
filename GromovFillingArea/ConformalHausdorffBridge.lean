@@ -343,7 +343,7 @@ theorem cdist_conformal {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) {ε : ℝ} (hε 
       rw [norm_sub_rev] at h2
       exact (mul_le_mul_of_nonneg_left h2 hpos.le).trans h1
     · -- the polygon leaves the ball, so it is long
-      push_neg at hin
+      push Not at hin
       obtain ⟨c, hcl, hcR⟩ := hin
       obtain ⟨l₁, l₂, hl⟩ := List.append_of_mem hcl
       have h1 := mul_polyLen_one_le ρ.continuous (convex_closedBall (0 : ℂ) 1) hm l.1 w₁ w₂
@@ -417,7 +417,7 @@ theorem lipschitzWith_ofDisk : ∃ K : ℝ≥0, LipschitzWith K (ofDisk (ρ := �
 instance instCompactSpace : CompactSpace (ConformalDisk ρ) := by
   obtain ⟨K, hK⟩ := lipschitzWith_ofDisk (ρ := ρ)
   have hsurj : Function.Surjective (ofDisk (ρ := ρ)) := fun x => ⟨⟨x.pt, x.mem⟩, rfl⟩
-  haveI : CompactSpace (closedBall (0 : ℂ) 1) :=
+  have : CompactSpace (closedBall (0 : ℂ) 1) :=
     isCompact_iff_compactSpace.1 (isCompact_closedBall 0 1)
   exact ⟨by rw [← hsurj.range_eq]; exact isCompact_range hK.continuous⟩
 
@@ -435,7 +435,7 @@ def diskChart (ρ : ConformalFactor) (w : ℂ) : ConformalDisk ρ :=
   if h : w ∈ closedBall (0 : ℂ) 1 then ⟨w, h⟩ else ⟨0, mem_closedBall_self zero_le_one⟩
 
 theorem diskChart_pt {w : ℂ} (h : w ∈ closedBall (0 : ℂ) 1) : (diskChart ρ w).pt = w := by
-  rw [diskChart, dif_pos h]
+  simp only [diskChart, h, ↓reduceDIte]
 
 theorem dist_diskChart {v w : ℂ} (hv : v ∈ closedBall (0 : ℂ) 1)
     (hw : w ∈ closedBall (0 : ℂ) 1) : dist (diskChart ρ v) (diskChart ρ w) = cdist ρ v w := by

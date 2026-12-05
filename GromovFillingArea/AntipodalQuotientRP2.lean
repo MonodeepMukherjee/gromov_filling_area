@@ -359,7 +359,7 @@ theorem two_mul_le_jump {r : ℝ} {x y : M} (hx : x ∈ awayFrom F r) (hy : y �
     have h2 : infDist y (range F.ι) ≤ dist y (F.ι (θ + halfTurn)) :=
       infDist_le_dist_of_mem (mem_range_self _)
     rw [dist_comm (F.ι (θ + halfTurn)) y]
-    simp only [awayFrom, mem_setOf_eq] at hx hy
+    simp only [awayFrom, mem_ofPred_eq] at hx hy
     linarith
 
 /-- Away from the boundary the gluing does not change distances `< 2r`. -/
@@ -400,7 +400,7 @@ theorem hausdorffMeasure_le_image_of_local_expand {X Y : Type*} [EMetricSpace X]
   · intro x hx
     obtain ⟨n, hn⟩ := mem_iUnion.1 (hst (mem_image_of_mem f hx))
     exact mem_iUnion.2 ⟨n, hx, hn⟩
-  · refine ENNReal.tsum_le_tsum fun n => iSup_le fun hne => ?_
+  · refine tsum_le_tsum fun n => iSup_le fun hne => ?_
     obtain ⟨x, -, hx⟩ := hne
     exact le_iSup_of_le ⟨f x, hx⟩ (ENNReal.rpow_le_rpow (hdiam n) hd)
 
@@ -412,7 +412,7 @@ theorem muH_range_ι : μH[2] (range F.ι) = 0 := by
     rw [← AddCircle.coe_sub]
     exact QuotientAddGroup.norm_mk_le_norm
   have hcomp : LipschitzWith 1 (F.ι ∘ fun t : ℝ => (t : Circle2Pi)) := by
-    have := F.isometry_ι.lipschitz.comp hmk
+    have := F.isometry_ι.lipschitzWith.comp hmk
     rwa [mul_one] at this
   have hrange : range (F.ι ∘ fun t : ℝ => (t : Circle2Pi)) = range F.ι := by
     refine Subset.antisymm (range_comp_subset_range _ _) ?_
@@ -449,7 +449,7 @@ theorem muH_le_quotient : μH[2] (univ : Set M) ≤ μH[2] (univ : Set (Antipoda
       exact mem_iUnion.2 ⟨n, hn.le⟩
   have hmono : Monotone fun n : ℕ => awayFrom F (1 / ((n : ℝ) + 1)) := by
     intro m n hmn x hx
-    simp only [awayFrom, mem_setOf_eq] at hx ⊢
+    simp only [awayFrom, mem_ofPred_eq] at hx ⊢
     refine le_trans ?_ hx
     have : (m : ℝ) ≤ n := Nat.cast_le.2 hmn
     gcongr

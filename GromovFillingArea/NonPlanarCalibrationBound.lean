@@ -128,11 +128,11 @@ theorem weighted_strip_le {r p q C : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
       _ ≤ C := by linarith
   · have hx' : 0 < x := by
       by_contra h
-      push_neg at h
+      push Not at h
       linarith [le_antisymm h hx]
     have hy' : 0 < y := by
       by_contra h
-      push_neg at h
+      push Not at h
       linarith [le_antisymm h hy]
     have hxy : 0 < x * y := mul_pos hx' hy'
     have hV := volume_cubeStrip_le_tri (c := c') hx' hy' ha hb h1
@@ -207,7 +207,7 @@ theorem strip_two_two_one_eq :
     (2 + 2 * |(1 : ℝ)| + 1 * |(0 : ℝ)|) * (volume (cubeStrip 1 0 0)).toReal = 4 := by
   have hset : cubeStrip 1 0 0 = unitSq := by
     ext p
-    simp only [cubeStrip, unitSq, mem_setOf_eq, mem_prod, mem_Icc]
+    simp only [cubeStrip, unitSq, mem_ofPred_eq, mem_prod, mem_Icc]
     constructor
     · rintro ⟨h1, h2, -, -⟩
       exact ⟨h1, h2⟩

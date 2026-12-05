@@ -114,7 +114,7 @@ theorem cfac_le_two (p : ℂ × ℂ) : cfac p ≤ 2 :=
 theorem continuous_cfac : Continuous cfac :=
   continuous_const.div
     ((continuous_den.comp continuous_fst).mul (continuous_den.comp continuous_snd)).sqrt
-    fun p => (Real.sqrt_pos.2 (mul_pos (den_pos _) (den_pos _))).ne'
+    fun _ => (Real.sqrt_pos.2 (mul_pos (den_pos _) (den_pos _))).ne'
 
 /-- The round conformal factor `2 / (1 + |w|²)` of the stereographic chart. -/
 def roundLam (w : ℂ) : ℝ := 2 / den w
@@ -264,7 +264,7 @@ theorem hemiOf_exp (t : ℝ) : hemiOf (Circle.exp t) = ι (t : Circle2Pi) := by
   ext i
   fin_cases i <;>
     simp [stereo, den, lift, toCircle_coe, Circle.coe_exp, Complex.exp_ofReal_mul_I_re,
-      Complex.exp_ofReal_mul_I_im] <;> (try ring)
+      Complex.exp_ofReal_mul_I_im] <;> ring
 
 /-! ### The main theorem -/
 
