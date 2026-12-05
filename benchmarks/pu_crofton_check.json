@@ -1,0 +1,241 @@
+{
+  "round": {
+    "crofton_lhs": 19.739208802178574,
+    "crofton_rhs": 19.739208802178695,
+    "crofton_rel_err": 6.119407636332654e-15,
+    "area": 6.283185307179579,
+    "L_min": 3.141592653589793,
+    "pu_lower_bound": 6.283185307179586,
+    "pu_ratio": 0.9999999999999989,
+    "scaled_area_over_2pi": 0.9999999999999989,
+    "stability_slack": -7.105427357601002e-15
+  },
+  "trials": [
+    {
+      "crofton_lhs": 21.2386942371637,
+      "crofton_rhs": 21.2386942371638,
+      "crofton_rel_err": 4.683714634035712e-15,
+      "area": 7.482558525883684,
+      "L_min": 2.91751714444465,
+      "pu_lower_bound": 5.418847843562528,
+      "pu_ratio": 1.380839385400496,
+      "scaled_area_over_2pi": 1.380839385400496,
+      "stability_slack": 1.993060014938191
+    },
+    {
+      "crofton_lhs": 22.45200790379129,
+      "crofton_rhs": 22.452007903791422,
+      "crofton_rel_err": 5.854728302203243e-15,
+      "area": 8.257993758950981,
+      "L_min": 2.8134587077152644,
+      "pu_lower_bound": 5.0391955755142295,
+      "pu_ratio": 1.63875238323297,
+      "scaled_area_over_2pi": 1.6387523832329705,
+      "stability_slack": 3.394061178879495
+    },
+    {
+      "crofton_lhs": 23.08958824750151,
+      "crofton_rhs": 23.08958824750168,
+      "crofton_rel_err": 7.385591061844752e-15,
+      "area": 9.632728635935173,
+      "L_min": 2.3865223588698203,
+      "pu_lower_bound": 3.6258608912123136,
+      "pu_ratio": 2.656673525253323,
+      "scaled_area_over_2pi": 2.656673525253323,
+      "stability_slack": 6.783616333541179
+    },
+    {
+      "crofton_lhs": 19.842896412344402,
+      "crofton_rhs": 19.84289641234454,
+      "crofton_rel_err": 6.98264157580453e-15,
+      "area": 6.557946944534612,
+      "L_min": 2.563411578817594,
+      "pu_lower_bound": 4.183278767797956,
+      "pu_ratio": 1.5676571676304185,
+      "scaled_area_over_2pi": 1.5676571676304187,
+      "stability_slack": 2.9152606432302433
+    },
+    {
+      "crofton_lhs": 20.538656374332618,
+      "crofton_rhs": 20.538656374332774,
+      "crofton_rel_err": 7.610984818976519e-15,
+      "area": 6.968586397840152,
+      "L_min": 2.841550108614296,
+      "pu_lower_bound": 5.1403271589265795,
+      "pu_ratio": 1.355669820691988,
+      "scaled_area_over_2pi": 1.3556698206919882,
+      "stability_slack": 1.8895816576552162
+    },
+    {
+      "crofton_lhs": 21.783084565652594,
+      "crofton_rhs": 21.783084565652715,
+      "crofton_rel_err": 5.545232343709518e-15,
+      "area": 8.016283584060218,
+      "L_min": 2.6442200680405405,
+      "pu_lower_bound": 4.4511816388664585,
+      "pu_ratio": 1.8009338271132993,
+      "scaled_area_over_2pi": 1.8009338271132993,
+      "stability_slack": 3.909629117232571
+    },
+    {
+      "crofton_lhs": 21.132728921283906,
+      "crofton_rhs": 21.13272892128401,
+      "crofton_rel_err": 4.8753143557076665e-15,
+      "area": 7.511283404061757,
+      "L_min": 2.71332630060946,
+      "pu_lower_bound": 4.686883644935027,
+      "pu_ratio": 1.6026178529477626,
+      "scaled_area_over_2pi": 1.6026178529477624,
+      "stability_slack": 3.010619824672979
+    },
+    {
+      "crofton_lhs": 23.759206971213963,
+      "crofton_rhs": 23.759206971214102,
+      "crofton_rel_err": 5.831669114254923e-15,
+      "area": 9.370802075009442,
+      "L_min": 2.814574711726132,
+      "pu_lower_bound": 5.043194125652304,
+      "pu_ratio": 1.858108540249259,
+      "scaled_area_over_2pi": 1.858108540249259,
+      "stability_slack": 4.316611295645259
+    },
+    {
+      "crofton_lhs": 15.975610905065583,
+      "crofton_rhs": 15.97561090506569,
+      "crofton_rel_err": 6.671507649840122e-15,
+      "area": 4.166548412580006,
+      "L_min": 2.3069963636210056,
+      "pu_lower_bound": 3.388238265504604,
+      "pu_ratio": 1.229709390570114,
+      "scaled_area_over_2pi": 1.229709390570114,
+      "stability_slack": 1.2833355724254183
+    },
+    {
+      "crofton_lhs": 21.32924574402798,
+      "crofton_rhs": 21.3292457440281,
+      "crofton_rel_err": 5.663222531581419e-15,
+      "area": 7.385237367101748,
+      "L_min": 3.0391640902780073,
+      "pu_lower_bound": 5.880150220672999,
+      "pu_ratio": 1.2559606625588025,
+      "scaled_area_over_2pi": 1.255960662558802,
+      "stability_slack": 1.4698874555873012
+    },
+    {
+      "crofton_lhs": 15.54352693427041,
+      "crofton_rhs": 15.543526934270508,
+      "crofton_rel_err": 6.28555067200384e-15,
+      "area": 3.9426031749830295,
+      "L_min": 2.2493734122710416,
+      "pu_lower_bound": 3.2210928059373587,
+      "pu_ratio": 1.223995523418552,
+      "scaled_area_over_2pi": 1.2239955234185518,
+      "stability_slack": 1.253946501043428
+    },
+    {
+      "crofton_lhs": 24.723489756075946,
+      "crofton_rhs": 24.723489756076102,
+      "crofton_rel_err": 6.322707813883945e-15,
+      "area": 10.217087396548527,
+      "L_min": 2.883018835682664,
+      "pu_lower_bound": 5.291454700470736,
+      "pu_ratio": 1.9308655133416521,
+      "scaled_area_over_2pi": 1.930865513341652,
+      "stability_slack": 4.5847415810087
+    },
+    {
+      "crofton_lhs": 17.27405800368881,
+      "crofton_rhs": 17.2740580036889,
+      "crofton_rel_err": 5.141689460058855e-15,
+      "area": 5.212908775973175,
+      "L_min": 2.117055846875042,
+      "pu_lower_bound": 2.8532823653419572,
+      "pu_ratio": 1.8269866450278305,
+      "scaled_area_over_2pi": 1.826986645027831,
+      "stability_slack": 3.7525734788605902
+    },
+    {
+      "crofton_lhs": 20.658424553844483,
+      "crofton_rhs": 20.65842455384461,
+      "crofton_rel_err": 6.1910670924330375e-15,
+      "area": 7.010823940795971,
+      "L_min": 2.635643920848667,
+      "pu_lower_bound": 4.422354928522554,
+      "pu_ratio": 1.5853146240205074,
+      "scaled_area_over_2pi": 1.5853146240205076,
+      "stability_slack": 3.1098171972270627
+    },
+    {
+      "crofton_lhs": 16.83418225812379,
+      "crofton_rhs": 16.834182258123874,
+      "crofton_rel_err": 5.064999712122316e-15,
+      "area": 4.7696356992236275,
+      "L_min": 2.278701757139383,
+      "pu_lower_bound": 3.3056365165972976,
+      "pu_ratio": 1.4428796618369033,
+      "scaled_area_over_2pi": 1.4428796618369035,
+      "stability_slack": 2.208869019683184
+    },
+    {
+      "crofton_lhs": 19.336807421915353,
+      "crofton_rhs": 19.33680742191546,
+      "crofton_rel_err": 5.511841124467139e-15,
+      "area": 6.729333280002573,
+      "L_min": 2.364457238918838,
+      "pu_lower_bound": 3.5591234454202305,
+      "pu_ratio": 1.8907276983218073,
+      "scaled_area_over_2pi": 1.8907276983218069,
+      "stability_slack": 3.7898629462505653
+    },
+    {
+      "crofton_lhs": 20.523611930478385,
+      "crofton_rhs": 20.52361193047851,
+      "crofton_rel_err": 6.058630380423414e-15,
+      "area": 6.941566446852775,
+      "L_min": 2.6863137315276697,
+      "pu_lower_bound": 4.594027463075653,
+      "pu_ratio": 1.5109980300826216,
+      "scaled_area_over_2pi": 1.5109980300826213,
+      "stability_slack": 2.7137596917961115
+    },
+    {
+      "crofton_lhs": 21.43052112763999,
+      "crofton_rhs": 21.430521127640134,
+      "crofton_rel_err": 6.6311288608252624e-15,
+      "area": 7.469921653075305,
+      "L_min": 3.001601679712064,
+      "pu_lower_bound": 5.735697550320727,
+      "pu_ratio": 1.3023562674879194,
+      "scaled_area_over_2pi": 1.3023562674879192,
+      "stability_slack": 1.7130198007580777
+    },
+    {
+      "crofton_lhs": 25.085685917855344,
+      "crofton_rhs": 25.085685917855493,
+      "crofton_rel_err": 5.948171997298806e-15,
+      "area": 10.60511642898045,
+      "L_min": 2.9788644546013834,
+      "pu_lower_bound": 5.649130499937981,
+      "pu_ratio": 1.8773006623049118,
+      "scaled_area_over_2pi": 1.8773006623049129,
+      "stability_slack": 4.276078110762392
+    },
+    {
+      "crofton_lhs": 23.955494307229127,
+      "crofton_rhs": 23.95549430722931,
+      "crofton_rel_err": 7.563542429769289e-15,
+      "area": 9.487776455626358,
+      "L_min": 2.9939845348769856,
+      "pu_lower_bound": 5.706623603693344,
+      "pu_ratio": 1.6625901959761007,
+      "scaled_area_over_2pi": 1.6625901959761007,
+      "stability_slack": 3.4360462506388174
+    }
+  ],
+  "max_crofton_rel_err": 7.610984818976519e-15,
+  "min_pu_ratio": 1.223995523418552,
+  "min_scaled_area_over_2pi": 1.2239955234185518,
+  "min_stability_slack": 1.253946501043428,
+  "seconds": 12.35831093788147,
+  "note": "L_min is a minimum over a 61x61 grid of lines, so it can only overestimate the true minimum; pu_ratio >= 1 is therefore a meaningful check of the direction of the inequality, not a proof."
+}

@@ -15,10 +15,10 @@ area at least `2π`, the area of the round hemisphere. Genus 0 is Pu's theorem (
 Genus 1 is due to Bangert, Croke, Ivanov and Katz (2005). Higher genus is open.
 
 This project pairs an LLM prover (Claude) with the Lean 4 kernel as the only judge of
-correctness. The result is a library of **73 Lean modules plus a root module**. All
-**74 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom axioms**. Over
-**211 logged verification attempts**, 42 failed and were repaired from compiler
-diagnostics.
+correctness. As of 5 December 2026 the result is a library of **89 Lean modules plus a root
+module**. All **90 build targets pass**, with **0 `sorry`**, **0 `admit`** and **0 custom
+axioms**. Over **452 logged verification attempts**, 239 failed and were repaired from
+compiler diagnostics.
 
 The strongest unconditional theorem is
 
@@ -30,10 +30,16 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 That is `μH[2](M) ≥ π²/2 ≈ 4.935`, or Riemannian area `≥ π³/8 ≈ 0.617 · 2π`. In Mathlib's
 units the conjectured value is `μH[2] = 8`. Fillings with a Lipschitz parametrization by a
 compact subset of `ℝ²` (every compact Riemannian surface has one) satisfy the stronger
-`gromov_lipschitz_sixteen_pi_sq_div_27`: `μH[2](M) ≥ 16π²/27 ≈ 5.849`, or area
-`≥ 0.731 · 2π`, with no area-formula hypothesis (§3.18). Alongside it, the library proves sharp results
-under explicit hypotheses: the conformal `2π` bound, an exact area-deficit conservation
-law, a core/annulus decomposition, and a bridge from Riemannian `2π` to `μH[2] ≥ 8`.
+`NAnchor.gromov_lipschitz_two_pi_sq_div_three`: `μH[2](M) ≥ 2π²/3 ≈ 6.580`, or area
+`≥ 0.822 · 2π` (§3.19). This improves `16π²/27 ≈ 5.849` (§3.18), and neither needs an
+area-formula hypothesis.
+
+In the conformal class of the round hemisphere, a Crofton formula for projective lines proves
+Pu's inequality. It gives the **sharp** area `2π`, with stability and rigidity, and its only
+hypothesis is the boundary condition (§3.20). The planar isodiametric inequality is also proved,
+removing that hypothesis from the bridge between Riemannian `2π` and `μH[2] ≥ 8` (§3.21).
+Alongside these, the library has an exact area-deficit conservation law, a core/annulus
+decomposition, and further conditional sharp results.
 
 Large-scale numerics point the same way. Multi-anchor `L^∞_n` ceilings extrapolate to
 **`8`** (the hemisphere), not to `14ζ(3)/π`. Discrete metrics certified at Steiner
@@ -73,11 +79,11 @@ resolution `k = 64` on genus 0–3 all stay above `2π`. **No counterexample was
 
 | Metric | Value |
 | :--- | :--- |
-| Build targets (73 modules + root `GromovFillingArea`) | **74 / 74 passing** |
+| Build targets (89 modules + root `GromovFillingArea`) | **90 / 90 passing** |
 | `sorry` / `admit` / custom axioms | **0 / 0 / 0** |
-| Logged verification attempts | 211 (26 Nov 16:39 UTC – 1 Dec 00:11 UTC) |
-| Failed attempts, all repaired or re-run | 42 |
-| Median successful compile time | 46.1 s (min 11.0 s) |
+| Logged verification attempts | 452 (26 Nov 16:39 UTC – 4 Dec 20:58 UTC) |
+| Failed attempts, all repaired or re-run | 239 |
+| Median successful compile time | 46.6 s (min 10.6 s) |
 | Axioms reported by `#print axioms` on headline theorems | `propext`, `Classical.choice`, `Quot.sound` |
 
 The failures are informative. They include type mismatches, deprecated Mathlib names
@@ -121,7 +127,8 @@ after a units-hygiene fix replaced an earlier, weaker `2π ≤ μH[2]`.
 | :--- | :---: | :---: |
 | Round hemisphere (conjectured optimum) | `2π ≈ 6.283` | `8` |
 | Optimal pair calibration `14ζ(3)/π` | `5.357` | `6.820` |
-| **Lipschitz-parametrized 3-anchor bound** (§3.18) | `4π³/27 ≈ 4.593` | **`16π²/27 ≈ 5.849`** |
+| **Lipschitz-parametrized `n`-anchor limit** (§3.19) | `π³/6 ≈ 5.168` | **`2π²/3 ≈ 6.580`** |
+| Lipschitz-parametrized 3-anchor bound (§3.18) | `4π³/27 ≈ 4.593` | `16π²/27 ≈ 5.849` |
 | **Formal main theorem** | `π³/8 ≈ 3.876` | **`π²/2 ≈ 4.935`** |
 | Single fundamental mode (`UniversalAreaBound`) | `1` | `4/π ≈ 1.273` |
 
@@ -146,6 +153,11 @@ assumed beyond `IsometricFilling`.
 | `ConformalDiskFilling` | `gromov_conjecture_for_conformal_disk` | `8 ≤ μH[2] univ` | tail-inradius condition, `(4/π)·conformalArea ≤ μH[2]` |
 | `RadialIsodiametric` | `gromov_eight_of_lipschitz_area_eight_disk` | `8 ≤ μH[2] univ` | `1`-Lipschitz `ψ : M → ℂ` covering a disk of Lebesgue area `8` |
 | `ConformalChartArea` | `gromov_eight_of_uniformized_conformal_disk` | `8 ≤ μH[2] univ` | `PlanarIsodiametricInequality`, `1`-Lipschitz chart with image area `≥ conformalArea`, ray tails |
+| `PuCrofton` | `pu_inequality` | conformal area `≥ (2/π) L²` on `RP²` | every projective line has `ρ`-length `≥ L` |
+| `PuCrofton` | `conformal_hemisphere_area_ge_two_pi` | conformal hemisphere area `≥ 2π` | great semicircles have `ρ`-length `≥ π` (the boundary condition) |
+| `PuCrofton` | `conformal_hemisphere_rigidity` | area `2π` ⇒ `ρ = 1` a.e. | same |
+| `IsodiametricPlane` | `planarIsodiametricInequality` | `(4/π)·volume s ≤ μH[2] s` on `ℂ` | none |
+| `IsodiametricPlane` | `muH_ge_eight_of_lipschitz_area_ge_two_pi` | `8 ≤ μH[2] univ` | `1`-Lipschitz `φ : M → ℂ` with image area `≥ 2π` |
 
 ### 3.1 `UniversalAreaBound`: the `4/π` bound
 
@@ -229,7 +241,8 @@ criteria, not new unconditional bounds.
 ### 3.6 `ConformalEightBound`: from Riemannian `2π` to `μH[2] ≥ 8`
 
 Mathlib lacks the planar isodiametric inequality, which is what fixes the `4/π` factor on
-`ℂ`. The module therefore states it as a named proposition (a hypothesis, not an axiom):
+`ℂ`. The module therefore states it as a named proposition (a hypothesis, not an axiom). It is
+now proved in `IsodiametricPlane` (§3.21):
 
 ```lean
 def PlanarIsodiametricInequality : Prop :=
@@ -414,6 +427,84 @@ def PlanarIsodiametricInequality : Prop :=
   `PieceAreaLowerBound`, `LipschitzSixteenPiSq`, `HemisphereWitness`), about 1,200 lines.
   `#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound`.
 
+### 3.19 `NAnchorBound`: `2π²/3` via Brunn–Minkowski
+
+- `BrunnMinkowskiPlane`: `(√λ(A) + √λ(B))² ≤ λ(A + B)` for nonempty compact `A, B ⊆ ℝ²`. Mathlib
+  does not have this inequality. The proof uses slices, the layer-cake formula and AM–GM.
+- `ZonotopeMinkowski`: the Steiner formula for zonotopes and Minkowski's inequality
+  `λ(L) λ(Z) ≤ V(L, Z)²`. Together they give the sharp per-plane bound
+  `(Σ_{i,j} |m_ij(A)|) λ(B) ≤ (n²/2) d²`.
+- `NearlyLinearN`: `Σ_{i,j} λ(π_ij(g K)) ≤ (n²/2) μH[2](g K)` for Lipschitz `g : ℝ² → ℓ^∞_n`.
+- `NAnchorBound`: `μH[2](M) ≥ (2π²/3)(1 - 1/n²)` for odd `n` (`gromov_lipschitz_nAnchor`). The
+  limit is `gromov_lipschitz_two_pi_sq_div_three`: `μH[2](M) ≥ 2π²/3`.
+- This explains the LP of §7. Its optimum at `n = 5, 7, 9` is exactly `(2π²/3)(1 - 1/n²)`, with
+  uniform weights. So `2π²/3` is the ceiling of pair calibrations in `ℓ^∞`.
+- About 1,600 lines in four modules. The axioms are only `propext`, `Classical.choice` and
+  `Quot.sound`.
+
+### 3.20 `PuCrofton`: Pu's inequality and the sharp `2π` for conformal hemispheres
+
+The project's first use of **integral geometry**. Work in the affine (gnomonic) chart `ℂ` of
+`RP²`, i.e. of the open hemisphere `z ↦ (re z, im z, 1)/√(1 + |z|²)`. Great semicircles joining
+antipodal boundary points become the lines `ℓ(p, φ) = {e^{iφ}(p + iτ) : τ ∈ ℝ}`.
+
+- **The model.**
+  - The round speed along `ℓ(p, φ)` is `√(1+p²)/(1+p²+τ²)`, and every line has length `π`
+    (`integral_speed`).
+  - The round area density is `(1+|z|²)^{-3/2}`, with total `2π` (`roundMass_one`).
+  - `cos_integral_speed` shows that the speed-length between two points of a line is their
+    great-circle distance. `linePt_on_great_circle` shows the lines are great circles.
+- **Crofton formula** (`crofton`). For measurable `ρ : ℂ → ℝ≥0∞`,
+  `∫_{(0,π]} ∫_ℝ (1+p²)^{-3/2} · lineLength ρ p φ dp dφ = π ∫ ρ dA_round`.
+  - For fixed `φ`, `(p, τ) ↦ e^{iφ}(p + iτ)` is a rotation. The kernel it produces averages over
+    `φ` to `π · roundDensity`, because `∫₀^π dψ/(1 + a cos²ψ) = π/√(1+a)`. That integral uses the
+    antiderivative `arccos(√(1+a) cos ψ / √(1 + a cos²ψ))` and periodicity.
+  - Rotation invariance (`LinearIsometryEquiv.measurePreserving`), Tonelli and polar form finish
+    the proof.
+- **Pu's inequality** (`pu_inequality`). If every line has `ρ`-length `≥ L`, then
+  `∫ ρ² dA_round ≥ (2/π) L²`. The proof: Crofton gives `∫ ρ dA_round ≥ 2L`, and the pointwise
+  AM–GM bound `2tρ ≤ ρ² + t²` with `t = L/π` finishes it. This is Pu's constant on `RP²`.
+- **The conjecture in the conformal class** (`conformal_hemisphere_area_ge_two_pi`). Antipodal
+  boundary points at distance `π` force every great semicircle to have `ρ`-length `≥ π`, hence
+  area `≥ 2π`. This replaces the unproved tail-inradius hypothesis of §3.3 and §3.9 by the
+  boundary condition itself.
+- **Stability and rigidity.** `conformal_hemisphere_stability` gives
+  `area ≥ 2π + ∫ (ρ − 1)² dA_round`, using `ρ² + 1 = (ρ − 1)² + 2ρ`. Consequently
+  `conformal_hemisphere_rigidity`: area `2π` forces `ρ = 1` a.e.
+- **Bounded dilatation** (`quasiconformal_hemisphere_area`). Principal stretches
+  `σmax ≤ K σmin` give area `≥ 2π/K`.
+- **Scope.** This is the conformal class of the round hemisphere *with the standard boundary
+  parametrization*.
+  - Every Riemannian disk is conformal to the hemisphere, but the boundary correspondence need
+    not commute with the antipodal map. Gromov's argument instead glues antipodal boundary
+    points and uniformizes the resulting `RP²`, and Mathlib has no uniformization theorem.
+    `pu_inequality` is precisely the analytic step that follows.
+  - The statements concern the real conformal area. Passing to `8 ≤ μH[2]` of the induced
+    metric space needs the lower half of the area formula.
+- **Size and check.** About 700 lines. `#print axioms` gives `propext`, `Classical.choice` and
+  `Quot.sound`. Independently, `scripts/pu_crofton_check.py` (quadrature) reproduces Crofton to
+  `7.6e-15`, exact equality for `ρ = 1`, and Pu's ratio `≥ 1.224` on 20 random metrics.
+
+### 3.21 `IsodiametricPlane`: the planar isodiametric inequality
+
+- `volume_le_pi_div_four_mul_ediam_sq`: `λ(s) ≤ (π/4) diam(s)²` for every `s ⊆ ℂ`.
+  - Replace `s` by its closure, of the same diameter. Translate a lowest point to `0`, so the
+    set lies in the closed upper half plane.
+  - In polar coordinates (`Complex.lintegral_comp_polarCoord_symm`, then Tonelli), the ray of
+    angle `θ` contributes at most `a(θ)²/2`, where `a(θ)` is the largest radius on it. Rays with
+    `θ < 0` contribute nothing.
+  - Rays `θ` and `θ + π/2` meet at a right angle, so `a(θ)² + a(θ + π/2)² ≤ diam²`
+    (`sSup_sq_add_sSup_sq_le`). Integrating over `θ ∈ [0, π/2)` gives `π diam²/4`.
+- `planarIsodiametricInequality`: `PlanarIsodiametricInequality` holds. It follows via
+  `Measure.le_mkMetric` with `(4/π) · volume`.
+- Unconditional corollaries:
+  - `muH_ge_eight_of_lipschitz_area_ge_two_pi`: a `1`-Lipschitz `φ : M → ℂ` with image area
+    `≥ 2π` gives `8 ≤ μH[2]`.
+  - `conformal_h_area_of_lipschitz_chart'` and `gromov_eight_of_uniformized_conformal_disk'`.
+- Since `μH[2]` on `ℂ` is add-Haar (Mathlib), `μH[2] = c · volume` with `c ≥ 4/π`. The reverse
+  bound `c ≤ 4/π` (Vitali) is not formalized.
+- About 330 lines, standard axioms only.
+
 ## 4. Key mathematical and numerical findings
 
 ### 4.1 The `8` vs `2π` normalization
@@ -566,17 +657,24 @@ doubled the resolution of both searches. A shorter baseline run
 - The exact area = half-balls + cap-deficit identity (assuming only `SFinite`).
 - Its real form with the `π²/2` input: `π²/4 ≤ mean ball + cap deficit` (finite area, `SFinite`).
 - The exact two- and three-shell decompositions and the outer-shell bound `320/(81π)`.
+- `μH[2](M) ≥ 2π²/3 ≈ 6.580` (area `≥ 0.822 · 2π`) for every `LipschitzParamFilling` (§3.19).
 - `μH[2](M) ≥ 16π²/27 ≈ 5.849` (area `≥ 0.731 · 2π`) for every `LipschitzParamFilling`, i.e.
   every filling with a Lipschitz parametrization by a compact subset of `ℝ²` (§3.18). This
   class has no analytic hypothesis and contains the round hemisphere (`HemisphereWitness`).
+- Pu's inequality for conformal metrics on `RP²`, and the **sharp** conjectured area `2π` for
+  every conformal metric on the round hemisphere whose antipodal boundary points are at distance
+  `π`, with stability and rigidity (§3.20). These concern the real conformal area, not `μH[2]`.
+- The planar isodiametric inequality, i.e. `PlanarIsodiametricInequality` (§3.21).
 
 **Established conditionally (hypothesis stated in the theorem):**
 
-- `2π` for conformal disks under the tail-inradius condition.
+- `2π` for conformal disks under the tail-inradius condition. Superseded, for metrics
+  conformal to the hemisphere with standard boundary, by §3.20, which needs no such condition.
 - `4/π` strictly beaten under a core-cover condition.
-- `μH[2] ≥ 8` from Riemannian image area `2π`, under the planar isodiametric inequality.
-- `μH[2] ≥ 8` for conformal disks, given the isodiametric inequality, a `1`-Lipschitz chart
-  with image area `≥ conformalArea λ`, and ray-tail bounds.
+- `μH[2] ≥ 8` from a `1`-Lipschitz map to `ℂ` with image area `2π`. The isodiametric
+  hypothesis has been removed (§3.21); only the image-area hypothesis remains.
+- `μH[2] ≥ 8` for conformal disks, given a `1`-Lipschitz chart with image area
+  `≥ conformalArea λ` and ray-tail bounds. The isodiametric hypothesis has been removed.
 - The conjecture is equivalent to `mean ball + deficit ≥ 4`.
 
 **Not established:**
@@ -593,10 +691,15 @@ doubled the resolution of both searches. A shorter baseline run
 1. **Rectifiability.** Done for Lipschitz-parametrized fillings (§3.18), with the
    hemisphere as a witness. Still open: proving Kirchheim's `area_formula` field itself, which
    the projection route no longer needs.
-2. **Planar isodiametric inequality in Mathlib.** This would make `ConformalEightBound`
-   unconditional and fix `μH[2] = (4/π)·area` on `ℂ` once and for all.
-3. **Tail-inradius from the boundary condition.** Deriving the hypothesis of §3.3 for
-   conformal disks would formalize Pu's theorem in this framework.
+2. **Planar isodiametric inequality.** Done (§3.21): `(4/π)·volume ≤ μH[2]` on `ℂ`. Still
+   open: the reverse inequality, via Vitali covering, which would give `μH[2] = (4/π)·area`.
+3. **Pu's theorem.** Done for the conformal class of the hemisphere with standard boundary
+   (§3.20), with no tail hypothesis. Next steps:
+   - transport `pu_inequality` to the stereographic disk model of §3.3;
+   - prove the lower half of the area formula for conformal parametrizations, i.e. distances
+     `≥ (1 − ε) ρ ·` round distance locally, plus the isodiametric inequality. This turns the
+     conformal `2π` into `8 ≤ μH[2]` for the induced metric space.
+   - The general disk case still needs uniformization of `RP²`.
 4. **Core covering.** Proving the `f̂(3)` covering condition of §3.5 would give the first
    unconditional improvement of the Fourier-mode route.
 5. **Numerics.** Run finer `L^∞_n` meshes to convergence to pin the limit at `8`. Give

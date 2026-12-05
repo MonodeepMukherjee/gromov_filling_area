@@ -117,6 +117,123 @@ general `IsometricFilling`s. `#print axioms` reports only `propext`, `Classical.
 
 ---
 
+### Above `16π²/27`: the `2π²/3` bound for Lipschitz-parametrized fillings
+
+```lean
+theorem NAnchor.gromov_lipschitz_two_pi_sq_div_three (F : LipschitzParamFilling M) :
+    ENNReal.ofReal (2 * Real.pi ^ 2 / 3) ≤
+      MeasureTheory.Measure.hausdorffMeasure 2 (Set.univ : Set M)
+```
+
+Every `LipschitzParamFilling` has **`μH[2](M) ≥ 2π²/3 ≈ 6.580`**. That is `82.2 %` of the
+conjectured `8`, up from `16π²/27 ≈ 5.849` (`73.1 %`). In Riemannian terms the bound is
+`area ≥ π³/6 ≈ 0.822 · 2π`. `#print axioms` reports only `propext`, `Classical.choice` and
+`Quot.sound`. It comes from a family of bounds, one for each odd number of anchors:
+
+```lean
+theorem NAnchor.gromov_lipschitz_nAnchor (F : LipschitzParamFilling M) (m : ℕ) :
+    ENNReal.ofReal (8 * π ^ 2 * m * (m + 1) / (3 * (2 * m + 1) ^ 2)) ≤ μH[2] univ
+```
+
+This is `(2π²/3)(1 - 1/n²)` with `n = 2m + 1` anchors. `n = 3` gives `16π²/27`; `n = 5, 7, 9`
+give `6.317, 6.445, 6.499`, matching the pair-calibration LP of `extended_lp`. Letting `n → ∞`
+gives `2π²/3`.
+
+- **Key planar inequality** (`Zonotope.sum_abs_minorN_mul_volume_le`). Let `A : ℝ^{n×2}`. If
+  every coordinate of `A u` varies by at most `d` as `u` ranges over `B ⊆ ℝ²`, then
+  `(Σ_{i,j} |det(a_i, a_j)|) · λ(B) ≤ (n²/2) d²`. Equality holds for regular configurations,
+  so the constant is sharp for every `n`. The proof:
+  - shrink `B` to a slab polygon `L`;
+  - prove the Steiner formula `λ(L + Z) = λ(L) + 2 Σ_k w_k(L) + λ(Z)` for the zonotope
+    `Z = Σ_k [-a_k, a_k]`;
+  - apply **Brunn–Minkowski**, which gives `λ(L) λ(Z) ≤ (Σ_k w_k)²`.
+- **Brunn–Minkowski in the plane** (`BrunnMinkowski.brunnMinkowski`). For nonempty compact sets,
+  `(√λ(A) + √λ(B))² ≤ λ(A + B)`. Mathlib does not have it. The proof combines one-dimensional
+  Brunn–Minkowski, vertical slices, the layer-cake formula with maximal slices for
+  normalization, and AM–GM.
+- **Key inequality in `ℓ^∞_n`** (`NearlyLinearN.projSum_image_le`). For Lipschitz `g` and compact
+  `K`, `Σ_{i,j} λ(π_ij(g K)) ≤ (n²/2) μH[2](g K)`. It reuses the nearly-linear-pieces and cover
+  argument of the `16π²/27` proof, with the planar inequality in place of the cube-section bound.
+- **Coverage and area sum** (`NAnchorBound`). The pair `(q_i, q_j)` covers `anchorRect φ_ij`.
+  Summing over pairs gives `Σ_{i,j} 2φ_ij(π - φ_ij) = (4π²/3) m(m + 1)`.
+- **Limit of the method.** `2π²/3` is the supremum of all uniformly weighted pair calibrations:
+  the Fourier coefficients of `2φ(π - φ)` show that no anchor density does better. The
+  unconverged `n = 11` LP row (`6.528`) is slightly above the closed form `6.525`; it most
+  likely comes from the heuristic worst-plane search. Reaching `8` needs information beyond
+  pair projections.
+
+### Sharp `2π` for conformally round hemispheres: Pu's inequality by integral geometry
+
+```lean
+theorem PuCrofton.conformal_hemisphere_area_ge_two_pi (ρ : ℂ → ℝ≥0∞) (hρ : Measurable ρ)
+    (hlen : ∀ p φ, ENNReal.ofReal π ≤ lineLength ρ p φ) :
+    ENNReal.ofReal (2 * π) ≤ conformalArea ρ
+```
+
+This is the **sharp** conjectured bound, with **no tail-inradius hypothesis**, for every filling
+`ρ² g_round` conformal to the round hemisphere with the standard boundary parametrization. It
+replaces the unproved radial hypothesis of `PuFullDiskBound` by the boundary condition itself.
+The method, a **Crofton formula** for projective lines, is new to the project
+(`GromovFillingArea/PuCrofton.lean`, about 700 lines).
+
+- **Model.** Use the affine (gnomonic) chart `ℂ` of `RP²`, i.e. of the open hemisphere
+  `z ↦ (re z, im z, 1)/√(1 + |z|²)`. Great semicircles joining antipodal boundary points become
+  the lines `ℓ(p, φ) = {e^{iφ}(p + iτ)}`, with round speed `√(1+p²)/(1+p²+τ²)` and round area
+  density `(1+|z|²)^{-3/2}`. `cos_integral_speed` and `linePt_on_great_circle` check this model
+  against the sphere.
+- **Crofton formula** (`crofton`). With the invariant line measure `(1+p²)^{-3/2} dp dφ`,
+  `∫∫ lineLength ρ p φ = π ∫ ρ dA_round`. The proof is a rotation for each fixed angle, then
+  Tonelli. The angular integral `∫₀^π dψ/(1 + a cos²ψ) = π/√(1+a)` comes from an explicit
+  `arccos` antiderivative.
+- **Pu's inequality** (`pu_inequality`). If every line has `ρ`-length `≥ L`, then the area is at
+  least `(2/π) L²`. The proof combines Crofton with the pointwise AM–GM bound `2tρ ≤ ρ² + t²`. With
+  `L = π` this is the bound above. The round metric gives equality (`lineLength_one`,
+  `conformalArea_one`).
+- **Stability and rigidity.** `conformal_hemisphere_stability` gives
+  `area ≥ 2π + ∫ (ρ − 1)² dA_round`. `conformal_hemisphere_rigidity` shows that area `2π`
+  forces `ρ = 1` a.e.: the round hemisphere is the unique minimizer in its conformal class.
+- **Beyond conformal metrics.** `quasiconformal_hemisphere_area`: a metric of dilatation `≤ K`
+  relative to the round one has area `≥ 2π/K` under the same boundary condition.
+- **Scope.** By uniformization every Riemannian disk is conformal to the hemisphere. The boundary
+  correspondence, however, need not send antipodal points to antipodal points. Gromov's general
+  disk case glues antipodal boundary points and uniformizes the resulting `RP²`. `pu_inequality`
+  is exactly the analytic step after that, but uniformization itself is not in Mathlib.
+  Like the rest of the conformal route, these are statements about the real conformal area.
+- **Numerical cross-check.** `scripts/pu_crofton_check.py` → `benchmarks/pu_crofton_check.json`.
+  On 20 random smooth `ρ`, the Crofton identity holds to `7.6e-15` and Pu's ratio is `≥ 1.224`.
+  The round metric gives area `2π` and every line has length `π` to 10 digits.
+- **Consequence for the optimizers.** The conformal disk optimizers (`src/zernike_optimizer.py`,
+  `src/siren_optimizer.py`) search `e^{2u}|dz|²` on the unit disk with the standard boundary.
+  Under stereographic projection this is exactly this conformal class. The chart change itself is
+  not formalized. Only the antipodal constraints are needed, and the true infimum is `2π`, attained
+  only by the hemisphere. Any candidate below `2π` is therefore a discretization artifact, and an
+  antipodal-only constraint set has the same optimum.
+
+### The planar isodiametric inequality: `PlanarIsodiametricInequality` is now a theorem
+
+```lean
+theorem IsodiametricPlane.volume_le_pi_div_four_mul_ediam_sq (s : Set ℂ) :
+    volume s ≤ ENNReal.ofReal (π / 4) * Metric.ediam s ^ 2
+theorem IsodiametricPlane.planarIsodiametricInequality : PlanarIsodiametricInequality
+```
+
+`(4/π) · volume ≤ μH[2]` on Euclidean `ℂ` was a named hypothesis of every theorem that turns a
+Riemannian area `2π` into `8 ≤ μH[2]`. It is now proved
+(`GromovFillingArea/IsodiametricPlane.lean`, about 330 lines).
+
+- **Proof.** Take polar coordinates about a lowest point of the closure. All of `s` then lies in
+  the upper half plane. Pair each ray `θ` with the ray `θ + π/2`. Pythagoras at the base point
+  gives `a(θ)² + a(θ + π/2)² ≤ diam²` for the largest radii, so the area is at most
+  `∫₀^{π/2} diam²/2 = π diam²/4`.
+- **Hypotheses removed.**
+  - `muH_ge_eight_of_lipschitz_area_ge_two_pi`: a `1`-Lipschitz map `M → ℂ` whose image has
+    area `≥ 2π` gives `8 ≤ μH[2]`, with no further hypotheses.
+  - `conformal_h_area_of_lipschitz_chart'` and `gromov_eight_of_uniformized_conformal_disk'`
+    are the conformal-chain theorems of `ConformalChartArea` without `h_iso`.
+- **Measure.** With Mathlib's `isAddHaarMeasure_hausdorffMeasure`, this pins `μH[2] = c · volume`
+  on `ℂ` with `c ≥ 4/π`. The reverse inequality `c ≤ 4/π`, a Vitali covering argument, is not
+  formalized.
+
 ## Project Overview
 
 ### The conjecture
@@ -3145,6 +3262,8 @@ GromovFillingArea/
   DiamondGeometry.lean # μH[2] diamond = π²/2 (shear, det −2); boundary map injective
   DiamondAreaBound.lean # diamond covering ⇒ main theorem Area(M) ≥ π²/2
   ThreePointEmbedding.lean # 1-Lipschitz L^∞_3 map; injective boundary; exact centre distance
+  PuCrofton.lean       # Crofton formula on RP²; Pu's inequality; sharp 2π + rigidity (conformal)
+  IsodiametricPlane.lean # λ(s) ≤ (π/4)·diam²; PlanarIsodiametricInequality proved
 GromovFillingArea.lean # root module re-exporting all verified modules
 CLAUDE.md              # agent protocol (compiler-in-the-loop rules)
 scripts/
@@ -3166,6 +3285,7 @@ scripts/
   midpoint_subdivision_sprint.py # 1-to-4 refined N_b = 24 → 48 warm starts (k = 64); L^∞_n, R = 8
   fast_linf_area.py    # vectorized L^∞_n μH[2] area + gradient (drop-in for surface_muh)
   marathon_24h_systolic_engine.py # capped per-job processes: L^∞_n R = 12; genus 0–3 k = 64
+  pu_crofton_check.py  # quadrature check of PuCrofton: Crofton identity, Pu, stability
 benchmarks/results.jsonl
 benchmarks/genus_search.json
 benchmarks/extremal_discovery.json
@@ -3182,6 +3302,7 @@ benchmarks/intense_two_hour_discovery.json   # baseline run
 benchmarks/intense_four_hour_discovery.json  # primary run
 benchmarks/marathon_24h_discovery.jsonl     # one record per marathon job
 benchmarks/marathon_24h_summary.json        # marathon aggregate (fits, genus table)
+benchmarks/pu_crofton_check.json            # Crofton/Pu numerical cross-check
 .github/workflows/lean_action_ci.yml
 ```
 
@@ -3198,6 +3319,12 @@ benchmarks/marathon_24h_summary.json        # marathon aggregate (fits, genus ta
   `IsometricFilling` does not provide.
 - Extend the telemetry with token counts and attempt-level diffs, so that
   different prover models can be compared on the same harness.
+- Turn `PuCrofton`'s conformal-area bound into `8 ≤ μH[2]` of the induced metric space. This
+  needs the lower half of the area formula for conformal parametrizations: locally, distances
+  are `≥ (1 − ε) ρ ·` round distance, then apply the isodiametric inequality, which is now
+  available. It also needs the stereographic form of `pu_inequality` for the disk-model
+  modules.
+- Prove `μH[2] ≤ (4/π) · volume` on `ℂ` by Vitali covering, completing `μH[2] = (4/π) · area`.
 
 ## License
 

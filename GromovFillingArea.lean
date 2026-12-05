@@ -83,3 +83,9 @@ public import GromovFillingArea.LinearApproxPieces
 public import GromovFillingArea.PieceAreaLowerBound
 public import GromovFillingArea.LipschitzSixteenPiSq
 public import GromovFillingArea.HemisphereWitness
+public import GromovFillingArea.BrunnMinkowskiPlane
+public import GromovFillingArea.ZonotopeMinkowski
+public import GromovFillingArea.NearlyLinearN
+public import GromovFillingArea.NAnchorBound
+public import GromovFillingArea.PuCrofton
+public import GromovFillingArea.IsodiametricPlane
