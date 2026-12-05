@@ -398,7 +398,7 @@ def main():
     ap.add_argument("--refine", type=int, nargs="+",
                     default=[16, 32, 64, 128, 256, 512, 1024, 2048],
                     help="boundary sample counts for the boundary-only calibration LP")
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--out", default="benchmarks/conjecture_discovery.json")
     args = ap.parse_args()

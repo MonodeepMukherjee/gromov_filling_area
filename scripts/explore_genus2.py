@@ -887,7 +887,7 @@ def main():
     ap.add_argument("--steiner-k", type=int, default=5)
     ap.add_argument("--certify-k", type=int, default=16)
     ap.add_argument("--genera", type=int, nargs="+", default=[0, 1, 2])
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--out", default="benchmarks/genus_search.json")
     args = ap.parse_args()
     cfg = vars(args)

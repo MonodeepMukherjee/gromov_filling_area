@@ -276,6 +276,100 @@ disk has a conformal parametrization, but its boundary map is only some homeomor
 circle, not `θ ↦ ι θ`. Gromov's route glues antipodal boundary points and uniformizes `RP²`.
 Neither uniformization theorem is in Mathlib.
 
+### Conformal–Hausdorff bridge: the conformally round hemisphere as a metric space
+
+```lean
+theorem ConformalHausdorffBridge.conformalHausdorffBridge (ρ : ConformalFactor)
+    (hanti : ∀ φ : ℝ, π ≤ cdist ρ (Circle.exp (φ - π / 2)) (Circle.exp (φ + π / 2))) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set (ConformalDisk ρ))
+```
+
+`ConformalHemisphereFilling` assumes a metric space that is conformally parametrized by the closed
+disk. `ConformalHausdorffBridge.lean` constructs that space. A `ConformalFactor` is a continuous
+`λ : ℂ → ℝ`, positive on the closed unit disk `D̄` (the stereographic model of the closed
+hemisphere: every metric `ρ² g_round` is `λ² |dw|²` with `λ = 2ρ/(1 + |w|²)`).
+
+- **Length metric.** `cdist ρ a b` is the infimum of `Σ (∫₀¹ λ(cᵢ + t(cᵢ₊₁ − cᵢ)) dt)·|cᵢ₊₁ − cᵢ|`
+  over polygons in `D̄`. It is a metric: concatenation (`polyLen_append`) gives the triangle
+  inequality, reversal (`polyLen_reverse`) symmetry, and `cdist ≥ (min λ)|a − b|`
+  (`mul_norm_le_cdist`) separation. `ConformalDisk ρ` is `D̄` with this metric, a compact space
+  with its Borel `μH[2]`.
+- **Local bi-Lipschitz charts** (`cdist_conformal`). Near every `z` in the open disk,
+  `|d_λ(w₁, w₂) − λ(z)|w₁ − w₂|| ≤ ε|w₁ − w₂|`. Upper half: the straight segment. Lower half: a
+  polygon that stays in a ball where `λ ≥ λ(z) − ε` is long by the triangle inequality, and a
+  polygon that leaves the ball has Euclidean length `≥ 2(R − δ)` and costs `≥ (min λ)·2(R − δ)`.
+- **Area formula** (`four_div_pi_mul_lintegral_le_muH`): `(4/π) ∫_𝔻 λ² ≤ μH[2](ConformalDisk ρ)`,
+  through `ConformalAreaFormula.area_lower_bound` and the planar isodiametric inequality.
+- **Pu, under the antipodal condition only** (`eight_le_muH_of_conformal_antipodal`): for any
+  metric space conformally parametrized by `D̄`, antipodal boundary points `≥ π` apart give
+  `8 ≤ μH[2]`. This replaces `F : IsometricFilling M` in `eight_le_muH_of_conformal_hemisphere`
+  by the only consequence its proof uses.
+- **Non-vacuity** (`flatFactor_eight_le`): `λ ≡ π/2` (the flat disk of radius `π/2`) satisfies the
+  hypothesis.
+
+What is not proved: that `cdist` equals the infimum over all rectifiable paths (it is the
+polygonal infimum, which is the standard Riemannian distance for continuous `λ`, but that
+equality is not formalized and not used), and the round factor's own antipodal condition.
+
+### Gromov's antipodal gluing `M / ~` for every isometric filling
+
+```lean
+theorem AntipodalQuotientRP2.antipodalQuotientRP2 (F : IsometricFilling M) :
+    LipschitzWith 1 (proj F) ∧ IsQuotientMap (proj F) ∧
+      (∀ x y : M, dist x y ≤ π / 2 → dist (proj F x) (proj F y) = dist x y) ∧
+      μH[2] (univ : Set (AntipodalQuotient F)) = μH[2] (univ : Set M) ∧
+      ∀ (γ : ℝ → M) (a b : ℝ), a ≤ b → ContinuousOn γ (Icc a b) → ∀ θ : Circle2Pi,
+        γ a = F.ι θ → γ b = F.ι (θ + halfTurn) →
+          proj F (γ a) = proj F (γ b) ∧ ENNReal.ofReal π ≤ eVariationOn (proj F ∘ γ) (Icc a b)
+```
+
+`AntipodalQuotientRP2.lean` builds Gromov's glued space for an arbitrary `IsometricFilling`.
+
+- **Relation and metric.** `antipodalRel F` identifies `ι θ ~ ι (θ + π)`. The quotient distance
+  has the closed form `D(x, y) = min(d(x, y), inf_θ d(x, ι θ) + d(ι(θ + π), y))`: chains with
+  two jumps through the seam reduce to direct paths because the antipodal map is an isometry of
+  the circle (`dist_le_jump_add_jump`). The infimum is attained (compact circle), so `D x y = 0`
+  exactly for glued pairs (`antiDist_eq_zero_iff`). `AntipodalQuotient F` is the quotient type
+  with `quotientDist`, a `MetricSpace` instance and `CompactSpace`; `isQuotientMap_proj` shows
+  its metric topology is the quotient topology.
+- **Local isometry** (`antiDist_eq_dist_of_le`): `D = d` on pairs with `d ≤ π/2`, everywhere,
+  boundary included, since a route through the seam has length `≥ π − d(x, y)`.
+- **Area is preserved** (`hausdorffMeasure_quotient_eq`): `μH[2](M/~) = μH[2](M)`. `≤`: the
+  quotient map is `1`-Lipschitz. `≥`: on `{x : infDist x ∂M ≥ r}` the gluing changes no distance
+  `< 2r`, and a map that does not shrink small distances does not shrink `μH[2]`
+  (`hausdorffMeasure_le_image_of_local_expand`, a preimage-cover argument); the boundary is
+  `μH[2]`-null because it has Hausdorff dimension `≤ 1` (`muH_range_ι`).
+- **Systolic bounds.** A path joining antipodal boundary points closes up to a loop of `M/~` of
+  length `≥ π` (`pi_le_eVariationOn_proj`; fine partitions have steps `≤ π/2`, where `D = d`).
+  A loop crossing the seam an odd number of times lifts to paths of total length `≥ π`
+  (`pi_le_sum_eVariationOn_of_odd_chain`): the boundary displacements add up to an odd
+  multiple of `π`.
+
+What is not proved: that `M/~` is a surface (for a disk, `RP²`), that the loops above are exactly
+the non-contractible ones, and Pu's systolic inequality for arbitrary metrics on `RP²`. With
+these three, `hausdorffMeasure_quotient_eq` would turn Pu into Gromov's bound for disk fillings.
+
+### Hypercompute: oriented calibrations past `2π²/3`, and their `56ζ(3)/π²` ceiling (numerical)
+
+`scripts/hypercompute_systolic_breakthrough.py` →
+`benchmarks/hypercompute_breakthrough.{json,md}`; plan in `plans/hypercompute_next_bound.md`.
+
+- **Signed (oriented) constant calibrations beat `2π²/3`, numerically.** Dropping `W ≥ 0` and
+  using signed Plücker coordinates (a current calibration, valid for oriented rectifiable fillings)
+  with the exact density `4/λ(B_P)` gives verified LP bounds **6.6102** (`n = 7`) and **6.6903**
+  (`n = 9`), against `2π²/3 = 6.5797`. The unsigned control reproduces `32π²/49` exactly. The comass
+  check is a heuristic Grassmannian search, so these are evidence, not theorems, and are not
+  formalized (orientation and currents are not in Mathlib).
+- **Ceiling `56ζ(3)/π² ≈ 6.8205`.** Fourier-plane constraints alone bound every signed constant
+  calibration by `R_n` (`6.481, 6.649, 6.698` for `n = 5, 7, 9`), and `R_n → 56ζ(3)/π²`; the
+  integer-relation search recovers `56ζ(3)/π²` from the extrapolated limit. So constant
+  calibrations cannot prove `8`.
+- **`7.5` is out of reach for `n ≤ 11`** with anything factoring through the anchor map: the
+  `ℓ^∞_n` filling ceilings are `6.81, 7.16, 7.35, 7.48` for `n = 5, …, 11`. Order-statistic and
+  window-minimum maps give lower values; single sup-plane maps are capped at `π²/2`.
+- **Quotient diagnostics** on certified genus 0–2 meshes match `AntipodalQuotientRP2`: no
+  local-isometry defect at scale `π/2`, seam systole `π`, `χ(M/~) = 1 − 2g`, double-cover genus `2g`.
+
 ## Project Overview
 
 ### The conjecture
@@ -1261,6 +1355,59 @@ quarter diamond of `DiamondAreaBound`.
 - **Use.** Together with `CubeSectionProjection`, this supplies `Σ λ(π_ij q₃(M)) ≥ 3 · 4π²/9`.
   The remaining step is the rectifiable inequality `μH[2](S) ≥ (4/9) Σ λ(π_ij S)`.
 
+### `GromovFillingArea.RectifiableFilling` — the area-formula hypothesis and the density `4/λ(B_P)`
+
+| Declaration | Kind | Statement |
+| :--- | :--- | :--- |
+| `cubeSectionArea` | def | `λ_P(B_P)`, the area of the plane section `P ∩ [-1,1]³` with normal `n` |
+| `supDensity` | def | `4 / cubeSectionArea n`, the density of `μH[2]` on `P` relative to Euclidean area |
+| `mem_centralStrip_iff_exists_section` | theorem | the projection of `B_P` to a coordinate plane is `centralStrip` |
+| `RectifiableIsometricFilling` | structure | `IsometricFilling` plus the field `area_formula` (below) |
+
+- **Hypothesis, not theorem.** `area_formula` asks that every `1`-Lipschitz `f : M → ℓ^∞_3`
+  carry a measure `ν` and unit normals `n` with `∫⁻_{range f} supDensity(n) dν ≤ μH[2](range f)`
+  and `λ(π_k(range f)) ≤ ∫⁻_{range f} |n_k| dν` for each coordinate-pair projection. This is
+  the content of Kirchheim's area formula; it is assumed here. `LipschitzSixteenPiSq` later
+  removes it for Lipschitz-parametrized fillings.
+
+### `GromovFillingArea.ThreeAnchorAreaBound` — the rectifiable `16π²/27` bound
+
+| Declaration | Kind | Statement |
+| :--- | :--- | :--- |
+| `volume_anchorRect_twoThirds` | theorem | `λ(anchorRect (2π/3)) = 4π²/9` |
+| `le_volume_pairProj` | theorem | each coordinate-pair projection of `range (threePointMap F)` has area `≥ 4π²/9` |
+| `sum_ofReal_abs_le` | theorem | `|n₀| + |n₁| + |n₂| ≤ (9/4) · supDensity n` for a unit normal `n` |
+| `gromov_rectifiable_sixteen_pi_sq_div_27` | theorem | `16π²/27 ≤ μH[2] univ` for every `RectifiableIsometricFilling` |
+
+- **Proof.** Sum the three projection lower bounds, compare `|n_k|` with the density pointwise
+  (`PlanarProjectionBound`), and integrate against the `area_formula` measure:
+  `3 · 4π²/9 ≤ (9/4) · μH[2](M)`.
+
+### `GromovFillingArea.BrunnMinkowskiPlane` — the planar Brunn–Minkowski inequality
+
+| Declaration | Kind | Statement |
+| :--- | :--- | :--- |
+| `volume_add_le_volume_add_of_isCompact` | theorem | `λ(X) + λ(Y) ≤ λ(X + Y)` for nonempty compact `X, Y ⊆ ℝ` |
+| `volume_add_le_volume_add` | theorem | the same for measurable `U, V ⊆ ℝ` (inner regularity) |
+| `brunnMinkowski_prod` | theorem | `(√λ(A) + √λ(B))² ≤ λ(A + B)` for nonempty compact `A, B ⊆ ℝ × ℝ` |
+| `brunnMinkowski` | theorem | the same on `Fin 2 → ℝ` |
+
+- **Proof.** Mathlib has no Brunn–Minkowski inequality. Vertical slices add, the
+  one-dimensional inequality applies to normalized superlevel sets of the slice lengths, the
+  layer-cake formula integrates it, and AM–GM finishes.
+
+### `GromovFillingArea.ZonotopeMinkowski` — Steiner formula, zonotopes and the per-plane bound
+
+| Declaration | Kind | Statement |
+| :--- | :--- | :--- |
+| `volume_add_seg` | theorem | `λ(L + seg a) = λ(L) + 2 w_a(L)` for compact convex `L ⊆ ℝ²` |
+| `volume_add_zono` | theorem | `λ(L + Σ_k seg a_k) = λ(L) + 2 Σ_k w_{a_k}(L) + 2 Σ_{k,l} |det(a_k, a_l)|` |
+| `volume_mul_le_sq` | theorem | `λ(L) · λ(Z) ≤ (Σ_k w_{a_k}(L))²` for the zonotope `Z` (Minkowski's first inequality) |
+| `sum_abs_minorN_mul_volume_le` | theorem | `(Σ_{i,j} |m_ij(A)|) · λ(B) ≤ (n²/2) d²` when every coordinate of `A u` varies by `≤ d` on `B` |
+
+- **Use.** The last theorem is the `n`-coordinate per-plane bound behind `NearlyLinearN`; for
+  `n = 3` it is the `9/4` constant of `LinearImageProjection`, and it is sharp for every `n`.
+
 ### `GromovFillingArea.BoundaryCircleImage` — rotational equivariance & circular boundary image
 
 | Declaration | Kind | Statement |
@@ -1790,6 +1937,28 @@ Steps (c)–(d) of `plans/sixteen_pi_sq_27.md`, with no area-formula hypothesis,
 | `PieceAreaLowerBound` | `projSum_le_hausdorff`, `projSum_image_le_eta` | cover argument on one piece; `Σ_k λ(π_k gK) ≤ 5η λ(K) + (9/4 + 60η) μH[2](gK)` |
 | `LipschitzSixteenPiSq` | `sum_volume_pairProj_le_hausdorff`, `gromov_lipschitz_sixteen_pi_sq_div_27`, `LipschitzParamFilling.sum_volume_pairProj_range_le` | `Σ_k λ(π_k gK) ≤ (9/4) μH[2](gK)`; `16π²/27 ≤ μH[2] univ` for every `LipschitzParamFilling`; the projection inequality for every Lipschitz `f : M → ℓ^∞_3` |
 | `HemisphereWitness` | `Hemisphere.hemisphereFilling`, `Hemisphere.hemisphere_sixteen_pi_sq_div_27` | the round hemisphere with its angle metric is a `LipschitzParamFilling`, so the class is nonempty |
+
+### `GromovFillingArea.ConformalHausdorffBridge` — the conformal length metric and `8 ≤ μH[2]`
+
+| Declaration | Statement |
+| :--- | :--- |
+| `segLen_symm`, `polyLen_append`, `polyLen_reverse` | segment and polygon `λ`-lengths: reversal-invariant, additive under concatenation |
+| `ConformalDisk.instMetricSpace`, `instCompactSpace` | the closed disk with `cdist ρ` (polygonal length infimum of `λ²|dw|²`) is a compact metric space |
+| `mul_norm_le_cdist`, `cdist_le_mul_norm` | `(min λ)|b − a| ≤ cdist ρ a b ≤ (max λ)|b − a|` |
+| `cdist_conformal` | local conformality: `|cdist ρ w₁ w₂ − λ(z)|w₁ − w₂|| ≤ ε|w₁ − w₂|` near every `z ∈ 𝔻` |
+| `four_div_pi_mul_lintegral_le_muH` | `(4/π) ∫_𝔻 λ² ≤ μH[2] (ConformalDisk ρ)` |
+| `eight_le_muH_of_conformal_antipodal` | any conformal disk parametrization with antipodal boundary points `≥ π` apart gives `8 ≤ μH[2]` |
+| `conformalHausdorffBridge`, `flatFactor_eight_le` | `8 ≤ μH[2] (ConformalDisk ρ)` under the antipodal condition; the flat disk of radius `π/2` satisfies it |
+
+### `GromovFillingArea.AntipodalQuotientRP2` — Gromov's antipodal gluing `M / ~`
+
+| Declaration | Statement |
+| :--- | :--- |
+| `antipodalRel`, `antiDist`, `antiDist_triangle`, `antiDist_eq_zero_iff` | the gluing relation and the closed-form quotient pseudometric `min(d, inf_θ d(·, ιθ) + d(ι(θ+π), ·))`, vanishing exactly on glued pairs |
+| `AntipodalQuotient`, `quotientDist`, `instMetricSpace`, `isQuotientMap_proj` | the glued space is a compact metric space whose topology is the quotient topology |
+| `antiDist_eq_dist_of_le` | local isometry: gluing preserves all distances `≤ π/2` |
+| `hausdorffMeasure_le_image_of_local_expand`, `muH_range_ι`, `hausdorffMeasure_quotient_eq` | maps that do not shrink small distances do not shrink `μH[d]`; the boundary is `μH[2]`-null; `μH[2](M/~) = μH[2](M)` |
+| `pi_le_eVariationOn_proj`, `pi_le_sum_eVariationOn_of_odd_chain`, `antipodalQuotientRP2` | loops of `M/~` closing a path between antipodal boundary points, and odd seam-crossing chains, have length `≥ π`; the summary theorem |
 
 ## Numerical Exploration (Genus 0–2)
 
@@ -3273,6 +3442,130 @@ writes to `benchmarks/discrete_fac_search.json` and checkpoints after every chai
 - Non-orientable surfaces are not enumerated, because the lemmas need two-sided walls.
 - Novelty: Cossarini lists ILP computation of minimal fillings as future work (§14.1).
   Checked against the sections of 2009.02415 that were read, the body of §14 was not read.
+
+## Higher-Order Calibrations and Active Geodesic Webs (12-hour campaign)
+
+**Question.** The `n`-anchor programme stops at `2π²/3 ≈ 6.580` because a constant 2-form on
+`L^∞_n` is a combination of pair forms `dx_i ∧ dx_j`. Can calibrations that are *not* pair
+combinations do better? That means non-constant forms, or forms that see three coordinates
+at once.
+
+Driver: `scripts/marathon_12h_higher_order_discovery.py` (parts `t3`, `lp`, `price`, `web`);
+library: `scripts/higher_order_calibration.py`. Records are in
+`benchmarks/marathon_12h_higher_order.jsonl`, with a summary in
+`benchmarks/marathon_12h_summary.json`. All bounds below are numerical evidence: the comass
+conditions are checked on finite grids, not proved.
+
+### 1. Non-constant calibrations of 3-anchor curves in `(ℝ³, sup)`
+
+Any three Kuratowski coordinates map a filling 1-Lipschitz into `(ℝ³, sup)`. Clamping each
+coordinate to `[0, π]` keeps the image in `[0, π]³` and does not move the curve `γ`. So for
+rectifiable fillings `μH[2](M) ≥ FillMass_φ(γ)`. Here `φ` is the Hausdorff (Busemann) area of
+the sup norm: `φ(ν) = 4 / λ(C ∩ ν^⊥)` per Euclidean area, with `C = [-1, 1]³`. By Busemann's
+theorem `φ` is a norm, and its dual is `h_{IC} / 4`, where `IC` is the intersection body of
+the cube.
+
+The calibration condition is `(curl α(x) · ν) λ(C ∩ ν^⊥) ≤ 4` for all `x ∈ [0, π]³` and unit
+`ν`. Any `α` satisfying it gives `∫_γ α ≤ FillMass_φ(γ)`.
+
+- **Pairs are the constant case.** Constant `curl α` are exactly the pair calibrations. Their
+  optimum for equal gaps is `16π²/27`.
+- **Search.** `α` is a degree-`D` polynomial in a Legendre basis. The semi-infinite LP is
+  solved by cutting planes over `(x, ν)`.
+- **Grid check.** The final value is divided by the worst ratio on a dense grid: `33³` points
+  plus `32³` cell centres, 1500 directions, and local refinement at the 30 worst points.
+
+| gaps (units of `2π/n`) | constant (pairs) | degree 4 | gain | grid ratio |
+| :--- | :---: | :---: | :---: | :---: |
+| n = 3: (1, 1, 1) | 5.84907 | **5.87620** | +0.46% | 1.00086 |
+| n = 5: (1, 1, 3) | 5.68518 | 5.71139 | +0.46% | 1.00102 |
+| n = 5: (1, 2, 2) | 5.05338 | 5.07159 | +0.36% | 1.00073 |
+| n = 7: (1, 1, 5) | 5.75510 | 5.78137 | +0.46% | 1.00123 |
+| n = 7: (2, 2, 3) | 5.52522 | 5.54486 | +0.36% | 1.00067 |
+
+The "constant" column comes from an LP over sampled directions, so it sits slightly above the
+exact pair value: `5.84907` against `16π²/27 = 5.84865`.
+
+- **Non-pair calibrations beat pairs on a single triple.** For the equidistant 3-anchor
+  curve, a degree-4 polynomial form gives `5.876 > 16π²/27 = 5.849`. The disk-surface ceiling
+  for the same curve is `5.993` (`linf_multi_point.json`). So its true filling area lies in
+  `[5.876, 5.993]`.
+- **The gain is small across all classes.** Over the 37 gap classes for
+  `n ∈ {3, 5, …, 13}`, the degree-4 gain over the constant calibration has median `+0.32%`
+  and maximum `+0.54%`. Two `n = 13` classes, `(2, 5, 6)` and `(3, 3, 7)`, did not converge
+  within the cut budget. They are kept at their (lower) grid-checked values.
+- **Degree 6 did not help.** It did not converge within its 90-minute cap on this machine
+  (ratio `1.037` at `n = 3`), so it gave no better value, and the sweep was stopped.
+
+### 2. Triples do not help the `n`-anchor bound
+
+The `lp` part mixes pair columns `2φ(π − φ)` with triple columns valued by the degree-4
+bounds. On a 2-plane `P`, the cost of a triple column is the Hausdorff density of `P`'s
+projection to `(ℝ³, sup)`. The pair-only values come from `extended_lp_summary.json`.
+
+| `n` | pairs only | pairs + triples | triple weight | LP rounds |
+| :---: | :---: | :---: | :---: | :---: |
+| 5 | 6.31655 | 6.31654 | 0 | 76 |
+| 7 | 6.44546 | 6.44545 | 0 | 257 |
+| 9, 11, 13 | 6.49807, 6.52834, – | running | | |
+
+Both LPs converged (worst ratio `1 + 10⁻⁶`) and put **zero weight on every triple column**.
+All weight goes to pairs, with total weight `2(n − 1)/n`.
+
+**Even exact triple values cannot enter at `n = 5`** (`price` part). The LP dual gives each
+triple column a price: the value it would need before it could change the optimum. Compare
+that price with the best value any calibration of that triple could reach, which is its exact
+sup-norm filling area, bounded above by a disk-surface ceiling (best of hemisphere and cone
+starts, `M = 48`, `R = 8`):
+
+| triple class (`n = 5`) | degree-4 value | ceiling (≥ exact filling area) | dual price |
+| :--- | :---: | :---: | :---: |
+| (1, 1, 3) | 5.71139 | 5.80491 | **5.86652** |
+| (1, 2, 2) | 5.07159 | 5.13410 | **5.24883** |
+
+Both ceilings are below the prices. So at `n = 5` no calibration of 3-coordinate projections,
+of any degree, can raise the bound, even with exact 3D filling areas. Leaving the pair barrier
+needs forms that are non-constant on the whole of `L^∞_n`, not on 3-coordinate projections.
+
+### 3. Active geodesic webs of the discrete optima (genus 0–3)
+
+For an isometric filling, `d_M(b_i, b_j) = d_{S¹}(b_i, b_j)` for *every* boundary pair,
+because the boundary arc is itself a path. A slack threshold on `d_M` therefore marks every
+pair active. The informative quantity is the **interior slack**. It is the shortest-path
+distance with Steiner segments on the boundary circle penalized 10×, minus `d_{S¹}`. It was
+computed on the `k = 64` Steiner graph of the best certified metric of each genus.
+
+| genus | `N_b` | `A/2π` | tightest separations | antipodal slack | median slack | pairs within `10⁻³` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 48 | 1.00537 | 2, 4, 6 | 5.1e-4 | 4.9e-4 | 1024 / 1128 |
+| 1 | 48 | 1.03642 | 2, 4, 6 | 4.2e-4 | 3.8e-4 | 1097 / 1128 |
+| 2 | 48 | 1.08629 | 2, 4, 6 | 3.5e-4 | 3.4e-4 | 1114 / 1128 |
+| 3 | 48 | 1.20778 | 2, 4, 6 | 4.2e-4 | 3.8e-4 | 1121 / 1128 |
+| 3 | 24 | 1.19127 | 2, 3, 4 | 6.4e-4 | 1.4e-3 | 83 / 276 |
+
+- **No interior-tight pairs.** No pair is interior-tight to `10⁻⁶` at any genus. The tightest
+  pairs are short chords (separation 2, slack about `2·10⁻⁵`) that hug the boundary through
+  the first ring of faces.
+- **Antipodal pairs are not singled out.** Slack grows smoothly with separation, and antipodal
+  pairs are no tighter than others. This is despite the round hemisphere, whose only
+  interior-tight pairs are the antipodal ones (its meridians).
+- **Handles spread saturation.** Adding handles makes saturation slightly *more* uniform
+  rather than concentrating it.
+
+At `N_b = 48`, a uniformly saturated boundary collar holds the discrete optima in place, not a
+sparse filling lamination. The data give no support to an "active web whose crossings force
+`A ≥ 2π`". The limit is mesh resolution: all slacks are `O(10⁻⁴)`.
+
+### 4. What was not run, and why
+
+- **Douady–Earle and harmonic extensions of boundary maps (`ℝP²` route).** In Gromov's
+  genus-0 argument, `∂M` is glued to itself antipodally, so no boundary map `ψ` or extension
+  enters. The glued `ℝP²` has every non-contractible loop of length `≥ π`, which is exactly
+  the Crofton condition. What is missing is uniformization of the glued metric, which has a
+  seam. That is a formalization gap, not a numerical question.
+- **Genus 2 at `N_b = 48`, subdivided from `N_b = 24`.** The genus-2 record `1.08629` is
+  already on the `N_b = 48` mesh. Genus 3 at `N_b = 48` was run in the extended campaign
+  (`1.20778`).
 
 ## Python Numerical Pipeline
 

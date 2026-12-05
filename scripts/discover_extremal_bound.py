@@ -315,7 +315,7 @@ def main():
     ap.add_argument("--certify-k", type=int, default=48)
     ap.add_argument("--angle-margin", type=float, default=1e-3)
     ap.add_argument("--strict-tol", type=float, default=1e-10)
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--out", default="benchmarks/extremal_bound_discovery.json")
     args = ap.parse_args()
     cfg = vars(args)

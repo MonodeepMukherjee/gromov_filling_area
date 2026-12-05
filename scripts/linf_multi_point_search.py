@@ -265,7 +265,7 @@ def main():
                     help="mesh levels 'min boundary points:rings', comma separated")
     ap.add_argument("--maxiter", type=int, default=6000)
     ap.add_argument("--grid-step", type=int, default=12, help="n=3 gap grid: units of pi/step")
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--check-grad", action="store_true")
     ap.add_argument("--out", default="benchmarks/linf_multi_point.json")
     args = ap.parse_args()

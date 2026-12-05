@@ -535,7 +535,7 @@ def main():
     ap.add_argument("--tau", type=float, default=0.05, help="ramp half-width at pi/2")
     ap.add_argument("--eval-k", type=int, default=24)
     ap.add_argument("--eval-msub", type=int, default=4)
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--check-grad", action="store_true")
     ap.add_argument("--out", default="benchmarks/adversarial_ball_hunt.json")
     args = ap.parse_args()

@@ -390,7 +390,7 @@ def main():
                     help="required k = 16 violation after feasibility polishing")
     ap.add_argument("--steiner-k", type=int, default=5)
     ap.add_argument("--certify-k", type=int, default=16)
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--check-grad", action="store_true",
                     help="compare analytic gradients with central differences and exit")
     ap.add_argument("--out", default="benchmarks/extremal_discovery.json")

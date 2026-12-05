@@ -379,7 +379,7 @@ def main():
     ap.add_argument("--level", type=int, default=3, help="barycentric comass grid (search)")
     ap.add_argument("--dense-level", type=int, default=8, help="barycentric grid (final)")
     ap.add_argument("--brent-iter", type=int, default=20)
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--out", default="benchmarks/nonlinear_calibrations.json")
     args = ap.parse_args()
     t0 = time.time()

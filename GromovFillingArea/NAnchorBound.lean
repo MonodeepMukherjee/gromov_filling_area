@@ -177,7 +177,7 @@ theorem hk_add_mul (n : ℕ) [NeZero n] (k c : ℤ) : hk n (k + n * c) = hk n k 
   have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
   unfold hk
   rw [show 2 * Real.pi * ((k + n * c : ℤ) : ℝ) / n = 2 * Real.pi * (k : ℝ) / n + c * (2 * Real.pi)
-    by push_cast; field_simp; try ring, coe_add_int_mul]
+    by push_cast; field_simp, coe_add_int_mul]
 
 theorem hk_of_modEq (n : ℕ) [NeZero n] {a b : ℤ} (h : a ≡ b [ZMOD n]) : hk n a = hk n b := by
   obtain ⟨c, hc⟩ := (Int.ModEq.dvd h)

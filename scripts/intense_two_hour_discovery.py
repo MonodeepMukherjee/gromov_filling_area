@@ -192,7 +192,7 @@ def main():
     ap.add_argument("--rings", type=int, default=4)
     ap.add_argument("--linf-maxiter", type=int, default=20000)
     ap.add_argument("--linf-timeout", type=float, default=600.0)
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--skip-a", action="store_true")
     ap.add_argument("--skip-b", action="store_true")
     ap.add_argument("--out", default="benchmarks/intense_two_hour_discovery.json")

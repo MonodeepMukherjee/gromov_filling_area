@@ -13,8 +13,9 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -41,6 +42,10 @@ def run(job):
             "lemma_violations": viol, "genus": genus, "sec": time.time() - t}
 
 
+def job_key(C, m, nl):
+    return (C, tuple(tuple(p) for p in m), nl)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, required=True)
@@ -49,8 +54,11 @@ def main():
     ap.add_argument("--loops", type=int, default=0)
     ap.add_argument("--no-prune", action="store_true")
     ap.add_argument("--no-turn", action="store_true", help="disable turning-path pruning")
-    ap.add_argument("--workers", type=int, default=os.cpu_count())
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--partial", default=None,
+                    help="JSONL checkpoint of finished jobs (default: <out>.partial.jsonl); "
+                         "jobs already in it are skipped on restart")
     a = ap.parse_args()
     build()
     n, n2 = a.n, 2 * a.n
@@ -64,9 +72,29 @@ def main():
             for nl in range(a.loops + 1) if nl <= C]
     # biggest first for load balance
     jobs.sort(key=lambda j: -(j[1] * 10 + j[3]))
+    partial = a.partial or (a.out + ".partial.jsonl" if a.out else None)
+    res, done = [], set()
+    if partial and os.path.exists(partial):
+        with open(partial) as f:
+            for line in f:
+                if line.strip():
+                    r = json.loads(line)
+                    r["genus"] = {int(g): c for g, c in r["genus"].items()}
+                    res.append(r)
+                    done.add(job_key(r["C"], r["matching"], r["loops"]))
+    todo = [j for j in jobs if job_key(j[1], j[2], j[3]) not in done]
+    print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} restored from checkpoint",
+          file=sys.stderr, flush=True)
     t0 = time.time()
+    lock = threading.Lock()
     with ThreadPoolExecutor(a.workers) as ex:
-        res = list(ex.map(run, jobs))
+        for fut in as_completed([ex.submit(run, j) for j in todo]):
+            r = fut.result()
+            with lock:
+                res.append(r)
+                if partial:
+                    with open(partial, "a") as f:
+                        f.write(json.dumps(r) + "\n")
     min_by_genus, iso_by = {}, {}
     total, viol = 0, 0
     for r in res:

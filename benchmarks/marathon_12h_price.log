@@ -1,0 +1,5 @@
+[2026-12-05T14:24:00+00:00] triple classes with values: 37
+[2026-12-05T14:24:00+00:00] part price: 1 jobs, 1 workers
+[2026-12-05T16:03:16+00:00] price n=5 gaps=(1, 1, 3) D4=5.71139 ceiling=5.80491 price=5.866515153564283 cannot_help=True
+[2026-12-05T16:03:16+00:00] price n=5 gaps=(1, 2, 2) D4=5.07159 ceiling=5.13410 price=5.248826637419753 cannot_help=True
+[2026-12-05T16:03:17+00:00] summary -> benchmarks/marathon_12h_summary.json

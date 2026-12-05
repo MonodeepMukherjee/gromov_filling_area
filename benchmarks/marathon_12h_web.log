@@ -1,0 +1,7 @@
+[2026-12-05T13:36:31+00:00] part web: 5 jobs, 1 workers
+[2026-12-05T13:39:02+00:00] web g=0 N_b=48 area=1.00537 active(1e-6)=0 antipodal=0/24 crossings=0
+[2026-12-05T13:41:21+00:00] web g=1 N_b=48 area=1.03642 active(1e-6)=0 antipodal=0/24 crossings=0
+[2026-12-05T13:44:02+00:00] web g=2 N_b=48 area=1.08629 active(1e-6)=0 antipodal=0/24 crossings=0
+[2026-12-05T13:44:23+00:00] web g=3 N_b=24 area=1.19127 active(1e-6)=0 antipodal=0/12 crossings=0
+[2026-12-05T13:47:46+00:00] web g=3 N_b=48 area=1.20778 active(1e-6)=0 antipodal=0/24 crossings=0
+[2026-12-05T13:47:48+00:00] summary -> benchmarks/marathon_12h_summary.json

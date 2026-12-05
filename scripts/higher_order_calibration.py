@@ -461,7 +461,20 @@ def mixed_lp(n: int, tri_value: dict | None, rng, rounds: int = 200, starts: int
         if wv > 1e-9:
             g = canon_gaps(((t[1] - t[0]), (t[2] - t[1]), n - t[2] + t[0]))
             tri_w[str(g)] = tri_w.get(str(g), 0.0) + float(wv)
+    # Dual prices of the final (relaxed) LP. With y = -marginals >= 0, column j has price
+    # sum_c y_c A[c, j] >= value_j. Raising any triple values up to their prices leaves y dual
+    # feasible, so the LP optimum does not move: a triple class whose best conceivable value
+    # (its exact sup-norm filling area) is below its price cannot improve the bound.
+    A = np.array(cuts)[:len(res.ineqlin.marginals)]
+    y = -np.asarray(res.ineqlin.marginals)
+    price = y @ A
+    tri_price = {}
+    for t, p in zip(tris.tolist(), price[mp_:]):
+        g = str(canon_gaps(((t[1] - t[0]), (t[2] - t[1]), n - t[2] + t[0])))
+        tri_price[g] = min(tri_price.get(g, np.inf), float(p))
     return {"n": n, "lp_value": lpv, "max_ratio": float(best_r),
             "bound": lpv / max(1.0, best_r), "rounds": len(hist),
             "pair_weight_total": float(wp.sum()), "triple_weight_by_gaps": tri_w,
+            "triple_price_by_gaps": tri_price,
+            "pair_min_reduced_cost": float((price[:mp_] - pv).min()) if mp_ else None,
             "converged": bool(best_r <= 1 + 1e-6), "seconds": time.monotonic() - t0}

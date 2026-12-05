@@ -1,7 +1,7 @@
 """Higher-order (non-pair) calibrations in L^inf_n and active geodesic webs.
 
-Parts (each resumable; records appended with fsync to ``benchmarks/marathon_12h_higher_order.jsonl``,
-summary in ``benchmarks/marathon_12h_summary.json``):
+Parts (each resumable). Records are appended with fsync to
+``benchmarks/marathon_12h_higher_order.jsonl``; summary in ``benchmarks/marathon_12h_summary.json``:
 
 ``t3``   Non-constant calibrations of 3-anchor curves in ``(R^3, sup)``
          (``higher_order_calibration.dual_bound``): for every cyclic gap class that occurs for
@@ -142,6 +142,41 @@ def lp_job(n, tvals, cfg) -> dict:
 
 
 # --------------------------------------------------------------------------------------
+# price: can ANY calibration of 3-coordinate projections help at this n?
+# --------------------------------------------------------------------------------------
+
+def triple_ceiling(n: int, g, cfg) -> dict:
+    """Upper bound on the sup-norm filling area of the 3-anchor curve with gaps ``g``:
+    the best L-BFGS-B disk surface (``linf_multi_point_search``), hemisphere and cone starts."""
+    import linf_multi_point_search as lmp
+    anchors = TWO_PI * np.array([0, g[0], g[0] + g[1]]) / n
+    s = max(1, int(np.ceil(cfg["ceil_M"] / len(lmp.boundary_breaks(anchors)))))
+    runs = [lmp.disk_job((anchors, s, cfg["ceil_R"], cfg["ceil_maxiter"], st))
+            for st in ("hemisphere", "cone")]
+    return {"gaps": list(g), "ceiling": min(r["min_area"] for r in runs),
+            "runs": [{k: r[k] for k in ("start", "M", "R", "min_area", "nit", "seconds")}
+                     for r in runs]}
+
+
+def price_job(n, tvals, cfg) -> dict:
+    tri = {}
+    for _, g in hoc.triples_of(n):
+        ang = tuple(sorted(np.round(np.array(g) * TWO_PI / n, 9)))
+        if ang in tvals:
+            tri[g] = tvals[ang]
+    ceil = {str(g): triple_ceiling(n, g, cfg) for g in tri}
+    mixed = hoc.mixed_lp(n, tri, np.random.default_rng(n), rounds=cfg["lp_rounds"],
+                         log=lambda s: None, deadline=time.monotonic() + cfg["lp_cap"])
+    verdict = {}
+    for g, c in ceil.items():
+        p = mixed["triple_price_by_gaps"].get(g)
+        verdict[g] = {"lower_bound_D4": tri[eval(g)], "ceiling": c["ceiling"], "price": p,
+                      "headroom_ceiling_vs_price": None if p is None else c["ceiling"] - p,
+                      "cannot_help": None if p is None else bool(c["ceiling"] < p)}
+    return {"part": "price", "n": n, "lp": mixed, "ceilings": ceil, "verdict": verdict}
+
+
+# --------------------------------------------------------------------------------------
 # web
 # --------------------------------------------------------------------------------------
 
@@ -198,11 +233,33 @@ def web_job(src: str, rec: dict, cfg) -> dict:
     nb = len(mesh.boundary)
     pd = mss.LeanPathDistance(mesh, cfg["web_k"])
     d = pd(ell)
-    slack = d - pd.target
+    # d_M <= d_S1 always holds (the boundary arc is a path), so d_M = d_S1 for every pair of
+    # an isometric filling. The informative web is the set of pairs joined by a tight path
+    # through the interior: penalize Steiner segments with both ends on the boundary circle
+    # and recompute distances.
+    from scipy.sparse.csgraph import shortest_path
+    V, k = mesh.n_vertices, cfg["web_k"]
+    bnode = np.zeros(pd.n_nodes, bool)
+    bnode[pd.bnd] = True
+    for e in np.flatnonzero(mesh.bnd_edge_mask):
+        bnode[V + e * k: V + (e + 1) * k] = True
+    g = pd.graph
+    rows = np.repeat(np.arange(g.shape[0]), np.diff(g.indptr))
+    both = bnode[rows] & bnode[g.indices]
+    g.data[both] *= cfg["web_penalty"]
+    dist = shortest_path(g, method="D", directed=True, indices=pd.bnd)
+    d_int = dist[pd.ii, pd.bnd[pd.jj]]
+    slack = d_int - pd.target
     sep = np.minimum(pd.jj - pd.ii, nb - (pd.jj - pd.ii))
     out = {"part": "web", "source": src, "genus": genus, "n_b": nb,
            "area_over_2pi": rec["final"]["area_over_2pi"], "k": cfg["web_k"],
-           "min_slack": float(slack.min()), "levels": {}}
+           "boundary_penalty": cfg["web_penalty"],
+           "max_violation_dM": float(max(0.0, (pd.target - d).max())),
+           "min_slack": float(slack.min()), "levels": {},
+           # interior slack d_int - d_S1 per boundary separation s (steps of 2 pi / N_b)
+           "slack_by_sep": {str(s_): [float(slack[sep == s_].min()),
+                                      float(np.median(slack[sep == s_]))]
+                            for s_ in range(1, nb // 2 + 1)}}
     for tol in cfg["web_tols"]:
         act = slack <= tol
         ch = [(int(i), int(j)) for i, j in zip(pd.ii[act], pd.jj[act])]
@@ -234,6 +291,8 @@ def _run(kind, args, cfg):
             rec = t3_job(n, g, D, cfg)
         elif kind == "web":
             rec = web_job(*args, cfg)
+        elif kind == "price":
+            rec = price_job(*args, cfg)
         else:
             rec = lp_job(*args, cfg)
         rec["status"] = "ok"
@@ -246,7 +305,7 @@ def _run(kind, args, cfg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=["t3", "lp", "web", "summary"], required=True)
+    ap.add_argument("--part", choices=["t3", "lp", "web", "price", "summary"], required=True)
     ap.add_argument("--ns", type=int, nargs="+", default=[3, 5, 7, 9, 11, 13])
     ap.add_argument("--degrees", type=int, nargs="+", default=[2, 4, 6])
     ap.add_argument("--workers", type=int, default=2)
@@ -257,7 +316,8 @@ def main():
     a = ap.parse_args()
     cfg = {"t3_rounds": 80, "check_N": 33, "cut_N": 17, "t3_cap": a.t3_cap,
            "lp_rounds": 400, "lp_cap": a.lp_cap, "skip_pair": a.skip_pair, "web_k": 64,
-           "web_tols": [1e-8, 1e-6, 1e-4, 1e-3]}
+           "web_tols": [1e-8, 1e-6, 1e-4, 1e-3, 1e-2], "web_penalty": 10.0,
+           "ceil_M": 48, "ceil_R": 8, "ceil_maxiter": 6000}
     done = load()
     if a.part == "summary":
         write_summary(done)
@@ -270,11 +330,11 @@ def main():
             for n, *g in gap_classes(a.ns):
                 if (n, tuple(g), D) not in have:
                     jobs.append(("t3", (n, tuple(g), D)))
-    elif a.part == "lp":
+    elif a.part in ("lp", "price"):
         tv = t3_values(done)
         log(f"triple classes with values: {len(tv)}")
         for n in a.ns:
-            jobs.append(("lp", (n, tv)))
+            jobs.append((a.part, (n, tv)))
     else:
         for src, rec in best_records():
             jobs.append(("web", (src, rec)))
@@ -290,6 +350,11 @@ def main():
                 log(f"t3 n={rec['n']} gaps={rec['gaps']} D={rec['D']} bound={rec['bound']:.5f}"
                     f" const={rec['constant_bound']:.5f} ratio={rec['check_ratio']:.5f}"
                     f" {rec['seconds']:.0f}s")
+            elif rec["part"] == "price":
+                for g, v in rec["verdict"].items():
+                    log(f"price n={rec['n']} gaps={g} D4={v['lower_bound_D4']:.5f} "
+                        f"ceiling={v['ceiling']:.5f} price={v['price']} "
+                        f"cannot_help={v['cannot_help']}")
             elif rec["part"] == "lp":
                 log(f"lp n={rec['n']} pairs {rec['pair_only']['bound']:.5f} "
                     f"pairs+triples {rec['pairs_and_triples']['bound']:.5f}")
@@ -319,11 +384,14 @@ def write_summary(recs) -> None:
                                              r["pairs_and_triples"]["converged"]],
                                "triple_weight_by_gaps":
                                    r["pairs_and_triples"]["triple_weight_by_gaps"]}
-    web = [{k: r[k] for k in ("source", "genus", "n_b", "area_over_2pi", "min_slack",
-                              "levels")}
+    web = [{k: r.get(k) for k in ("source", "genus", "n_b", "area_over_2pi", "min_slack",
+                                  "slack_by_sep", "levels")}
            for r in recs if r.get("part") == "web" and r.get("status") == "ok"]
+    price = {str(r["n"]): {"verdict": r["verdict"], "lp_bound": r["lp"]["bound"],
+                           "converged": r["lp"]["converged"]}
+             for r in recs if r.get("part") == "price" and r.get("status") == "ok"}
     SUMMARY.write_text(json.dumps({"generated_utc": now(), "reference": REF, "t3": t3,
-                                   "lp": lp, "web": web,
+                                   "lp": lp, "web": web, "price": price,
                                    "errors": sum(r.get("status") == "error" for r in recs)},
                                   indent=1))
     log(f"summary -> {SUMMARY}")

@@ -122,7 +122,7 @@ def main():
     ap.add_argument("--max-c", type=int, default=None)
     ap.add_argument("--loops", type=int, default=0)
     ap.add_argument("--check-lemma", action="store_true")
-    ap.add_argument("--workers", type=int, default=os.cpu_count())
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     n = a.n
@@ -141,8 +141,30 @@ def main():
                     continue
                 jobs.append((n, C, m, nl, not a.check_lemma))
     t0 = time.time()
+    # Checkpoint: each finished job is appended to <out>.partial.jsonl and skipped on
+    # restart, so a crash loses at most the jobs in flight.
+    partial = a.out + ".partial.jsonl" if a.out else None
+    res, done = [], set()
+    if partial and os.path.exists(partial):
+        with open(partial) as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue  # torn last line from a crash
+                r["best"] = {int(g): c for g, c in r["best"].items()}
+                r["witness"] = {int(g): w for g, w in r["witness"].items()}
+                key = (r["C"], tuple(map(tuple, r["matching"])), r["loops"])
+                if key not in done:
+                    done.add(key)
+                    res.append(r)
+    todo = [j for j in jobs if (j[1], tuple(map(tuple, j[2])), j[3]) not in done]
     with Pool(a.workers) as p:
-        res = p.map(job, jobs, chunksize=1)
+        for r in p.imap_unordered(job, todo, chunksize=1):
+            res.append(r)
+            if partial:
+                with open(partial, "a") as f:
+                    f.write(json.dumps(r) + "\n")
     best = {}
     total = 0
     viol = 0

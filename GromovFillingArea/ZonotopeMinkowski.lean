@@ -247,13 +247,16 @@ theorem det_rotMat (a : Fin 2 → ℝ) : (rotMat a).det = a 0 ^ 2 + a 1 ^ 2 := b
   rw [rotMat, Matrix.det_fin_two_of]
   ring
 
+-- `simp` unfolds the explicit 2×2 matrices and `field_simp`/`ring` finish each entry; the
+-- unfolded goals are not worth spelling out, so the flexible-tactic linter is off here only.
+set_option linter.flexible false in
 theorem rot_rotInv {a : Fin 2 → ℝ} (ha : a 0 ^ 2 + a 1 ^ 2 ≠ 0) (x : Fin 2 → ℝ) :
     Matrix.toLin' (rotMat a) (Matrix.toLin' (rotInv a) x) = x := by
   ext i
   fin_cases i <;>
     simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two, rotMat, rotInv]
-  all_goals (try field_simp)
-  all_goals (try ring)
+  all_goals field_simp
+  all_goals ring
 
 theorem rotMat_seg (a : Fin 2 → ℝ) : Matrix.toLin' (rotMat a) '' seg ![1, 0] = seg a := by
   rw [seg, seg, image_image]
@@ -291,7 +294,7 @@ theorem volume_add_seg {L : Set (Fin 2 → ℝ)} (hL : IsCompact L) (hc : Convex
       rintro _ ⟨x, -, rfl⟩
       simp [omega_apply, ha0, ha1]
     rw [hseg, Set.add_singleton, hw, mul_zero, add_zero]
-    try simp
+    simp
   have hDpos : 0 < D := lt_of_le_of_ne (by positivity) (Ne.symm h0)
   set T := Matrix.toLin' (rotMat a)
   set S := Matrix.toLin' (rotInv a)
@@ -327,8 +330,9 @@ theorem volume_add_seg {L : Set (Fin 2 → ℝ)} (hL : IsCompact L) (hc : Convex
 def zono {ι : Type*} (a : ι → Fin 2 → ℝ) (s : Finset ι) : Set (Fin 2 → ℝ) :=
   ∑ k ∈ s, seg (a k)
 
-theorem zono_props {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ) (s : Finset ι) :
+theorem zono_props {ι : Type*} (a : ι → Fin 2 → ℝ) (s : Finset ι) :
     IsCompact (zono a s) ∧ Convex ℝ (zono a s) ∧ (zono a s).Nonempty := by
+  classical
   induction s using Finset.induction_on with
   | empty =>
     simp only [zono, Finset.sum_empty]
@@ -351,10 +355,11 @@ theorem detAbs_comm {ι : Type*} (a : ι → Fin 2 → ℝ) (k l : ι) :
 theorem detAbs_self {ι : Type*} (a : ι → Fin 2 → ℝ) (k : ι) : detAbs a k k = 0 := by
   simp [detAbs, omega_apply, mul_comm]
 
-theorem width_add_zono {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ) (c : Fin 2 → ℝ)
+theorem width_add_zono {ι : Type*} (a : ι → Fin 2 → ℝ) (c : Fin 2 → ℝ)
     {L : Set (Fin 2 → ℝ)} (hL : IsCompact L) (hc : Convex ℝ L) (hne : L.Nonempty)
     (s : Finset ι) :
     width c (L + zono a s) = width c L + ∑ k ∈ s, 2 * ENNReal.ofReal |omega c (a k)| := by
+  classical
   obtain ⟨h1, h2, h3⟩ := zono_props a s
   rw [width_add c hL h1 hc h2 hne h3]
   congr 1
@@ -370,11 +375,12 @@ theorem width_add_zono {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ) 
       ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat]
 
 /-- **Steiner formula for zonotopes.** -/
-theorem volume_add_zono {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ)
+theorem volume_add_zono {ι : Type*} (a : ι → Fin 2 → ℝ)
     {L : Set (Fin 2 → ℝ)} (hL : IsCompact L) (hc : Convex ℝ L) (hne : L.Nonempty)
     (s : Finset ι) :
     volume (L + zono a s) = volume L + 2 * ∑ k ∈ s, width (a k) L +
       2 * ∑ k ∈ s, ∑ l ∈ s, detAbs a k l := by
+  classical
   induction s using Finset.induction_on with
   | empty => simp [zono]
   | insert m s hm ih =>
@@ -394,8 +400,9 @@ theorem volume_add_zono {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ)
     ring
 
 /-- The area of a zonotope: `λ(Z) = 2 Σ_{k,l} |det(a_k, a_l)|`. -/
-theorem volume_zono {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ) (s : Finset ι) :
+theorem volume_zono {ι : Type*} (a : ι → Fin 2 → ℝ) (s : Finset ι) :
     volume (zono a s) = 2 * ∑ k ∈ s, ∑ l ∈ s, detAbs a k l := by
+  classical
   have h := volume_add_zono a isCompact_singleton (convex_singleton 0)
     (singleton_nonempty 0) s
   have hw : ∀ k, width (a k) ({0} : Set (Fin 2 → ℝ)) = 0 := fun k => by
@@ -408,11 +415,12 @@ theorem volume_zono {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ) (s 
 
 /-- **Minkowski-type inequality.** For nonempty compact convex `L`,
 `λ(L) · 2 Σ_{k,l} |det(a_k, a_l)| ≤ (Σ_k w_{a_k}(L))²` (all as real numbers). -/
-theorem volume_mul_le_sq {ι : Type*} [DecidableEq ι] (a : ι → Fin 2 → ℝ)
+theorem volume_mul_le_sq {ι : Type*} (a : ι → Fin 2 → ℝ)
     {L : Set (Fin 2 → ℝ)} (hL : IsCompact L) (hc : Convex ℝ L) (hne : L.Nonempty)
     (s : Finset ι) :
     (volume L).toReal * (volume (zono a s)).toReal ≤
       (∑ k ∈ s, (width (a k) L).toReal) ^ 2 := by
+  classical
   obtain ⟨h1, h2, h3⟩ := zono_props a s
   have bm := brunnMinkowski hL h1 hne h3
   have hZ : volume (zono a s) ≠ ⊤ := h1.measure_lt_top.ne
@@ -586,7 +594,7 @@ theorem sum_abs_minorN_mul_volume_le {n : ℕ} (A : Matrix (Fin n) (Fin 2) ℝ)
   · simp
   by_cases hz : ∀ i j, minorN A i j = 0
   · simp [hz]
-  push_neg at hz
+  push Not at hz
   obtain ⟨i, j, hij⟩ := hz
   obtain ⟨m, hBm⟩ := exists_lower A hne hB
   set L := slab A m d

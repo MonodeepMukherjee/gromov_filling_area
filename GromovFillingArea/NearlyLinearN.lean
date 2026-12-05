@@ -92,9 +92,9 @@ theorem projSum_iUnion_le (X : ℕ → Set (Fin n → ℝ)) :
         exact measure_iUnion_le _
     _ = ∑' m, projSum (X m) := by
         simp only [projSum]
-        rw [Summable.tsum_finsetSum fun i _ => ENNReal.summable]
+        rw [Summable.tsum_finsetSum fun i _ => CompleteLattice.summable]
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Summable.tsum_finsetSum fun j _ => ENNReal.summable]
+        rw [Summable.tsum_finsetSum fun j _ => CompleteLattice.summable]
 
 /-! ### Matrices and minors of `A : ℝ² →L ℝ^n` -/
 
@@ -178,7 +178,6 @@ theorem card_mul_slack_le (hη : 0 ≤ η) (A : (Fin 2 → ℝ) →L[ℝ] (Fin n
   refine h1.trans (le_of_eq ?_)
   unfold slack
   field_simp [(bigN_pos n).ne']
-  try ring
 
 /-- On a piece, `projSum (g B) ≤ (S(A) + ηS(A) + Nη²) λ(B)`. -/
 theorem sum_volume_le_of_good (hgood : GoodScale η A δ) (h : ApproximatesLinearOn g A B δ)
@@ -201,7 +200,6 @@ theorem sum_volume_le_of_good (hgood : GoodScale η A δ) (h : ApproximatesLinea
             ∑ i : Fin n, ∑ j : Fin n, (|minorN (mat A) i j| + slack η A) := by
           simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
             Fintype.card_fin, nsmul_eq_mul, minorSum]
-          push_cast
           ring
         rw [hr, ENNReal.ofReal_sum_of_nonneg (fun i _ => Finset.sum_nonneg fun j _ =>
           by positivity), Finset.sum_mul]
@@ -519,14 +517,12 @@ theorem projSum_image_le_eta [NeZero n] {C : ℝ≥0} (hg : LipschitzWith C g)
       · right
         rw [iUnion_disjointed]
         refine mem_iUnion.2 ⟨m, ?_⟩
-        change g x ∈ ndegImage g η A P m
-        rw [ndegImage, if_pos hD]
+        rw [ndegImage, ite_eq_left hD]
         exact mem_image_of_mem g hm
       · left
         right
         refine mem_iUnion.2 ⟨m, ?_⟩
-        change g x ∈ g '' degPart η A P m
-        rw [degPart, if_neg hD]
+        rw [degPart, ite_eq_right hD]
         exact mem_image_of_mem g hm
     · left
       left
@@ -538,15 +534,13 @@ theorem projSum_image_le_eta [NeZero n] {C : ℝ≥0} (hg : LipschitzWith C g)
   have hdeg : ∀ m, projSum (g '' (degPart η A P) m) ≤
       ENNReal.ofReal ((bigN n + 2) * η) * volume ((degPart η A P) m) := by
     intro m
-    change projSum (g '' degPart η A P m) ≤ _ * volume (degPart η A P m)
     by_cases hD : η < minorSum (A m)
-    · rw [degPart, if_pos hD, image_empty, projSum_empty]
+    · rw [degPart, ite_eq_left hD, image_empty, projSum_empty]
       exact zero_le
-    · rw [degPart, if_neg hD]
+    · rw [degPart, ite_eq_right hD]
       exact sum_volume_le_deg (hgood m) (happrox m) hη0.le (by linarith) (not_lt.1 hD)
   have hPd_meas : ∀ m, MeasurableSet ((degPart η A P) m) := by
     intro m
-    change MeasurableSet (degPart η A P m)
     unfold degPart
     split_ifs
     · exact MeasurableSet.empty
@@ -565,12 +559,11 @@ theorem projSum_image_le_eta [NeZero n] {C : ℝ≥0} (hg : LipschitzWith C g)
           exact iUnion_subset fun m => (degPart_subset A P m).trans (hPK m)
   have hU_meas : ∀ m, MeasurableSet ((ndegImage g η A P) m) := by
     intro m
-    change MeasurableSet (ndegImage g η A P m)
     by_cases hD : η < minorSum (A m)
-    · rw [ndegImage, if_pos hD]
+    · rw [ndegImage, ite_eq_left hD]
       exact (hmeas m).image_of_continuousOn_injOn hg.continuous.continuousOn
         (injOn_of_goodScale (hδ m) (by linarith) ((hgood m).2 hD) (happrox m))
-    · rw [ndegImage, if_neg hD]
+    · rw [ndegImage, ite_eq_right hD]
       exact MeasurableSet.empty
   have hW : ∀ m, projSum (disjointed (ndegImage g η A P) m) ≤ ENNReal.ofReal (cst n η) *
       Measure.hausdorffMeasure 2 (disjointed (ndegImage g η A P) m) := by
@@ -581,7 +574,7 @@ theorem projSum_image_le_eta [NeZero n] {C : ℝ≥0} (hg : LipschitzWith C g)
     · have he : disjointed (ndegImage g η A P) m = ∅ := by
         refine subset_empty_iff.1 ((disjointed_subset (ndegImage g η A P) m).trans ?_)
         change ndegImage g η A P m ⊆ ∅
-        rw [ndegImage, if_neg hD]
+        rw [ndegImage, ite_eq_right hD]
       rw [he, projSum_empty]
       exact zero_le
   have hndeg_sum : ∑' m, projSum (disjointed (ndegImage g η A P) m) ≤

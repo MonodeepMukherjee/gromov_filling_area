@@ -197,7 +197,7 @@ def main():
     ap.add_argument("--n", type=int, nargs="+", default=[3, 4, 5, 6])
     ap.add_argument("--minutes", type=float, default=10)
     ap.add_argument("--chains", type=int, default=8, help="chains per n")
-    ap.add_argument("--workers", type=int, default=os.cpu_count())
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--lam", type=float, default=1.5)
     ap.add_argument("--out", default="benchmarks/discrete_fac_search.json")
     a = ap.parse_args()

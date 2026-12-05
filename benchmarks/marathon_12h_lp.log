@@ -1,3 +1,6 @@
 [2026-12-05T11:55:39+00:00] triple classes with values: 37
 [2026-12-05T11:55:39+00:00] part lp: 5 jobs, 2 workers
 [2026-12-05T12:49:58+00:00] lp n=5 pairs 6.31655 pairs+triples 6.31654
+[2026-12-05T15:29:19+00:00] lp n=7 pairs 6.44546 pairs+triples 6.44545
+[2026-12-05T16:21:31+00:00] triple classes with values: 37
+[2026-12-05T16:21:31+00:00] part lp: 3 jobs, 1 workers

@@ -498,7 +498,7 @@ def main():
     ap.add_argument("--quad-level", type=int, default=1)
     ap.add_argument("--cache-dir", default="benchmarks/.gp_cache")
     ap.add_argument("--rebuild-cache", action="store_true")
-    ap.add_argument("--workers", type=int, default=min(os.cpu_count() or 1, 8))
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--generations", type=int, default=50)
     ap.add_argument("--pop", type=int, default=150)
     ap.add_argument("--tournament", type=int, default=5)

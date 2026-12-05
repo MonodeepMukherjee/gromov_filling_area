@@ -574,7 +574,7 @@ def main():
     ap.add_argument("--rings", type=int, default=8)
     ap.add_argument("--linf-maxiter", type=int, default=40000)
     ap.add_argument("--linf-timeout", type=float, default=600.0)
-    ap.add_argument("--workers", type=int, default=7)
+    ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--skip-a", action="store_true")
     ap.add_argument("--skip-b", action="store_true")
     ap.add_argument("--probe", type=int, default=None, metavar="GENUS")

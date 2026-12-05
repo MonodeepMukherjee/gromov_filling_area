@@ -100,7 +100,7 @@ def main():
     ap.add_argument("--steiner-k", type=int, default=5)
     ap.add_argument("--certify-k", type=int, default=24)
     ap.add_argument("--log-every", type=int, default=250)
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--out", default="benchmarks/overnight_convergence.json")
     args = ap.parse_args()
     cfg = vars(args)

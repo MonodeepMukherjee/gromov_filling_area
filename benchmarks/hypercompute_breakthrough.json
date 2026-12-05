@@ -1,0 +1,4765 @@
+{
+ "generated_utc": "2026-12-05T15:26:35Z",
+ "config": {
+  "cap": 600.0,
+  "verify_cap": 180.0,
+  "rounds": 400,
+  "pool": 3072,
+  "starts": 6,
+  "nm_iter": 150,
+  "tol": 1e-07,
+  "seed": 2026,
+  "steiner_k": 8,
+  "raster": 500,
+  "mesh_ns": [
+   3,
+   5,
+   7,
+   9
+  ],
+  "workers": 2
+ },
+ "reference": {
+  "two_pi_sq_over_3": 6.579736267392906,
+  "sixteen_pi_sq_over_27": 5.848654459904805,
+  "pi_sq_over_2": 4.934802200544679,
+  "hemisphere_muH": 8.0
+ },
+ "ceilings": {
+  "3": 5.992596669356522,
+  "5": 6.807943229634807,
+  "7": 7.157190201204056,
+  "9": 7.351946826368688,
+  "11": 7.477020243660876,
+  "13": 7.5625599234898235,
+  "15": 7.628356322645106,
+  "17": 7.678388797895171,
+  "19": 7.721429504946471,
+  "21": 7.75474868732697
+ },
+ "calibration": [
+  {
+   "kind": "calibration",
+   "n": 3,
+   "windows": [
+    1
+   ],
+   "signed": false,
+   "m": 3,
+   "orbits": 1,
+   "objective_coeffs": [
+    13.159472534785799
+   ],
+   "unsigned_closed_form": 5.848654459904805,
+   "best": {
+    "bound": 5.848654459904798,
+    "round": 0,
+    "lp_value": 5.8504172334360955,
+    "max_ratio": 1.0003013981324052,
+    "weights": [
+     0.44457839916995767
+    ]
+   },
+   "verify_max_ratio": 1.0003013981324052,
+   "verified_bound": 5.848654459904798,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 2,
+   "cuts": 33,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 5.8504172334360955,
+     "max_ratio": 1.0003013981324052
+    },
+    {
+     "round": 1,
+     "lp_value": 5.8486544599047985,
+     "max_ratio": 1.0000000000000002
+    }
+   ],
+   "seconds": 18.2
+  },
+  {
+   "kind": "calibration",
+   "n": 5,
+   "windows": [
+    1
+   ],
+   "signed": false,
+   "m": 5,
+   "orbits": 2,
+   "objective_coeffs": [
+    23.687050562614445,
+    15.791367041742987
+   ],
+   "unsigned_closed_form": 6.316546816697189,
+   "best": {
+    "bound": 6.316546810896843,
+    "round": 4,
+    "lp_value": 6.316547056675547,
+    "max_ratio": 1.0000000389102957,
+    "weights": [
+     0.16000000726198926,
+     0.1600000043038231
+    ]
+   },
+   "verify_max_ratio": 1.0000000389102957,
+   "verified_bound": 6.316546810896843,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 5,
+   "cuts": 74,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 8.08966625310165,
+     "max_ratio": 1.3244119986161027
+    },
+    {
+     "round": 1,
+     "lp_value": 6.822157448065571,
+     "max_ratio": 1.457454654729097
+    },
+    {
+     "round": 2,
+     "lp_value": 6.323560686645299,
+     "max_ratio": 1.002095031647979
+    },
+    {
+     "round": 3,
+     "lp_value": 6.321249073426573,
+     "max_ratio": 1.0008921592270272
+    },
+    {
+     "round": 4,
+     "lp_value": 6.316547056675547,
+     "max_ratio": 1.0000000389102957
+    }
+   ],
+   "seconds": 130.4
+  },
+  {
+   "kind": "calibration",
+   "n": 7,
+   "windows": [
+    1
+   ],
+   "signed": false,
+   "m": 7,
+   "orbits": 3,
+   "objective_coeffs": [
+    28.19886971739797,
+    33.83864366087761,
+    16.919321830438918
+   ],
+   "unsigned_closed_form": 6.445455935405295,
+   "best": {
+    "bound": 6.446930095231904,
+    "round": 4,
+    "lp_value": 6.45246590405282,
+    "max_ratio": 1.0008586736228162,
+    "weights": [
+     0.08172093667732346,
+     0.08186291872073231,
+     0.08143929973576575
+    ]
+   },
+   "verify_max_ratio": 1.0013183081711443,
+   "verified_bound": 6.44397076473905,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 8,
+   "cuts": 119,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 10.306197504003556,
+     "max_ratio": 1.8420843773656335
+    },
+    {
+     "round": 1,
+     "lp_value": 7.301658237496561,
+     "max_ratio": 1.651982329987003
+    },
+    {
+     "round": 2,
+     "lp_value": 6.483093255707079,
+     "max_ratio": 1.4762448747911814
+    },
+    {
+     "round": 3,
+     "lp_value": 6.452677059497735,
+     "max_ratio": 1.001891185382684
+    },
+    {
+     "round": 4,
+     "lp_value": 6.45246590405282,
+     "max_ratio": 1.0008586736228162
+    },
+    {
+     "round": 5,
+     "lp_value": 6.4514630928597745,
+     "max_ratio": 1.0012501948175834
+    },
+    {
+     "round": 6,
+     "lp_value": 6.445457824974866,
+     "max_ratio": 1.0000003344388846
+    },
+    {
+     "round": 7,
+     "lp_value": 6.445455950795807,
+     "max_ratio": 1.0000000174695618
+    }
+   ],
+   "seconds": 236.9
+  },
+  {
+   "kind": "calibration",
+   "n": 3,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 3,
+   "orbits": 1,
+   "objective_coeffs": [
+    13.159472534785799
+   ],
+   "unsigned_closed_form": 5.848654459904805,
+   "best": {
+    "bound": 5.848654459904797,
+    "round": 1,
+    "lp_value": 5.848654459904797,
+    "max_ratio": 1.0,
+    "weights": [
+     0.44444444444444425
+    ]
+   },
+   "verify_max_ratio": 1.0,
+   "verified_bound": 5.848654459904797,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 2,
+   "cuts": 33,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 6.022959694317105,
+     "max_ratio": 1.0298026213733862
+    },
+    {
+     "round": 1,
+     "lp_value": 5.848654459904797,
+     "max_ratio": 1.0
+    }
+   ],
+   "seconds": 18.7
+  },
+  {
+   "kind": "calibration",
+   "n": 5,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 5,
+   "orbits": 2,
+   "objective_coeffs": [
+    23.687050562614445,
+    15.791367041742987
+   ],
+   "unsigned_closed_form": 6.316546816697189,
+   "best": {
+    "bound": 6.463293097020283,
+    "round": 2,
+    "lp_value": 6.463293097020283,
+    "max_ratio": 1.0,
+    "weights": [
+     0.08126999299672436,
+     0.28738782726581713
+    ]
+   },
+   "verify_max_ratio": 1.0006123543207277,
+   "verified_bound": 6.459337693674522,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 3,
+   "cuts": 62,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 10.838301288335723,
+     "max_ratio": 2.6179999324564616
+    },
+    {
+     "round": 1,
+     "lp_value": 10.45416380055108,
+     "max_ratio": 1.6385335021851768
+    },
+    {
+     "round": 2,
+     "lp_value": 6.463293097020283,
+     "max_ratio": 1.0
+    }
+   ],
+   "seconds": 87.5
+  },
+  {
+   "kind": "calibration",
+   "n": 7,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 7,
+   "orbits": 3,
+   "objective_coeffs": [
+    28.19886971739797,
+    33.83864366087761,
+    16.919321830438918
+   ],
+   "unsigned_closed_form": 6.445455935405295,
+   "best": {
+    "bound": 6.615826636298084,
+    "round": 5,
+    "lp_value": 6.615826636298091,
+    "max_ratio": 1.000000000000001,
+    "weights": [
+     0.0208181895736443,
+     0.07416986489512736,
+     0.2079852624983057
+    ]
+   },
+   "verify_max_ratio": 1.0006505058862356,
+   "verified_bound": 6.611525799848291,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 6,
+   "cuts": 105,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 17.611066319876954,
+     "max_ratio": 2.9459391637434287
+    },
+    {
+     "round": 1,
+     "lp_value": 7.18169839764532,
+     "max_ratio": 2.21881283035434
+    },
+    {
+     "round": 2,
+     "lp_value": 6.969069797848368,
+     "max_ratio": 1.750509346716317
+    },
+    {
+     "round": 3,
+     "lp_value": 6.768240605314526,
+     "max_ratio": 1.0239144800738926
+    },
+    {
+     "round": 4,
+     "lp_value": 6.6158285128869165,
+     "max_ratio": 1.0000082582420038
+    },
+    {
+     "round": 5,
+     "lp_value": 6.615826636298091,
+     "max_ratio": 1.000000000000001
+    }
+   ],
+   "seconds": 192.2
+  },
+  {
+   "kind": "calibration",
+   "n": 9,
+   "windows": [
+    1
+   ],
+   "signed": false,
+   "m": 9,
+   "orbits": 4,
+   "objective_coeffs": [
+    30.705435914499333,
+    43.864908449285736,
+    39.47841760435759,
+    17.545963379714152
+   ],
+   "unsigned_closed_form": 6.498504955449783,
+   "best": {
+    "bound": 6.501691378714893,
+    "round": 6,
+    "lp_value": 6.5078556699102945,
+    "max_ratio": 1.0009481057829939,
+    "weights": [
+     0.04971982294872477,
+     0.05016864268074615,
+     0.04889486474486237,
+     0.0484585546518853
+    ]
+   },
+   "verify_max_ratio": 1.0018690220510111,
+   "verified_bound": 6.495715035272286,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 14,
+   "cuts": 173,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 10.288469622682983,
+     "max_ratio": 1.8191512301425226
+    },
+    {
+     "round": 1,
+     "lp_value": 6.97498794712371,
+     "max_ratio": 1.6272699861427784
+    },
+    {
+     "round": 2,
+     "lp_value": 6.568408328675218,
+     "max_ratio": 1.3041746886624572
+    },
+    {
+     "round": 3,
+     "lp_value": 6.519375828952446,
+     "max_ratio": 1.022206059369005
+    },
+    {
+     "round": 4,
+     "lp_value": 6.51396681228524,
+     "max_ratio": 1.0258261485760605
+    },
+    {
+     "round": 5,
+     "lp_value": 6.509271888318625,
+     "max_ratio": 1.0013098915354293
+    },
+    {
+     "round": 6,
+     "lp_value": 6.5078556699102945,
+     "max_ratio": 1.0009481057829939
+    },
+    {
+     "round": 7,
+     "lp_value": 6.505031676723012,
+     "max_ratio": 1.0016311129174578
+    },
+    {
+     "round": 8,
+     "lp_value": 6.498957315516324,
+     "max_ratio": 1.0001071120014795
+    },
+    {
+     "round": 9,
+     "lp_value": 6.4985071253464115,
+     "max_ratio": 1.0000026965177424
+    },
+    {
+     "round": 10,
+     "lp_value": 6.49850677360104,
+     "max_ratio": 1.0000018521490723
+    },
+    {
+     "round": 11,
+     "lp_value": 6.498505664531403,
+     "max_ratio": 1.0000016237365081
+    },
+    {
+     "round": 12,
+     "lp_value": 6.4985053602047715,
+     "max_ratio": 1.0000001707205917
+    },
+    {
+     "round": 13,
+     "lp_value": 6.498505257668115,
+     "max_ratio": 1.000000015921554
+    }
+   ],
+   "seconds": 501.5
+  },
+  {
+   "kind": "calibration",
+   "n": 3,
+   "windows": [
+    2
+   ],
+   "signed": true,
+   "m": 3,
+   "orbits": 1,
+   "objective_coeffs": [
+    1.7763568394002505e-15
+   ],
+   "unsigned_closed_form": 5.848654459904805,
+   "best": {
+    "bound": 7.894919286223332e-16,
+    "round": 0,
+    "lp_value": 7.975550171076149e-16,
+    "max_ratio": 1.0102130093962478,
+    "weights": [
+     0.4489835597316655
+    ]
+   },
+   "verify_max_ratio": 1.0102130093962478,
+   "verified_bound": 7.894919286223332e-16,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 2,
+   "cuts": 33,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 7.975550171076149e-16,
+     "max_ratio": 1.0102130093962478
+    },
+    {
+     "round": 1,
+     "lp_value": 7.894919286223334e-16,
+     "max_ratio": 1.0000000000000002
+    }
+   ],
+   "seconds": 18.8
+  },
+  {
+   "kind": "calibration",
+   "n": 5,
+   "windows": [
+    2
+   ],
+   "signed": true,
+   "m": 5,
+   "orbits": 2,
+   "objective_coeffs": [
+    15.791367041743008,
+    7.895683520871479
+   ],
+   "unsigned_closed_form": 6.316546816697189,
+   "best": {
+    "bound": 3.894213679796562,
+    "round": 4,
+    "lp_value": 3.894213901964528,
+    "max_ratio": 1.0000000570507899,
+    "weights": [
+     0.28727411248716084,
+     -0.08134027259495712
+    ]
+   },
+   "verify_max_ratio": 1.0000000570507899,
+   "verified_bound": 3.894213679796562,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 5,
+   "cuts": 71,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 7.176774265450722,
+     "max_ratio": 1.965568639155386
+    },
+    {
+     "round": 1,
+     "lp_value": 4.398304446462382,
+     "max_ratio": 1.506281441765142
+    },
+    {
+     "round": 2,
+     "lp_value": 4.221526094502263,
+     "max_ratio": 1.0853238228786186
+    },
+    {
+     "round": 3,
+     "lp_value": 3.894380961893878,
+     "max_ratio": 1.000043589337223
+    },
+    {
+     "round": 4,
+     "lp_value": 3.894213901964528,
+     "max_ratio": 1.0000000570507899
+    }
+   ],
+   "seconds": 122.7
+  },
+  {
+   "kind": "calibration",
+   "n": 9,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 9,
+   "orbits": 4,
+   "objective_coeffs": [
+    30.705435914499333,
+    43.864908449285736,
+    39.47841760435759,
+    17.545963379714152
+   ],
+   "unsigned_closed_form": 6.498504955449783,
+   "best": {
+    "bound": 6.698190781877428,
+    "round": 4,
+    "lp_value": 6.779962414200529,
+    "max_ratio": 1.0122080178045005,
+    "weights": [
+     0.014187896963907935,
+     0.023314108027453467,
+     0.06192008311279585,
+     0.1639772452230046
+    ]
+   },
+   "verify_max_ratio": 1.0450639861042486,
+   "verified_bound": 6.487605069498784,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 12,
+   "cuts": 153,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 28.67064427393712,
+     "max_ratio": 4.398785494613923
+    },
+    {
+     "round": 1,
+     "lp_value": 7.464858169500212,
+     "max_ratio": 4.216790223938748
+    },
+    {
+     "round": 2,
+     "lp_value": 7.326484326401454,
+     "max_ratio": 3.0274677061061217
+    },
+    {
+     "round": 3,
+     "lp_value": 6.8035382654398235,
+     "max_ratio": 4.292386286366981
+    },
+    {
+     "round": 4,
+     "lp_value": 6.779962414200529,
+     "max_ratio": 1.0122080178045005
+    },
+    {
+     "round": 5,
+     "lp_value": 6.705976148562957,
+     "max_ratio": 1.0417135462625624
+    },
+    {
+     "round": 6,
+     "lp_value": 6.690641577688821,
+     "max_ratio": 1.0045767730357162
+    },
+    {
+     "round": 7,
+     "lp_value": 6.689668212685577,
+     "max_ratio": 1.0000025946529925
+    },
+    {
+     "round": 8,
+     "lp_value": 6.689667626959177,
+     "max_ratio": 1.0001479387312193
+    },
+    {
+     "round": 9,
+     "lp_value": 6.689636219716741,
+     "max_ratio": 1.0003603667789551
+    },
+    {
+     "round": 10,
+     "lp_value": 6.6895597770075135,
+     "max_ratio": 1.0001773442834112
+    },
+    {
+     "round": 11,
+     "lp_value": 6.689522164567936,
+     "max_ratio": 1.0000000624515923
+    }
+   ],
+   "seconds": 445.4
+  },
+  {
+   "kind": "calibration",
+   "n": 7,
+   "windows": [
+    2
+   ],
+   "signed": true,
+   "m": 7,
+   "orbits": 3,
+   "objective_coeffs": [
+    22.559095773918614,
+    28.19886971739834,
+    11.279547886959172
+   ],
+   "unsigned_closed_form": 6.445455935405295,
+   "best": {
+    "bound": 5.082642746838935,
+    "round": 2,
+    "lp_value": 5.09009814942417,
+    "max_ratio": 1.0014668358483139,
+    "weights": [
+     0.16044223099226926,
+     0.06943596281517968,
+     -0.04320644583657652
+    ]
+   },
+   "verify_max_ratio": 1.0031921428918242,
+   "verified_bound": 5.073901530719069,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 11,
+   "cuts": 119,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 12.933245957655236,
+     "max_ratio": 2.5813351219211467
+    },
+    {
+     "round": 1,
+     "lp_value": 5.123530431423619,
+     "max_ratio": 3.2088867254468116
+    },
+    {
+     "round": 2,
+     "lp_value": 5.09009814942417,
+     "max_ratio": 1.0014668358483139
+    },
+    {
+     "round": 3,
+     "lp_value": 5.085609434645077,
+     "max_ratio": 1.0005970069812289
+    },
+    {
+     "round": 4,
+     "lp_value": 5.084464083456392,
+     "max_ratio": 1.0012936679284206
+    },
+    {
+     "round": 5,
+     "lp_value": 5.077966819022226,
+     "max_ratio": 1.001098411713795
+    },
+    {
+     "round": 6,
+     "lp_value": 5.076391404751019,
+     "max_ratio": 1.000232399895084
+    },
+    {
+     "round": 7,
+     "lp_value": 5.075656010066547,
+     "max_ratio": 1.00003081902139
+    },
+    {
+     "round": 8,
+     "lp_value": 5.075509416833573,
+     "max_ratio": 1.0000126091198884
+    },
+    {
+     "round": 9,
+     "lp_value": 5.07549837245622,
+     "max_ratio": 1.000001338656607
+    },
+    {
+     "round": 10,
+     "lp_value": 5.075492656897059,
+     "max_ratio": 1.000000009718244
+    }
+   ],
+   "seconds": 321.9
+  },
+  {
+   "kind": "calibration",
+   "n": 3,
+   "windows": [
+    1,
+    2
+   ],
+   "signed": true,
+   "m": 6,
+   "orbits": 5,
+   "objective_coeffs": [
+    13.15947253478582,
+    6.579736267392931,
+    -7.105427357601002e-15,
+    -6.579736267392917,
+    1.7763568394002505e-15
+   ],
+   "unsigned_closed_form": 5.848654459904805,
+   "best": {
+    "bound": 5.84865406102556,
+    "round": 20,
+    "lp_value": 5.848654604382696,
+    "max_ratio": 1.0000000929029362,
+    "weights": [
+     0.44444441333363577,
+     9.255463177036617e-05,
+     9.245297814315988e-05,
+     9.247045214733958e-05,
+     -5.313249776326493e-08
+    ]
+   },
+   "verify_max_ratio": 1.0000000959652973,
+   "verified_bound": 5.8486540431148715,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 21,
+   "cuts": 183,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 9.857117161353496,
+     "max_ratio": 1.8646311333628458
+    },
+    {
+     "round": 1,
+     "lp_value": 8.850097804705145,
+     "max_ratio": 2.6369493744531387
+    },
+    {
+     "round": 2,
+     "lp_value": 7.41484303530402,
+     "max_ratio": 2.0060820314393326
+    },
+    {
+     "round": 3,
+     "lp_value": 6.44339887913108,
+     "max_ratio": 1.8459228855096521
+    },
+    {
+     "round": 4,
+     "lp_value": 6.126901941636516,
+     "max_ratio": 1.2793630279489987
+    },
+    {
+     "round": 5,
+     "lp_value": 6.003298191430475,
+     "max_ratio": 1.061030100799152
+    },
+    {
+     "round": 6,
+     "lp_value": 5.849452926680646,
+     "max_ratio": 1.0196557323769122
+    },
+    {
+     "round": 7,
+     "lp_value": 5.84937662343437,
+     "max_ratio": 1.005373752996336
+    },
+    {
+     "round": 8,
+     "lp_value": 5.849331374566062,
+     "max_ratio": 1.0024759428797914
+    },
+    {
+     "round": 9,
+     "lp_value": 5.849257466966045,
+     "max_ratio": 1.0010558127322247
+    },
+    {
+     "round": 10,
+     "lp_value": 5.849089211694042,
+     "max_ratio": 1.0008099580595278
+    },
+    {
+     "round": 11,
+     "lp_value": 5.8490846029538925,
+     "max_ratio": 1.0006299989917085
+    },
+    {
+     "round": 12,
+     "lp_value": 5.848815846093307,
+     "max_ratio": 1.0001418054940538
+    },
+    {
+     "round": 13,
+     "lp_value": 5.848698483359425,
+     "max_ratio": 1.0000281906085973
+    },
+    {
+     "round": 14,
+     "lp_value": 5.848695403998343,
+     "max_ratio": 1.000009983471868
+    },
+    {
+     "round": 15,
+     "lp_value": 5.848666758067751,
+     "max_ratio": 1.0000092738044093
+    },
+    {
+     "round": 16,
+     "lp_value": 5.848657376533439,
+     "max_ratio": 1.0000015632274941
+    },
+    {
+     "round": 17,
+     "lp_value": 5.848655123685004,
+     "max_ratio": 1.000000242913196
+    },
+    {
+     "round": 18,
+     "lp_value": 5.84865464405052,
+     "max_ratio": 1.0000003514957319
+    },
+    {
+     "round": 19,
+     "lp_value": 5.84865460611559,
+     "max_ratio": 1.0000001619047278
+    },
+    {
+     "round": 20,
+     "lp_value": 5.848654604382696,
+     "max_ratio": 1.0000000929029362
+    }
+   ],
+   "seconds": 456.3
+  },
+  {
+   "kind": "calibration",
+   "n": 9,
+   "windows": [
+    2
+   ],
+   "signed": true,
+   "m": 9,
+   "orbits": 4,
+   "objective_coeffs": [
+    26.318945069570816,
+    39.478417604357176,
+    35.09192675942887,
+    13.159472534786147
+   ],
+   "unsigned_closed_form": 6.498504955449783,
+   "best": {
+    "bound": 5.654957384664358,
+    "round": 9,
+    "lp_value": 5.655109423611285,
+    "max_ratio": 1.000026885958034,
+    "weights": [
+     0.16104782415029678,
+     -0.008541842990429248,
+     0.05534160956667054,
+     -0.014310959519991928
+    ]
+   },
+   "verify_max_ratio": 1.0000581892847695,
+   "verified_bound": 5.654780375985678,
+   "converged": true,
+   "timed_out": false,
+   "rounds": 17,
+   "cuts": 167,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 24.218489607606962,
+     "max_ratio": 4.695976173399107
+    },
+    {
+     "round": 1,
+     "lp_value": 8.650908498307968,
+     "max_ratio": 4.434850890844483
+    },
+    {
+     "round": 2,
+     "lp_value": 7.076559421655387,
+     "max_ratio": 3.8497983732234635
+    },
+    {
+     "round": 3,
+     "lp_value": 6.4118782926438085,
+     "max_ratio": 2.877452146992226
+    },
+    {
+     "round": 4,
+     "lp_value": 6.370561869966845,
+     "max_ratio": 1.1436228080815907
+    },
+    {
+     "round": 5,
+     "lp_value": 6.279588132513612,
+     "max_ratio": 1.1371057860254619
+    },
+    {
+     "round": 6,
+     "lp_value": 5.8180038939638425,
+     "max_ratio": 1.0401522008206567
+    },
+    {
+     "round": 7,
+     "lp_value": 5.661541992256749,
+     "max_ratio": 1.001462574279017
+    },
+    {
+     "round": 8,
+     "lp_value": 5.655665625121231,
+     "max_ratio": 1.0001388796338513
+    },
+    {
+     "round": 9,
+     "lp_value": 5.655109423611285,
+     "max_ratio": 1.000026885958034
+    },
+    {
+     "round": 10,
+     "lp_value": 5.655001733494302,
+     "max_ratio": 1.0000131017249214
+    },
+    {
+     "round": 11,
+     "lp_value": 5.654949279186237,
+     "max_ratio": 1.0000042025648799
+    },
+    {
+     "round": 12,
+     "lp_value": 5.654932456505422,
+     "max_ratio": 1.000001898143185
+    },
+    {
+     "round": 13,
+     "lp_value": 5.654924859437489,
+     "max_ratio": 1.0000029076658938
+    },
+    {
+     "round": 14,
+     "lp_value": 5.654913216465692,
+     "max_ratio": 1.0000001141647077
+    },
+    {
+     "round": 15,
+     "lp_value": 5.654912759318918,
+     "max_ratio": 1.0000090482899389
+    },
+    {
+     "round": 16,
+     "lp_value": 5.6548765573770705,
+     "max_ratio": 1.0000000118261612
+    }
+   ],
+   "seconds": 566.6
+  },
+  {
+   "kind": "calibration",
+   "n": 5,
+   "windows": [
+    1,
+    2
+   ],
+   "signed": true,
+   "m": 10,
+   "orbits": 9,
+   "objective_coeffs": [
+    23.687050562614417,
+    15.79136704174293,
+    11.843525281307251,
+    19.739208802178737,
+    2.1316282072803006e-14,
+    -19.739208802178744,
+    -11.843525281307194,
+    15.791367041743001,
+    7.895683520871486
+   ],
+   "unsigned_closed_form": 6.316546816697189,
+   "best": {
+    "bound": 6.447032624772647,
+    "round": 16,
+    "lp_value": 6.472852476529474,
+    "max_ratio": 1.004004920288074,
+    "weights": [
+     0.07983357892896556,
+     0.2867688373365777,
+     0.0014579648537130473,
+     0.0018752141265140645,
+     -3.3628098443019704e-05,
+     -0.00035030790692379074,
+     3.599340952739257e-05,
+     -0.00034781718426876967,
+     -0.00024319626113108179
+    ]
+   },
+   "verify_max_ratio": 1.0048010845562414,
+   "verified_bound": 6.441924253483597,
+   "converged": false,
+   "timed_out": true,
+   "rounds": 18,
+   "cuts": 227,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 27.974379834812773,
+     "max_ratio": 5.762231893204777
+    },
+    {
+     "round": 1,
+     "lp_value": 9.174616335088665,
+     "max_ratio": 4.568508473917153
+    },
+    {
+     "round": 2,
+     "lp_value": 7.729930304025954,
+     "max_ratio": 3.4379351374196196
+    },
+    {
+     "round": 3,
+     "lp_value": 7.509867085361724,
+     "max_ratio": 3.4216759932365277
+    },
+    {
+     "round": 4,
+     "lp_value": 7.285970456571308,
+     "max_ratio": 2.1004623765721426
+    },
+    {
+     "round": 5,
+     "lp_value": 6.887007951664663,
+     "max_ratio": 1.6096798697419314
+    },
+    {
+     "round": 6,
+     "lp_value": 6.853211051666203,
+     "max_ratio": 1.0804446929223113
+    },
+    {
+     "round": 7,
+     "lp_value": 6.831753655000448,
+     "max_ratio": 1.7268918362587906
+    },
+    {
+     "round": 8,
+     "lp_value": 6.7640213143269285,
+     "max_ratio": 1.09260145898246
+    },
+    {
+     "round": 9,
+     "lp_value": 6.690119956324129,
+     "max_ratio": 1.1324476436571245
+    },
+    {
+     "round": 10,
+     "lp_value": 6.681546763105853,
+     "max_ratio": 1.1137983275149534
+    },
+    {
+     "round": 11,
+     "lp_value": 6.6187928031518615,
+     "max_ratio": 1.109615556047551
+    },
+    {
+     "round": 12,
+     "lp_value": 6.571033913944145,
+     "max_ratio": 1.0921833520036581
+    },
+    {
+     "round": 13,
+     "lp_value": 6.538741644446586,
+     "max_ratio": 1.022504208997055
+    },
+    {
+     "round": 14,
+     "lp_value": 6.496217368672321,
+     "max_ratio": 1.020158393539899
+    },
+    {
+     "round": 15,
+     "lp_value": 6.475030262237127,
+     "max_ratio": 1.0106651592764888
+    },
+    {
+     "round": 16,
+     "lp_value": 6.472852476529474,
+     "max_ratio": 1.004004920288074
+    },
+    {
+     "round": 17,
+     "lp_value": 6.464437734687474,
+     "max_ratio": 1.0029052123785651
+    }
+   ],
+   "seconds": 700.2
+  },
+  {
+   "kind": "calibration",
+   "n": 7,
+   "windows": [
+    1,
+    2
+   ],
+   "signed": true,
+   "m": 14,
+   "orbits": 13,
+   "objective_coeffs": [
+    28.19886971739797,
+    33.83864366087761,
+    16.919321830438918,
+    14.09943485869897,
+    31.01875668913813,
+    25.378982745658348,
+    -7.105427357601002e-15,
+    -25.37898274565832,
+    -31.01875668913806,
+    -14.09943485869897,
+    22.559095773918656,
+    28.19886971739834,
+    11.279547886959172
+   ],
+   "unsigned_closed_form": 6.445455935405295,
+   "best": {
+    "bound": 6.24136462066582,
+    "round": 11,
+    "lp_value": 8.188488339410243,
+    "max_ratio": 1.3119708328363464,
+    "weights": [
+     -0.005323293654400434,
+     0.08249264389680507,
+     0.15783864850725407,
+     -0.00165489306818944,
+     0.0010897439730110537,
+     0.02012731162359674,
+     -0.053739678073097805,
+     -0.04697425111708568,
+     -0.007364746065136953,
+     -0.08541190030741846,
+     0.01995403169766147,
+     -0.008876832732160493,
+     -0.041609360258983256
+    ]
+   },
+   "verify_max_ratio": 1.3640513634557319,
+   "verified_bound": 6.003064517061339,
+   "converged": false,
+   "timed_out": true,
+   "rounds": 13,
+   "cuts": 275,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 52.26521981337802,
+     "max_ratio": 8.555049950766653
+    },
+    {
+     "round": 1,
+     "lp_value": 13.899113225581642,
+     "max_ratio": 5.154953529998243
+    },
+    {
+     "round": 2,
+     "lp_value": 10.758917649508959,
+     "max_ratio": 4.969066766724851
+    },
+    {
+     "round": 3,
+     "lp_value": 9.483767058282456,
+     "max_ratio": 3.8575709752860847
+    },
+    {
+     "round": 4,
+     "lp_value": 9.042487813762689,
+     "max_ratio": 3.746888756095728
+    },
+    {
+     "round": 5,
+     "lp_value": 8.758658030026488,
+     "max_ratio": 3.886257186359077
+    },
+    {
+     "round": 6,
+     "lp_value": 8.755245803491764,
+     "max_ratio": 1.9923972193316177
+    },
+    {
+     "round": 7,
+     "lp_value": 8.703947278218278,
+     "max_ratio": 2.186920502497181
+    },
+    {
+     "round": 8,
+     "lp_value": 8.592515893175598,
+     "max_ratio": 1.7405115450122886
+    },
+    {
+     "round": 9,
+     "lp_value": 8.450814758593062,
+     "max_ratio": 1.3540022277055677
+    },
+    {
+     "round": 10,
+     "lp_value": 8.301012989614886,
+     "max_ratio": 1.3592671619229995
+    },
+    {
+     "round": 11,
+     "lp_value": 8.188488339410243,
+     "max_ratio": 1.3119708328363464
+    },
+    {
+     "round": 12,
+     "lp_value": 8.171405881318314,
+     "max_ratio": 1.2859906896091036
+    }
+   ],
+   "seconds": 747.6
+  }
+ ],
+ "meshes": [
+  {
+   "kind": "mesh",
+   "genus": 0,
+   "restart": 0,
+   "n_boundary": 16,
+   "steiner_k": 8,
+   "V": 66,
+   "E": 179,
+   "F": 114,
+   "boundary_samples": 144,
+   "boundary_edge_max_dev": 0.0,
+   "area": 6.360828507004484,
+   "area_over_2pi": 1.0123572990496044,
+   "muH2": 8.098858392396835,
+   "boundary_isometry_violation_max": 0.008914726751293678,
+   "seam_systole": 3.1326779268384985,
+   "seam_systole_over_pi": 0.9971623543424358,
+   "local_isometry_max_defect": 0.0,
+   "glued_pairs_fraction": 0.3755739210284665,
+   "max_gluing_shortcut": 3.1415926535897905,
+   "inradius": 1.3608412130313,
+   "quotient_diameter": 1.5965480624247346,
+   "filling_diameter": 3.1415926535897905,
+   "chi_M": 1,
+   "chi_quotient": 1,
+   "quotient_nonorientable_genus": 1,
+   "double_cover_genus": 0,
+   "pu_ratio_quotient": 1.0181272697031711,
+   "anchor_image_muH2": {
+    "3": {
+     "anchor_offset_max": 0.0,
+     "image_muH2_coarse": 6.084120651179275
+    },
+    "5": {
+     "anchor_offset_max": 0.017453292519943542,
+     "image_muH2_coarse": 6.887652948490259
+    },
+    "7": {
+     "anchor_offset_max": 0.01869995627136789,
+     "image_muH2_coarse": 7.22382769563542
+    },
+    "9": {
+     "anchor_offset_max": 0.0,
+     "image_muH2_coarse": 7.427701756535753
+    }
+   },
+   "seconds": 1.4
+  },
+  {
+   "kind": "mesh",
+   "genus": 1,
+   "restart": 0,
+   "n_boundary": 16,
+   "steiner_k": 8,
+   "V": 76,
+   "E": 215,
+   "F": 138,
+   "boundary_samples": 144,
+   "boundary_edge_max_dev": 0.0,
+   "area": 6.657838401633578,
+   "area_over_2pi": 1.0596278919270274,
+   "muH2": 8.47702313541622,
+   "boundary_isometry_violation_max": 3.552713678800501e-15,
+   "seam_systole": 3.1415926535897905,
+   "seam_systole_over_pi": 0.9999999999999991,
+   "local_isometry_max_defect": 0.0,
+   "glued_pairs_fraction": 0.3317174515235457,
+   "max_gluing_shortcut": 3.1415926535897905,
+   "inradius": 1.5360365001789769,
+   "quotient_diameter": 1.6419920214386545,
+   "filling_diameter": 3.1415926535897905,
+   "chi_M": -1,
+   "chi_quotient": -1,
+   "quotient_nonorientable_genus": 3,
+   "double_cover_genus": 2,
+   "pu_ratio_quotient": 1.0596278919270292,
+   "anchor_image_muH2": {
+    "3": {
+     "anchor_offset_max": 0.0,
+     "image_muH2_coarse": 6.5052783190384424
+    },
+    "5": {
+     "anchor_offset_max": 0.017453292519943542,
+     "image_muH2_coarse": 7.366619892063899
+    },
+    "7": {
+     "anchor_offset_max": 0.01869995627136789,
+     "image_muH2_coarse": 7.800190808623591
+    },
+    "9": {
+     "anchor_offset_max": 0.0,
+     "image_muH2_coarse": 8.062326725097513
+    }
+   },
+   "seconds": 1.6
+  },
+  {
+   "kind": "mesh",
+   "genus": 2,
+   "restart": 0,
+   "n_boundary": 16,
+   "steiner_k": 8,
+   "V": 98,
+   "E": 287,
+   "F": 186,
+   "boundary_samples": 144,
+   "boundary_edge_max_dev": 0.0,
+   "area": 7.009131437860903,
+   "area_over_2pi": 1.1155379151163667,
+   "muH2": 8.924303320930933,
+   "boundary_isometry_violation_max": 3.552713678800501e-15,
+   "seam_systole": 3.1415926535897905,
+   "seam_systole_over_pi": 0.9999999999999991,
+   "local_isometry_max_defect": 0.0,
+   "glued_pairs_fraction": 0.3129945855893378,
+   "max_gluing_shortcut": 3.1415926535897905,
+   "inradius": 1.4925745694460615,
+   "quotient_diameter": 1.6764970457456765,
+   "filling_diameter": 3.1415926535897905,
+   "chi_M": -3,
+   "chi_quotient": -3,
+   "quotient_nonorientable_genus": 5,
+   "double_cover_genus": 4,
+   "pu_ratio_quotient": 1.1155379151163685,
+   "anchor_image_muH2": {
+    "3": {
+     "anchor_offset_max": 0.0,
+     "image_muH2_coarse": 6.991578333024522
+    },
+    "5": {
+     "anchor_offset_max": 0.017453292519943542,
+     "image_muH2_coarse": 8.007063022199805
+    },
+    "7": {
+     "anchor_offset_max": 0.01869995627136789,
+     "image_muH2_coarse": 8.544265208831483
+    },
+    "9": {
+     "anchor_offset_max": 0.0,
+     "image_muH2_coarse": 8.792107570021937
+    }
+   },
+   "seconds": 2.1
+  }
+ ],
+ "plane_maps": {
+  "kind": "plane_maps",
+  "isoperimetric_cap": 4.934802200544679,
+  "maps": [
+   {
+    "map": "quarter pair (q_0, q_4)",
+    "signed_area": 4.934802200544679,
+    "covered_area": 4.941067542207111
+   },
+   {
+    "map": "antipodal pair (q_0, q_8)",
+    "signed_area": 0.0,
+    "covered_area": 0.0014684297113386595
+   },
+   {
+    "map": "order statistics (x_(0), x_(1))",
+    "signed_area": -4.336808689942018e-18,
+    "covered_area": 0.0
+   },
+   {
+    "map": "order statistics (x_(0), x_(15))",
+    "signed_area": 6.938893903907228e-17,
+    "covered_area": 0.00031749831596511555
+   },
+   {
+    "map": "order statistics (x_(1), x_(2))",
+    "signed_area": -6.938893903907228e-18,
+    "covered_area": 2.064643534803447e-05
+   },
+   {
+    "map": "order statistics (x_(3), x_(12))",
+    "signed_area": 0.0,
+    "covered_area": 0.00018617622583730212
+   },
+   {
+    "map": "window-2 minima (w_0, w_4)",
+    "signed_area": 4.780589631777656,
+    "covered_area": 4.773018464587265
+   },
+   {
+    "map": "window-4 minima (w_0, w_4)",
+    "signed_area": 4.00952678794255,
+    "covered_area": 4.003746902208901
+   },
+   {
+    "map": "window-8 minima (w_0, w_4)",
+    "signed_area": 1.5421256876702127,
+    "covered_area": 1.543136341547642
+   },
+   {
+    "map": "half-circle minima",
+    "signed_area": 1.1102230246251565e-16,
+    "covered_area": 0.0
+   },
+   {
+    "map": "min/max of anchor distances",
+    "signed_area": 6.938893903907228e-17,
+    "covered_area": 0.00031749831596511555
+   },
+   {
+    "map": "mean of window-4 coords (1-Lipschitz)",
+    "signed_area": 4.163739356709571,
+    "covered_area": 4.161548092039301
+   }
+  ],
+  "best_map": "quarter pair (q_0, q_4)",
+  "best_covered": 4.941067542207111
+ },
+ "relations": [
+  {
+   "name": "LP value (first pass, n=3 windows=(1,) signed=False)",
+   "value": 5.8504172334360955,
+   "abs_uncertainty": 0.0017633048279485477,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -27,
+      16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.047594885344864224,
+     "max_coeff": 27,
+     "spurious_scale": 57.60095999226591,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      1,
+      -1,
+      4
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01918716765326245,
+     "max_coeff": 4,
+     "spurious_scale": 14.914881745850096,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-4)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -1,
+      -1,
+      5,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.012058366576487956,
+     "max_coeff": 5,
+     "spurious_scale": 7.58952962918427,
+     "plausible": false,
+     "closed_form": "x = (-1)*pi^2 + (5)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      7,
+      -5,
+      7
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01929695072303339,
+     "max_coeff": 7,
+     "spurious_scale": 14.914881745850096,
+     "plausible": false,
+     "closed_form": "x = (5/7)*pi^2 + (-1)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      3,
+      -1,
+      -2,
+      1,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.005651814279847844,
+     "max_coeff": 3,
+     "spurious_scale": 5.060249010441059,
+     "plausible": false,
+     "closed_form": "x = (1/3)*pi^2 + (2/3)*pi + (-1/3)*1 + (2/3)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=3 windows=(1,) signed=False)",
+   "value": 5.848654459904798,
+   "abs_uncertainty": 0.0017633048279485477,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -27,
+      16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.9895196601282805e-13,
+     "max_coeff": 27,
+     "spurious_scale": 57.592281543084724,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      1,
+      -1,
+      4
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.020949941184560394,
+     "max_coeff": 4,
+     "spurious_scale": 14.913383607696296,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-4)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -1,
+      -1,
+      5,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01029559304519001,
+     "max_coeff": 5,
+     "spurious_scale": 7.588957869370782,
+     "plausible": false,
+     "closed_form": "x = (-1)*pi^2 + (5)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      7,
+      -5,
+      7
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.006957536003946885,
+     "max_coeff": 7,
+     "spurious_scale": 14.913383607696296,
+     "plausible": false,
+     "closed_form": "x = (5/7)*pi^2 + (-1)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      1,
+      -3,
+      3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.00028578673436951973,
+     "max_coeff": 3,
+     "spurious_scale": 5.059944035669888,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-3)*pi + (3)*1 + (2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=5 windows=(1,) signed=False)",
+   "value": 6.316547056675547,
+   "abs_uncertainty": 6.316547056675546e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      25,
+      -16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.999458949190739e-06,
+     "max_coeff": 25,
+     "spurious_scale": 3162.2776601683795,
+     "plausible": true,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      25,
+      -16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.999458949190739e-06,
+     "max_coeff": 25,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      25,
+      -16,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.999458949190739e-06,
+     "max_coeff": 25,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      25,
+      -16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.999458949190739e-06,
+     "max_coeff": 25,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -4,
+      -3,
+      2,
+      18
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.691844807183429e-05,
+     "max_coeff": 18,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (3/4)*pi + (-1/2)*1 + (-9/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=5 windows=(1,) signed=False)",
+   "value": 6.316546810896843,
+   "abs_uncertainty": 6.316547056675546e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      25,
+      -16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.4500866996058903e-07,
+     "max_coeff": 25,
+     "spurious_scale": 3162.277598645802,
+     "plausible": true,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      25,
+      -16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.4500866996058903e-07,
+     "max_coeff": 25,
+     "spurious_scale": 215.44346620886535,
+     "plausible": false,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      25,
+      -16,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.4500866996058903e-07,
+     "max_coeff": 25,
+     "spurious_scale": 56.23413197201324,
+     "plausible": false,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      25,
+      -16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.4500866996058903e-07,
+     "max_coeff": 25,
+     "spurious_scale": 215.44346620886535,
+     "plausible": false,
+     "closed_form": "x = (16/25)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -4,
+      -3,
+      2,
+      18
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.593533325561225e-05,
+     "max_coeff": 18,
+     "spurious_scale": 25.118864119619325,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (3/4)*pi + (-1/2)*1 + (-9/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=7 windows=(1,) signed=False)",
+   "value": 6.45246590405282,
+   "abs_uncertainty": 0.008506338525342898,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -26,
+      17
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01916131314575864,
+     "max_coeff": 26,
+     "spurious_scale": 27.54174975956862,
+     "plausible": false,
+     "closed_form": "x = (17/26)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.035327407016282564,
+     "max_coeff": 3,
+     "spurious_scale": 9.119989787786645,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      0,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.035327407016282564,
+     "max_coeff": 3,
+     "spurious_scale": 5.248023414540814,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -5,
+      4,
+      -6
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.003746665135762939,
+     "max_coeff": 6,
+     "spurious_scale": 9.119989787786645,
+     "plausible": false,
+     "closed_form": "x = (4/5)*pi^2 + (-6/5)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.013024690717349241,
+     "max_coeff": 2,
+     "spurious_scale": 3.767008595871816,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*1 + (-2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=7 windows=(1,) signed=False)",
+   "value": 6.44397076473905,
+   "abs_uncertainty": 0.008506338525342898,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -26,
+      17
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.2400349353037825,
+     "max_coeff": 26,
+     "spurious_scale": 27.523613432673066,
+     "plausible": false,
+     "closed_form": "x = (17/26)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01833712838874213,
+     "max_coeff": 3,
+     "spurious_scale": 9.115985654040335,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      0,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01833712838874213,
+     "max_coeff": 3,
+     "spurious_scale": 5.246295210210064,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -5,
+      4,
+      -6
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.046222361704613135,
+     "max_coeff": 6,
+     "spurious_scale": 9.115985654040335,
+     "plausible": false,
+     "closed_form": "x = (4/5)*pi^2 + (-6/5)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -2,
+      1,
+      0,
+      3,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01833712838874213,
+     "max_coeff": 3,
+     "spurious_scale": 3.766016165089149,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=3 windows=(1,) signed=True)",
+   "value": 5.848654459904797,
+   "abs_uncertainty": 5.848654459904797e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -27,
+      16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 3162.277660168379,
+     "plausible": true,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -27,
+      16,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      -1,
+      5,
+      -6,
+      5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.1077247218160835e-05,
+     "max_coeff": 6,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (-1)*pi^2 + (5)*pi + (-6)*1 + (5)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=3 windows=(1,) signed=True)",
+   "value": 5.848654459904797,
+   "abs_uncertainty": 5.848654459904797e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -27,
+      16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 3162.277660168379,
+     "plausible": true,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -27,
+      16,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2737367544323206e-13,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      -1,
+      5,
+      -6,
+      5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.1077247218160835e-05,
+     "max_coeff": 6,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (-1)*pi^2 + (5)*pi + (-6)*1 + (5)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=5 windows=(1,) signed=True)",
+   "value": 6.463293097020283,
+   "abs_uncertainty": 0.003957825454089912,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -29,
+      19
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.08698380710961828,
+     "max_coeff": 29,
+     "spurious_scale": 40.410907807992345,
+     "plausible": false,
+     "closed_form": "x = (19/29)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -11,
+      7,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.008993259597602332,
+     "max_coeff": 11,
+     "spurious_scale": 11.776034549205677,
+     "plausible": false,
+     "closed_form": "x = (7/11)*pi^2 + (2/11)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      5,
+      -2,
+      -4,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.010886068563522144,
+     "max_coeff": 5,
+     "spurious_scale": 6.356957433237409,
+     "plausible": false,
+     "closed_form": "x = (2/5)*pi^2 + (4/5)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -8,
+      5,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.045791035603720776,
+     "max_coeff": 8,
+     "spurious_scale": 11.776034549205677,
+     "plausible": false,
+     "closed_form": "x = (5/8)*pi^2 + (1/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0021974977498868675,
+     "max_coeff": 2,
+     "spurious_scale": 4.391364055026651,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*1 + (-2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=5 windows=(1,) signed=True)",
+   "value": 6.459337693674522,
+   "abs_uncertainty": 0.003957825454089912,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -26,
+      17
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.1595052170184772,
+     "max_coeff": 26,
+     "spurious_scale": 40.398540590541494,
+     "plausible": false,
+     "closed_form": "x = (17/26)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.04907098625968587,
+     "max_coeff": 3,
+     "spurious_scale": 11.77363182813763,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      5,
+      -2,
+      -4,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.008890948165280577,
+     "max_coeff": 5,
+     "spurious_scale": 6.355984627934644,
+     "plausible": false,
+     "closed_form": "x = (2/5)*pi^2 + (4/5)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -5,
+      4,
+      -6
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.030612282972741767,
+     "max_coeff": 6,
+     "spurious_scale": 11.77363182813763,
+     "plausible": false,
+     "closed_form": "x = (4/5)*pi^2 + (-6/5)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      -1,
+      0,
+      1,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.006152901095647589,
+     "max_coeff": 2,
+     "spurious_scale": 4.390826438387054,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*1 + (-2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=7 windows=(1,) signed=True)",
+   "value": 6.615826636298091,
+   "abs_uncertainty": 0.0043036341692262335,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      3,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.10827110671555573,
+     "max_coeff": 3,
+     "spurious_scale": 39.20797247700673,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -3,
+      1,
+      10
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.022124492195086276,
+     "max_coeff": 10,
+     "spurious_scale": 11.541163398447598,
+     "plausible": false,
+     "closed_form": "x = (1/3)*pi^2 + (10/3)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      4,
+      -3,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.003914004485917388,
+     "max_coeff": 4,
+     "spurious_scale": 6.261626983221432,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-1/4)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      8,
+      -5,
+      -3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0275796245408495,
+     "max_coeff": 8,
+     "spurious_scale": 11.541163398447598,
+     "plausible": false,
+     "closed_form": "x = (5/8)*pi^2 + (3/8)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -3,
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.003914004485917388,
+     "max_coeff": 4,
+     "spurious_scale": 4.3386014179692935,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-1/4)*pi"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=7 windows=(1,) signed=True)",
+   "value": 6.611525799848291,
+   "abs_uncertainty": 0.0043036341692262335,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      3,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0953685973661571,
+     "max_coeff": 3,
+     "spurious_scale": 39.19522618688047,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -3,
+      1,
+      10
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.035027001544484904,
+     "max_coeff": 10,
+     "spurious_scale": 11.538661951598248,
+     "plausible": false,
+     "closed_form": "x = (1/3)*pi^2 + (10/3)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      4,
+      -3,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.021117350285116743,
+     "max_coeff": 4,
+     "spurious_scale": 6.260609090725955,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-1/4)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      2,
+      0,
+      -11
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0004256649410461222,
+     "max_coeff": 11,
+     "spurious_scale": 11.538661951598248,
+     "plausible": false,
+     "closed_form": "x = (11/2)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -2,
+      1,
+      1,
+      -1,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.009797641857836714,
+     "max_coeff": 2,
+     "spurious_scale": 4.338037181021789,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi + (-1/2)*1 + (1/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=9 windows=(1,) signed=False)",
+   "value": 6.5078556699102945,
+   "abs_uncertainty": 0.0121633257518602,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.21564179244783332,
+     "max_coeff": 3,
+     "spurious_scale": 23.13091365070601,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -5,
+      3,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.06953485371660051,
+     "max_coeff": 5,
+     "spurious_scale": 8.11823947650717,
+     "plausible": false,
+     "closed_form": "x = (3/5)*pi^2 + (3/5)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.004514285141437924,
+     "max_coeff": 2,
+     "spurious_scale": 4.809460848235071,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      4,
+      -3,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.02878018585188702,
+     "max_coeff": 4,
+     "spurious_scale": 8.11823947650717,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-3/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -2,
+      1,
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.004514285141437924,
+     "max_coeff": 2,
+     "spurious_scale": 3.512991629139458,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=9 windows=(1,) signed=False)",
+   "value": 6.495715035272286,
+   "abs_uncertainty": 0.0121633257518602,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.25206369636185855,
+     "max_coeff": 3,
+     "spurious_scale": 23.109327810469562,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -5,
+      3,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.13023802690664255,
+     "max_coeff": 5,
+     "spurious_scale": 8.113188046491688,
+     "plausible": false,
+     "closed_form": "x = (3/5)*pi^2 + (3/5)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01976698413457889,
+     "max_coeff": 2,
+     "spurious_scale": 4.807216222562655,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      4,
+      -3,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01978235270014661,
+     "max_coeff": 4,
+     "spurious_scale": 8.113188046491688,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-3/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -2,
+      1,
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01976698413457889,
+     "max_coeff": 2,
+     "spurious_scale": 3.511679927968305,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=3 windows=(2,) signed=True)",
+   "value": 7.975550171076149e-16,
+   "abs_uncertainty": 1e-12,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.975550171076149e-16,
+     "max_coeff": 1,
+     "spurious_scale": 1000000.0,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.975550171076149e-16,
+     "max_coeff": 1,
+     "spurious_scale": 9999.999999999995,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.975550171076149e-16,
+     "max_coeff": 1,
+     "spurious_scale": 1000.0,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.975550171076149e-16,
+     "max_coeff": 1,
+     "spurious_scale": 9999.999999999995,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.975550171076149e-16,
+     "max_coeff": 1,
+     "spurious_scale": 251.1886431509581,
+     "plausible": true,
+     "closed_form": "x = 0"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=3 windows=(2,) signed=True)",
+   "value": 7.894919286223332e-16,
+   "abs_uncertainty": 1e-12,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.894919286223332e-16,
+     "max_coeff": 1,
+     "spurious_scale": 1000000.0,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.894919286223332e-16,
+     "max_coeff": 1,
+     "spurious_scale": 9999.999999999995,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.894919286223332e-16,
+     "max_coeff": 1,
+     "spurious_scale": 1000.0,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.894919286223332e-16,
+     "max_coeff": 1,
+     "spurious_scale": 9999.999999999995,
+     "plausible": true,
+     "closed_form": "x = 0"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.894919286223332e-16,
+     "max_coeff": 1,
+     "spurious_scale": 251.1886431509581,
+     "plausible": true,
+     "closed_form": "x = 0"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=5 windows=(2,) signed=True)",
+   "value": 3.894213901964528,
+   "abs_uncertainty": 3.894213901964528e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -773,
+      305
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0019961136736128537,
+     "max_coeff": 773,
+     "spurious_scale": 3162.2776601683795,
+     "plausible": false,
+     "closed_form": "x = (305/773)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      30,
+      -9,
+      -28
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.2550868379767053e-05,
+     "max_coeff": 30,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (3/10)*pi^2 + (14/15)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      19,
+      8,
+      -42,
+      -21
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.895269575897146e-06,
+     "max_coeff": 42,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (-8/19)*pi^2 + (42/19)*pi + (21/19)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -96,
+      57,
+      -157
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.7522557527627214e-05,
+     "max_coeff": 157,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (19/32)*pi^2 + (-157/96)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -4,
+      2,
+      -7,
+      1,
+      14
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.263426371522769e-06,
+     "max_coeff": 14,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (-7/4)*pi + (1/4)*1 + (7/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=5 windows=(2,) signed=True)",
+   "value": 3.894213679796562,
+   "abs_uncertainty": 3.894213901964528e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      4012,
+      -1583
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.001516419351901277,
+     "max_coeff": 4012,
+     "spurious_scale": 3162.2775699631643,
+     "plausible": false,
+     "closed_form": "x = (1583/4012)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      30,
+      -9,
+      -28
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.9215907375146344e-05,
+     "max_coeff": 30,
+     "spurious_scale": 215.4434649061151,
+     "plausible": false,
+     "closed_form": "x = (3/10)*pi^2 + (14/15)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -19,
+      -8,
+      42,
+      21
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.674078214999099e-06,
+     "max_coeff": 42,
+     "spurious_scale": 56.23413171698452,
+     "plausible": false,
+     "closed_form": "x = (-8/19)*pi^2 + (42/19)*pi + (21/19)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -96,
+      57,
+      -157
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.8055671893744147e-06,
+     "max_coeff": 157,
+     "spurious_scale": 215.4434649061151,
+     "plausible": false,
+     "closed_form": "x = (19/32)*pi^2 + (-157/96)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -2,
+      7,
+      -1,
+      -14
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.152098236507527e-06,
+     "max_coeff": 14,
+     "spurious_scale": 25.118864028485607,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (-7/4)*pi + (1/4)*1 + (7/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=9 windows=(1,) signed=True)",
+   "value": 6.779962414200529,
+   "abs_uncertainty": 0.30553213202086016,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      3,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.6006784404228718,
+     "max_coeff": 3,
+     "spurious_scale": 4.710697295728459,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      1,
+      -1,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.051950666700964376,
+     "max_coeff": 1,
+     "spurious_scale": 2.170414083931557,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      3,
+      -2,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.6006784404228718,
+     "max_coeff": 3,
+     "spurious_scale": 2.8101109369703163,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      -1,
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.051950666700964376,
+     "max_coeff": 1,
+     "spurious_scale": 1.8588060576912093,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*pi"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=9 windows=(1,) signed=True)",
+   "value": 6.487605069498784,
+   "abs_uncertainty": 0.30553213202086016,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.27639359368236427,
+     "max_coeff": 3,
+     "spurious_scale": 4.608013650516343,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      1,
+      -1,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.24040667800078097,
+     "max_coeff": 1,
+     "spurious_scale": 2.1466284379268674,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -3,
+      2,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.27639359368236427,
+     "max_coeff": 3,
+     "spurious_scale": 2.7691246437240045,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      -1,
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.24040667800078097,
+     "max_coeff": 1,
+     "spurious_scale": 1.8424915414980183,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*pi"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=7 windows=(2,) signed=True)",
+   "value": 5.09009814942417,
+   "abs_uncertainty": 0.016248320626372055,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -2,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.3105918977589823,
+     "max_coeff": 2,
+     "spurious_scale": 17.699411977074334,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      1,
+      0,
+      -5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.09009814942417016,
+     "max_coeff": 5,
+     "spurious_scale": 6.791607179649262,
+     "plausible": false,
+     "closed_form": "x = (5)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -1,
+      0,
+      1,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.051494504165622956,
+     "max_coeff": 2,
+     "spurious_scale": 4.207066909032269,
+     "plausible": false,
+     "closed_form": "x = (1)*pi + (2)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -1,
+      1,
+      -4
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.028721360973189114,
+     "max_coeff": 4,
+     "spurious_scale": 6.791607179649262,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      0,
+      -2,
+      0,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.008969745404178164,
+     "max_coeff": 2,
+     "spurious_scale": 3.1563382276240803,
+     "plausible": false,
+     "closed_form": "x = (2)*pi + (-1)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=7 windows=(2,) signed=True)",
+   "value": 5.073901530719069,
+   "abs_uncertainty": 0.016248320626372055,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -2,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.2781986603487798,
+     "max_coeff": 2,
+     "spurious_scale": 17.671229903992018,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      1,
+      0,
+      -5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.07390153071906891,
+     "max_coeff": 5,
+     "spurious_scale": 6.784395926920125,
+     "plausible": false,
+     "closed_form": "x = (5)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -1,
+      2,
+      -5,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.042655996489318504,
+     "max_coeff": 5,
+     "spurious_scale": 4.2037162016473015,
+     "plausible": false,
+     "closed_form": "x = (2)*pi^2 + (-5)*pi + (1)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -1,
+      1,
+      -4
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.012524742268087863,
+     "max_coeff": 4,
+     "spurious_scale": 6.784395926920125,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      1,
+      0,
+      -2,
+      0,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.007226873300923087,
+     "max_coeff": 2,
+     "spurious_scale": 3.1543269815705353,
+     "plausible": false,
+     "closed_form": "x = (2)*pi + (-1)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=3 windows=(1, 2) signed=True)",
+   "value": 5.848654604382696,
+   "abs_uncertainty": 5.848654604382695e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -27,
+      16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.90090306723323e-06,
+     "max_coeff": 27,
+     "spurious_scale": 3162.2776601683795,
+     "plausible": true,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.90090306723323e-06,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -27,
+      16,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.90090306723323e-06,
+     "max_coeff": 27,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.90090306723323e-06,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      -1,
+      5,
+      -6,
+      5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.1221725117138703e-05,
+     "max_coeff": 6,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (-1)*pi^2 + (5)*pi + (-6)*1 + (5)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=3 windows=(1, 2) signed=True)",
+   "value": 5.8486540431148715,
+   "abs_uncertainty": 5.848654604382695e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -27,
+      16
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.12533282106142e-05,
+     "max_coeff": 27,
+     "spurious_scale": 3162.2775084339323,
+     "plausible": true,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.12533282106142e-05,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434621114899,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -27,
+      16,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.12533282106142e-05,
+     "max_coeff": 27,
+     "spurious_scale": 56.23413116990368,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -27,
+      16,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.12533282106142e-05,
+     "max_coeff": 27,
+     "spurious_scale": 215.4434621114899,
+     "plausible": false,
+     "closed_form": "x = (16/27)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      -1,
+      5,
+      -6,
+      5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.0660457292921421e-05,
+     "max_coeff": 6,
+     "spurious_scale": 25.118863832987977,
+     "plausible": false,
+     "closed_form": "x = (-1)*pi^2 + (5)*pi + (-6)*1 + (5)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=9 windows=(2,) signed=True)",
+   "value": 5.655109423611285,
+   "abs_uncertainty": 0.00032906677265335594,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      96,
+      -55
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.06226260676862694,
+     "max_coeff": 96,
+     "spurious_scale": 131.09269459883868,
+     "plausible": false,
+     "closed_form": "x = (55/96)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -15,
+      9,
+      -4
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0002017443650572659,
+     "max_coeff": 15,
+     "spurious_scale": 25.80589902628765,
+     "plausible": false,
+     "closed_form": "x = (3/5)*pi^2 + (-4/15)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -5,
+      0,
+      9,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.001213235748288355,
+     "max_coeff": 9,
+     "spurious_scale": 11.449571808536714,
+     "plausible": false,
+     "closed_form": "x = (9/5)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -8,
+      3,
+      13
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.005322444547481098,
+     "max_coeff": 13,
+     "spurious_scale": 25.80589902628765,
+     "plausible": false,
+     "closed_form": "x = (3/8)*pi^2 + (13/8)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -2,
+      -2,
+      1,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0021573914060266652,
+     "max_coeff": 4,
+     "spurious_scale": 7.0312314848349144,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi + (-1/4)*1 + (-1/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=9 windows=(2,) signed=True)",
+   "value": 5.654780375985678,
+   "abs_uncertainty": 0.00032906677265335594,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      96,
+      -55
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.030674034710386877,
+     "max_coeff": 96,
+     "spurious_scale": 131.08888067021658,
+     "plausible": false,
+     "closed_form": "x = (55/96)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -15,
+      9,
+      -4
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.004733970019060507,
+     "max_coeff": 15,
+     "spurious_scale": 25.80539850343518,
+     "plausible": false,
+     "closed_form": "x = (3/5)*pi^2 + (-4/15)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -5,
+      0,
+      9,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.00043200237974971856,
+     "max_coeff": 9,
+     "spurious_scale": 11.449405253995362,
+     "plausible": false,
+     "closed_form": "x = (9/5)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      8,
+      -3,
+      -13
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0026900635426230224,
+     "max_coeff": 13,
+     "spurious_scale": 25.80539850343518,
+     "plausible": false,
+     "closed_form": "x = (3/8)*pi^2 + (13/8)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -2,
+      -2,
+      1,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0008412009035976276,
+     "max_coeff": 4,
+     "spurious_scale": 7.031149659225487,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi + (-1/4)*1 + (-1/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=5 windows=(1, 2) signed=True)",
+   "value": 6.472852476529474,
+   "abs_uncertainty": 0.03107671205989454,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.3206513725902944,
+     "max_coeff": 3,
+     "spurious_scale": 14.432126358005933,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.07610055196959031,
+     "max_coeff": 3,
+     "spurious_scale": 5.927709087362294,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0654921016202028,
+     "max_coeff": 2,
+     "spurious_scale": 3.798963853211285,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      4,
+      -3,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.11123258767139443,
+     "max_coeff": 4,
+     "spurious_scale": 5.927709087362294,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-3/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      0,
+      2,
+      -1,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.012389733809706316,
+     "max_coeff": 2,
+     "spurious_scale": 2.9089223538969677,
+     "plausible": false,
+     "closed_form": "x = (2)*pi + (-1)*1 + (1)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=5 windows=(1, 2) signed=True)",
+   "value": 6.441924253483597,
+   "abs_uncertainty": 0.03107671205989454,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.4134360417279268,
+     "max_coeff": 3,
+     "spurious_scale": 14.397605681422558,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.014244105877835977,
+     "max_coeff": 3,
+     "spurious_scale": 5.918252860500437,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      0,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.014244105877835977,
+     "max_coeff": 3,
+     "spurious_scale": 3.7944176999142516,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      1,
+      -1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.17849056187302192,
+     "max_coeff": 3,
+     "spurious_scale": 5.918252860500437,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-3)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (first pass, n=7 windows=(1, 2) signed=True)",
+   "value": 8.188488339410243,
+   "abs_uncertainty": 2.981030344603661,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -1,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.6811160616791145,
+     "max_coeff": 1,
+     "spurious_scale": 1.6573669302606797,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (first pass, n=7 windows=(1, 2) signed=True)",
+   "value": 6.003064517061339,
+   "abs_uncertainty": 2.981030344603661,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -1,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 3.866539884028019,
+     "max_coeff": 1,
+     "spurious_scale": 1.41906832744914,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2"
+    }
+   ]
+  },
+  {
+   "name": "LP value (strong, n=5 windows=(1,) signed=True)",
+   "value": 6.463704602304608,
+   "abs_uncertainty": 0.016396872765599178,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.3480949952648942,
+     "max_coeff": 3,
+     "spurious_scale": 19.854558622958347,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.05780480351985773,
+     "max_coeff": 3,
+     "spurious_scale": 7.332298855234392,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -2,
+      1,
+      0,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.05780480351985773,
+     "max_coeff": 3,
+     "spurious_scale": 4.455845444240447,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -5,
+      4,
+      -6
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.05244682612317497,
+     "max_coeff": 6,
+     "spurious_scale": 7.332298855234392,
+     "plausible": false,
+     "closed_form": "x = (4/5)*pi^2 + (-6/5)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -1,
+      1,
+      0,
+      -1,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0017859924655616588,
+     "max_coeff": 2,
+     "spurious_scale": 3.3047917268604285,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-1)*1 + (-2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (strong, n=5 windows=(1,) signed=True)",
+   "value": 6.447349219234429,
+   "abs_uncertainty": 0.016396872765599178,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -3,
+      2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.3971611444754295,
+     "max_coeff": 3,
+     "spurious_scale": 19.829423301106484,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -2,
+      1,
+      3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.025094037379499667,
+     "max_coeff": 3,
+     "spurious_scale": 7.326109223811142,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (3/2)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      3,
+      -1,
+      -3,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.04766529584454915,
+     "max_coeff": 3,
+     "spurious_scale": 4.4530240624890505,
+     "plausible": false,
+     "closed_form": "x = (1/3)*pi^2 + (1)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      4,
+      -2,
+      -5
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.039903558961028374,
+     "max_coeff": 5,
+     "spurious_scale": 7.326109223811142,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (5/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      3,
+      -1,
+      -3,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.04766529584454915,
+     "max_coeff": 3,
+     "spurious_scale": 3.30311758089198,
+     "plausible": false,
+     "closed_form": "x = (1/3)*pi^2 + (1)*pi"
+    }
+   ]
+  },
+  {
+   "name": "LP value (strong, n=7 windows=(1,) signed=True)",
+   "value": 6.615842378957046,
+   "abs_uncertainty": 0.005627228391798927,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      3,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.10831833469242014,
+     "max_coeff": 3,
+     "spurious_scale": 34.28824870126931,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -7,
+      5,
+      -3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.03712535274747353,
+     "max_coeff": 7,
+     "spurious_scale": 10.554318661966043,
+     "plausible": false,
+     "closed_form": "x = (5/7)*pi^2 + (-3/7)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      4,
+      -3,
+      1,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0038510338500969965,
+     "max_coeff": 4,
+     "spurious_scale": 5.855616850620378,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-1/4)*pi"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      8,
+      -5,
+      -3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.027453683269208717,
+     "max_coeff": 8,
+     "spurious_scale": 10.554318661966043,
+     "plausible": false,
+     "closed_form": "x = (5/8)*pi^2 + (3/8)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -3,
+      1,
+      0,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0038510338500969965,
+     "max_coeff": 4,
+     "spurious_scale": 4.112047488325026,
+     "plausible": false,
+     "closed_form": "x = (3/4)*pi^2 + (-1/4)*pi"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (strong, n=7 windows=(1,) signed=True)",
+   "value": 6.610219932841879,
+   "abs_uncertainty": 0.005627228391798927,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      3,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.09145099634692144,
+     "max_coeff": 3,
+     "spurious_scale": 34.27367574168162,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -10,
+      7,
+      -3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.01496852079328903,
+     "max_coeff": 10,
+     "spurious_scale": 10.551327966664307,
+     "plausible": false,
+     "closed_form": "x = (7/10)*pi^2 + (-3/10)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      1,
+      -1,
+      2,
+      -3
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.023800838932107382,
+     "max_coeff": 3,
+     "spurious_scale": 5.854372361037656,
+     "plausible": false,
+     "closed_form": "x = (1)*pi^2 + (-2)*pi + (3)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      2,
+      0,
+      -11
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.002186069071777652,
+     "max_coeff": 11,
+     "spurious_scale": 10.551327966664307,
+     "plausible": false,
+     "closed_form": "x = (11/2)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -2,
+      1,
+      1,
+      -1,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.00718590784501294,
+     "max_coeff": 2,
+     "spurious_scale": 4.111348329324378,
+     "plausible": false,
+     "closed_form": "x = (1/2)*pi^2 + (1/2)*pi + (-1/2)*1 + (1/2)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (strong, n=9 windows=(1,) signed=True)",
+   "value": 6.690322411684965,
+   "abs_uncertainty": 6.690322411684965e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      357,
+      -242
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0008359079079127696,
+     "max_coeff": 357,
+     "spurious_scale": 3162.2776601683795,
+     "plausible": false,
+     "closed_form": "x = (242/357)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      8,
+      -19,
+      134
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 9.567278191013884e-05,
+     "max_coeff": 134,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (19/8)*pi^2 + (-67/4)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -16,
+      23,
+      -35,
+      -10
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.375469705384603e-07,
+     "max_coeff": 35,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (23/16)*pi^2 + (-35/16)*pi + (-5/8)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      8,
+      7,
+      -102
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.978826607133669e-06,
+     "max_coeff": 102,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (-7/8)*pi^2 + (51/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -7,
+      15,
+      -6,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.546120846355862e-06,
+     "max_coeff": 15,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (7/4)*pi^2 + (-15/4)*pi + (3/2)*1 + (-1/4)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (strong, n=9 windows=(1,) signed=True)",
+   "value": 6.690322354125341,
+   "abs_uncertainty": 6.690322411684965e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      357,
+      -242
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 0.0008153591220434464,
+     "max_coeff": 357,
+     "spurious_scale": 3162.277646565185,
+     "plausible": false,
+     "closed_form": "x = (242/357)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      8,
+      -19,
+      134
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 9.521230491316146e-05,
+     "max_coeff": 134,
+     "spurious_scale": 215.4434683853384,
+     "plausible": false,
+     "closed_form": "x = (19/8)*pi^2 + (-67/4)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -16,
+      23,
+      -35,
+      -10
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 6.834070234162937e-07,
+     "max_coeff": 35,
+     "spurious_scale": 56.2341323980835,
+     "plausible": false,
+     "closed_form": "x = (23/16)*pi^2 + (-35/16)*pi + (-5/8)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      8,
+      7,
+      -102
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.518349610156292e-06,
+     "max_coeff": 102,
+     "spurious_scale": 215.4434683853384,
+     "plausible": false,
+     "closed_form": "x = (-7/8)*pi^2 + (51/4)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      4,
+      -7,
+      15,
+      -6,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 5.3158823478671735e-06,
+     "max_coeff": 15,
+     "spurious_scale": 25.118864271874198,
+     "plausible": false,
+     "closed_form": "x = (7/4)*pi^2 + (-15/4)*pi + (3/2)*1 + (-1/4)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "LP value (strong, n=7 windows=(1,) signed=False)",
+   "value": 6.4454559354052625,
+   "abs_uncertainty": 6.445455935405262e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -49,
+      32
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.5916157281026244e-12,
+     "max_coeff": 49,
+     "spurious_scale": 3162.2776601683795,
+     "plausible": true,
+     "closed_form": "x = (32/49)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -49,
+      32,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.5916157281026244e-12,
+     "max_coeff": 49,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (32/49)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -18,
+      4,
+      25,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.710680753637007e-05,
+     "max_coeff": 25,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (2/9)*pi^2 + (25/18)*pi + (-1/9)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -49,
+      32,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.5916157281026244e-12,
+     "max_coeff": 49,
+     "spurious_scale": 215.4434690031883,
+     "plausible": false,
+     "closed_form": "x = (32/49)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -24,
+      16,
+      -3,
+      5,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 6.910093649503679e-06,
+     "max_coeff": 24,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2 + (-1/8)*pi + (5/24)*1 + (1/24)*zeta(3)"
+    }
+   ]
+  },
+  {
+   "name": "verified bound (strong, n=7 windows=(1,) signed=False)",
+   "value": 6.445455935405261,
+   "abs_uncertainty": 6.445455935405262e-07,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      -49,
+      32
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.7053025658242404e-12,
+     "max_coeff": 49,
+     "spurious_scale": 3162.277660168379,
+     "plausible": true,
+     "closed_form": "x = (32/49)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -49,
+      32,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.7053025658242404e-12,
+     "max_coeff": 49,
+     "spurious_scale": 215.44346900318828,
+     "plausible": false,
+     "closed_form": "x = (32/49)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      -18,
+      4,
+      25,
+      -2
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.710680756479178e-05,
+     "max_coeff": 25,
+     "spurious_scale": 56.23413251903491,
+     "plausible": false,
+     "closed_form": "x = (2/9)*pi^2 + (25/18)*pi + (-1/9)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -49,
+      32,
+      0
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.7053025658242404e-12,
+     "max_coeff": 49,
+     "spurious_scale": 215.44346900318828,
+     "plausible": false,
+     "closed_form": "x = (32/49)*pi^2"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -24,
+      16,
+      -3,
+      5,
+      1
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 6.9100936779253885e-06,
+     "max_coeff": 24,
+     "spurious_scale": 25.118864315095806,
+     "plausible": false,
+     "closed_form": "x = (2/3)*pi^2 + (-1/8)*pi + (5/24)*1 + (1/24)*zeta(3)"
+    }
+   ]
+  }
+ ],
+ "verdict": [
+  "Strong oracle, n = 5, signed = True: verified bound 6.447349 (LP 6.463705, verify max ratio 1.00253676, converged True); unsigned closed form 6.316547; exceeds 2\u03c0\u00b2/3: False.",
+  "Strong oracle, n = 7, signed = False: verified bound 6.445456 (LP 6.445456, verify max ratio 1.00000000, converged True); unsigned closed form 6.445456; exceeds 2\u03c0\u00b2/3: False.",
+  "Strong oracle, n = 7, signed = True: verified bound 6.610220 (LP 6.615842, verify max ratio 1.00085057, converged True); unsigned closed form 6.445456; exceeds 2\u03c0\u00b2/3: True.",
+  "Strong oracle, n = 9, signed = True: verified bound 6.690322 (LP 6.690322, verify max ratio 1.00000001, converged True); unsigned closed form 6.498505; exceeds 2\u03c0\u00b2/3: True.",
+  "n = 3: signed 5.848654 vs unsigned 5.848654 (closed form 5.848654); ceiling 5.9926.",
+  "n = 5: signed 6.459338 vs unsigned 6.316547 (closed form 6.316547); ceiling 6.8079.",
+  "n = 7: signed 6.611526 vs unsigned 6.443971 (closed form 6.445456); ceiling 7.1572.",
+  "n = 9: signed 6.487605 vs unsigned 6.495715 (closed form 6.498505); ceiling 7.3519.",
+  "Best verified calibration bound: 6.611526 (n = 7, windows (1,), signed = True); 2\u03c0\u00b2/3 = 6.579736; exceeds 2\u03c0\u00b2/3: True.",
+  "7.5 is unreachable for n <= 11 by any method factoring through the anchor map: the l^inf_n filling-area ceilings are <= 7.4770.",
+  "Single maps into the sup-norm plane cover at most 4.9411 (isoperimetric cap \u03c0\u00b2/2 = 4.9348)."
+ ],
+ "total_seconds": 2353.6,
+ "calibration_strong": [
+  {
+   "kind": "strong",
+   "n": 5,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 5,
+   "objective_coeffs": [
+    23.687050562614445,
+    15.791367041742987
+   ],
+   "pool_planes": 307400,
+   "structured_planes": 7400,
+   "best": {
+    "lp_value": 6.463704602304608,
+    "max_ratio": 1.000000000116876,
+    "weights": [
+     0.08104921906651825,
+     0.2877450470376781
+    ],
+    "round": 2
+   },
+   "converged": true,
+   "rounds": 3,
+   "cuts": 66,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 39.47841760435743,
+     "max_ratio": 6.250000000000003,
+     "cuts": 10
+    },
+    {
+     "round": 1,
+     "lp_value": 7.284197170090334,
+     "max_ratio": 4.855773799320649,
+     "cuts": 38
+    },
+    {
+     "round": 2,
+     "lp_value": 6.463704602304608,
+     "max_ratio": 1.000000000116876,
+     "cuts": 66
+    }
+   ],
+   "verify_planes": 300000,
+   "verify_refined": 120,
+   "verify_seconds": 223.2,
+   "verify_max_ratio": 1.0025367608476032,
+   "verified_bound": 6.447349219234429,
+   "unsigned_closed_form": 6.316546816697189,
+   "seconds": 323.4
+  },
+  {
+   "kind": "strong",
+   "n": 7,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 7,
+   "objective_coeffs": [
+    28.19886971739797,
+    33.83864366087761,
+    16.919321830438918
+   ],
+   "pool_planes": 500104,
+   "structured_planes": 200104,
+   "best": {
+    "lp_value": 6.615842378957046,
+    "max_ratio": 1.0000000000381903,
+    "weights": [
+     0.020752195851967206,
+     0.07420224247780013,
+     0.20803142732357807
+    ],
+    "round": 4
+   },
+   "converged": true,
+   "rounds": 5,
+   "cuts": 133,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 78.9568352087145,
+     "max_ratio": 12.250000000000007,
+     "cuts": 21
+    },
+    {
+     "round": 1,
+     "lp_value": 9.04481800370814,
+     "max_ratio": 12.074763423933234,
+     "cuts": 49
+    },
+    {
+     "round": 2,
+     "lp_value": 6.8765836661309665,
+     "max_ratio": 11.048418323797152,
+     "cuts": 77
+    },
+    {
+     "round": 3,
+     "lp_value": 6.621808497594322,
+     "max_ratio": 1.0241465310365092,
+     "cuts": 105
+    },
+    {
+     "round": 4,
+     "lp_value": 6.615842378957046,
+     "max_ratio": 1.0000000000381903,
+     "cuts": 133
+    }
+   ],
+   "verify_planes": 300000,
+   "verify_refined": 120,
+   "verify_seconds": 263.6,
+   "verify_max_ratio": 1.0008505686909497,
+   "verified_bound": 6.610219932841879,
+   "unsigned_closed_form": 6.445455935405295,
+   "seconds": 513.1
+  },
+  {
+   "kind": "strong",
+   "n": 9,
+   "windows": [
+    1
+   ],
+   "signed": true,
+   "m": 9,
+   "objective_coeffs": [
+    30.705435914499333,
+    43.864908449285736,
+    39.47841760435759,
+    17.545963379714152
+   ],
+   "pool_planes": 500447,
+   "structured_planes": 200447,
+   "best": {
+    "lp_value": 6.690322411684965,
+    "max_ratio": 1.0000000053248033,
+    "weights": [
+     0.011779672157704231,
+     0.025668561065141534,
+     0.05976879494808663,
+     0.16203703688466078
+    ],
+    "round": 5
+   },
+   "converged": true,
+   "rounds": 6,
+   "cuts": 150,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 131.5947253478568,
+     "max_ratio": 20.25000000000001,
+     "cuts": 36
+    },
+    {
+     "round": 1,
+     "lp_value": 10.769938639200838,
+     "max_ratio": 20.25000002336326,
+     "cuts": 64
+    },
+    {
+     "round": 2,
+     "lp_value": 7.4219027142997795,
+     "max_ratio": 17.275232238409632,
+     "cuts": 92
+    },
+    {
+     "round": 3,
+     "lp_value": 6.898852177986479,
+     "max_ratio": 17.93038221033723,
+     "cuts": 120
+    },
+    {
+     "round": 4,
+     "lp_value": 6.690723320948566,
+     "max_ratio": 1.0097646774866307,
+     "cuts": 148
+    },
+    {
+     "round": 5,
+     "lp_value": 6.690322411684965,
+     "max_ratio": 1.0000000053248033,
+     "cuts": 150
+    }
+   ],
+   "verify_planes": 300000,
+   "verify_refined": 120,
+   "verify_seconds": 444.5,
+   "verify_max_ratio": 1.0000000086034158,
+   "verified_bound": 6.690322354125341,
+   "unsigned_closed_form": 6.498504955449783,
+   "seconds": 912.5
+  },
+  {
+   "kind": "strong",
+   "n": 7,
+   "windows": [
+    1
+   ],
+   "signed": false,
+   "m": 7,
+   "objective_coeffs": [
+    28.19886971739797,
+    33.83864366087761,
+    16.919321830438918
+   ],
+   "pool_planes": 500097,
+   "structured_planes": 200097,
+   "best": {
+    "lp_value": 6.4454559354052625,
+    "max_ratio": 1.0000000000000002,
+    "weights": [
+     0.08163265306122447,
+     0.08163265306122448,
+     0.08163265306122443
+    ],
+    "round": 1
+   },
+   "converged": true,
+   "rounds": 2,
+   "cuts": 49,
+   "history": [
+    {
+     "round": 0,
+     "lp_value": 78.9568352087145,
+     "max_ratio": 12.250000000000007,
+     "cuts": 21
+    },
+    {
+     "round": 1,
+     "lp_value": 6.4454559354052625,
+     "max_ratio": 1.0000000000000002,
+     "cuts": 49
+    }
+   ],
+   "verify_planes": 300000,
+   "verify_refined": 120,
+   "verify_seconds": 324.8,
+   "verify_max_ratio": 1.0000000000000002,
+   "verified_bound": 6.445455935405261,
+   "unsigned_closed_form": 6.445455935405295,
+   "seconds": 422.7
+  }
+ ],
+ "config_strong": {
+  "cap": 600.0,
+  "verify_cap": 600.0,
+  "rounds": 400,
+  "pool": 3072,
+  "starts": 6,
+  "nm_iter": 150,
+  "tol": 1e-07,
+  "seed": 2026,
+  "steiner_k": 8,
+  "raster": 500,
+  "mesh_ns": [
+   3,
+   5,
+   7,
+   9
+  ],
+  "workers": 2,
+  "strong_cap": 1800.0,
+  "comb_cap": 200000,
+  "pool_fixed": 300000,
+  "pool_verify": 300000,
+  "screen_top": 400,
+  "exact_cuts": 12,
+  "refine": 16,
+  "verify_refine": 120
+ },
+ "strong_seconds": 1313.1,
+ "fourier_relaxation": {
+  "R_n": {
+   "3": 5.848654459904807,
+   "5": 6.4814025849334245,
+   "7": 6.649365473773511,
+   "9": 6.6976548937272105,
+   "11": 6.751685896169939,
+   "13": 6.771291784185645,
+   "15": 6.7716345460965295,
+   "21": 6.796192341923126,
+   "31": 6.81183627202859,
+   "51": 6.816511259607753,
+   "101": 6.819643008923316
+  },
+  "R_n_large": {
+   "201": 6.820206390608923,
+   "401": 6.820402911873123,
+   "801": 6.820437901597912,
+   "1601": 6.8204511521999045
+  },
+  "extrapolated_limit": 6.820452145559584,
+  "closed_form_limit": "56 zeta(3)/pi^2",
+  "closed_form_value": 6.820454381080093,
+  "extrapolation_error": 2.235520508264699e-06,
+  "relation_zeta3_over_pi2": {
+   "relation": [
+    1,
+    -56
+   ],
+   "method": "lll (mpmath not installed)"
+  },
+  "identify": {
+   "name": "Fourier relaxation limit (extrapolated)",
+   "value": 6.820452145559584,
+   "abs_uncertainty": 9.933596798461508e-10,
+   "relations": [
+    {
+     "basis": "pi^2",
+     "relation": [
+      12970,
+      -8963
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 8.09438934084028e-05,
+     "max_coeff": 12970,
+     "spurious_scale": 82861.60076757631,
+     "plausible": false,
+     "closed_form": "x = (8963/12970)*pi^2"
+    },
+    {
+     "basis": "pi^2, 1",
+     "relation": [
+      -531,
+      202,
+      1628
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 2.720889824558981e-07,
+     "max_coeff": 1628,
+     "spurious_scale": 1900.650274349664,
+     "plausible": false,
+     "closed_form": "x = (202/531)*pi^2 + (1628/531)*1"
+    },
+    {
+     "basis": "pi^2, pi, 1",
+     "relation": [
+      6,
+      -1,
+      42,
+      -163
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.696053572203709e-08,
+     "max_coeff": 163,
+     "spurious_scale": 287.85691023071917,
+     "plausible": false,
+     "closed_form": "x = (1/6)*pi^2 + (-7)*pi + (163/6)*1"
+    },
+    {
+     "basis": "pi^2, zeta(3)",
+     "relation": [
+      -303,
+      96,
+      931
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 7.583931846966152e-07,
+     "max_coeff": 931,
+     "spurious_scale": 1900.650274349664,
+     "plausible": false,
+     "closed_form": "x = (32/101)*pi^2 + (931/303)*zeta(3)"
+    },
+    {
+     "basis": "pi^2, pi, 1, zeta(3)",
+     "relation": [
+      -40,
+      16,
+      38,
+      40,
+      -37
+     ],
+     "method": "lll (mpmath not installed)",
+     "residual": 1.455352105494967e-08,
+     "max_coeff": 40,
+     "spurious_scale": 92.75585384752172,
+     "plausible": false,
+     "closed_form": "x = (2/5)*pi^2 + (19/20)*pi + (1)*1 + (-37/40)*zeta(3)"
+    }
+   ],
+   "bases_note": "basis zeta(3)/pi^2 tested separately"
+  },
+  "unsigned_limit_2pi2_3": 6.579736267392906
+ }
+}
