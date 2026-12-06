@@ -112,7 +112,7 @@ theorem integrableOn_polarG (z : ℂ) (R : ℝ) :
     have hp1 : 0 ≤ p.1 := by
       rw [Complex.polarCoord_target] at hp
       exact (le_of_lt hp.1)
-    rw [polarG, enorm_smul, Real.enorm_of_nonneg hp1, smul_eq_mul]
+    rw [polarG, eNorm_smul, Real.eNorm_of_nonneg hp1, smul_eq_mul]
   change ∫⁻ p in Complex.polarCoord.target, ‖polarG z R p‖ₑ < ⊤
   rw [heq]
   exact hl.trans_lt hfin
@@ -128,10 +128,10 @@ theorem polarG_apply {z : ℂ} {R r : ℝ} (θ : ℝ) (hr : 0 < r) :
   rw [← ex'_one_eq, Complex.real_smul]
   by_cases h : r < R
   · have hm : (r : ℂ) * ex' 1 θ ∈ ball (0 : ℂ) R := by rw [mem_ball_zero_iff, hn]; exact h
-    rw [indicator_of_mem hm, if_pos h]
+    rw [indicator_of_mem hm, ite_eq_left h]
   · have hm : (r : ℂ) * ex' 1 θ ∉ ball (0 : ℂ) R := by
       rw [mem_ball_zero_iff, hn]; exact h
-    rw [indicator_of_notMem hm, if_neg h, mul_zero]
+    rw [indicator_of_notMem hm, ite_eq_right h, mul_zero]
 
 theorem inner_polar {z : ℂ} {R r : ℝ} (hr : 0 < r) :
     ∫ θ in Ioo (-Real.pi) Real.pi, polarG z R (r, θ) =
@@ -139,7 +139,7 @@ theorem inner_polar {z : ℂ} {R r : ℝ} (hr : 0 < r) :
       else 0 := by
   simp_rw [polarG_apply _ hr]
   by_cases h : r < R
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     rw [MeasureTheory.integral_const_mul, integral_Ioo_eq]
   · simp [h]
 
@@ -149,12 +149,12 @@ theorem radial_value {z : ℂ} {R r : ℝ} (hz0 : z ≠ 0) (hzR : ‖z‖ < R) (
       indicator (Ioo 0 ‖z‖) (fun r : ℝ => (r : ℂ) * (((2 * Real.pi : ℝ) : ℂ) / z)) r := by
   rw [inner_polar hr]
   rcases lt_or_gt_of_ne hne with h | h
-  · rw [if_pos (h.trans hzR), integral_inv_sub_of_lt hr.le h,
+  · rw [ite_eq_left (h.trans hzR), integral_inv_sub_of_lt hr.le h,
       indicator_of_mem (show r ∈ Ioo 0 ‖z‖ from ⟨hr, h⟩)]
   · rw [indicator_of_notMem (show r ∉ Ioo 0 ‖z‖ from fun hm => absurd hm.2 (not_lt.2 h.le))]
     by_cases hrR : r < R
-    · rw [if_pos hrR, integral_inv_sub_of_gt hz0 h, mul_zero]
-    · rw [if_neg hrR]
+    · rw [ite_eq_left hrR, integral_inv_sub_of_gt hz0 h, mul_zero]
+    · rw [ite_eq_right hrR]
 
 /-- **Cauchy transform of a disk.** For `z ≠ 0` with `‖z‖ < R`,
 `∫_{B(0,R)} dA(y) / (z - y) = π · conj z`. -/

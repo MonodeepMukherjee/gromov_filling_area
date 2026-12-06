@@ -113,3 +113,8 @@ public import GromovFillingArea.FourierWinding
 public import GromovFillingArea.FourierCauchyDisk
 public import GromovFillingArea.FourierWindFubini
 public import GromovFillingArea.FourierCurveWinding
+public import GromovFillingArea.ConformalMetricHausdorff
+public import GromovFillingArea.StereographicPuBridge
+public import GromovFillingArea.HausdorffNormalization
+public import GromovFillingArea.TopologicalSurfaceFilling
+public import GromovFillingArea.PuHausdorffBound

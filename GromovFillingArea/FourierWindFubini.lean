@@ -183,7 +183,10 @@ theorem integral_windNumber {z z' : ℝ → ℂ} (hz : ∀ s, HasDerivAt z (z' s
     · exact Filter.Eventually.of_forall fun s => (integrable_kernelDisk (z s) R).const_mul (z' s)
     · refine Integrable.mono' (g := fun _ => C * ∫ y, ‖kernelDisk 0 (R + |M|) y‖)
         (integrableOn_const
-          (by simp; exact ENNReal.mul_ne_top (by simp) ENNReal.ofReal_ne_top)) ?_ ?_
+          (by
+            simp only [Real.volume_Ioc, sub_zero, Nat.ofNat_nonneg, ENNReal.ofReal_mul,
+              ENNReal.ofReal_ofNat, ne_eq]
+            exact ENNReal.mul_ne_top (by simp) ENNReal.ofReal_ne_top)) ?_ ?_
       · exact hgm.norm.aestronglyMeasurable.integral_prod_right'
       · exact (ae_restrict_iff' measurableSet_Ioc).2 (Filter.Eventually.of_forall hnorm)
   have hswap := integral_integral_swap (μ := μ) (ν := (volume : Measure ℂ))

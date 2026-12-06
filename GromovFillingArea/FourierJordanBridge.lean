@@ -42,7 +42,7 @@ def mixCoeff {n : ℕ} (u : Fin (n + 1) → ℝ) (k : ℕ) : ℂ :=
 theorem norm_mixCoeff {n k : ℕ} (u : Fin (n + 1) → ℝ) (hk : k < n + 1) :
     ‖mixCoeff u k‖ = |u ⟨k, hk⟩| * rho (oddFreq k) := by
   unfold mixCoeff
-  rw [dif_pos hk, Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_mul,
+  rw [dite_eq_left hk, Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_mul,
     abs_of_pos (rho_pos _ (oddFreq_pos k))]
 
 /-- The domination gap of row `u` equals `ρ₁ (|u₀| - ∑ₖ |u_{k+1}| / (2k + 3))`. -/

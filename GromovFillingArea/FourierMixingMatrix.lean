@@ -95,11 +95,11 @@ def gv : ℕ → ℕ → ℝ
 
 theorem gv_eq_zero {k i : ℕ} (h : k < i) : gv k i = 0 := by
   induction k generalizing i with
-  | zero => simp only [gv]; rw [if_neg (by omega)]
+  | zero => simp only [gv]; rw [ite_eq_right (by omega)]
   | succ k ih =>
     have h1 : gv k i = 0 := ih (by omega)
     simp only [gv, h1, mul_zero, zero_add]
-    rw [if_neg (by omega), mul_zero]
+    rw [ite_eq_right (by omega), mul_zero]
 
 theorem sum_mix (N m : ℕ) (hm : m < N) (g : ℕ → ℝ) (a b a' b' : ℝ) :
     ∑ i ∈ Finset.range N, (a * g i + b * (if i = m then 1 else 0)) *
@@ -154,7 +154,7 @@ theorem gv_factor {j : ℕ} (n : ℕ) (hn : j ≤ n) :
     · exact mul_nonneg (cc_pos _).le h3
     · intro i hi
       have hne : i ≠ n + 1 := by omega
-      simp only [gv, if_neg hne, h4 i hi]
+      simp only [gv, ite_eq_right hne, h4 i hi]
       ring
 
 /-- Columns of `U_N` (`N = n + 1`): column `0` is `gv n`, column `k + 1` is
@@ -172,7 +172,7 @@ theorem colv_gv_orth {n k m : ℕ} (hkm : k + 1 ≤ m) (hmn : m ≤ n) :
     · rw [hP i hi]; ring
     · have : colv n (k + 1) i = 0 := by
         simp only [colv]
-        rw [gv_eq_zero (by omega), if_neg (by omega)]
+        rw [gv_eq_zero (by omega), ite_eq_right (by omega)]
         ring
       rw [this]; ring
   simp_rw [hterm]
@@ -190,7 +190,7 @@ theorem colv_orth_lt {n k l : ℕ} (hkl : k < l) (hl : l + 1 ≤ n) :
     ∑ i ∈ Finset.range (n + 1), colv n (k + 1) i * colv n (l + 1) i = 0 := by
   have hX : colv n (k + 1) (l + 1) = 0 := by
     simp only [colv]
-    rw [gv_eq_zero (by omega), if_neg (by omega)]
+    rw [gv_eq_zero (by omega), ite_eq_right (by omega)]
     ring
   have e : ∀ i, colv n (k + 1) i * colv n (l + 1) i =
       (-ss (l + 1)) * (colv n (k + 1) i * gv l i) +
@@ -198,9 +198,9 @@ theorem colv_orth_lt {n k l : ℕ} (hkl : k < l) (hl : l + 1 ≤ n) :
     intro i
     by_cases hi : i = l + 1
     · subst hi
-      simp only [colv, if_true]
+      simp only [colv, ite_true]
       ring
-    · simp only [colv, if_neg hi]
+    · simp only [colv, ite_eq_right hi]
       ring
   simp_rw [e]
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
@@ -210,20 +210,20 @@ theorem colv_orth_lt {n k l : ℕ} (hkl : k < l) (hl : l + 1 ≤ n) :
 theorem colv_orth (n : ℕ) {k l : ℕ} (hk : k ≤ n) (hl : l ≤ n) :
     ∑ i ∈ Finset.range (n + 1), colv n k i * colv n l i = if k = l then 1 else 0 := by
   rcases k with _ | k <;> rcases l with _ | l
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     simpa [sq, colv] using sum_sq_gv (N := n + 1) n (Nat.lt_succ_self n)
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     calc ∑ i ∈ Finset.range (n + 1), colv n 0 i * colv n (l + 1) i
         = ∑ i ∈ Finset.range (n + 1), colv n (l + 1) i * gv n i :=
           Finset.sum_congr rfl fun i _ => by rw [mul_comm]; rfl
       _ = 0 := colv_gv_orth (k := l) (m := n) (by omega) le_rfl
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     exact colv_gv_orth (k := k) (m := n) (by omega) le_rfl
   · rcases lt_trichotomy k l with h | h | h
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
       exact colv_orth_lt h hl
     · subst h
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hm := sum_mix (n + 1) (k + 1) (by omega) (gv k) (-ss (k + 1)) (cc (k + 1))
         (-ss (k + 1)) (cc (k + 1))
       have e : ∀ i, colv n (k + 1) i * colv n (k + 1) i =
@@ -233,7 +233,7 @@ theorem colv_orth (n : ℕ) {k l : ℕ} (hk : k ≤ n) (hl : l ≤ n) :
       simp_rw [e]
       rw [hm, sum_sq_gv k (by omega), gv_eq_zero (Nat.lt_succ_self k)]
       linear_combination cc_sq_add_ss_sq (k + 1)
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
       calc ∑ i ∈ Finset.range (n + 1), colv n (k + 1) i * colv n (l + 1) i
           = ∑ i ∈ Finset.range (n + 1), colv n (l + 1) i * colv n (k + 1) i :=
             Finset.sum_congr rfl fun i _ => mul_comm _ _
@@ -253,18 +253,18 @@ theorem orthogonalMatrix_mem (n : ℕ) :
 
 theorem colv_row_lt {n k j : ℕ} (h : k + 1 < j) : colv n (k + 1) j = 0 := by
   simp only [colv]
-  rw [gv_eq_zero (by omega), if_neg (by omega)]
+  rw [gv_eq_zero (by omega), ite_eq_right (by omega)]
   ring
 
 theorem colv_row_diag {n j : ℕ} : colv n (j + 1) (j + 1) = cc (j + 1) := by
-  simp only [colv, if_true]
+  simp only [colv, ite_true]
   rw [gv_eq_zero (Nat.lt_succ_self j)]
   ring
 
 theorem abs_colv_row_tail {n k j : ℕ} (h : j ≤ k) :
     |colv n (k + 1) j| = ss (k + 1) * |gv k j| := by
   simp only [colv]
-  rw [if_neg (by omega), mul_zero, add_zero, neg_mul, abs_neg, abs_mul,
+  rw [ite_eq_right (by omega), mul_zero, add_zero, neg_mul, abs_neg, abs_mul,
     abs_of_nonneg (ss_nonneg _)]
 
 theorem wt_sq_le_telescope (n : ℕ) :
@@ -324,7 +324,7 @@ theorem dominated (n j : ℕ) (hj : j ≤ n) :
       linarith
     linarith
   · have hd : gv (j + 1) (j + 1) = ss (j + 1) := by
-      simp only [gv, if_true]
+      simp only [gv, ite_true]
       rw [gv_eq_zero (Nat.lt_succ_self j)]
       ring
     have hz : ∑ k ∈ Finset.range j, wt (k + 1) * |colv n (k + 1) (j + 1)| = 0 :=

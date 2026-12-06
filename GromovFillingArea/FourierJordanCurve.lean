@@ -61,7 +61,7 @@ theorem norm_pow_sub_pow_le {x y : ℂ} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (m
     refine (norm_sum_le _ _).trans ?_
     have h1 : ∀ i ∈ Finset.range m, ‖x ^ i * y ^ (m - 1 - i)‖ = 1 := by
       intro i _
-      simp [norm_mul, norm_pow, hx, hy]
+      simp [norm_pow, hx, hy]
     rw [Finset.sum_congr rfl h1]
     simp
   exact mul_le_mul_of_nonneg_right h (norm_nonneg _)
@@ -185,7 +185,7 @@ theorem integral_ex' (d : ℤ) :
   by_cases hd : d = 0
   · subst hd
     simp [ex']
-  · rw [if_neg hd]
+  · rw [ite_eq_right hd]
     have hc : ((d : ℂ) * Complex.I) ≠ 0 :=
       mul_ne_zero (Int.cast_ne_zero.2 hd) Complex.I_ne_zero
     have h : ∀ s : ℝ, ex' d s = Complex.exp (((d : ℂ) * Complex.I) * (s : ℂ)) := fun s => by
@@ -250,7 +250,7 @@ theorem integral_conj_curve_mul_dcurve {a : ℕ → ℂ} {m : ℕ → ℕ} (N : 
               intro h0
               exact hl (hinj (by exact_mod_cast sub_eq_zero.1 h0))
             simp [this, hl]
-        rw [Finset.sum_congr rfl this, Finset.sum_ite_eq', if_pos hk]
+        rw [Finset.sum_congr rfl this, Finset.sum_ite_eq', ite_eq_left hk]
       · intro l _
         exact (continuous_const.mul (continuous_ex' _)).intervalIntegrable _ _
     rw [Finset.sum_congr rfl inner]

@@ -313,7 +313,7 @@ theorem gromov_lipschitz_nAnchor (F : LipschitzParamFilling M) (m : ℕ) :
     ENNReal.ofReal (8 * Real.pi ^ 2 * m * (m + 1) / (3 * (2 * m + 1) ^ 2)) ≤
       Measure.hausdorffMeasure 2 (univ : Set M) := by
   set n := 2 * m + 1
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   set G := F.toIsometricFilling
   obtain ⟨K, hK⟩ := F.lipschitz_param
   have hq : LipschitzOnWith (1 * K) (nPointMap G n ∘ F.param) F.param_dom :=

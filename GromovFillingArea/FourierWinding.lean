@@ -48,7 +48,7 @@ theorem integral_pow_ex' (c : ℂ) {d : ℤ} (hd : d ≠ 0) {n : ℕ} (hn : 1 �
     rw [mul_pow, ex'_pow]
   simp_rw [h]
   have hnd : (n : ℤ) * d ≠ 0 := mul_ne_zero (by exact_mod_cast (by omega : n ≠ 0)) hd
-  rw [intervalIntegral.integral_const_mul, integral_ex', if_neg hnd, mul_zero]
+  rw [intervalIntegral.integral_const_mul, integral_ex', ite_eq_right hnd, mul_zero]
 
 theorem integral_inv_one_sub_aux (c : ℂ) {d : ℤ} (hd : d ≠ 0) (hc : ‖c‖ < 1) :
     ∫ θ in (0 : ℝ)..2 * Real.pi, 1 / (1 - c * ex' d θ) = ((2 * Real.pi : ℝ) : ℂ) := by

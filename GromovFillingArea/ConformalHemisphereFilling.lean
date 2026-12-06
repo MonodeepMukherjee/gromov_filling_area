@@ -72,7 +72,6 @@ theorem dist_le_integral_of_speed {X : Type*} [PseudoMetricSpace X] {f : ℝ →
     obtain ⟨hd, hlt⟩ := hτ
     have hpos : 0 < τ - t := by linarith
     rw [slope_def_field, div_lt_iff₀ hpos]
-    beta_reduce
     have htri := dist_triangle (f a) (f t) (f τ)
     have hm := mul_lt_mul_of_pos_right (show (v t + r) / 2 < r by linarith) hpos
     linarith

@@ -55,7 +55,7 @@ def toDisk (z : ℂ) : ℂ := ((1 + √(1 + ‖z‖ ^ 2))⁻¹ : ℝ) • z
 
 theorem one_le_sqrt (z : ℂ) : 1 ≤ √(1 + ‖z‖ ^ 2) := by
   have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ 1 + ‖z‖ ^ 2 by nlinarith [sq_nonneg ‖z‖])
-  simpa using h
+  simp
 
 theorem sq_sqrt_one_add (z : ℂ) : √(1 + ‖z‖ ^ 2) ^ 2 = 1 + ‖z‖ ^ 2 :=
   Real.sq_sqrt (by positivity)
@@ -173,7 +173,12 @@ theorem det_eq (f : ℂ →L[ℝ] ℂ) : f.det = (f 1).re * (f I).im - (f I).re 
 theorem jac_apply (w v : ℂ) :
     jac w v = (2 / (1 - ‖w‖ ^ 2) : ℝ) • v +
       (2 / (1 - ‖w‖ ^ 2) ^ 2 * (2 * (v.re * w.re + v.im * w.im)) : ℝ) • w := by
-  simp [jac, Complex.inner]
+  simp only [jac, add_apply, smul_apply, ContinuousLinearMap.id_apply, real_smul, ofReal_div,
+    ofReal_ofNat, ofReal_sub, ofReal_one, ofReal_pow, ContinuousLinearMap.smulRight_apply,
+    coe_innerSL_apply, Complex.inner, mul_re, conj_re, conj_im, mul_neg, sub_neg_eq_add,
+    smul_add, nsmul_eq_mul, Nat.cast_ofNat, smul_eq_mul, ofReal_mul, ofReal_add, add_right_inj,
+    mul_eq_mul_right_iff, mul_eq_mul_left_iff, div_eq_zero_iff, OfNat.ofNat_ne_zero, ne_eq,
+    not_false_eq_true, pow_eq_zero_iff, false_or]
   left; left; ring
 
 theorem det_jac {w : ℂ} (hw : ‖w‖ < 1) :
