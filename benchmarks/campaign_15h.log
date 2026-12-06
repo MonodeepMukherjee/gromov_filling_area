@@ -1,0 +1,27 @@
+[2026-12-05 23:49:42] start; deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-05 23:59:50] start (workers 6); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-05 23:59:50] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 00:05:15] start (workers 8); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 00:05:15] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 01:03:58] start (workers 2); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 01:03:58] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 01:19:33] start (workers 8); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 01:19:33] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 01:32:16] start (workers 2); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 01:32:16] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 01:37:15] start (workers 2); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 01:37:15] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 01:38:55] start (workers 2); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 01:38:55] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 01:40:09] start (workers 4); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 01:40:09] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 06:40:09] stage1 exit 143 (c9 json exists: no)
+[2026-12-06 06:40:09] stage2 n=5 C=10 (cap 18000s)
+[2026-12-06 09:48:04] start (workers 8); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 09:48:04] stage1 n=5 C=9 (cap 18000s)
+[2026-12-06 09:56:40] start (workers 8); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 09:56:40] stage1 n=5 C=9 (cap 17582s)
+[2026-12-06 11:01:09] start (workers 8); deadline Sun Dec  6 14:49:42 IST 2026
+[2026-12-06 11:01:09] stage1 n=5 C=9 (cap 13713s)
+[2026-12-06 14:26:10] start (workers 2); deadline Sun Dec  6 20:26:10 IST 2026
+[2026-12-06 14:26:10] stage1 n=5 C=9 (cap 18000s)

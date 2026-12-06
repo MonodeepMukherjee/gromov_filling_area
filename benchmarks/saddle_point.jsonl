@@ -1,0 +1,8 @@
+{"n": 4, "mesh": 0.125, "grid": "uniform", "rows": 2644, "orbits": 184, "lower": 5.423141843751823, "upper": 5.42314697943598, "zust_n4": 5.428282420599147, "beats_zust_n4": false, "seconds": 2.889793634414673}
+{"n": 4, "mesh": 0.5, "grid": "explicit4", "rows": 9, "orbits": 10, "lower": 5.42828242059914, "upper": 5.428282420599144, "zust_n4": 5.428282420599147, "beats_zust_n4": false, "seconds": 0.027424097061157227}
+{"n": 4, "mesh": 0.0625, "grid": "uniform", "rows": 37192, "orbits": 688, "lower": 5.425828752845573, "upper": 5.487929537730311, "zust_n4": 5.428282420599147, "beats_zust_n4": false, "seconds": 155.81483697891235}
+{"n": 4, "mesh": 0.05, "grid": "uniform", "rows": 88510, "orbits": 1060, "lower": 5.4210198751417655, "upper": 5.631988961737831, "zust_n4": 5.428282420599147, "beats_zust_n4": false, "seconds": 427.18602085113525}
+{"n": 5, "mesh": 0.25, "grid": "uniform", "rows": 1558, "orbits": 100, "lower": 5.296677444619968, "upper": 5.296721122414836, "zust_n4": 5.428282420599147, "beats_zust_n4": false, "seconds": 2.25740122795105}
+{"n": 5, "mesh": 0.125, "grid": "uniform", "rows": 36076, "orbits": 360, "lower": 5.308498605720473, "upper": 5.316238549939637, "zust_n4": 5.428282420599147, "beats_zust_n4": false, "seconds": 283.46180987358093}
+{"n": 6, "mesh": 0.5, "grid": "uniform", "rows": 336, "orbits": 50, "lower": 5.483101403115309, "upper": 5.4831224244048204, "zust_n4": 5.428282420599147, "beats_zust_n4": true, "seconds": 0.7500739097595215}
+{"n": 6, "mesh": 0.25, "grid": "uniform", "rows": 11110, "orbits": 170, "lower": 5.534517539842683, "upper": 5.534520305945642, "zust_n4": 5.428282420599147, "beats_zust_n4": true, "seconds": 33.27299618721008}

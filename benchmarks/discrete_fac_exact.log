@@ -3,3 +3,41 @@
 {"n": 5, "hemisphere": 10, "crossings": [8, 8], "max_loops": 6, "pruning_level": 2, "matching_classes": 79, "diagrams_checked": 339549184, "min_isometric_area_by_genus": {}, "isometric_counts": {}, "lemma_violations": 0, "seconds": 112.5}
 711 jobs, 0 restored from checkpoint
 711 jobs, 78 restored from checkpoint
+711 jobs, 157 restored from checkpoint
+711 jobs, 157 restored from checkpoint
+711 jobs, 157 restored from checkpoint
+711 jobs, 313 restored from checkpoint
+711 jobs, 478 restored from checkpoint
+711 jobs, 478 restored from checkpoint
+711 jobs, 489 restored from checkpoint
+711 jobs, 489 restored from checkpoint
+711 jobs, 489 restored from checkpoint
+711 jobs, 489 restored from checkpoint
+869 jobs, 0 restored from checkpoint
+711 jobs, 491 restored from checkpoint
+711 jobs, 548 restored from checkpoint
+Traceback (most recent call last):
+  File "/Users/monodeep77/gromov_filling_area/scripts/discrete_fac_exact.py", line 122, in <module>
+    main()
+    ~~~~^^
+  File "/Users/monodeep77/gromov_filling_area/scripts/discrete_fac_exact.py", line 92, in main
+    r = fut.result()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/monodeep77/gromov_filling_area/scripts/discrete_fac_exact.py", line 38, in run
+    out = subprocess.run(args, capture_output=True, text=True, check=True).stdout.split()
+          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/monodeep77/gromov_filling_area/scripts/../build/wallenum', '5', '9', '2', '2', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']' died with <Signals.SIGTERM: 15>.
+711 jobs, 706 restored from checkpoint
+711 jobs, 707 restored from checkpoint
+711 jobs, 707 restored from checkpoint

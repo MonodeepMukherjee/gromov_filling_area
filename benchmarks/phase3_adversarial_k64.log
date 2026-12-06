@@ -1,0 +1,10 @@
+2 jobs on 1 workers
+  [g=2 r=0] start ball/pi=1.07314 A/2pi=1.09417 strict=False
+  [g=2 r=0] w=1e+02 ball~=3.16971 A=6.5382 ang=1.0003pi nit=1500 (1154.05 s)
+  [g=2 r=0] w=1e+03 ball~=3.16428 A=6.5325 ang=1.0003pi nit=1500 (1130.67 s)
+  [g=2 r=0] w=1e+04 ball~=3.16410 A=6.5300 ang=1.0003pi nit=804 (708.31 s)
+  [g=2 r=0] subgradient ball~=3.16415 (169.29 s)
+  [g=2 r=0] final ball/pi=1.02085 A/2pi=1.04819 k64=1.0e-10 strict=True (3683 s)
+  [g=1 r=0] start ball/pi=1.01690 A/2pi=1.04315 strict=False
+  [g=1 r=0] w=1e+02 ball~=3.12620 A=6.8267 ang=1.0002pi nit=1500 (1103.06 s)
+  [g=1 r=0] w=1e+03 ball~=3.11738 A=6.8316 ang=1.0003pi nit=1500 (986.19 s)
