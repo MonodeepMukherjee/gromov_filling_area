@@ -6,6 +6,13 @@
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![axioms](https://img.shields.io/badge/custom%20axioms-0-brightgreen)
 
+**Contents:** [Main result](#main-result-an-end-to-end-π²2-filling-area-bound) ·
+[Overview](#project-overview) · [Architecture](#neuro-symbolic-architecture) ·
+[Benchmarks](#benchmark--verification-table) ·
+[Declarations index](#verified-declarations-index) ·
+[Numerics](#python-numerical-pipeline) · [Reproducing](#reproducing) ·
+[Layout](#repository-layout) · [Roadmap](#roadmap) · [License](#license)
+
 A machine-checked Lean 4 + Mathlib formalization effort for **Gromov's Filling Area
 Conjecture**. An LLM agent writes the proofs, and the Lean kernel checks every step
 before anything is accepted.
@@ -3827,10 +3834,6 @@ benchmarks/pu_crofton_check.json            # Crofton/Pu numerical cross-check
   (uniformization), and a Lipschitz parametrization for general Riemannian fillings, which
   would make `2π²/3` unconditional. Mathlib has no surface classification or uniformization.
 
-## License
-
-Apache 2.0. See file headers.
-
 ### Gap audit and `SFinite` discharge (2026-12-07)
 
 `plans/gap_audit.md` tabulates every conditional path to `8 ≤ μH[2] univ` with its exact missing
@@ -3839,3 +3842,7 @@ from the cap-excess route (`μH[2] univ = ⊤` is trivial, otherwise `μH[2]` is
 `eight_le_of_mean_ball_ge_four'` needs only `4 ≤ mean boundary half-ball`. Verified with
 `scripts/verify_and_log.py`: `[PASS]`, 0 warnings, no `sorry`/`axiom`. This does **not** prove the
 conjecture; the residual hypothesis is the analytic bound `4 ≤ mean half-ball + deficit`.
+
+## License
+
+Apache 2.0. See file headers.

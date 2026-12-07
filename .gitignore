@@ -10,3 +10,6 @@ orchestrator_runs/
 __pycache__/
 build/
 nohup.out
+.pytest_cache/
+.DS_Store
+*.pyc
