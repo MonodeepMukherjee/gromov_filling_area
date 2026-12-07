@@ -485,11 +485,12 @@ theorem four_div_pi_mul_lintegral_le_muH :
 `ρ`-length `≥ π`**, for `ρ = gnomonicFactor λ`. This is `lineLength_ge_pi` with the hypothesis
 `F : IsometricFilling M` replaced by the antipodal distance bound, the only consequence of it
 that the argument uses. -/
-theorem lineLength_ge_of_antipodal {M : Type*} [MetricSpace M] {Φ : ℂ → M} {lam : ℂ → ℝ}
+theorem lineLength_ge_of_antipodal_of_upper {M : Type*} [MetricSpace M] {Φ : ℂ → M}
+    {lam : ℂ → ℝ}
     (hΦc : ContinuousOn Φ (closedBall 0 1)) (hlc : ContinuousOn lam (ball 0 1))
     (hlp : ∀ w ∈ ball (0 : ℂ) 1, 0 < lam w)
-    (hconf : ∀ z ∈ ball (0 : ℂ) 1, ∀ ε > 0, ∃ δ > 0, ∀ w₁ ∈ ball z δ, ∀ w₂ ∈ ball z δ,
-      |dist (Φ w₁) (Φ w₂) - lam z * ‖w₁ - w₂‖| ≤ ε * ‖w₁ - w₂‖)
+    (hup : ∀ z ∈ ball (0 : ℂ) 1, ∀ ε > 0, ∃ δ > 0, ∀ w ∈ ball z δ,
+      dist (Φ z) (Φ w) ≤ (lam z + ε) * ‖z - w‖)
     (hanti : ∀ φ : ℝ, π ≤ dist (Φ (Circle.exp (φ - π / 2))) (Φ (Circle.exp (φ + π / 2))))
     (p φ : ℝ) :
     ENNReal.ofReal π ≤ lineLength (gnomonicFactor lam) p φ := by
@@ -520,7 +521,7 @@ theorem lineLength_ge_of_antipodal {M : Type*} [MetricSpace M] {Φ : ℂ → M} 
     intro T hT
     refine dist_le_integral_of_speed (by linarith) hΦγ.continuousOn hv fun t _ r hr => ?_
     exact speed_of_upper (hlp _ (hγb t)).le (hasDerivAt_curve p φ t)
-      (upper_of_conformal hconf (hγb t)) r (by rw [norm_curveDeriv]; exact hr)
+      (hup _ (hγb t)) r (by rw [norm_curveDeriv]; exact hr)
   have hint : ∀ T, 0 ≤ T →
       ENNReal.ofReal (∫ τ in (-T)..T, v τ) ≤ ∫⁻ τ, ENNReal.ofReal (v τ) := by
     intro T hT
@@ -548,6 +549,19 @@ theorem lineLength_ge_of_antipodal {M : Type*} [MetricSpace M] {Φ : ℂ → M} 
   filter_upwards [eventually_ge_atTop 0] with T hT
   rw [hlen]
   exact (ENNReal.ofReal_le_ofReal (hdist T hT)).trans (hint T hT)
+
+/-- The upper half of conformality suffices for the line-length bound; this is the original
+statement with the two-sided hypothesis `hconf`. -/
+theorem lineLength_ge_of_antipodal {M : Type*} [MetricSpace M] {Φ : ℂ → M} {lam : ℂ → ℝ}
+    (hΦc : ContinuousOn Φ (closedBall 0 1)) (hlc : ContinuousOn lam (ball 0 1))
+    (hlp : ∀ w ∈ ball (0 : ℂ) 1, 0 < lam w)
+    (hconf : ∀ z ∈ ball (0 : ℂ) 1, ∀ ε > 0, ∃ δ > 0, ∀ w₁ ∈ ball z δ, ∀ w₂ ∈ ball z δ,
+      |dist (Φ w₁) (Φ w₂) - lam z * ‖w₁ - w₂‖| ≤ ε * ‖w₁ - w₂‖)
+    (hanti : ∀ φ : ℝ, π ≤ dist (Φ (Circle.exp (φ - π / 2))) (Φ (Circle.exp (φ + π / 2))))
+    (p φ : ℝ) :
+    ENNReal.ofReal π ≤ lineLength (gnomonicFactor lam) p φ :=
+  lineLength_ge_of_antipodal_of_upper hΦc hlc hlp (fun _ hz => upper_of_conformal hconf hz) hanti
+    p φ
 
 /-- **`8 ≤ μH[2]` from a conformal disk parametrization and the antipodal boundary condition.**
 If `Φ` is continuous on the closed disk, injective and conformal with a continuous positive

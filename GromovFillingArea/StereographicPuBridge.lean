@@ -263,6 +263,59 @@ theorem gromov_eight_of_polar_lineLength {M : Type*} [MetricSpace M] [Measurable
     (mul_le_mul_of_nonneg_left (two_pi_le_polar_conformal_area hc hper hnn hlen)
       (by positivity [pi_pos]))
 
+/-! ### From an isometric boundary to the line-length hypothesis -/
+
+/-- The length of a differentiable path `γ` in the unit disk for the conformal metric
+`λ(|w|, arg w)² |dw|²`. -/
+def pathLength (lam : ℝ → ℝ → ℝ) (γ : ℝ → ℂ) : ℝ≥0∞ :=
+  ∫⁻ t, ENNReal.ofReal (diskFactor lam (γ t)) * ENNReal.ofReal ‖deriv γ t‖
+
+/-- **Antipodal boundary condition of an isometric filling.** The boundary circle carries its
+intrinsic metric, so `e^{iθ}` and `-e^{iθ}` are at distance `π` in the filling. Hence every
+differentiable path inside the open disk running from `-a` to `a` (`|a| = 1`) has length `≥ π`
+for the filling metric (the filling distance is the infimum of such lengths). -/
+def AntipodalBoundary (lam : ℝ → ℝ → ℝ) : Prop :=
+  ∀ a : ℂ, ‖a‖ = 1 → ∀ γ : ℝ → ℂ, (∀ t, γ t ∈ ball (0 : ℂ) 1) →
+    (∀ t, DifferentiableAt ℝ γ t) → Filter.Tendsto γ Filter.atBot (nhds (-a)) →
+    Filter.Tendsto γ Filter.atTop (nhds a) → ENNReal.ofReal π ≤ pathLength lam γ
+
+/-- **Stereographic speed identity.** On a line, `ρ · round speed = λ(curve) · |curve'|`. -/
+theorem lineLength_eq_pathLength
+    (hnn : ∀ r ∈ Ico (0 : ℝ) 1, ∀ θ, 0 ≤ lam r θ) (p φ : ℝ) :
+    lineLength (polarGnomonicFactor lam) p φ = pathLength lam (curve p φ) := by
+  unfold lineLength pathLength
+  refine lintegral_congr fun τ => ?_
+  have hb : ‖curve p φ τ‖ < 1 := mem_ball_zero_iff.1 (curve_mem_ball p φ τ)
+  have hl : 0 ≤ diskFactor lam (curve p φ τ) :=
+    hnn _ ⟨norm_nonneg _, hb⟩ _
+  have h1 : 0 ≤ diskFactor lam (toDisk (linePt p φ τ)) *
+      (1 + ‖toDisk (linePt p φ τ)‖ ^ 2) / 2 :=
+    div_nonneg (mul_nonneg hl (by positivity)) (by norm_num)
+  rw [(hasDerivAt_curve p φ τ).deriv, norm_curveDeriv, polarGnomonicFactor, gnomonicFactor,
+    ← ENNReal.ofReal_mul h1, ← ENNReal.ofReal_mul hl]
+  congr 1
+  simp only [curve]
+  ring
+
+/-- **Every projective line of an isometric filling has length `≥ π`.** The line `ℓ(p, φ)` joins
+the antipodal boundary points `∓ e^{iφ} i` of the unit circle. -/
+theorem pi_le_lineLength (hnn : ∀ r ∈ Ico (0 : ℝ) 1, ∀ θ, 0 ≤ lam r θ)
+    (hiso : AntipodalBoundary lam) (p φ : ℝ) :
+    ENNReal.ofReal π ≤ lineLength (polarGnomonicFactor lam) p φ := by
+  rw [lineLength_eq_pathLength hnn]
+  refine hiso ((Circle.exp φ : ℂ) * Complex.I) (by simp) (curve p φ) (curve_mem_ball p φ)
+    (fun t => (hasDerivAt_curve p φ t).differentiableAt) ?_ ?_
+  · exact tendsto_curve_atBot p φ
+  · exact tendsto_curve_atTop p φ
+
+/-- **Unconditional `2π` bound.** A conformal disk filling `λ(r, θ)² |dw|²` with isometric
+boundary has area `≥ 2π`; no tail-inradius hypothesis. -/
+theorem two_pi_le_of_antipodalBoundary (hc : Continuous (Function.uncurry lam))
+    (hper : ∀ r θ, lam r (θ + 2 * π) = lam r θ)
+    (hnn : ∀ r ∈ Ico (0 : ℝ) 1, ∀ θ, 0 ≤ lam r θ) (hiso : AntipodalBoundary lam) :
+    2 * π ≤ 2 * π * ∫ r in (0 : ℝ)..(1 : ℝ), r * angularMean fun θ => lam r θ ^ 2 :=
+  two_pi_le_polar_conformal_area hc hper hnn (pi_le_lineLength hnn hiso)
+
 /-! ### Non-vacuity: the round hemisphere -/
 
 /-- The round hemisphere `λ(r, θ) = 2 / (1 + r²)` is `ρ ≡ 1` in the affine chart. -/

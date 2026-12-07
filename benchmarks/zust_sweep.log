@@ -16,3 +16,17 @@ status=0 A_n=35.833333 bound=(pi/n)^2*A_n=5.525950 (2pi=6.283185)
     raise MemoryError("too many distinct rows; coarsen --mesh")
 MemoryError: too many distinct rows; coarsen --mesh
 === n=8 mesh=0.25 Sun Dec  6 18:43:35 IST 2026
+  [Previous line repeated 5 more times]
+  File "/Users/monodeep77/gromov_filling_area/scripts/zust_linf_lp.py", line 146, in dfs
+    raise MemoryError("too many distinct rows; coarsen --mesh")
+MemoryError: too many distinct rows; coarsen --mesh
+=== n=10 mesh=0.5 Sun Dec  6 18:46:37 IST 2026
+n=10 cells=20 vars=1500 orbits=210
+boxes=4882812 distinct rows=122276 (606.8s)
+status=0 A_n=56.507629 bound=(pi/n)^2*A_n=5.577079 (2pi=6.283185)
+=== n=8 mesh=0.125 Sun Dec  6 18:57:10 IST 2026
+  [Previous line repeated 5 more times]
+  File "/Users/monodeep77/gromov_filling_area/scripts/zust_linf_lp.py", line 146, in dfs
+    raise MemoryError("too many distinct rows; coarsen --mesh")
+MemoryError: too many distinct rows; coarsen --mesh
+=== done Sun Dec  6 18:59:09 IST 2026

@@ -71,6 +71,8 @@ def main():
         def dfs(assign, bounds, val):
             i = len(assign)
             if i == n:
+                if val <= 1 + a.tol:
+                    return
                 found.append((val, tuple(assign)))
                 if len(found) > 20 * want:
                     found.sort(reverse=True); del found[want:]

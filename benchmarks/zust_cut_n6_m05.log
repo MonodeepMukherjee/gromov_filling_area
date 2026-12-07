@@ -1,0 +1,10 @@
+n=6 cells=12 vars=340 orbits=50
+it=0 rows=38 maxviol=15.0000 upper A_n=96.000000 bound<=26.318945 (0s)
+it=1 rows=47 maxviol=8.0000 upper A_n=31.500000 bound<=8.635904 (0s)
+it=2 rows=51 maxviol=5.0000 upper A_n=25.772727 bound<=7.065740 (1s)
+it=3 rows=54 maxviol=3.0000 upper A_n=21.619048 bound<=5.926985 (2s)
+it=4 rows=59 maxviol=1.9048 upper A_n=20.590909 bound<=5.645115 (2s)
+it=5 rows=63 maxviol=1.3295 upper A_n=20.307692 bound<=5.567469 (3s)
+it=6 rows=66 maxviol=1.2115 upper A_n=20.076774 bound<=5.504162 (4s)
+it=7 rows=71 maxviol=1.2121 upper A_n=20.000000 bound<=5.483114 (4s)
+CERTIFIED A_n=20.000000 bound=5.483114 rows=71 (5s)

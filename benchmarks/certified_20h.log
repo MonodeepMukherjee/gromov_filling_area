@@ -1,0 +1,123 @@
+=== round 1 Sun Dec  6 22:52:03 IST 2026
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+Three Züst LP bounds are now proved in Lean, each with the exact finite-LP value pinned down. The tree compiles: the full `GromovFillingArea` build passes with 0 warnings and no `sorry`.
+
+| Module | Instance | LP value Aₙ | Proved bound | Build |
+|---|---|---|---|---|
+| `CertifiedZustN6M025` | n=6, mesh ¼ | **323/16** | 5.533 < (π/6)²·323/16 ≈ 5.5345 | 316 s |
+| `CertifiedZustN8M05` | n=8, mesh ½ | **215/6** | 5.524 < (π/8)²·215/6 ≈ 5.5260 | 293 s |
+| `CertifiedZustN6M05` | n=6, mesh ½ | **20** | 5.482 < (π/6)²·20 ≈ 5.4831 | ~20 s |
+
+**What each module proves:**
+- **Lower bound:** an explicit rational solution satisfies every one of the LP's rows exactly, so Aₙ ≥ V. This is the side that gives the bound on Fill.
+- **Upper bound:** a dual certificate shows no real solution can do better, so Aₙ ≤ V and the LP value is exactly V (`lpValue_isGreatest`).
+- **The bound itself:** `fill_bound`, using Mathlib's bound π > 3.141592.
+- **Axioms:** only `propext`, `Classical.choice` and `Quot.sound` (no `native_decide`).
+
+**What is not proved in Lean:** Python, in exact rational arithmetic, generated the cell areas, symmetry orbits, objective weights and the list of rows. The Lean checks only run against those inputs. Züst's reduction Fill ≥ (π/n)²·Aₙ is not formalized either, and neither is the safety of the box filter. I used a stricter filter than the float script, which keeps more boxes, but the rows and values came out the same.
+
+**Files:**
+- `scripts/certify_exact.py` builds the exact LP, solves it with HiGHS, makes both certificates exact and writes the Lean file. Simple rounding left a small gap on the n=6 mesh-¼ dual, so it now solves the dual exactly from the solver's active rows.
+- `GromovFillingArea/CertifiedLP.lean` holds the reusable lemmas, so each new instance is just data plus checks.
+- Three import lines were added to `GromovFillingArea.lean`, and `benchmarks/certified_log.md` has one entry per instance.
+
+**Build time was the main obstacle.** The kernel checks were 10–100× slow until I rewrote them with raw `Nat` operations and dropped list appending and over-long list literals. After that, the n=8 build fell from 909 s to 293 s, and the n=6 mesh-¼ build from over 40 minutes (I stopped it) to 316 s. I saved these lessons to memory for later rounds.
+
+**Next candidate, not attempted:** n=10 mesh ½ (float bound 5.5771). It has 122,276 rows of 45 entries, so I estimate a 2–3 hour Lean build plus a long exact enumeration. Finer meshes exceed the enumeration cap and would need the row enumeration done inside Lean.
+
+I ran each certifier briefly (under memguard) alongside the `discrete_fac_exact` job, which had been running since before this round. I haven't committed anything.
+=== round 2 Mon Dec  7 01:29:08 IST 2026
+=== round 1 Mon Dec  7 10:41:55 IST 2026
+I've now proved the primal side of the strongest Züst bound so far, **5.533 < (π/6)²·323/16 ≈ 5.5345** (n = 6, mesh ¼), entirely in Lean, with no Python-generated input. The same holds for n = 8, mesh ½ (5.524). The full library builds with 0 warnings, and the new theorems use only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Two caveats: Züst's reduction Fill ≥ (π/n)²·objective is still not formalized, and showing the LP value is exactly 323/16 still relies on the older dual certificate, whose row list comes from Python.
+
+**1. The cell-area table is now a theorem.** Until this round, Python computed the area of each grid square cut by Züst's regions R_k, and the Lean files took those numbers on trust. A new generic module, `CertifiedCellArea.lean`, proves with Lebesgue measure on ℝ² that each open grid square meets R_k in area 0, h²/2 or h². For each instance, a generated module checks every table entry against this, proves `area_eq` (the table equals Lebesgue measure), and proves `obj_measure` (the objective equals 323/16 as a statement about areas). Generator: `scripts/certify_cell_areas.py`. Done for n = 4 and n = 6 at mesh ½, n = 6 at mesh ¼, and n = 8 at mesh ½.
+
+**2. The large box checks now finish.** An earlier round left `CertifiedZustBoxesN6M025` unverified. I ran it and stopped it after more than an hour. The Lean process was at about 8% CPU, stalled on paging. The new `scripts/certify_zust_fast.py` with `CertifiedBoxWalk.lean` changes three things:
+- The last level of the box enumeration reads each table row once instead of doing a list lookup at every leaf.
+- The single huge kernel check is split into one per first coordinate, which fixed the memory thrashing.
+- One identity whose `omega` proof hit the heartbeat limit at n = 8 now holds by `rfl`.
+
+| Instance | Leaves checked | Build time | Proved bound |
+|---|---|---|---|
+| n = 6, mesh ¼ | 265,720 | 216 s | 5.533 |
+| n = 8, mesh ½ | 195,312 | 34 min (mostly waiting on memory) | 5.524 |
+| n = 4, mesh ½ (verified from the earlier round) | 312 | 45 s | 5.345 |
+
+**Other notes:**
+- I added one import line per new module to `GromovFillingArea.lean`.
+- To get the full build through memguard's 4 GB cap, I had to rebuild three out-of-date modules belonging to other sessions (`StereographicPuBridge`, `PuConformalEight`, `ConformalMetricHausdorff`). I built them one at a time and did not edit them.
+- `CertifiedZustBoxesN6M025.lean` and `CertifiedZustBoxesN8M05.lean` are still untracked, unverified and not imported. They don't affect the build, and the new Fast modules replace them.
+- `CertifiedZustFastN6M025.lean` was generated by the version of the script before the `rfl` change. It passed, but rerunning the script would produce a slightly different file.
+- `benchmarks/certified_log.md` has two new entries, and I added the speed-up lessons to memory. Nothing is committed.
+
+**Next:** n = 10, mesh ½ (float bound 5.5771) has about 4.9 million leaves, roughly 25 times the n = 6 mesh ¼ work. It would need finer splitting or a symmetry reduction first. Finer meshes are now possible on the primal side without a full row list: solve the LP with the cutting-plane script, then check the boxes in the kernel.
+=== round 2 Mon Dec  7 13:15:05 IST 2026
+
+The Lean process is at about 1 GB RSS and the system has 32 % memory free, so memory is fine. However, two other sessions' `verify_and_log` calls are queued behind my build lock. When S4 finishes, I'll stop the chain build and switch to one `verify_and_log` call per slice, which releases the lock between slices so the other sessions can interleave.
+
+The build up to S4 is queued behind the other session's build lock, and a monitor will report each slice it finishes.
+
+The build has started: S0 and S1 are rebuilt.
+
+Waiting for S3 and S4.
+
+The build up to S4 is running with the reduced tests. The olean monitor is still armed.
+
+The data module is rebuilt. The slices come next.
+
+S0 and S1 are done. Waiting for S3, which is the timing reference (40 s before).
+
+S2 is done.
+
+S3 now takes 30 s, down from 40 s, but that includes module loading. S4 (41k leaves, 0.7M node steps) will give a cleaner rate.
+
+The loop is on S3; the earlier slices also waited on other sessions' builds. I'll wait for the remaining slices.
+
+S3 passed; the times include lock waits. S4–S9 are next, and S5–S9 are the heavy ones.
+
+S4 passed in 102 s with 0 warnings. At about 460 leaves/s, I expect S5–S9 to take roughly 90 minutes in total.
+
+I re-armed the slice-loop monitor. The background loop itself keeps running regardless of the monitor.
+
+No Lean process is running right now, so the loop is waiting for the build lock again. Memory is healthy (68 % free), which means the slow S5 time mostly reflects lock waits, not kernel speed. Waiting for S6.
+
+The monitor is re-armed, and S6 is in progress or waiting for the lock.
+
+80 modules are in the build order, and S7 now imports its per-a1 submodules. The loop picks these up automatically. I'll write the log entry and add the import once the main module passes.
+
+The loop is restarted from S7_5 with per-module timing, and a monitor is watching it.
+
+S7_5 passed (22 s, already built). S7_6 is next and will give a real per-module timing.
+
+This shows what happened. Lake itself held about 735 MB at startup, and Lean runs at 2.3–3.3 GB on these declarations, so together they crossed 4 GB on the first attempt. Lake's memory has now dropped to 13 MB and Lean is at about 100 % CPU, so this retry may get through. Waiting.
+
+The expired monitor belonged to the stopped loop. S7_6 is still building.
+=== round 3 Mon Dec  7 16:16:05 IST 2026
+I've proved an exact comass bound for the ℓ∞³ dual-calibration field in Lean. Before this, the `ThreeAnchorDualBound` result relied on a floating-point comass value. Both new modules pass `verify_and_log.py` with 0 errors, 0 warnings and no `sorry`.
+
+**What is now proved** (`GromovFillingArea/CertifiedLinf3Comass.lean`, theorem `comass_le`):
+- **Comass:** at every one of the 1532 tet-vertex values F of curl A, F has comass at most K = 1083405501/2³⁰ ≈ 1.009 for μH² on ℓ∞³. It is stated against the real Lebesgue measure of every unit-cube section, reusing the existing `CubeSection` lemmas, and holds for any signs of F, any slopes |a|, |b| ≤ 1, any offset c, and all three axis roles.
+- **Bound (`bound_gt`):** with K in place of the float comass, the bound is certFlux·π²/K ≈ 5.9248, which still exceeds 3π²/5 and hence 16π²/27. The 3π²/5 target that `ThreeAnchorDualBound` states no longer rests on a float comass.
+
+**How it works:**
+- **Generic part:** a new hand-written module, `CertifiedLinf3BB.lean`. It reduces each plane section to a box test on a 2¹⁶ grid and checks the boxes with a quadtree search to depth 16. Soundness is proved once by induction, so no list of boxes is stored. It needed one new lemma: the section area is decreasing in both slopes once a + b > 1.
+- **Data part:** `scripts/certify_linf3_comass.py` recomputes the vertex values exactly from the JSON and generates the instance module. The kernel does about 1.48M box tests in 26 `decide +kernel` blocks, and the build takes 90 s.
+
+**Tried and didn't work:**
+- **Pólya certificates:** they fail at every degree up to 40. In the hexagon direction the cubic touches zero at a corner of the region.
+- **Tighter K = 1.001 (bound ≈ 5.972):** it passes in Python, but the Lean build was still running after about 45 minutes. I stopped it and went back to the verified K = 1.009 file, so the tree compiles.
+
+**Still not checked in Lean:**
+- that the listed triples really are the vertex values of curl A (the script computes them exactly from the JSON);
+- that checking tet vertices is enough, which relies on comass being convex;
+- the analytic calibration step already flagged in `ThreeAnchorDualBound` (Stokes, the area formula, the clamp onto the box).
+
+I also didn't run `#print axioms` this round, and the log entry says so.
+
+**Other changes:**
+- Added two import lines to `GromovFillingArea.lean`. Someone else edited that file during the session; my lines are intact. I didn't run a full root build.
+- Appended a paragraph to `benchmarks/certified_log.md`.
+- I left the other session's n=10 Züst split work untouched and committed nothing.
+
+**Possible next steps:** a sharper box bound to reach K ≈ 1.0002 (bound ≈ 5.977), and computing the vertex values from the A data inside Lean.
+=== round 4 Mon Dec  7 17:17:27 IST 2026
