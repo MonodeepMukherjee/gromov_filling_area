@@ -154,7 +154,9 @@ enumeration is a linear chain of slice modules, one `decide +kernel` per (a0, a1
 the chain): `area_eq` (all 9·20·20 area entries are Lebesgue measure) and `obj_measure`
 (objective = 11301441/200000 as a `volume` identity). Build 13 s; root import added. **Box
 chain status:** S0–S6, S7_5, S7_6 and **S7_7** pass (S7_7 alone took 49 min; S6 took 91 min).
-S7_8 is building. S7_9, S7, S8_6–S8_10, S8, S9_7–S9_11, S9 and the main `CertifiedZustSplitN10M05`
+S7_8 did **not** finish: it was stopped at the 2 h background-task limit, with lock waits
+behind other sessions' builds included. Next round: rerun it alone, or split it per a2 like
+S7_5–S7_9. S7_9, S7, S8_6–S8_10, S8, S9_7–S9_11, S9 and the main `CertifiedZustSplitN10M05`
 (`box_feasible`, `fill_bound`) are **not yet verified**; at about 15–50 min per slice that is
 roughly 5–10 more build hours over later rounds. Until the main module passes, 5.5771 stays a
 *float* bound; the strongest fully kernel-checked primal remains 5.5345 (n = 6, mesh ¼). The LP

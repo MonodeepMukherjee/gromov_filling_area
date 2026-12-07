@@ -33,8 +33,9 @@ def leaf_lemma(kind, sg):
     # abs arguments after subst: a b c replaced by sub exprs
     L = [f"({sub[0]})", f"({sub[1]})", f"({sub[2]})"]
     args = [ell(c, *L) for c in O1 + O2]
-    rc = " <;>\n  ".join(f"rcases abs_cases ({e}) with ⟨e{i}, p{i}⟩ | ⟨e{i}, p{i}⟩"
-                         for i, e in enumerate(args))
+    rc = " <;> (try (exfalso; linarith)) <;>\n  ".join(
+        f"rcases abs_cases ({e}) with ⟨e{i}, p{i}⟩ | ⟨e{i}, p{i}⟩"
+        for i, e in enumerate(args))
     rws = ", ".join(f"e{i}" for i in range(9))
     if kind == "corner":
         hints = []
@@ -45,10 +46,10 @@ def leaf_lemma(kind, sg):
         closer = f"(rw [{rws}]; linarith [{h}])"
     else:
         closer = f"(rw [{rws}]; linarith)"
-    return f"""theorem {name} (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    return f"""set_option maxHeartbeats 1600000 in\ntheorem {name} (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
     (ha : a = {sub[0]}) (hb : b = {sub[1]}) (hc : c = {sub[2]}) :
     {concl} := by
-  subst ha hb hc
+  rw [ha, hb, hc]
   unfold hN
   {rc} <;>
   first
@@ -88,6 +89,7 @@ Authors: Monodeep
 -/
 module
 
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity

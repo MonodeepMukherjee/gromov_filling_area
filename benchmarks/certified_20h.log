@@ -121,3 +121,40 @@ I also didn't run `#print axioms` this round, and the log entry says so.
 
 **Possible next steps:** a sharper box bound to reach K ≈ 1.0002 (bound ≈ 5.977), and computing the vertex values from the A data inside Lean.
 === round 4 Mon Dec  7 17:17:27 IST 2026
+S7_7 is building in the background (about 15 minutes per slice). I'll continue the chain when it finishes.
+
+Still building after 10 minutes; S7_6 took about 15. The second watch is still armed.
+
+Watch re-armed; I'll continue when S7_7 reports.
+
+The S7_7 build is still running, so I've armed another watch.
+
+Watch re-armed.
+
+Watch re-armed.
+
+Waiting on the areas module.
+
+S7_8 and the root build are both queued, and the log entry is written.
+
+S7_8 is still building. Both background builds (S7_8 and the root build) will report when they finish, so I won't re-arm the watch.
+
+I proved the cell areas for the n=10, mesh-½ Züst bound (5.5771) this round, but its box enumeration is still unfinished. So 5.5771 is still a floating-point bound, and the strongest fully kernel-checked one is still 5.5345 (n=6, mesh ¼).
+
+**Target:** round 2 had left the n=10 certificate half-built: the slices up to S7_6 passed, the rest were never checked. Round 3 skipped it as "another session's work", but it was this campaign's own unfinished job, so I resumed it. No HiGHS solves or other numerics were run, because the other session's `comass2.py` job was already running.
+
+**What passed this round:**
+- **`CertifiedZustAreasN10M05`** (new, builds in 13 s). Lean proves that every entry of the n=10 cell-area table is the exact Lebesgue area. It also proves the objective equals 11301441/200000 ≈ 56.507 as a statement about areas. It comes from a new wrapper, `scripts/certify_cell_areas_split.py`. The wrapper leaves `certify_cell_areas.py` unchanged and imports only the `…Data` module, so this proof doesn't have to wait for the slices.
+- **Slice S7_7** of the box enumeration passed, after 49 minutes.
+- **Root `GromovFillingArea.lean`:** I added one import line for the areas module, and the full build passes with 0 warnings.
+
+**What didn't finish:**
+- **S7_8** was stopped at the 2-hour background limit. That time includes waiting for the build lock while other sessions built. My first root build was also stopped, having waited the whole time for the lock; the later rerun is the pass above.
+- **Still unverified:** S7_8, S7_9, S7, S8_6–S8_10, S8, S9_7–S9_11, S9 and the main module that states the bound. At 15–90 minutes per slice, that is roughly 5–10 more hours of builds over later rounds. Rerunning S7_8 alone, or splitting it further, is the next step.
+- **Not attempted:** the n=10 LP dual (proof that 56.507 is the exact optimum) and Züst's reduction.
+
+**Bookkeeping:**
+- Appended an entry to `benchmarks/certified_log.md`.
+- Saved a memory note so future rounds resume this chain instead of skipping it.
+- Committed nothing.
+=== round 5 Mon Dec  7 20:11:12 IST 2026

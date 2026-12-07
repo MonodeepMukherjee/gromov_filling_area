@@ -5,6 +5,7 @@ Authors: Monodeep
 -/
 module
 
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
@@ -50,54 +51,56 @@ def hN (x y z : ℝ) : ℝ :=
 def stripArea (s1 s2 s3 : ℝ) : ℝ :=
   1 / s1 - (max (s2 + s3 - s1) 0) ^ 2 / (4 * s1 * s2 * s3)
 
+set_option maxHeartbeats 1600000 in
 theorem flat_ppp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
     (ha : a = (t1+t2+2*t3)) (hb : b = (t2+t3)) (hc : c = (t3)) :
     hN a b c ≤ t1+t2+2*t3 := by
-  subst ha hb hc
+  rw [ha, hb, hc]
   unfold hN
   rcases abs_cases ((-5)*(((t1+t2+2*t3))) + (3)*(((t2+t3))) + (3)*(((t3)))) with ⟨e0,
-      p0⟩ | ⟨e0, p0⟩ <;>
+      p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((3)*(((t1+t2+2*t3))) + (-5)*(((t2+t3))) + (3)*(((t3)))) with ⟨e1,
-      p1⟩ | ⟨e1, p1⟩ <;>
+      p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((3)*(((t1+t2+2*t3))) + (3)*(((t2+t3))) + (-5)*(((t3)))) with ⟨e2,
-      p2⟩ | ⟨e2, p2⟩ <;>
+      p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-3)*(((t2+t3))) + (-1)*(((t3)))) with ⟨e3,
-      p3⟩ | ⟨e3, p3⟩ <;>
+      p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-1)*(((t2+t3))) + (-3)*(((t3)))) with ⟨e4,
-      p4⟩ | ⟨e4, p4⟩ <;>
+      p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-4)*(((t2+t3))) + (-1)*(((t3)))) with ⟨e5,
-      p5⟩ | ⟨e5, p5⟩ <;>
+      p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-1)*(((t2+t3))) + (-4)*(((t3)))) with ⟨e6,
-      p6⟩ | ⟨e6, p6⟩ <;>
+      p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-4)*(((t2+t3))) + (-3)*(((t3)))) with ⟨e7,
-      p7⟩ | ⟨e7, p7⟩ <;>
+      p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-3)*(((t2+t3))) + (-4)*(((t3)))) with ⟨e8,
       p8⟩ | ⟨e8, p8⟩ <;>
   first
     | (exfalso; linarith)
     | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
 
+set_option maxHeartbeats 1600000 in
 theorem corner_ppp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
     (ha : a = (t1+t2+2*t3)) (hb : b = (t1+t2+t3)) (hc : c = (t2+t3)) :
     hN a b c * (4*(t1+t2+t3)*(t2+t3) - t2^2) ≤ 4*(t1+t2+2*t3)*(t1+t2+t3)*(t2+t3) := by
-  subst ha hb hc
+  rw [ha, hb, hc]
   unfold hN
   rcases abs_cases ((-5)*(((t1+t2+2*t3))) + (3)*(((t1+t2+t3))) + (3)*(((t2+t3)))) with
-      ⟨e0, p0⟩ | ⟨e0, p0⟩ <;>
+      ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((3)*(((t1+t2+2*t3))) + (-5)*(((t1+t2+t3))) + (3)*(((t2+t3)))) with
-      ⟨e1, p1⟩ | ⟨e1, p1⟩ <;>
+      ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((3)*(((t1+t2+2*t3))) + (3)*(((t1+t2+t3))) + (-5)*(((t2+t3)))) with
-      ⟨e2, p2⟩ | ⟨e2, p2⟩ <;>
+      ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-3)*(((t1+t2+t3))) + (-1)*(((t2+t3)))) with
-      ⟨e3, p3⟩ | ⟨e3, p3⟩ <;>
+      ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-1)*(((t1+t2+t3))) + (-3)*(((t2+t3)))) with
-      ⟨e4, p4⟩ | ⟨e4, p4⟩ <;>
+      ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-4)*(((t1+t2+t3))) + (-1)*(((t2+t3)))) with
-      ⟨e5, p5⟩ | ⟨e5, p5⟩ <;>
+      ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-1)*(((t1+t2+t3))) + (-4)*(((t2+t3)))) with
-      ⟨e6, p6⟩ | ⟨e6, p6⟩ <;>
+      ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-4)*(((t1+t2+t3))) + (-3)*(((t2+t3)))) with
-      ⟨e7, p7⟩ | ⟨e7, p7⟩ <;>
+      ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
   rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-3)*(((t1+t2+t3))) + (-4)*(((t2+t3)))) with
       ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
   first

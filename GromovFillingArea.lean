@@ -150,3 +150,4 @@ public import GromovFillingArea.HausdorffSFinite
 public import GromovFillingArea.CertifiedLinf3BB
 public import GromovFillingArea.CertifiedLinf3Comass
 public import GromovFillingArea.CertifiedZustAreasN10M05
+public import GromovFillingArea.FourierJacobianPointwise
