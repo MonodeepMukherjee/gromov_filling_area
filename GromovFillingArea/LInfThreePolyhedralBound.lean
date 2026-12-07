@@ -64,21 +64,19 @@ theorem dist_hexPoint_center (k : Fin 6) :
     · exact h ▸ le_max_of_le_left (le_max_left _ _)
     · exact h ▸ le_max_of_le_left (le_max_right _ _)
     · exact h ▸ le_max_right _ _
+  have h0 : 0 ≤ Real.pi / 3 := by positivity
   fin_cases k <;>
   · simp only [hexPoint, threeCenter]
     simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val]
     rw [dist_vec3]
-    simp only [Real.dist_eq]
-    first
-    | (apply key <;> (try simp only [abs_le, abs_of_nonneg, abs_of_nonpos]) <;>
-        (try (constructor <;> linarith)) <;> (try (left; rw [abs_of_nonneg (by linarith)]; linarith))
-        <;> (try (right; left; rw [abs_of_nonneg (by linarith)]; linarith))
-        <;> (try (right; left; rw [abs_of_nonpos (by linarith)]; linarith))
-        <;> (try (right; right; rw [abs_of_nonneg (by linarith)]; linarith))
-        <;> (try (right; right; rw [abs_of_nonpos (by linarith)]; linarith))
-        <;> (try (left; rw [abs_of_nonpos (by linarith)]; linarith)))
-    | skip
-  all_goals sorry
+    apply key
+    · rw [abs_le]; constructor <;> linarith
+    · rw [abs_le]; constructor <;> linarith
+    · rw [abs_le]; constructor <;> linarith
+    · simp only [abs_eq h0]
+      first
+      | (left; first | (left; linarith) | (right; linarith))
+      | (right; left; first | (left; linarith) | (right; linarith))
 
 end LInfThree
 
