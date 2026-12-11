@@ -158,3 +158,491 @@ I proved the cell areas for the n=10, mesh-½ Züst bound (5.5771) this round, b
 - Saved a memory note so future rounds resume this chain instead of skipping it.
 - Committed nothing.
 === round 5 Mon Dec  7 20:11:12 IST 2026
+I'm waiting on two background builds: the K=1.001 comass certificate and the n=10 slice S7_8.
+
+The K=1.001 comass build is still running after about 15 minutes; I've re-armed the watch for another 10.
+
+Neither build has finished yet. The watch now fires when either the comass certificate or S7_8 finishes.
+
+Both builds are still running; the watch is re-armed.
+
+Both builds are still running; I've re-armed the watch for another 10 minutes.
+
+Both builds are still running; I've re-armed the watch for another 10 minutes.
+
+Both builds are still running; I've re-armed the watch for another 10 minutes.
+
+No new builds have been logged since 14:42 UTC, and both of mine are still running; the watch is re-armed.
+
+Both builds are still running; I've re-armed the watch for another 10 minutes.
+
+Both builds are still running; I've re-armed the watch for another 10 minutes.
+
+That notification came from an older watch that has now ended. The only new result is S7_8 PASS. Still waiting on the K=1.001 comass build.
+
+The K=1.001 comass build is still running; I've re-armed the watch for another 10 minutes.
+
+I've rebuilt with the `maxRecDepth` fix; the rebuild will probably queue behind S7_9 for the build lock. Both run in the background, and I'll act on whichever finishes first.
+=== round 6 Mon Dec  7 23:12:12 IST 2026
+I found and exactly solved two new certificates this round, but **neither has been checked by the Lean kernel yet**. Both verification runs sat waiting for the shared build lock and were killed at the 2-hour background limit before they ever built. Another session's `CertifiedZustSplitN10M05S7_9` build has held that lock since 22:08 and is running at about 10% CPU. I didn't touch it, and I haven't requeued my runs because they would just wait out the same limit.
+
+**Results (exact rational arithmetic in Python: the primal and dual values match, and every constraint was rechecked exactly):**
+
+| Module (generated) | Instance | Exact LP value | Bound |
+|---|---|---|---|
+| `CertifiedZustN4Explicit` | n=4, Züst's own grid {±2, ±6/5, ±4/5}, 9 rows | **44/5** | (π/4)²·44/5 = **11π²/20 ≈ 5.4283**, Züst's published n=4 value (the certified uniform grid only gave 5.345) |
+| `CertifiedZustN8Grid18` | n=8, the ½ grid plus ±11/4, 6,610 rows | **1153/32** | (π/8)²·1153/32 ≈ **5.5565**, which beats the best certified Züst value so far (5.5345, n=6 with mesh ¼) using fewer rows |
+
+Each module states the exact LP value, a strict lower bound proved with `pi_gt_d6`, and for n=4 the closed form 11π²/20. All checks are kernel `decide` plus `norm_num`, with no axioms, `admit` or `sorry`. Lines are under 100 characters.
+
+**Other things I learned from the float grid search:**
+- At both n=6 and n=8, the best grid point to add first is n/2 − 5/4.
+- n=6: a 20-cell non-uniform grid matches the uniform ¼ value 5.5345, and adding any single ⅛ point doesn't improve it.
+- n=8: none of the other ¼ points improves 1153/32.
+- n=7 only reaches 5.479.
+
+**New files:**
+- `scripts/certify_exact_grid.py`: the existing exact pipeline extended to any symmetric grid.
+- `scripts/zust_grid_greedy.py`: the float grid search.
+- The two `.lean` modules above.
+- `benchmarks/zust_grid_greedy_n{6,6_s8,7,8}.jsonl` and `benchmarks/zust_grid_greedy_n8.log`.
+
+I appended a paragraph to `benchmarks/certified_log.md` that labels both certificates as unverified. I added no root imports, so the tree builds as before. I also saved a memory note about the lock problem.
+
+**Next steps, in order:**
+1. Once S7_9 releases the lock, run:
+   - `python3 scripts/verify_and_log.py GromovFillingArea.CertifiedZustN4Explicit GromovFillingArea/CertifiedZustN4Explicit.lean claude-app` (tiny)
+   - `python3 scripts/verify_and_log.py GromovFillingArea.CertifiedZustN8Grid18 GromovFillingArea/CertifiedZustN8Grid18.lean claude-app` (likely around 5 minutes, similar to the n=8 ½ certificate)
+2. On `[PASS]`, add the two root imports and update the log entry.
+
+Until then, the bound proved in Lean stays at 5.5345.
+
+What remains unproved even after the builds pass: the row lists, cell areas and symmetry groupings come from Python, and Züst's reduction Fill ≥ (π/n)²·A_n is not formalized. The new grid points (±6/5, ±11/4) don't sit on the region boundaries that the existing Lean cell-area proofs assume, so those proofs don't cover these grids as written.
+=== round 7 Tue Dec  8 02:02:36 IST 2026
+I'm waiting on the n = 10 grid search, which runs in the background under memguard with a 2.5 GB cap. Its first result (the mesh-1, 10-cell baseline) hasn't arrived yet. A monitor and a waiter will notify me when it does.
+
+So far this round:
+
+- **Build lock:** another session's `CertifiedZustSplitN10M05S7_9` has held the `verify_and_log` lock for about 4 hours. Three more verifies are queued behind it (`StripAreaInequality`, `CertifiedLinf3ComassK1001`, `OddEnergyHalf`). The machine is also thrashing: a 6 KB Lean file used 1.8 s of CPU over 10 minutes of wall time. So any new verify would wait hours, and I'm not queueing one yet.
+- **`CertifiedZustN4Explicit`** (last round's n = 4 grid, LP value 44/5, i.e. 11π²/20 ≈ 5.428): I compiled it directly with `lake env lean`, which doesn't take the lock. It finished with exit 0 and no errors or warnings. That is not the official `[PASS]`, so it still has no root import and stays logged as pending.
+- **Next target:** a coarse non-uniform grid for n = 10. The aim is to beat the certified 5.5565 (the n = 8 grid, which is also not verified yet) with far fewer rows than the n = 10 mesh-½ instance, which has 122 276 rows and a float value of 5.5771. If a grid wins, I'll emit the certificate with `scripts/certify_exact_grid.py` and append the result to `benchmarks/certified_log.md`.
+- **Not pursued:** the `discrete_fac_exact` results come from exhaustive searches of about 10⁸ diagrams, far too many for the Lean kernel to check.
+
+No `.lean` files have been edited and nothing has been committed.
+
+The search is still running in the background, so there's no new bound yet. So far it has only the n = 10 mesh-1 baseline: A = 55 on 779 rows, i.e. (π/10)²·55 = 0.55π² ≈ 5.4283. That matches the n = 4 value, so it doesn't beat anything certified. I'll be notified when the first refinement step (adding a ¼-lattice breakpoint pair) logs a result.
+
+Where things stand:
+- **Lean build lock:** another session's `CertifiedZustSplitN10M05S7_9` has held the `verify_and_log` lock for about 4 hours, with three more verifies queued behind it. The machine is also thrashing (a 6 KB file used 1.8 s of CPU over 10 minutes of wall time). I haven't queued any verify of my own yet.
+- **`CertifiedZustN4Explicit`** (n = 4, 11π²/20 ≈ 5.428): it compiles cleanly with `lake env lean` (exit 0, no warnings). That isn't the official `[PASS]`, so it has no root import yet.
+- **`CertifiedZustN8Grid18`** (n = 8, ≈ 5.5565): still unchecked; I'm not compiling it while the machine is starved.
+- **Plan:** if a coarse n = 10 grid beats 5.5565 with a modest row count, I'll certify it with `scripts/certify_exact_grid.py` and run `verify_and_log` once the lock frees. Only then will I append results to `benchmarks/certified_log.md`.
+
+No `.lean` files have been edited and nothing has been committed.
+
+That notification was the waiter for the first result, which I already have: the mesh-1 baseline, A = 55, about 5.4283. The search has nothing new yet. I'm still waiting on the first refinement step and will act once it logs.
+
+The monitor expired after delivering one event, the baseline. I'm not re-arming it, because two notifications still cover the search. One fires when the first refinement step is logged. The other fires when the search process exits, including a crash or a memguard kill. Still waiting on the refinement step.
+
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 8 Tue Dec  8 03:16:10 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 9 Tue Dec  8 03:17:12 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 10 Tue Dec  8 03:18:14 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 11 Tue Dec  8 03:19:16 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 12 Tue Dec  8 03:20:18 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 13 Tue Dec  8 03:21:21 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 14 Tue Dec  8 03:22:22 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 15 Tue Dec  8 03:23:24 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 16 Tue Dec  8 03:24:26 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 17 Tue Dec  8 03:25:28 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 18 Tue Dec  8 03:26:30 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 19 Tue Dec  8 03:27:32 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 20 Tue Dec  8 03:28:34 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 21 Tue Dec  8 03:29:37 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 22 Tue Dec  8 03:30:39 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 23 Tue Dec  8 03:31:41 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 24 Tue Dec  8 03:32:43 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 25 Tue Dec  8 03:33:45 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 26 Tue Dec  8 03:34:47 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 27 Tue Dec  8 03:35:49 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 28 Tue Dec  8 03:36:51 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 29 Tue Dec  8 03:37:52 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 30 Tue Dec  8 03:38:54 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 31 Tue Dec  8 03:39:56 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 32 Tue Dec  8 03:40:58 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 33 Tue Dec  8 03:42:00 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 34 Tue Dec  8 03:43:02 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 35 Tue Dec  8 03:44:04 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 36 Tue Dec  8 03:45:06 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 37 Tue Dec  8 03:46:08 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 38 Tue Dec  8 03:47:10 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 39 Tue Dec  8 03:48:12 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 40 Tue Dec  8 03:49:14 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 41 Tue Dec  8 03:50:16 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 42 Tue Dec  8 03:51:18 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 43 Tue Dec  8 03:52:20 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 44 Tue Dec  8 03:53:22 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 45 Tue Dec  8 03:54:24 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 46 Tue Dec  8 03:55:26 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 47 Tue Dec  8 03:56:28 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 48 Tue Dec  8 03:57:30 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 49 Tue Dec  8 03:58:32 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 50 Tue Dec  8 03:59:34 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 51 Tue Dec  8 04:00:36 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 52 Tue Dec  8 04:01:38 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 53 Tue Dec  8 04:02:40 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 54 Tue Dec  8 04:03:42 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 55 Tue Dec  8 04:04:44 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 56 Tue Dec  8 04:05:46 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 57 Tue Dec  8 04:06:48 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 58 Tue Dec  8 04:07:50 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 59 Tue Dec  8 04:08:52 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 60 Tue Dec  8 04:09:54 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 61 Tue Dec  8 04:10:56 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 62 Tue Dec  8 04:11:58 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 63 Tue Dec  8 04:13:00 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 64 Tue Dec  8 04:14:02 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 65 Tue Dec  8 04:15:04 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 66 Tue Dec  8 04:16:06 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 67 Tue Dec  8 04:17:08 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 68 Tue Dec  8 04:18:10 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 69 Tue Dec  8 04:19:12 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 70 Tue Dec  8 04:20:14 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 71 Tue Dec  8 04:21:16 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 72 Tue Dec  8 04:22:18 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 73 Tue Dec  8 04:23:20 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 74 Tue Dec  8 04:24:22 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 75 Tue Dec  8 04:25:23 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 76 Tue Dec  8 04:26:25 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 77 Tue Dec  8 04:27:27 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 78 Tue Dec  8 04:28:29 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 79 Tue Dec  8 04:29:31 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 80 Tue Dec  8 04:30:33 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 81 Tue Dec  8 04:31:35 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 82 Tue Dec  8 04:32:37 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 83 Tue Dec  8 04:33:39 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 84 Tue Dec  8 04:34:41 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 85 Tue Dec  8 04:35:43 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 86 Tue Dec  8 04:36:45 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 87 Tue Dec  8 04:37:47 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 88 Tue Dec  8 04:38:49 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 89 Tue Dec  8 04:39:51 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 90 Tue Dec  8 04:40:53 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 91 Tue Dec  8 04:41:55 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 92 Tue Dec  8 04:42:57 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 93 Tue Dec  8 04:43:59 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 94 Tue Dec  8 04:45:01 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 95 Tue Dec  8 04:46:03 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 96 Tue Dec  8 04:47:05 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 97 Tue Dec  8 04:48:07 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 98 Tue Dec  8 04:49:09 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 99 Tue Dec  8 04:50:11 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 100 Tue Dec  8 04:51:13 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 101 Tue Dec  8 04:52:15 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 102 Tue Dec  8 04:53:17 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 103 Tue Dec  8 04:54:19 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 104 Tue Dec  8 04:55:21 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 105 Tue Dec  8 04:56:23 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 106 Tue Dec  8 04:57:25 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 107 Tue Dec  8 04:58:27 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 108 Tue Dec  8 04:59:29 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 109 Tue Dec  8 05:00:31 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 110 Tue Dec  8 05:01:33 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 111 Tue Dec  8 05:02:35 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 112 Tue Dec  8 05:03:37 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 113 Tue Dec  8 05:04:39 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 114 Tue Dec  8 05:05:41 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 115 Tue Dec  8 05:06:43 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 116 Tue Dec  8 05:07:45 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 117 Tue Dec  8 05:08:47 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 118 Tue Dec  8 05:09:49 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 119 Tue Dec  8 05:10:51 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 120 Tue Dec  8 05:11:53 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 121 Tue Dec  8 05:12:55 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 122 Tue Dec  8 05:13:57 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 123 Tue Dec  8 05:14:59 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 124 Tue Dec  8 05:16:02 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 125 Tue Dec  8 05:17:04 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 126 Tue Dec  8 05:18:05 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 127 Tue Dec  8 05:19:07 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 128 Tue Dec  8 05:20:09 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 129 Tue Dec  8 05:21:11 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 130 Tue Dec  8 05:22:13 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 131 Tue Dec  8 05:23:15 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 132 Tue Dec  8 05:24:17 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 133 Tue Dec  8 05:25:19 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 134 Tue Dec  8 05:26:21 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 135 Tue Dec  8 05:27:23 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 136 Tue Dec  8 05:28:25 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 137 Tue Dec  8 05:29:27 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 138 Tue Dec  8 05:30:29 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 139 Tue Dec  8 05:31:31 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 140 Tue Dec  8 05:32:39 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 141 Tue Dec  8 05:33:41 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 142 Tue Dec  8 05:34:43 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 143 Tue Dec  8 05:35:45 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 144 Tue Dec  8 05:36:47 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 145 Tue Dec  8 05:37:49 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 146 Tue Dec  8 05:38:51 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 147 Tue Dec  8 05:39:54 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 148 Tue Dec  8 05:40:56 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 149 Tue Dec  8 05:41:58 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 150 Tue Dec  8 05:43:00 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 151 Tue Dec  8 05:44:02 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 152 Tue Dec  8 05:45:03 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 153 Tue Dec  8 05:46:06 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 154 Tue Dec  8 05:47:07 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 155 Tue Dec  8 05:48:09 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 156 Tue Dec  8 05:49:11 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 157 Tue Dec  8 05:50:13 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 158 Tue Dec  8 05:51:15 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 159 Tue Dec  8 05:52:17 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 160 Tue Dec  8 05:53:19 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 161 Tue Dec  8 05:54:21 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 162 Tue Dec  8 05:55:23 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 163 Tue Dec  8 05:56:25 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 164 Tue Dec  8 05:57:27 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 165 Tue Dec  8 05:58:29 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 166 Tue Dec  8 05:59:31 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 167 Tue Dec  8 06:00:33 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 168 Tue Dec  8 06:01:35 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 169 Tue Dec  8 06:02:37 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 170 Tue Dec  8 06:03:39 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 171 Tue Dec  8 06:04:41 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 172 Tue Dec  8 06:05:43 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 173 Tue Dec  8 06:06:45 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 174 Tue Dec  8 06:07:47 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 175 Tue Dec  8 06:08:49 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 176 Tue Dec  8 06:09:51 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 177 Tue Dec  8 06:10:53 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 178 Tue Dec  8 06:11:55 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 179 Tue Dec  8 06:12:57 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 180 Tue Dec  8 06:13:59 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 181 Tue Dec  8 06:15:01 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 182 Tue Dec  8 06:16:03 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 183 Tue Dec  8 06:17:05 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 184 Tue Dec  8 06:18:07 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 185 Tue Dec  8 06:19:09 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 186 Tue Dec  8 06:20:11 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 187 Tue Dec  8 06:21:13 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 188 Tue Dec  8 06:22:15 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 189 Tue Dec  8 06:23:17 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 190 Tue Dec  8 06:24:18 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 191 Tue Dec  8 06:25:20 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 192 Tue Dec  8 06:26:22 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 193 Tue Dec  8 06:27:24 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 194 Tue Dec  8 06:28:26 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 195 Tue Dec  8 06:29:28 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 196 Tue Dec  8 06:30:30 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 197 Tue Dec  8 06:31:32 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 198 Tue Dec  8 06:32:34 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 199 Tue Dec  8 06:33:36 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 200 Tue Dec  8 06:34:38 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 201 Tue Dec  8 06:35:39 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 202 Tue Dec  8 06:36:41 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 203 Tue Dec  8 06:37:43 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 204 Tue Dec  8 06:38:45 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 205 Tue Dec  8 06:39:47 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 206 Tue Dec  8 06:40:49 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== round 207 Tue Dec  8 06:41:51 IST 2026
+You've hit your weekly limit · resets Dec 11 at 5:30pm (Asia/Calcutta)
+=== finished Tue Dec  8 06:42:53 IST 2026

@@ -30,6 +30,28 @@ machinery (`NearlyLinear*`) already exists, giving
 5. **M5 — assemble** `FourierJordanData` for `LipschitzParamFilling`; apply
    `area_ge_fourier_constant_of_data`; convert Riem→μH (`×4/π`); update README/REPORT.
 
+## M2 status (2026-12-08)
+- **M2a done (`OddEnergyHalf`)**: if `∑ₙ‖cₙ‖² = S` and `‖c(-n)‖ = ‖cₙ‖` then
+  `∑ₖ‖c(2k+1)‖² ≤ S/2`. With `|v| ≤ 1` this gives `∑ⱼ J₂ Gⱼ ≤ 1` pointwise (M1 + M2a),
+  with no antipodal input, but ONLY when the pulled-back metric at `x` is Euclidean.
+- **Open scoping issue**: for a general `LipschitzParamFilling` the pulled-back metric is an
+  arbitrary norm `n_x`; the Jacobian is then weighed by `4/λ(B_n)` and the Euclidean Parseval
+  bound does not directly apply. Decide before M2b: numerics on random norms, or restrict the
+  theorem to a Riemannian-type class (`param` with Euclidean metric derivative a.e.).
+- **M2b written (`OddModeDerivative`, 2026-12-11)**: for a 1-Lipschitz family `u_θ` with a.e.
+  derivative `L θ` at `x₀` and weight `‖w θ‖ ≤ 1`, `x ↦ ∫ u_θ(x)•w θ` has derivative
+  `∫ (L θ).smulRight (w θ)` (Mathlib `hasFDerivAt_integral_of_dominated_loc_of_lip`).
+  Scope decision: theorem restricted to Riemannian-type fillings (see numerics below).
+  Remaining for M2: a.e.-in-θ differentiability at a.e. x (Fubini + Rademacher).
+- **Numerics (2026-12-11, `scripts/m2_random_norm_numerics.py`)**: the pointwise odd-mode
+  Jacobian sum is U-invariant, `T(v) = Σ_{m odd>0} Im(conj âₘ b̂ₘ)`, linear in each `v(θᵢ)`.
+  Ratio `R(n) = sup T · λ(B_n) / (π · 1/4)` (affine-invariant; disk sup is exactly 1/4).
+  Ascent lower bounds give `R > 1` for every non-Euclidean norm tried: ℓ¹/ℓ∞ ≈ 1.08,
+  hexagon 1.05, ℓ³ 1.03, random polygons up to 1.13 (`benchmarks/m2_random_norms.jsonl`).
+  So the Euclidean-calibrated M2 bound is FALSE pointwise for general norms; the John-ellipse
+  bound only gives `R ≤ 4/π`, losing more than 56ζ(3)/π² gains over 2π²/3.
+  → restrict to a Riemannian-type class (Euclidean metric derivative a.e.).
+
 ## Rules of engagement
 - One new module per milestone, appended (not rewritten) to `GromovFillingArea.lean`.
 - Respect `CLAUDE.md` (verify_and_log after each edit, no `sorry`/`axiom`, lines < 100).

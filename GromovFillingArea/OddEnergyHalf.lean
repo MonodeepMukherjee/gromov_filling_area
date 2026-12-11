@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Odd positive frequencies carry at most half the Parseval energy

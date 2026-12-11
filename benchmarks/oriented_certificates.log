@@ -1,0 +1,15 @@
+[n=7] R_n=6.649365 fourier_true=5.807298 cert_bound=6.615492 beats=True (241.3 s)
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/monodeep77/gromov_filling_area/scripts/synthesize_oriented_certificates.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/Users/monodeep77/gromov_filling_area/scripts/synthesize_oriented_certificates.py", line 337, in main
+    with jl.open("a") as fh:
+         ~~~~~~~^^^^^
+OSError: [Errno 28] No space left on device
+[n=11] R_n=6.751686 fourier_true=5.654535 cert_bound=6.684175 beats=True (366.4 s)
+[n=9] R_n=6.697655 fourier_true=6.697655 cert_bound=6.592466 beats=True (628.8 s)

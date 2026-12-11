@@ -1524,45 +1524,733 @@ def absF144 : List (Nat × Nat × Nat) := [
 theorem absF144_ok : absF144.all triOK = true := by decide +kernel
 
 /-- All distinct absolute tet-vertex values. -/
-def absF : List (Nat × Nat × Nat) := absF0 ++ absF1 ++ absF2 ++ absF3 ++ absF4 ++ absF5 ++ absF6
-    ++ absF7 ++ absF8 ++ absF9 ++ absF10 ++ absF11 ++ absF12 ++ absF13 ++ absF14 ++ absF15
-    ++ absF16 ++ absF17 ++ absF18 ++ absF19 ++ absF20 ++ absF21 ++ absF22 ++ absF23 ++ absF24
-    ++ absF25 ++ absF26 ++ absF27 ++ absF28 ++ absF29 ++ absF30 ++ absF31 ++ absF32 ++ absF33
-    ++ absF34 ++ absF35 ++ absF36 ++ absF37 ++ absF38 ++ absF39 ++ absF40 ++ absF41 ++ absF42
-    ++ absF43 ++ absF44 ++ absF45 ++ absF46 ++ absF47 ++ absF48 ++ absF49 ++ absF50 ++ absF51
-    ++ absF52 ++ absF53 ++ absF54 ++ absF55 ++ absF56 ++ absF57 ++ absF58 ++ absF59 ++ absF60
-    ++ absF61 ++ absF62 ++ absF63 ++ absF64 ++ absF65 ++ absF66 ++ absF67 ++ absF68 ++ absF69
-    ++ absF70 ++ absF71 ++ absF72 ++ absF73 ++ absF74 ++ absF75 ++ absF76 ++ absF77 ++ absF78
-    ++ absF79 ++ absF80 ++ absF81 ++ absF82 ++ absF83 ++ absF84 ++ absF85 ++ absF86 ++ absF87
-    ++ absF88 ++ absF89 ++ absF90 ++ absF91 ++ absF92 ++ absF93 ++ absF94 ++ absF95 ++ absF96
-    ++ absF97 ++ absF98 ++ absF99 ++ absF100 ++ absF101 ++ absF102 ++ absF103 ++ absF104
-    ++ absF105 ++ absF106 ++ absF107 ++ absF108 ++ absF109 ++ absF110 ++ absF111 ++ absF112
-    ++ absF113 ++ absF114 ++ absF115 ++ absF116 ++ absF117 ++ absF118 ++ absF119 ++ absF120
-    ++ absF121 ++ absF122 ++ absF123 ++ absF124 ++ absF125 ++ absF126 ++ absF127 ++ absF128
-    ++ absF129 ++ absF130 ++ absF131 ++ absF132 ++ absF133 ++ absF134 ++ absF135 ++ absF136
-    ++ absF137 ++ absF138 ++ absF139 ++ absF140 ++ absF141 ++ absF142 ++ absF143 ++ absF144
+def absFPre0 : List (Nat × Nat × Nat) := absF0
 
-theorem absF_all : absF.all triOK = true := by
-  simp only [absF, List.all_append, Bool.and_true, absF0_ok, absF1_ok, absF2_ok, absF3_ok,
-    absF4_ok, absF5_ok, absF6_ok, absF7_ok, absF8_ok, absF9_ok, absF10_ok, absF11_ok, absF12_ok,
-    absF13_ok, absF14_ok, absF15_ok, absF16_ok, absF17_ok, absF18_ok, absF19_ok, absF20_ok,
-    absF21_ok, absF22_ok, absF23_ok, absF24_ok, absF25_ok, absF26_ok, absF27_ok, absF28_ok,
-    absF29_ok, absF30_ok, absF31_ok, absF32_ok, absF33_ok, absF34_ok, absF35_ok, absF36_ok,
-    absF37_ok, absF38_ok, absF39_ok, absF40_ok, absF41_ok, absF42_ok, absF43_ok, absF44_ok,
-    absF45_ok, absF46_ok, absF47_ok, absF48_ok, absF49_ok, absF50_ok, absF51_ok, absF52_ok,
-    absF53_ok, absF54_ok, absF55_ok, absF56_ok, absF57_ok, absF58_ok, absF59_ok, absF60_ok,
-    absF61_ok, absF62_ok, absF63_ok, absF64_ok, absF65_ok, absF66_ok, absF67_ok, absF68_ok,
-    absF69_ok, absF70_ok, absF71_ok, absF72_ok, absF73_ok, absF74_ok, absF75_ok, absF76_ok,
-    absF77_ok, absF78_ok, absF79_ok, absF80_ok, absF81_ok, absF82_ok, absF83_ok, absF84_ok,
-    absF85_ok, absF86_ok, absF87_ok, absF88_ok, absF89_ok, absF90_ok, absF91_ok, absF92_ok,
-    absF93_ok, absF94_ok, absF95_ok, absF96_ok, absF97_ok, absF98_ok, absF99_ok, absF100_ok,
-    absF101_ok, absF102_ok, absF103_ok, absF104_ok, absF105_ok, absF106_ok, absF107_ok,
-    absF108_ok, absF109_ok, absF110_ok, absF111_ok, absF112_ok, absF113_ok, absF114_ok,
-    absF115_ok, absF116_ok, absF117_ok, absF118_ok, absF119_ok, absF120_ok, absF121_ok,
-    absF122_ok, absF123_ok, absF124_ok, absF125_ok, absF126_ok, absF127_ok, absF128_ok,
-    absF129_ok, absF130_ok, absF131_ok, absF132_ok, absF133_ok, absF134_ok, absF135_ok,
-    absF136_ok, absF137_ok, absF138_ok, absF139_ok, absF140_ok, absF141_ok, absF142_ok,
-    absF143_ok, absF144_ok]
+theorem absFPre0_ok : absFPre0.all triOK = true := absF0_ok
+
+def absFPre1 : List (Nat × Nat × Nat) := absFPre0 ++ absF1
+
+theorem absFPre1_ok : absFPre1.all triOK = true := by
+  rw [absFPre1, List.all_append, absFPre0_ok, absF1_ok]; rfl
+
+def absFPre2 : List (Nat × Nat × Nat) := absFPre1 ++ absF2
+
+theorem absFPre2_ok : absFPre2.all triOK = true := by
+  rw [absFPre2, List.all_append, absFPre1_ok, absF2_ok]; rfl
+
+def absFPre3 : List (Nat × Nat × Nat) := absFPre2 ++ absF3
+
+theorem absFPre3_ok : absFPre3.all triOK = true := by
+  rw [absFPre3, List.all_append, absFPre2_ok, absF3_ok]; rfl
+
+def absFPre4 : List (Nat × Nat × Nat) := absFPre3 ++ absF4
+
+theorem absFPre4_ok : absFPre4.all triOK = true := by
+  rw [absFPre4, List.all_append, absFPre3_ok, absF4_ok]; rfl
+
+def absFPre5 : List (Nat × Nat × Nat) := absFPre4 ++ absF5
+
+theorem absFPre5_ok : absFPre5.all triOK = true := by
+  rw [absFPre5, List.all_append, absFPre4_ok, absF5_ok]; rfl
+
+def absFPre6 : List (Nat × Nat × Nat) := absFPre5 ++ absF6
+
+theorem absFPre6_ok : absFPre6.all triOK = true := by
+  rw [absFPre6, List.all_append, absFPre5_ok, absF6_ok]; rfl
+
+def absFPre7 : List (Nat × Nat × Nat) := absFPre6 ++ absF7
+
+theorem absFPre7_ok : absFPre7.all triOK = true := by
+  rw [absFPre7, List.all_append, absFPre6_ok, absF7_ok]; rfl
+
+def absFPre8 : List (Nat × Nat × Nat) := absFPre7 ++ absF8
+
+theorem absFPre8_ok : absFPre8.all triOK = true := by
+  rw [absFPre8, List.all_append, absFPre7_ok, absF8_ok]; rfl
+
+def absFPre9 : List (Nat × Nat × Nat) := absFPre8 ++ absF9
+
+theorem absFPre9_ok : absFPre9.all triOK = true := by
+  rw [absFPre9, List.all_append, absFPre8_ok, absF9_ok]; rfl
+
+def absFPre10 : List (Nat × Nat × Nat) := absFPre9 ++ absF10
+
+theorem absFPre10_ok : absFPre10.all triOK = true := by
+  rw [absFPre10, List.all_append, absFPre9_ok, absF10_ok]; rfl
+
+def absFPre11 : List (Nat × Nat × Nat) := absFPre10 ++ absF11
+
+theorem absFPre11_ok : absFPre11.all triOK = true := by
+  rw [absFPre11, List.all_append, absFPre10_ok, absF11_ok]; rfl
+
+def absFPre12 : List (Nat × Nat × Nat) := absFPre11 ++ absF12
+
+theorem absFPre12_ok : absFPre12.all triOK = true := by
+  rw [absFPre12, List.all_append, absFPre11_ok, absF12_ok]; rfl
+
+def absFPre13 : List (Nat × Nat × Nat) := absFPre12 ++ absF13
+
+theorem absFPre13_ok : absFPre13.all triOK = true := by
+  rw [absFPre13, List.all_append, absFPre12_ok, absF13_ok]; rfl
+
+def absFPre14 : List (Nat × Nat × Nat) := absFPre13 ++ absF14
+
+theorem absFPre14_ok : absFPre14.all triOK = true := by
+  rw [absFPre14, List.all_append, absFPre13_ok, absF14_ok]; rfl
+
+def absFPre15 : List (Nat × Nat × Nat) := absFPre14 ++ absF15
+
+theorem absFPre15_ok : absFPre15.all triOK = true := by
+  rw [absFPre15, List.all_append, absFPre14_ok, absF15_ok]; rfl
+
+def absFPre16 : List (Nat × Nat × Nat) := absFPre15 ++ absF16
+
+theorem absFPre16_ok : absFPre16.all triOK = true := by
+  rw [absFPre16, List.all_append, absFPre15_ok, absF16_ok]; rfl
+
+def absFPre17 : List (Nat × Nat × Nat) := absFPre16 ++ absF17
+
+theorem absFPre17_ok : absFPre17.all triOK = true := by
+  rw [absFPre17, List.all_append, absFPre16_ok, absF17_ok]; rfl
+
+def absFPre18 : List (Nat × Nat × Nat) := absFPre17 ++ absF18
+
+theorem absFPre18_ok : absFPre18.all triOK = true := by
+  rw [absFPre18, List.all_append, absFPre17_ok, absF18_ok]; rfl
+
+def absFPre19 : List (Nat × Nat × Nat) := absFPre18 ++ absF19
+
+theorem absFPre19_ok : absFPre19.all triOK = true := by
+  rw [absFPre19, List.all_append, absFPre18_ok, absF19_ok]; rfl
+
+def absFPre20 : List (Nat × Nat × Nat) := absFPre19 ++ absF20
+
+theorem absFPre20_ok : absFPre20.all triOK = true := by
+  rw [absFPre20, List.all_append, absFPre19_ok, absF20_ok]; rfl
+
+def absFPre21 : List (Nat × Nat × Nat) := absFPre20 ++ absF21
+
+theorem absFPre21_ok : absFPre21.all triOK = true := by
+  rw [absFPre21, List.all_append, absFPre20_ok, absF21_ok]; rfl
+
+def absFPre22 : List (Nat × Nat × Nat) := absFPre21 ++ absF22
+
+theorem absFPre22_ok : absFPre22.all triOK = true := by
+  rw [absFPre22, List.all_append, absFPre21_ok, absF22_ok]; rfl
+
+def absFPre23 : List (Nat × Nat × Nat) := absFPre22 ++ absF23
+
+theorem absFPre23_ok : absFPre23.all triOK = true := by
+  rw [absFPre23, List.all_append, absFPre22_ok, absF23_ok]; rfl
+
+def absFPre24 : List (Nat × Nat × Nat) := absFPre23 ++ absF24
+
+theorem absFPre24_ok : absFPre24.all triOK = true := by
+  rw [absFPre24, List.all_append, absFPre23_ok, absF24_ok]; rfl
+
+def absFPre25 : List (Nat × Nat × Nat) := absFPre24 ++ absF25
+
+theorem absFPre25_ok : absFPre25.all triOK = true := by
+  rw [absFPre25, List.all_append, absFPre24_ok, absF25_ok]; rfl
+
+def absFPre26 : List (Nat × Nat × Nat) := absFPre25 ++ absF26
+
+theorem absFPre26_ok : absFPre26.all triOK = true := by
+  rw [absFPre26, List.all_append, absFPre25_ok, absF26_ok]; rfl
+
+def absFPre27 : List (Nat × Nat × Nat) := absFPre26 ++ absF27
+
+theorem absFPre27_ok : absFPre27.all triOK = true := by
+  rw [absFPre27, List.all_append, absFPre26_ok, absF27_ok]; rfl
+
+def absFPre28 : List (Nat × Nat × Nat) := absFPre27 ++ absF28
+
+theorem absFPre28_ok : absFPre28.all triOK = true := by
+  rw [absFPre28, List.all_append, absFPre27_ok, absF28_ok]; rfl
+
+def absFPre29 : List (Nat × Nat × Nat) := absFPre28 ++ absF29
+
+theorem absFPre29_ok : absFPre29.all triOK = true := by
+  rw [absFPre29, List.all_append, absFPre28_ok, absF29_ok]; rfl
+
+def absFPre30 : List (Nat × Nat × Nat) := absFPre29 ++ absF30
+
+theorem absFPre30_ok : absFPre30.all triOK = true := by
+  rw [absFPre30, List.all_append, absFPre29_ok, absF30_ok]; rfl
+
+def absFPre31 : List (Nat × Nat × Nat) := absFPre30 ++ absF31
+
+theorem absFPre31_ok : absFPre31.all triOK = true := by
+  rw [absFPre31, List.all_append, absFPre30_ok, absF31_ok]; rfl
+
+def absFPre32 : List (Nat × Nat × Nat) := absFPre31 ++ absF32
+
+theorem absFPre32_ok : absFPre32.all triOK = true := by
+  rw [absFPre32, List.all_append, absFPre31_ok, absF32_ok]; rfl
+
+def absFPre33 : List (Nat × Nat × Nat) := absFPre32 ++ absF33
+
+theorem absFPre33_ok : absFPre33.all triOK = true := by
+  rw [absFPre33, List.all_append, absFPre32_ok, absF33_ok]; rfl
+
+def absFPre34 : List (Nat × Nat × Nat) := absFPre33 ++ absF34
+
+theorem absFPre34_ok : absFPre34.all triOK = true := by
+  rw [absFPre34, List.all_append, absFPre33_ok, absF34_ok]; rfl
+
+def absFPre35 : List (Nat × Nat × Nat) := absFPre34 ++ absF35
+
+theorem absFPre35_ok : absFPre35.all triOK = true := by
+  rw [absFPre35, List.all_append, absFPre34_ok, absF35_ok]; rfl
+
+def absFPre36 : List (Nat × Nat × Nat) := absFPre35 ++ absF36
+
+theorem absFPre36_ok : absFPre36.all triOK = true := by
+  rw [absFPre36, List.all_append, absFPre35_ok, absF36_ok]; rfl
+
+def absFPre37 : List (Nat × Nat × Nat) := absFPre36 ++ absF37
+
+theorem absFPre37_ok : absFPre37.all triOK = true := by
+  rw [absFPre37, List.all_append, absFPre36_ok, absF37_ok]; rfl
+
+def absFPre38 : List (Nat × Nat × Nat) := absFPre37 ++ absF38
+
+theorem absFPre38_ok : absFPre38.all triOK = true := by
+  rw [absFPre38, List.all_append, absFPre37_ok, absF38_ok]; rfl
+
+def absFPre39 : List (Nat × Nat × Nat) := absFPre38 ++ absF39
+
+theorem absFPre39_ok : absFPre39.all triOK = true := by
+  rw [absFPre39, List.all_append, absFPre38_ok, absF39_ok]; rfl
+
+def absFPre40 : List (Nat × Nat × Nat) := absFPre39 ++ absF40
+
+theorem absFPre40_ok : absFPre40.all triOK = true := by
+  rw [absFPre40, List.all_append, absFPre39_ok, absF40_ok]; rfl
+
+def absFPre41 : List (Nat × Nat × Nat) := absFPre40 ++ absF41
+
+theorem absFPre41_ok : absFPre41.all triOK = true := by
+  rw [absFPre41, List.all_append, absFPre40_ok, absF41_ok]; rfl
+
+def absFPre42 : List (Nat × Nat × Nat) := absFPre41 ++ absF42
+
+theorem absFPre42_ok : absFPre42.all triOK = true := by
+  rw [absFPre42, List.all_append, absFPre41_ok, absF42_ok]; rfl
+
+def absFPre43 : List (Nat × Nat × Nat) := absFPre42 ++ absF43
+
+theorem absFPre43_ok : absFPre43.all triOK = true := by
+  rw [absFPre43, List.all_append, absFPre42_ok, absF43_ok]; rfl
+
+def absFPre44 : List (Nat × Nat × Nat) := absFPre43 ++ absF44
+
+theorem absFPre44_ok : absFPre44.all triOK = true := by
+  rw [absFPre44, List.all_append, absFPre43_ok, absF44_ok]; rfl
+
+def absFPre45 : List (Nat × Nat × Nat) := absFPre44 ++ absF45
+
+theorem absFPre45_ok : absFPre45.all triOK = true := by
+  rw [absFPre45, List.all_append, absFPre44_ok, absF45_ok]; rfl
+
+def absFPre46 : List (Nat × Nat × Nat) := absFPre45 ++ absF46
+
+theorem absFPre46_ok : absFPre46.all triOK = true := by
+  rw [absFPre46, List.all_append, absFPre45_ok, absF46_ok]; rfl
+
+def absFPre47 : List (Nat × Nat × Nat) := absFPre46 ++ absF47
+
+theorem absFPre47_ok : absFPre47.all triOK = true := by
+  rw [absFPre47, List.all_append, absFPre46_ok, absF47_ok]; rfl
+
+def absFPre48 : List (Nat × Nat × Nat) := absFPre47 ++ absF48
+
+theorem absFPre48_ok : absFPre48.all triOK = true := by
+  rw [absFPre48, List.all_append, absFPre47_ok, absF48_ok]; rfl
+
+def absFPre49 : List (Nat × Nat × Nat) := absFPre48 ++ absF49
+
+theorem absFPre49_ok : absFPre49.all triOK = true := by
+  rw [absFPre49, List.all_append, absFPre48_ok, absF49_ok]; rfl
+
+def absFPre50 : List (Nat × Nat × Nat) := absFPre49 ++ absF50
+
+theorem absFPre50_ok : absFPre50.all triOK = true := by
+  rw [absFPre50, List.all_append, absFPre49_ok, absF50_ok]; rfl
+
+def absFPre51 : List (Nat × Nat × Nat) := absFPre50 ++ absF51
+
+theorem absFPre51_ok : absFPre51.all triOK = true := by
+  rw [absFPre51, List.all_append, absFPre50_ok, absF51_ok]; rfl
+
+def absFPre52 : List (Nat × Nat × Nat) := absFPre51 ++ absF52
+
+theorem absFPre52_ok : absFPre52.all triOK = true := by
+  rw [absFPre52, List.all_append, absFPre51_ok, absF52_ok]; rfl
+
+def absFPre53 : List (Nat × Nat × Nat) := absFPre52 ++ absF53
+
+theorem absFPre53_ok : absFPre53.all triOK = true := by
+  rw [absFPre53, List.all_append, absFPre52_ok, absF53_ok]; rfl
+
+def absFPre54 : List (Nat × Nat × Nat) := absFPre53 ++ absF54
+
+theorem absFPre54_ok : absFPre54.all triOK = true := by
+  rw [absFPre54, List.all_append, absFPre53_ok, absF54_ok]; rfl
+
+def absFPre55 : List (Nat × Nat × Nat) := absFPre54 ++ absF55
+
+theorem absFPre55_ok : absFPre55.all triOK = true := by
+  rw [absFPre55, List.all_append, absFPre54_ok, absF55_ok]; rfl
+
+def absFPre56 : List (Nat × Nat × Nat) := absFPre55 ++ absF56
+
+theorem absFPre56_ok : absFPre56.all triOK = true := by
+  rw [absFPre56, List.all_append, absFPre55_ok, absF56_ok]; rfl
+
+def absFPre57 : List (Nat × Nat × Nat) := absFPre56 ++ absF57
+
+theorem absFPre57_ok : absFPre57.all triOK = true := by
+  rw [absFPre57, List.all_append, absFPre56_ok, absF57_ok]; rfl
+
+def absFPre58 : List (Nat × Nat × Nat) := absFPre57 ++ absF58
+
+theorem absFPre58_ok : absFPre58.all triOK = true := by
+  rw [absFPre58, List.all_append, absFPre57_ok, absF58_ok]; rfl
+
+def absFPre59 : List (Nat × Nat × Nat) := absFPre58 ++ absF59
+
+theorem absFPre59_ok : absFPre59.all triOK = true := by
+  rw [absFPre59, List.all_append, absFPre58_ok, absF59_ok]; rfl
+
+def absFPre60 : List (Nat × Nat × Nat) := absFPre59 ++ absF60
+
+theorem absFPre60_ok : absFPre60.all triOK = true := by
+  rw [absFPre60, List.all_append, absFPre59_ok, absF60_ok]; rfl
+
+def absFPre61 : List (Nat × Nat × Nat) := absFPre60 ++ absF61
+
+theorem absFPre61_ok : absFPre61.all triOK = true := by
+  rw [absFPre61, List.all_append, absFPre60_ok, absF61_ok]; rfl
+
+def absFPre62 : List (Nat × Nat × Nat) := absFPre61 ++ absF62
+
+theorem absFPre62_ok : absFPre62.all triOK = true := by
+  rw [absFPre62, List.all_append, absFPre61_ok, absF62_ok]; rfl
+
+def absFPre63 : List (Nat × Nat × Nat) := absFPre62 ++ absF63
+
+theorem absFPre63_ok : absFPre63.all triOK = true := by
+  rw [absFPre63, List.all_append, absFPre62_ok, absF63_ok]; rfl
+
+def absFPre64 : List (Nat × Nat × Nat) := absFPre63 ++ absF64
+
+theorem absFPre64_ok : absFPre64.all triOK = true := by
+  rw [absFPre64, List.all_append, absFPre63_ok, absF64_ok]; rfl
+
+def absFPre65 : List (Nat × Nat × Nat) := absFPre64 ++ absF65
+
+theorem absFPre65_ok : absFPre65.all triOK = true := by
+  rw [absFPre65, List.all_append, absFPre64_ok, absF65_ok]; rfl
+
+def absFPre66 : List (Nat × Nat × Nat) := absFPre65 ++ absF66
+
+theorem absFPre66_ok : absFPre66.all triOK = true := by
+  rw [absFPre66, List.all_append, absFPre65_ok, absF66_ok]; rfl
+
+def absFPre67 : List (Nat × Nat × Nat) := absFPre66 ++ absF67
+
+theorem absFPre67_ok : absFPre67.all triOK = true := by
+  rw [absFPre67, List.all_append, absFPre66_ok, absF67_ok]; rfl
+
+def absFPre68 : List (Nat × Nat × Nat) := absFPre67 ++ absF68
+
+theorem absFPre68_ok : absFPre68.all triOK = true := by
+  rw [absFPre68, List.all_append, absFPre67_ok, absF68_ok]; rfl
+
+def absFPre69 : List (Nat × Nat × Nat) := absFPre68 ++ absF69
+
+theorem absFPre69_ok : absFPre69.all triOK = true := by
+  rw [absFPre69, List.all_append, absFPre68_ok, absF69_ok]; rfl
+
+def absFPre70 : List (Nat × Nat × Nat) := absFPre69 ++ absF70
+
+theorem absFPre70_ok : absFPre70.all triOK = true := by
+  rw [absFPre70, List.all_append, absFPre69_ok, absF70_ok]; rfl
+
+def absFPre71 : List (Nat × Nat × Nat) := absFPre70 ++ absF71
+
+theorem absFPre71_ok : absFPre71.all triOK = true := by
+  rw [absFPre71, List.all_append, absFPre70_ok, absF71_ok]; rfl
+
+def absFPre72 : List (Nat × Nat × Nat) := absFPre71 ++ absF72
+
+theorem absFPre72_ok : absFPre72.all triOK = true := by
+  rw [absFPre72, List.all_append, absFPre71_ok, absF72_ok]; rfl
+
+def absFPre73 : List (Nat × Nat × Nat) := absFPre72 ++ absF73
+
+theorem absFPre73_ok : absFPre73.all triOK = true := by
+  rw [absFPre73, List.all_append, absFPre72_ok, absF73_ok]; rfl
+
+def absFPre74 : List (Nat × Nat × Nat) := absFPre73 ++ absF74
+
+theorem absFPre74_ok : absFPre74.all triOK = true := by
+  rw [absFPre74, List.all_append, absFPre73_ok, absF74_ok]; rfl
+
+def absFPre75 : List (Nat × Nat × Nat) := absFPre74 ++ absF75
+
+theorem absFPre75_ok : absFPre75.all triOK = true := by
+  rw [absFPre75, List.all_append, absFPre74_ok, absF75_ok]; rfl
+
+def absFPre76 : List (Nat × Nat × Nat) := absFPre75 ++ absF76
+
+theorem absFPre76_ok : absFPre76.all triOK = true := by
+  rw [absFPre76, List.all_append, absFPre75_ok, absF76_ok]; rfl
+
+def absFPre77 : List (Nat × Nat × Nat) := absFPre76 ++ absF77
+
+theorem absFPre77_ok : absFPre77.all triOK = true := by
+  rw [absFPre77, List.all_append, absFPre76_ok, absF77_ok]; rfl
+
+def absFPre78 : List (Nat × Nat × Nat) := absFPre77 ++ absF78
+
+theorem absFPre78_ok : absFPre78.all triOK = true := by
+  rw [absFPre78, List.all_append, absFPre77_ok, absF78_ok]; rfl
+
+def absFPre79 : List (Nat × Nat × Nat) := absFPre78 ++ absF79
+
+theorem absFPre79_ok : absFPre79.all triOK = true := by
+  rw [absFPre79, List.all_append, absFPre78_ok, absF79_ok]; rfl
+
+def absFPre80 : List (Nat × Nat × Nat) := absFPre79 ++ absF80
+
+theorem absFPre80_ok : absFPre80.all triOK = true := by
+  rw [absFPre80, List.all_append, absFPre79_ok, absF80_ok]; rfl
+
+def absFPre81 : List (Nat × Nat × Nat) := absFPre80 ++ absF81
+
+theorem absFPre81_ok : absFPre81.all triOK = true := by
+  rw [absFPre81, List.all_append, absFPre80_ok, absF81_ok]; rfl
+
+def absFPre82 : List (Nat × Nat × Nat) := absFPre81 ++ absF82
+
+theorem absFPre82_ok : absFPre82.all triOK = true := by
+  rw [absFPre82, List.all_append, absFPre81_ok, absF82_ok]; rfl
+
+def absFPre83 : List (Nat × Nat × Nat) := absFPre82 ++ absF83
+
+theorem absFPre83_ok : absFPre83.all triOK = true := by
+  rw [absFPre83, List.all_append, absFPre82_ok, absF83_ok]; rfl
+
+def absFPre84 : List (Nat × Nat × Nat) := absFPre83 ++ absF84
+
+theorem absFPre84_ok : absFPre84.all triOK = true := by
+  rw [absFPre84, List.all_append, absFPre83_ok, absF84_ok]; rfl
+
+def absFPre85 : List (Nat × Nat × Nat) := absFPre84 ++ absF85
+
+theorem absFPre85_ok : absFPre85.all triOK = true := by
+  rw [absFPre85, List.all_append, absFPre84_ok, absF85_ok]; rfl
+
+def absFPre86 : List (Nat × Nat × Nat) := absFPre85 ++ absF86
+
+theorem absFPre86_ok : absFPre86.all triOK = true := by
+  rw [absFPre86, List.all_append, absFPre85_ok, absF86_ok]; rfl
+
+def absFPre87 : List (Nat × Nat × Nat) := absFPre86 ++ absF87
+
+theorem absFPre87_ok : absFPre87.all triOK = true := by
+  rw [absFPre87, List.all_append, absFPre86_ok, absF87_ok]; rfl
+
+def absFPre88 : List (Nat × Nat × Nat) := absFPre87 ++ absF88
+
+theorem absFPre88_ok : absFPre88.all triOK = true := by
+  rw [absFPre88, List.all_append, absFPre87_ok, absF88_ok]; rfl
+
+def absFPre89 : List (Nat × Nat × Nat) := absFPre88 ++ absF89
+
+theorem absFPre89_ok : absFPre89.all triOK = true := by
+  rw [absFPre89, List.all_append, absFPre88_ok, absF89_ok]; rfl
+
+def absFPre90 : List (Nat × Nat × Nat) := absFPre89 ++ absF90
+
+theorem absFPre90_ok : absFPre90.all triOK = true := by
+  rw [absFPre90, List.all_append, absFPre89_ok, absF90_ok]; rfl
+
+def absFPre91 : List (Nat × Nat × Nat) := absFPre90 ++ absF91
+
+theorem absFPre91_ok : absFPre91.all triOK = true := by
+  rw [absFPre91, List.all_append, absFPre90_ok, absF91_ok]; rfl
+
+def absFPre92 : List (Nat × Nat × Nat) := absFPre91 ++ absF92
+
+theorem absFPre92_ok : absFPre92.all triOK = true := by
+  rw [absFPre92, List.all_append, absFPre91_ok, absF92_ok]; rfl
+
+def absFPre93 : List (Nat × Nat × Nat) := absFPre92 ++ absF93
+
+theorem absFPre93_ok : absFPre93.all triOK = true := by
+  rw [absFPre93, List.all_append, absFPre92_ok, absF93_ok]; rfl
+
+def absFPre94 : List (Nat × Nat × Nat) := absFPre93 ++ absF94
+
+theorem absFPre94_ok : absFPre94.all triOK = true := by
+  rw [absFPre94, List.all_append, absFPre93_ok, absF94_ok]; rfl
+
+def absFPre95 : List (Nat × Nat × Nat) := absFPre94 ++ absF95
+
+theorem absFPre95_ok : absFPre95.all triOK = true := by
+  rw [absFPre95, List.all_append, absFPre94_ok, absF95_ok]; rfl
+
+def absFPre96 : List (Nat × Nat × Nat) := absFPre95 ++ absF96
+
+theorem absFPre96_ok : absFPre96.all triOK = true := by
+  rw [absFPre96, List.all_append, absFPre95_ok, absF96_ok]; rfl
+
+def absFPre97 : List (Nat × Nat × Nat) := absFPre96 ++ absF97
+
+theorem absFPre97_ok : absFPre97.all triOK = true := by
+  rw [absFPre97, List.all_append, absFPre96_ok, absF97_ok]; rfl
+
+def absFPre98 : List (Nat × Nat × Nat) := absFPre97 ++ absF98
+
+theorem absFPre98_ok : absFPre98.all triOK = true := by
+  rw [absFPre98, List.all_append, absFPre97_ok, absF98_ok]; rfl
+
+def absFPre99 : List (Nat × Nat × Nat) := absFPre98 ++ absF99
+
+theorem absFPre99_ok : absFPre99.all triOK = true := by
+  rw [absFPre99, List.all_append, absFPre98_ok, absF99_ok]; rfl
+
+def absFPre100 : List (Nat × Nat × Nat) := absFPre99 ++ absF100
+
+theorem absFPre100_ok : absFPre100.all triOK = true := by
+  rw [absFPre100, List.all_append, absFPre99_ok, absF100_ok]; rfl
+
+def absFPre101 : List (Nat × Nat × Nat) := absFPre100 ++ absF101
+
+theorem absFPre101_ok : absFPre101.all triOK = true := by
+  rw [absFPre101, List.all_append, absFPre100_ok, absF101_ok]; rfl
+
+def absFPre102 : List (Nat × Nat × Nat) := absFPre101 ++ absF102
+
+theorem absFPre102_ok : absFPre102.all triOK = true := by
+  rw [absFPre102, List.all_append, absFPre101_ok, absF102_ok]; rfl
+
+def absFPre103 : List (Nat × Nat × Nat) := absFPre102 ++ absF103
+
+theorem absFPre103_ok : absFPre103.all triOK = true := by
+  rw [absFPre103, List.all_append, absFPre102_ok, absF103_ok]; rfl
+
+def absFPre104 : List (Nat × Nat × Nat) := absFPre103 ++ absF104
+
+theorem absFPre104_ok : absFPre104.all triOK = true := by
+  rw [absFPre104, List.all_append, absFPre103_ok, absF104_ok]; rfl
+
+def absFPre105 : List (Nat × Nat × Nat) := absFPre104 ++ absF105
+
+theorem absFPre105_ok : absFPre105.all triOK = true := by
+  rw [absFPre105, List.all_append, absFPre104_ok, absF105_ok]; rfl
+
+def absFPre106 : List (Nat × Nat × Nat) := absFPre105 ++ absF106
+
+theorem absFPre106_ok : absFPre106.all triOK = true := by
+  rw [absFPre106, List.all_append, absFPre105_ok, absF106_ok]; rfl
+
+def absFPre107 : List (Nat × Nat × Nat) := absFPre106 ++ absF107
+
+theorem absFPre107_ok : absFPre107.all triOK = true := by
+  rw [absFPre107, List.all_append, absFPre106_ok, absF107_ok]; rfl
+
+def absFPre108 : List (Nat × Nat × Nat) := absFPre107 ++ absF108
+
+theorem absFPre108_ok : absFPre108.all triOK = true := by
+  rw [absFPre108, List.all_append, absFPre107_ok, absF108_ok]; rfl
+
+def absFPre109 : List (Nat × Nat × Nat) := absFPre108 ++ absF109
+
+theorem absFPre109_ok : absFPre109.all triOK = true := by
+  rw [absFPre109, List.all_append, absFPre108_ok, absF109_ok]; rfl
+
+def absFPre110 : List (Nat × Nat × Nat) := absFPre109 ++ absF110
+
+theorem absFPre110_ok : absFPre110.all triOK = true := by
+  rw [absFPre110, List.all_append, absFPre109_ok, absF110_ok]; rfl
+
+def absFPre111 : List (Nat × Nat × Nat) := absFPre110 ++ absF111
+
+theorem absFPre111_ok : absFPre111.all triOK = true := by
+  rw [absFPre111, List.all_append, absFPre110_ok, absF111_ok]; rfl
+
+def absFPre112 : List (Nat × Nat × Nat) := absFPre111 ++ absF112
+
+theorem absFPre112_ok : absFPre112.all triOK = true := by
+  rw [absFPre112, List.all_append, absFPre111_ok, absF112_ok]; rfl
+
+def absFPre113 : List (Nat × Nat × Nat) := absFPre112 ++ absF113
+
+theorem absFPre113_ok : absFPre113.all triOK = true := by
+  rw [absFPre113, List.all_append, absFPre112_ok, absF113_ok]; rfl
+
+def absFPre114 : List (Nat × Nat × Nat) := absFPre113 ++ absF114
+
+theorem absFPre114_ok : absFPre114.all triOK = true := by
+  rw [absFPre114, List.all_append, absFPre113_ok, absF114_ok]; rfl
+
+def absFPre115 : List (Nat × Nat × Nat) := absFPre114 ++ absF115
+
+theorem absFPre115_ok : absFPre115.all triOK = true := by
+  rw [absFPre115, List.all_append, absFPre114_ok, absF115_ok]; rfl
+
+def absFPre116 : List (Nat × Nat × Nat) := absFPre115 ++ absF116
+
+theorem absFPre116_ok : absFPre116.all triOK = true := by
+  rw [absFPre116, List.all_append, absFPre115_ok, absF116_ok]; rfl
+
+def absFPre117 : List (Nat × Nat × Nat) := absFPre116 ++ absF117
+
+theorem absFPre117_ok : absFPre117.all triOK = true := by
+  rw [absFPre117, List.all_append, absFPre116_ok, absF117_ok]; rfl
+
+def absFPre118 : List (Nat × Nat × Nat) := absFPre117 ++ absF118
+
+theorem absFPre118_ok : absFPre118.all triOK = true := by
+  rw [absFPre118, List.all_append, absFPre117_ok, absF118_ok]; rfl
+
+def absFPre119 : List (Nat × Nat × Nat) := absFPre118 ++ absF119
+
+theorem absFPre119_ok : absFPre119.all triOK = true := by
+  rw [absFPre119, List.all_append, absFPre118_ok, absF119_ok]; rfl
+
+def absFPre120 : List (Nat × Nat × Nat) := absFPre119 ++ absF120
+
+theorem absFPre120_ok : absFPre120.all triOK = true := by
+  rw [absFPre120, List.all_append, absFPre119_ok, absF120_ok]; rfl
+
+def absFPre121 : List (Nat × Nat × Nat) := absFPre120 ++ absF121
+
+theorem absFPre121_ok : absFPre121.all triOK = true := by
+  rw [absFPre121, List.all_append, absFPre120_ok, absF121_ok]; rfl
+
+def absFPre122 : List (Nat × Nat × Nat) := absFPre121 ++ absF122
+
+theorem absFPre122_ok : absFPre122.all triOK = true := by
+  rw [absFPre122, List.all_append, absFPre121_ok, absF122_ok]; rfl
+
+def absFPre123 : List (Nat × Nat × Nat) := absFPre122 ++ absF123
+
+theorem absFPre123_ok : absFPre123.all triOK = true := by
+  rw [absFPre123, List.all_append, absFPre122_ok, absF123_ok]; rfl
+
+def absFPre124 : List (Nat × Nat × Nat) := absFPre123 ++ absF124
+
+theorem absFPre124_ok : absFPre124.all triOK = true := by
+  rw [absFPre124, List.all_append, absFPre123_ok, absF124_ok]; rfl
+
+def absFPre125 : List (Nat × Nat × Nat) := absFPre124 ++ absF125
+
+theorem absFPre125_ok : absFPre125.all triOK = true := by
+  rw [absFPre125, List.all_append, absFPre124_ok, absF125_ok]; rfl
+
+def absFPre126 : List (Nat × Nat × Nat) := absFPre125 ++ absF126
+
+theorem absFPre126_ok : absFPre126.all triOK = true := by
+  rw [absFPre126, List.all_append, absFPre125_ok, absF126_ok]; rfl
+
+def absFPre127 : List (Nat × Nat × Nat) := absFPre126 ++ absF127
+
+theorem absFPre127_ok : absFPre127.all triOK = true := by
+  rw [absFPre127, List.all_append, absFPre126_ok, absF127_ok]; rfl
+
+def absFPre128 : List (Nat × Nat × Nat) := absFPre127 ++ absF128
+
+theorem absFPre128_ok : absFPre128.all triOK = true := by
+  rw [absFPre128, List.all_append, absFPre127_ok, absF128_ok]; rfl
+
+def absFPre129 : List (Nat × Nat × Nat) := absFPre128 ++ absF129
+
+theorem absFPre129_ok : absFPre129.all triOK = true := by
+  rw [absFPre129, List.all_append, absFPre128_ok, absF129_ok]; rfl
+
+def absFPre130 : List (Nat × Nat × Nat) := absFPre129 ++ absF130
+
+theorem absFPre130_ok : absFPre130.all triOK = true := by
+  rw [absFPre130, List.all_append, absFPre129_ok, absF130_ok]; rfl
+
+def absFPre131 : List (Nat × Nat × Nat) := absFPre130 ++ absF131
+
+theorem absFPre131_ok : absFPre131.all triOK = true := by
+  rw [absFPre131, List.all_append, absFPre130_ok, absF131_ok]; rfl
+
+def absFPre132 : List (Nat × Nat × Nat) := absFPre131 ++ absF132
+
+theorem absFPre132_ok : absFPre132.all triOK = true := by
+  rw [absFPre132, List.all_append, absFPre131_ok, absF132_ok]; rfl
+
+def absFPre133 : List (Nat × Nat × Nat) := absFPre132 ++ absF133
+
+theorem absFPre133_ok : absFPre133.all triOK = true := by
+  rw [absFPre133, List.all_append, absFPre132_ok, absF133_ok]; rfl
+
+def absFPre134 : List (Nat × Nat × Nat) := absFPre133 ++ absF134
+
+theorem absFPre134_ok : absFPre134.all triOK = true := by
+  rw [absFPre134, List.all_append, absFPre133_ok, absF134_ok]; rfl
+
+def absFPre135 : List (Nat × Nat × Nat) := absFPre134 ++ absF135
+
+theorem absFPre135_ok : absFPre135.all triOK = true := by
+  rw [absFPre135, List.all_append, absFPre134_ok, absF135_ok]; rfl
+
+def absFPre136 : List (Nat × Nat × Nat) := absFPre135 ++ absF136
+
+theorem absFPre136_ok : absFPre136.all triOK = true := by
+  rw [absFPre136, List.all_append, absFPre135_ok, absF136_ok]; rfl
+
+def absFPre137 : List (Nat × Nat × Nat) := absFPre136 ++ absF137
+
+theorem absFPre137_ok : absFPre137.all triOK = true := by
+  rw [absFPre137, List.all_append, absFPre136_ok, absF137_ok]; rfl
+
+def absFPre138 : List (Nat × Nat × Nat) := absFPre137 ++ absF138
+
+theorem absFPre138_ok : absFPre138.all triOK = true := by
+  rw [absFPre138, List.all_append, absFPre137_ok, absF138_ok]; rfl
+
+def absFPre139 : List (Nat × Nat × Nat) := absFPre138 ++ absF139
+
+theorem absFPre139_ok : absFPre139.all triOK = true := by
+  rw [absFPre139, List.all_append, absFPre138_ok, absF139_ok]; rfl
+
+def absFPre140 : List (Nat × Nat × Nat) := absFPre139 ++ absF140
+
+theorem absFPre140_ok : absFPre140.all triOK = true := by
+  rw [absFPre140, List.all_append, absFPre139_ok, absF140_ok]; rfl
+
+def absFPre141 : List (Nat × Nat × Nat) := absFPre140 ++ absF141
+
+theorem absFPre141_ok : absFPre141.all triOK = true := by
+  rw [absFPre141, List.all_append, absFPre140_ok, absF141_ok]; rfl
+
+def absFPre142 : List (Nat × Nat × Nat) := absFPre141 ++ absF142
+
+theorem absFPre142_ok : absFPre142.all triOK = true := by
+  rw [absFPre142, List.all_append, absFPre141_ok, absF142_ok]; rfl
+
+def absFPre143 : List (Nat × Nat × Nat) := absFPre142 ++ absF143
+
+theorem absFPre143_ok : absFPre143.all triOK = true := by
+  rw [absFPre143, List.all_append, absFPre142_ok, absF143_ok]; rfl
+
+def absFPre144 : List (Nat × Nat × Nat) := absFPre143 ++ absF144
+
+theorem absFPre144_ok : absFPre144.all triOK = true := by
+  rw [absFPre144, List.all_append, absFPre143_ok, absF144_ok]; rfl
+
+def absF : List (Nat × Nat × Nat) := absFPre144
+
+theorem absF_all : absF.all triOK = true := absFPre144_ok
 
 theorem absF_ok : ∀ t ∈ absF, triOK t = true := List.all_eq_true.1 absF_all
 

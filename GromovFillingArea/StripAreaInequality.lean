@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.Order.Field.Basic
@@ -37,72 +38,282 @@ coefficients.
 
 noncomputable section
 
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+
 namespace StripArea
 
 /-- `h(N) = Σ_c w_c |c · N|` over the two orbits. -/
 def hN (x y z : ℝ) : ℝ :=
-  (1 / 82) * (|(-5)*(x) + (3)*(y) + (3)*(z)| + |(3)*(x) + (-5)*(y) + (3)*(z)| + |(3)*(x)
-      + (3)*(y) + (-5)*(z)|) +
-  (2 / 75) * (|(-4)*(x) + (-3)*(y) + (-1)*(z)| + |(-4)*(x) + (-1)*(y) + (-3)*(z)| +
-      |(-3)*(x) + (-4)*(y) + (-1)*(z)| + |(-3)*(x) + (-1)*(y) + (-4)*(z)| + |(-1)*(x) +
-      (-4)*(y) + (-3)*(z)| + |(-1)*(x) + (-3)*(y) + (-4)*(z)|)
+  (1 / 82) * (|(-5) * (x) + (3) * (y) + (3) * (z)| + |(3) * (x) + (-5) * (y) + (3) *
+      (z)| + |(3) * (x) + (3) * (y) + (-5) * (z)|) +
+  (2 / 75) * (|(-4) * (x) + (-3) * (y) + (-1) * (z)| + |(-4) * (x) + (-1) * (y) + (-3) *
+      (z)| + |(-3) * (x) + (-4) * (y) + (-1) * (z)| + |(-3) * (x) + (-1) * (y) + (-4) *
+      (z)| + |(-1) * (x) + (-4) * (y) + (-3) * (z)| + |(-1) * (x) + (-3) * (y) + (-4) *
+      (z)|)
 
 /-- Area of the central strip intersection, `1/s₁ - (s₂ + s₃ - s₁)₊² / (4 s₁ s₂ s₃)`. -/
 def stripArea (s1 s2 s3 : ℝ) : ℝ :=
   1 / s1 - (max (s2 + s3 - s1) 0) ^ 2 / (4 * s1 * s2 * s3)
 
 set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
 theorem flat_ppp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
-    (ha : a = (t1+t2+2*t3)) (hb : b = (t2+t3)) (hc : c = (t3)) :
-    hN a b c ≤ t1+t2+2*t3 := by
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = (t2 + t3)) (hc : c = (t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
   rw [ha, hb, hc]
   unfold hN
-  rcases abs_cases ((-5)*(((t1+t2+2*t3))) + (3)*(((t2+t3))) + (3)*(((t3)))) with ⟨e0,
-      p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((3)*(((t1+t2+2*t3))) + (-5)*(((t2+t3))) + (3)*(((t3)))) with ⟨e1,
-      p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((3)*(((t1+t2+2*t3))) + (3)*(((t2+t3))) + (-5)*(((t3)))) with ⟨e2,
-      p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-3)*(((t2+t3))) + (-1)*(((t3)))) with ⟨e3,
-      p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-1)*(((t2+t3))) + (-3)*(((t3)))) with ⟨e4,
-      p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-4)*(((t2+t3))) + (-1)*(((t3)))) with ⟨e5,
-      p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-1)*(((t2+t3))) + (-4)*(((t3)))) with ⟨e6,
-      p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-4)*(((t2+t3))) + (-3)*(((t3)))) with ⟨e7,
-      p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-3)*(((t2+t3))) + (-4)*(((t3)))) with ⟨e8,
-      p8⟩ | ⟨e8, p8⟩ <;>
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (3) *
+      (((t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * (((t2 + t3))) + (3) *
+      (((t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (-5) *
+      (((t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
   first
     | (exfalso; linarith)
     | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
 
 set_option maxHeartbeats 1600000 in
-theorem corner_ppp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
-    (ha : a = (t1+t2+2*t3)) (hb : b = (t1+t2+t3)) (hc : c = (t2+t3)) :
-    hN a b c * (4*(t1+t2+t3)*(t2+t3) - t2^2) ≤ 4*(t1+t2+2*t3)*(t1+t2+t3)*(t2+t3) := by
+-- a pruned case split on the signs of nine linear forms
+theorem flat_ppm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = (t2 + t3)) (hc : c = -(t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
   rw [ha, hb, hc]
   unfold hN
-  rcases abs_cases ((-5)*(((t1+t2+2*t3))) + (3)*(((t1+t2+t3))) + (3)*(((t2+t3)))) with
-      ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((3)*(((t1+t2+2*t3))) + (-5)*(((t1+t2+t3))) + (3)*(((t2+t3)))) with
-      ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((3)*(((t1+t2+2*t3))) + (3)*(((t1+t2+t3))) + (-5)*(((t2+t3)))) with
-      ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-3)*(((t1+t2+t3))) + (-1)*(((t2+t3)))) with
-      ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-4)*(((t1+t2+2*t3))) + (-1)*(((t1+t2+t3))) + (-3)*(((t2+t3)))) with
-      ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-4)*(((t1+t2+t3))) + (-1)*(((t2+t3)))) with
-      ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-3)*(((t1+t2+2*t3))) + (-1)*(((t1+t2+t3))) + (-4)*(((t2+t3)))) with
-      ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-4)*(((t1+t2+t3))) + (-3)*(((t2+t3)))) with
-      ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
-  rcases abs_cases ((-1)*(((t1+t2+2*t3))) + (-3)*(((t1+t2+t3))) + (-4)*(((t2+t3)))) with
-      ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * (((t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (-5) *
+      ((-(t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem flat_pmp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = -(t2 + t3)) (hc : c = (t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (3) *
+      (((t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * ((-(t2 + t3))) + (3) *
+      (((t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (-5) *
+      (((t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem flat_pmm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = -(t2 + t3)) (hc : c = -(t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * ((-(t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (-5) *
+      ((-(t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem flat_mpp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = (t2 + t3)) (hc : c = (t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (3) *
+      (((t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * (((t2 + t3))) + (3) *
+      (((t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (-5) *
+      (((t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem flat_mpm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = (t2 + t3)) (hc : c = -(t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * (((t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t2 + t3))) + (-5) *
+      ((-(t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem flat_mmp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = -(t2 + t3)) (hc : c = (t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (3) *
+      (((t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * ((-(t2 + t3))) + (3) *
+      (((t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (-5) *
+      (((t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-1) *
+      (((t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-3) *
+      (((t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-4) *
+      (((t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem flat_mmm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = -(t2 + t3)) (hc : c = -(t3)) :
+    hN a b c ≤ t1 + t2 + 2 * t3 := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * ((-(t2 + t3))) + (3) *
+      ((-(t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t2 + t3))) + (-5) *
+      ((-(t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-1) *
+      ((-(t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t2 + t3))) + (-3) *
+      ((-(t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t2 + t3))) + (-4) *
+      ((-(t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith)
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_ppp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = (t1 + t2 + t3)) (hc : c = (t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * (((t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (-5) *
+      (((t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
   first
     | (exfalso; linarith)
     | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
@@ -110,5 +321,433 @@ theorem corner_ppp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 
         mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
         (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
         h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_ppm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = (t1 + t2 + t3)) (hc : c = -(t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * (((t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (-5) *
+      ((-(t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_pmp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = -(t1 + t2 + t3)) (hc : c = (t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * ((-(t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (-5) *
+      (((t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_pmm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = (t1 + t2 + 2 * t3)) (hb : b = -(t1 + t2 + t3)) (hc : c = -(t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (-5) * ((-(t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * (((t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (-5) *
+      ((-(t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * (((t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * (((t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_mpp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = (t1 + t2 + t3)) (hc : c = (t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * (((t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (-5) *
+      (((t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_mpm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = (t1 + t2 + t3)) (hc : c = -(t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * (((t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * (((t1 + t2 + t3))) + (-5) *
+      ((-(t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * (((t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * (((t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * (((t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_mmp (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = -(t1 + t2 + t3)) (hc : c = (t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * ((-(t1 + t2 + t3))) + (3) *
+      (((t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (-5) *
+      (((t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-1) *
+      (((t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-3) *
+      (((t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-4) *
+      (((t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+set_option maxHeartbeats 1600000 in
+-- a pruned case split on the signs of nine linear forms
+theorem corner_mmm (t1 t2 t3 a b c : ℝ) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h3 : 0 ≤ t3)
+    (ha : a = -(t1 + t2 + 2 * t3)) (hb : b = -(t1 + t2 + t3)) (hc : c = -(t2 + t3)) :
+    hN a b c * (4 * (t1 + t2 + t3) * (t2 + t3) - t2 ^ 2) ≤
+      4 * (t1 + t2 + 2 * t3) * (t1 + t2 + t3) * (t2 + t3) := by
+  rw [ha, hb, hc]
+  unfold hN
+  rcases abs_cases ((-5) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e0, p0⟩ | ⟨e0, p0⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (-5) * ((-(t1 + t2 + t3))) + (3) *
+      ((-(t2 + t3)))) with ⟨e1, p1⟩ | ⟨e1, p1⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((3) * ((-(t1 + t2 + 2 * t3))) + (3) * ((-(t1 + t2 + t3))) + (-5) *
+      ((-(t2 + t3)))) with ⟨e2, p2⟩ | ⟨e2, p2⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e3, p3⟩ | ⟨e3, p3⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-4) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e4, p4⟩ | ⟨e4, p4⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-1) *
+      ((-(t2 + t3)))) with ⟨e5, p5⟩ | ⟨e5, p5⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-3) * ((-(t1 + t2 + 2 * t3))) + (-1) * ((-(t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e6, p6⟩ | ⟨e6, p6⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-4) * ((-(t1 + t2 + t3))) + (-3) *
+      ((-(t2 + t3)))) with ⟨e7, p7⟩ | ⟨e7, p7⟩ <;> (try (exfalso; linarith)) <;>
+  rcases abs_cases ((-1) * ((-(t1 + t2 + 2 * t3))) + (-3) * ((-(t1 + t2 + t3))) + (-4) *
+      ((-(t2 + t3)))) with ⟨e8, p8⟩ | ⟨e8, p8⟩ <;>
+  first
+    | (exfalso; linarith)
+    | (rw [e0, e1, e2, e3, e4, e5, e6, e7, e8]; linarith [mul_nonneg (mul_nonneg h1 h1)
+        h1, mul_nonneg (mul_nonneg h1 h1) h2, mul_nonneg (mul_nonneg h1 h1) h3,
+        mul_nonneg (mul_nonneg h1 h2) h2, mul_nonneg (mul_nonneg h1 h2) h3, mul_nonneg
+        (mul_nonneg h1 h3) h3, mul_nonneg (mul_nonneg h2 h2) h2, mul_nonneg (mul_nonneg
+        h2 h2) h3, mul_nonneg (mul_nonneg h2 h3) h3, mul_nonneg (mul_nonneg h3 h3) h3])
+
+
+theorem flat_core (a b c : ℝ) (_hab : |b| ≤ |a|) (hbc : |c| ≤ |b|) (hf : |b| + |c| ≤
+    |a|) :
+    hN a b c ≤ |a| := by
+  have h1 : 0 ≤ |a| - |b| - |c| := by linarith
+  have h2 : 0 ≤ |b| - |c| := by linarith
+  have h3 : 0 ≤ |c| := abs_nonneg c
+  rcases abs_choice a with ha | ha <;> rcases abs_choice b with hb | hb <;>
+    rcases abs_choice c with hc | hc <;>
+  first
+    | (have := flat_ppp (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_ppm (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_pmp (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_pmm (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_mpp (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_mpm (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_mmp (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+    | (have := flat_mmm (|a| - |b| - |c|) (|b| - |c|) |c| a b c h1 h2 h3
+        (by linarith) (by linarith) (by linarith); linarith)
+
+theorem corner_core (a b c : ℝ) (hab : |b| ≤ |a|) (hbc : |c| ≤ |b|) (hc' : |a| < |b| +
+    |c|) :
+    hN a b c * (4 * |b| * |c| - (|b| + |c| - |a|) ^ 2) ≤ 4 * |a| * |b| * |c| := by
+  have h1 : 0 ≤ |b| - |c| := by linarith
+  have h2 : 0 ≤ |b| + |c| - |a| := by linarith
+  have h3 : 0 ≤ |a| - |b| := by linarith
+  rcases abs_choice a with ha | ha <;> rcases abs_choice b with hb | hb <;>
+    rcases abs_choice c with hc | hc <;>
+  first
+    | (have := corner_ppp (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_ppm (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_pmp (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_pmm (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_mpp (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_mpm (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_mmp (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+    | (have := corner_mmm (|b| - |c|) (|b| + |c| - |a|) (|a| - |b|) a b c
+        h1 h2 h3 (by linarith) (by linarith) (by linarith); nlinarith [this])
+
+/-- The inequality for a triple sorted by absolute value. -/
+theorem core (a b c : ℝ) (hab : |b| ≤ |a|) (hbc : |c| ≤ |b|) :
+    hN a b c * stripArea |a| |b| |c| ≤ 1 := by
+  rcases (abs_nonneg a).eq_or_lt with h0 | hpos
+  · have hb : b = 0 := abs_eq_zero.1 (le_antisymm (h0 ▸ hab) (abs_nonneg b))
+    have hc : c = 0 := abs_eq_zero.1 (le_antisymm (hbc.trans (h0 ▸ hab)) (abs_nonneg c))
+    have ha : a = 0 := abs_eq_zero.1 h0.symm
+    subst ha hb hc
+    simp [hN]
+  · rcases le_or_gt (|b| + |c|) |a| with hf | hcn
+    · have e : stripArea |a| |b| |c| = 1 / |a| := by
+        unfold stripArea
+        rw [max_eq_right (by linarith)]
+        simp
+      rw [e, mul_one_div, div_le_one hpos]
+      exact flat_core a b c hab hbc hf
+    · have hb0 : 0 < |b| := by linarith
+      have hc0 : 0 < |c| := by linarith
+      have e : stripArea |a| |b| |c| =
+          (4 * |b| * |c| - (|b| + |c| - |a|) ^ 2) / (4 * |a| * |b| * |c|) := by
+        unfold stripArea
+        rw [max_eq_left (by linarith)]
+        field_simp
+      rw [e, ← mul_div_assoc, div_le_one (by positivity)]
+      exact corner_core a b c hab hbc hcn
+
+/-- Largest, middle and smallest of `|x|, |y|, |z|`. -/
+def smax (x y z : ℝ) : ℝ := max |x| (max |y| |z|)
+
+def smin (x y z : ℝ) : ℝ := min |x| (min |y| |z|)
+
+def smid (x y z : ℝ) : ℝ := |x| + |y| + |z| - smax x y z - smin x y z
+
+theorem hN_p12 (x y z : ℝ) : hN x y z = hN y x z := by
+  unfold hN
+  have e0 :
+      |(-5) * (y) + (3) * (x) + (3) * (z)| = |(3) * (x) + (-5) * (y) + (3) * (z)| :=
+      congrArg abs (by ring)
+  have e1 :
+      |(3) * (y) + (-5) * (x) + (3) * (z)| = |(-5) * (x) + (3) * (y) + (3) * (z)| :=
+      congrArg abs (by ring)
+  have e2 :
+      |(3) * (y) + (3) * (x) + (-5) * (z)| = |(3) * (x) + (3) * (y) + (-5) * (z)| :=
+      congrArg abs (by ring)
+  have e3 :
+      |(-4) * (y) + (-3) * (x) + (-1) * (z)| = |(-3) * (x) + (-4) * (y) + (-1) * (z)| :=
+      congrArg abs (by ring)
+  have e4 :
+      |(-4) * (y) + (-1) * (x) + (-3) * (z)| = |(-1) * (x) + (-4) * (y) + (-3) * (z)| :=
+      congrArg abs (by ring)
+  have e5 :
+      |(-3) * (y) + (-4) * (x) + (-1) * (z)| = |(-4) * (x) + (-3) * (y) + (-1) * (z)| :=
+      congrArg abs (by ring)
+  have e6 :
+      |(-3) * (y) + (-1) * (x) + (-4) * (z)| = |(-1) * (x) + (-3) * (y) + (-4) * (z)| :=
+      congrArg abs (by ring)
+  have e7 :
+      |(-1) * (y) + (-4) * (x) + (-3) * (z)| = |(-4) * (x) + (-1) * (y) + (-3) * (z)| :=
+      congrArg abs (by ring)
+  have e8 :
+      |(-1) * (y) + (-3) * (x) + (-4) * (z)| = |(-3) * (x) + (-1) * (y) + (-4) * (z)| :=
+      congrArg abs (by ring)
+  linarith [e0, e1, e2, e3, e4, e5, e6, e7, e8]
+
+theorem hN_p23 (x y z : ℝ) : hN x y z = hN x z y := by
+  unfold hN
+  have e0 :
+      |(-5) * (x) + (3) * (z) + (3) * (y)| = |(-5) * (x) + (3) * (y) + (3) * (z)| :=
+      congrArg abs (by ring)
+  have e1 :
+      |(3) * (x) + (-5) * (z) + (3) * (y)| = |(3) * (x) + (3) * (y) + (-5) * (z)| :=
+      congrArg abs (by ring)
+  have e2 :
+      |(3) * (x) + (3) * (z) + (-5) * (y)| = |(3) * (x) + (-5) * (y) + (3) * (z)| :=
+      congrArg abs (by ring)
+  have e3 :
+      |(-4) * (x) + (-3) * (z) + (-1) * (y)| = |(-4) * (x) + (-1) * (y) + (-3) * (z)| :=
+      congrArg abs (by ring)
+  have e4 :
+      |(-4) * (x) + (-1) * (z) + (-3) * (y)| = |(-4) * (x) + (-3) * (y) + (-1) * (z)| :=
+      congrArg abs (by ring)
+  have e5 :
+      |(-3) * (x) + (-4) * (z) + (-1) * (y)| = |(-3) * (x) + (-1) * (y) + (-4) * (z)| :=
+      congrArg abs (by ring)
+  have e6 :
+      |(-3) * (x) + (-1) * (z) + (-4) * (y)| = |(-3) * (x) + (-4) * (y) + (-1) * (z)| :=
+      congrArg abs (by ring)
+  have e7 :
+      |(-1) * (x) + (-4) * (z) + (-3) * (y)| = |(-1) * (x) + (-3) * (y) + (-4) * (z)| :=
+      congrArg abs (by ring)
+  have e8 :
+      |(-1) * (x) + (-3) * (z) + (-4) * (y)| = |(-1) * (x) + (-4) * (y) + (-3) * (z)| :=
+      congrArg abs (by ring)
+  linarith [e0, e1, e2, e3, e4, e5, e6, e7, e8]
+
+theorem key (x y z a b c : ℝ) (hp : hN x y z = hN a b c) (h1 : smax x y z = |a|)
+    (h2 : smid x y z = |b|) (h3 : smin x y z = |c|) (hab : |b| ≤ |a|) (hbc : |c| ≤ |b|)
+        :
+    hN x y z * stripArea (smax x y z) (smid x y z) (smin x y z) ≤ 1 := by
+  rw [hp, h1, h2, h3]
+  exact core a b c hab hbc
+
+/-- **The per-plane inequality.** `h(N) · area(N) ≤ 1` for every minor vector `N`. -/
+theorem hN_mul_stripArea_le (x y z : ℝ) :
+    hN x y z * stripArea (smax x y z) (smid x y z) (smin x y z) ≤ 1 := by
+  have e_xzy := hN_p23 x y z
+  have e_zxy := (hN_p23 x y z).trans (hN_p12 x z y)
+  have e_yxz := hN_p12 x y z
+  have e_yzx := (hN_p12 x y z).trans (hN_p23 y x z)
+  have e_zyx := ((hN_p23 x y z).trans (hN_p12 x z y)).trans (hN_p23 z x y)
+  rcases le_total |y| |x| with h1 | h1 <;> rcases le_total |z| |y| with h2 | h2 <;>
+    rcases le_total |z| |x| with h3 | h3
+  · exact key x y z x y z rfl (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h1 h2
+  · exact key x y z x y z rfl (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h1 h2
+  · exact key x y z x z y e_xzy (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h3 h2
+  · exact key x y z z x y e_zxy (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h3 h1
+  · exact key x y z y x z e_yxz (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h1 h3
+  · exact key x y z y z x e_yzx (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h2 h3
+  · exact key x y z z y x e_zyx (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h2 h1
+  · exact key x y z z y x e_zyx (by unfold smax; simp only [max_def]; split_ifs <;>
+      linarith) (by unfold smid smax smin; simp only [max_def, min_def]; split_ifs <;>
+      linarith) (by unfold smin; simp only [min_def]; split_ifs <;> linarith) h2 h1
 
 end StripArea

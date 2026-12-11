@@ -161,3 +161,28 @@ S7_5–S7_9. S7_9, S7, S8_6–S8_10, S8, S9_7–S9_11, S9 and the main `Certifie
 roughly 5–10 more build hours over later rounds. Until the main module passes, 5.5771 stays a
 *float* bound; the strongest fully kernel-checked primal remains 5.5345 (n = 6, mesh ¼). The LP
 dual (exact optimality) for n = 10 is not attempted. Züst's reduction is not formalized.
+
+## 2026-12-08 — Non-uniform grids: Züst n = 4 value 11π²/20 and n = 8 18-cell grid (`CertifiedZustN4Explicit`, `CertifiedZustN8Grid18`)
+
+New `scripts/certify_exact_grid.py` (same exact pipeline as `certify_exact.py`, any symmetric
+breakpoint list) and float search `scripts/zust_grid_greedy.py` (greedily adds the symmetric
+breakpoint pair that raises the LP most; logs `benchmarks/zust_grid_greedy_n{6,7,8}*.jsonl`).
+* **n = 4, Züst's grid {±2, ±6/5, ±4/5}** (5 cells, 10 orbits, 121 strict boxes, 9 rows): exact
+  LP value **44/5** (primal denominator 2, dual on 5 rows, denominator 25, primal = dual), so
+  `fill_bound` 5.427 < (π/4)²·44/5 and `fill_value_eq` (π/4)²·44/5 = 11π²/20 ≈ 5.42828, Züst's
+  published n = 4 value (the uniform ½ mesh only gave 26/3, 5.345).
+* **n = 8, ½ grid plus ±11/4** (18 cells, 6 610 rows): exact LP value **1153/32 = 36.03125**
+  (primal denominator 384; exact complementary-slackness dual on 76 rows, denominator 32 224,
+  primal = dual), so `fill_bound` 5.555 < (π/8)²·1153/32 ≈ **5.5565**. That beats the strongest
+  certified Züst value so far (5.5345, n = 6 mesh ¼) using fewer rows than n = 6/¼ (6 610 vs 11 110).
+* Greedy findings (float only): the best first point is n/2 − 5/4 at both n = 6 (7/4) and n = 8
+  (11/4). For n = 6, a 20-cell grid (no ±5/4, ±11/4) already reaches the uniform-¼ value 5.5345,
+  and no single ⅛-lattice pair improves on it. For n = 8, none of the 7 remaining ¼-lattice pairs
+  improves 1153/32 (all give exactly 36.03125; up to 93 574 rows). n = 7 reaches only 5.4786.
+**Lean status: generated but NOT yet kernel-verified.** Both modules were queued on the
+`verify_and_log` build lock behind another session's `CertifiedZustSplitN10M05S7_9` (running more
+than 3 h at about 10 % CPU), and the n = 4 run hit the 2 h background limit before it got the
+lock. Until `verify_and_log` prints `[PASS]`, both are Python-exact results only, and no root
+import has been added. Trust boundary once verified: as for `CertifiedZustN6M05` (Python-exact rows,
+areas and orbits; the corners ±6/5, ±11/4 are off R_k's boundary lines, so the
+`CertifiedCellArea`/box-walk pipeline does not apply as is). Züst's reduction is not formalized.

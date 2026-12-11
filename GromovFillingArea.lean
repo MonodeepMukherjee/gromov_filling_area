@@ -96,6 +96,7 @@ public import GromovFillingArea.StereographicPu
 public import GromovFillingArea.ConformalHemisphereFilling
 public import GromovFillingArea.ConformalHausdorffBridge
 public import GromovFillingArea.AntipodalQuotientRP2
+public import GromovFillingArea.UniformizedRP2Filling
 public import GromovFillingArea.NonPlanarCalibrationBound
 public import GromovFillingArea.PuConformalEight
 public import GromovFillingArea.GreenBox
@@ -121,6 +122,7 @@ public import GromovFillingArea.ConformalMetricHausdorff
 public import GromovFillingArea.StereographicPuBridge
 public import GromovFillingArea.HausdorffNormalization
 public import GromovFillingArea.TopologicalSurfaceFilling
+public import GromovFillingArea.RiemannianSurfaceFilling
 public import GromovFillingArea.PuHausdorffBound
 public import GromovFillingArea.HemisphereLocalStability
 public import GromovFillingArea.HemisphereRigidity
@@ -146,8 +148,11 @@ public import GromovFillingArea.CertifiedZustAreasN6M025
 public import GromovFillingArea.CertifiedZustFastN8M05
 public import GromovFillingArea.CertifiedZustAreasN8M05
 public import GromovFillingArea.SFiniteDischarge
+public import GromovFillingArea.CapExcessSymmetricBound
 public import GromovFillingArea.HausdorffSFinite
 public import GromovFillingArea.CertifiedLinf3BB
 public import GromovFillingArea.CertifiedLinf3Comass
 public import GromovFillingArea.CertifiedZustAreasN10M05
 public import GromovFillingArea.FourierJacobianPointwise
+public import GromovFillingArea.OddEnergyHalf
+public import GromovFillingArea.OddModeDerivative

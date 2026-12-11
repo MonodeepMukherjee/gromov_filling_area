@@ -79,27 +79,23 @@ def emit(path, name, Kint, log2D, blocks, info):
         w("")
     # absF / absF_all with all block names
     w("/-- All distinct absolute tet-vertex values. -/")
-    names = [f"absF{i}" for i in range(len(blocks))]
-    line = "def absF : List (Nat × Nat × Nat) :="
-    first = True
-    for c in names:
-        piece = (" " if first else " ++ ") + c
-        if len(line) + len(piece) > 97:
-            w(line)
-            line = "   "
-        line += piece
-        first = False
-    w(line)
+    # prefix chain: one shallow lemma per block (a flat `simp` over all blocks
+    # exceeds maxRecDepth at K=1001)
+    T = "List (Nat × Nat × Nat)"
+    nb = len(blocks)
+    w(f"def absFPre0 : {T} := absF0")
     w("")
-    w("theorem absF_all : absF.all triOK = true := by")
-    line = "  simp only [absF, List.all_append, Bool.and_true"
-    for o in [f"absF{bi}_ok" for bi in range(len(blocks))]:
-        if len(line) + len(o) + 2 > 96:
-            w(line + ",")
-            line = "    " + o
-        else:
-            line += ", " + o
-    w(line + "]")
+    w("theorem absFPre0_ok : absFPre0.all triOK = true := absF0_ok")
+    w("")
+    for k in range(1, nb):
+        w(f"def absFPre{k} : {T} := absFPre{k-1} ++ absF{k}")
+        w("")
+        w(f"theorem absFPre{k}_ok : absFPre{k}.all triOK = true := by")
+        w(f"  rw [absFPre{k}, List.all_append, absFPre{k-1}_ok, absF{k}_ok]; rfl")
+        w("")
+    w(f"def absF : {T} := absFPre{nb - 1}")
+    w("")
+    w(f"theorem absF_all : absF.all triOK = true := absFPre{nb - 1}_ok")
     w("")
     # drop the original absF / absF_all definitions from tail (up to `absF_ok`)
     k = tail.index("theorem absF_ok")
