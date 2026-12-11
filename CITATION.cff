@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this formalization or its numerics, please cite it as below."
+title: "Gromov's Filling Area Conjecture: a neuro-symbolic Lean 4 formalization"
+authors:
+  - family-names: Mukherjee
+    given-names: Monodeep
+repository-code: "https://github.com/MonodeepMukherjee/gromov_filling_area"
+license: Apache-2.0
+keywords: [Lean 4, Mathlib, systolic geometry, filling area conjecture, formal verification]

@@ -1,21 +1,115 @@
-# Gromov's Filling Area Conjecture — A Neuro-Symbolic Lean 4 Formalization
+<div align="center">
+
+# Gromov's Filling Area Conjecture
+### A machine-checked attack in Lean 4, built by an LLM prover working with the Lean kernel
 
 [![Lean CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
 ![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blue)
 ![sorry](https://img.shields.io/badge/sorry-0-brightgreen)
 ![axioms](https://img.shields.io/badge/custom%20axioms-0-brightgreen)
+![License](https://img.shields.io/badge/license-Apache%202.0-lightgrey)
 
-**Contents:** [Main result](#main-result-an-end-to-end-π²2-filling-area-bound) ·
-[Overview](#project-overview) · [Architecture](#neuro-symbolic-architecture) ·
-[Benchmarks](#benchmark--verification-table) ·
-[Declarations index](#verified-declarations-index) ·
-[Numerics](#python-numerical-pipeline) · [Reproducing](#reproducing) ·
-[Layout](#repository-layout) · [Roadmap](#roadmap) · [License](#license)
+**~80,000 lines of kernel-checked Lean** · **~3,500 theorems** · **200+ modules** ·
+**850 logged verification runs** · **0 `sorry` · 0 custom axioms**
 
-A machine-checked Lean 4 + Mathlib formalization effort for **Gromov's Filling Area
-Conjecture**. An LLM agent writes the proofs, and the Lean kernel checks every step
-before anything is accepted.
+</div>
+
+> **Gromov (1983).** Every isometric filling of the circle of length `2π` has area at least
+> `2π`, the area of the round hemisphere.
+>
+> This is one of the central open problems of systolic geometry. It is known for genus 0
+> (Pu, Ivanov) and genus 1 (Bangert–Croke–Ivanov–Katz) and **open in general**. This repository
+> does **not** claim to prove it. It contains a large, fully verified body of partial results:
+> unconditional lower bounds, sharp bounds under stated hypotheses, and a reproducible
+> numerical program that maps where current proof methods stop working.
+
+---
+
+## At a glance
+
+### The ladder of verified lower bounds
+
+In Mathlib's units (unnormalized `μH[2]`), the round hemisphere has **`μH[2] = 8`**, so the
+conjecture reads `8 ≤ μH[2](M)`. Each step below is a Lean theorem whose
+`#print axioms` lists only `propext`, `Classical.choice`, `Quot.sound`.
+
+| Bound on `μH[2](M)` | Value | % of `8` | Hypothesis on the filling | Lean theorem |
+| :--- | ---: | ---: | :--- | :--- |
+| `4/π` | 1.273 | 16 % | isometric filling | `gromov_universal_four_div_pi_bound` |
+| `π` | 3.142 | 39 % | isometric filling | `gromov_universal_pi_bound` |
+| **`π²/2`** | **4.935** | **62 %** | **any isometric filling** | **`gromov_universal_pi_sq_div_two_bound`** |
+| `16π²/27` | 5.849 | 73 % | Lipschitz-parametrized | `gromov_lipschitz_sixteen_pi_sq_div_27` |
+| **`2π²/3`** | **6.580** | **82 %** | **Lipschitz-parametrized** | **`NAnchor.gromov_lipschitz_two_pi_sq_div_three`** |
+| **`8` (sharp)** | **8.000** | **100 %** | **conformal to the round hemisphere** | **`ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere`** |
+
+```
+4/π ──▶ π ──▶ π²/2 ──▶ 16π²/27 ──▶ 2π²/3 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄▶ 8  (conjecture)
+1.27   3.14   4.93      5.85        6.58   ┊ oriented LPs 6.61–6.69   ┊ ceiling 56ζ(3)/π² ≈ 6.82
+                                           └──── numerical frontier ──┘ for constant calibrations
+```
+
+### Highlights
+
+- **An unconditional `π²/2` bound for every isometric filling.** Two boundary points, a map into
+  the sup-norm plane, a diamond-shaped covering argument and Brouwer's no-retraction theorem.
+  The two-point calibration was **found numerically first** and then formalized.
+- **`2π²/3` for Lipschitz-parametrized fillings**, by `n`-anchor maps into `ℓ^∞_n`, the area
+  formula and a planar Brunn–Minkowski inequality. All of this is proved in the repo.
+- **Pu's inequality by integral geometry:** the sharp `2π` bound for conformally round
+  hemispheres, proved with a Crofton formula and no tail-inradius assumption. The planar
+  isodiametric inequality is also proved (`PlanarIsodiametricInequality` is a theorem).
+- **Gromov's antipodal gluing `M/~`** for every isometric filling, as a compact metric space. The
+  quotient preserves area and is a local isometry at scale `π/2`, and paths that cross the seam
+  have length at least `π`.
+- **A map of the barrier.** LP and Fourier computations show that every *constant* calibration
+  is capped at **`56ζ(3)/π² ≈ 6.82`**, and the `ℓ^∞_n` filling ceilings stay below `8` for
+  `n ≤ 11`. This identifies which kinds of argument cannot reach the conjecture.
+- **Certified numerics:** extremal-metric searches for genus 0–4, discrete FAC enumeration,
+  adversarial counterexample hunts, and certificates checked by `decide +kernel`.
+
+### What is proved, what is conditional, what is numerical
+
+| Status | Examples |
+| :--- | :--- |
+| ✅ **Proved, no extra hypotheses** | `π²/2` bound; antipodal quotient `M/~`; planar isodiametric and Brunn–Minkowski inequalities; Kuratowski/Fourier/`ζ(3)` machinery |
+| 🟡 **Proved under a stated structural hypothesis** | `2π²/3` (Lipschitz parametrization); sharp `8` (conformal hemisphere chart); `8 ⇐ mean half-ball ≥ 4` (cap-excess route, see the [gap audit](plans/gap_audit.md)) |
+| 🔬 **Numerical evidence only** | oriented calibrations `6.61`–`6.69`; ceiling `56ζ(3)/π²`; extremal metrics for genus 0–4 |
+| ❌ **Not proved** | the conjecture itself; uniformization or a Lipschitz parametrization for general fillings (Mathlib has neither) |
+
+### How it was built
+
+Every proof was written by an LLM agent (Claude) inside a **compiler-in-the-loop** harness.
+After each edit, [`scripts/verify_and_log.py`](scripts/verify_and_log.py) rebuilds the module
+with Lake, rejects any `sorry`, and appends a telemetry record to
+[`benchmarks/results.jsonl`](benchmarks/results.jsonl). The Lean kernel is the only judge, and
+the full library is rebuilt in CI on every push. Numerical experiments in
+[`scripts/`](scripts/) (~24k lines of Python) propose candidate invariants and calibrations.
+Promising ones become Lean targets. See
+[Neuro-Symbolic Architecture](#neuro-symbolic-architecture).
+
+---
+
+## Contents
+
+1. [Main result: the `π²/2` bound](#main-result-an-end-to-end-π²2-filling-area-bound) and the
+   stronger conditional results that follow it
+2. [Project overview](#project-overview): the conjecture and what is formalized
+3. [Neuro-symbolic architecture](#neuro-symbolic-architecture)
+4. [Benchmark & verification table](#benchmark--verification-table)
+5. [Verified declarations index](#verified-declarations-index): every module, with its main
+   theorems
+6. [Numerical exploration](#numerical-exploration-genus-02) ·
+   [Invariant discovery](#neuro-symbolic-invariant-discovery-genus-02) ·
+   [Counterexample search](#counterexample-search-genus-2--3--two-band-decomposition) ·
+   [Discrete FAC](#discrete-filling-area-conjecture-exact-enumeration-and-counterexample-search)
+7. [Python pipeline](#python-numerical-pipeline) · [Reproducing](#reproducing) ·
+   [Repository layout](#repository-layout)
+8. [Roadmap & gap audit](#roadmap) · [License](#license)
+
+Companion write-up: [`REPORT.md`](REPORT.md).
+
+---
 
 ## Main Result: an end-to-end `π²/2` filling area bound
 
@@ -3842,6 +3936,11 @@ from the cap-excess route (`μH[2] univ = ⊤` is trivial, otherwise `μH[2]` is
 `eight_le_of_mean_ball_ge_four'` needs only `4 ≤ mean boundary half-ball`. Verified with
 `scripts/verify_and_log.py`: `[PASS]`, 0 warnings, no `sorry`/`axiom`. This does **not** prove the
 conjecture; the residual hypothesis is the analytic bound `4 ≤ mean half-ball + deficit`.
+
+## Citing
+
+If this work is useful to you, please cite it via [`CITATION.cff`](CITATION.cff)
+(GitHub's *Cite this repository* button).
 
 ## License
 
