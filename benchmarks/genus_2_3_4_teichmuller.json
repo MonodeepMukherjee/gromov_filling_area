@@ -1,0 +1,388 @@
+{
+ "script": "scripts/higher_genus_teichmuller_systole.py",
+ "model": "piecewise-flat metric, interior-vertex discrete conformal factor over a hemisphere-profile base; areas are upper bounds for this model",
+ "normalization": "boundary length 2 pi; hemisphere area 2 pi",
+ "config": {
+  "genera": [
+   2,
+   3,
+   4
+  ],
+  "restarts": 1,
+  "workers": 2,
+  "min_vertices": 400,
+  "levels": 2,
+  "steiner_k": 3,
+  "certify_k": 16,
+  "maxiter": 150,
+  "strict_tol": 0.0001,
+  "jitter": 0.15
+ },
+ "summary": {
+  "2": {
+   "certified_runs": 1,
+   "best_area": 14.575527757973282,
+   "best_area_over_2pi": 2.3197672908545783,
+   "gap_area_minus_2pi": 8.292342450793695,
+   "best_restart": 0,
+   "active_web": {
+    "boundary_angle_over_pi_min": 1.106362285493845,
+    "boundary_angle_over_pi_median": 1.1265432793211163,
+    "boundary_vertices_near_pi": 0,
+    "note": "boundary-pair tightness is trivial (boundary arc); see angles"
+   }
+  },
+  "3": {
+   "certified_runs": 1,
+   "best_area": 14.977961079506402,
+   "best_area_over_2pi": 2.3838165432414646,
+   "gap_area_minus_2pi": 8.694775772326816,
+   "best_restart": 0,
+   "active_web": {
+    "boundary_angle_over_pi_min": 1.0920550490056768,
+    "boundary_angle_over_pi_median": 1.1035459352720354,
+    "boundary_vertices_near_pi": 0,
+    "note": "boundary-pair tightness is trivial (boundary arc); see angles"
+   }
+  },
+  "4": {
+   "certified_runs": 1,
+   "best_area": 17.160318775233108,
+   "best_area_over_2pi": 2.7311495581110083,
+   "gap_area_minus_2pi": 10.877133468053522,
+   "best_restart": 0,
+   "active_web": {
+    "boundary_angle_over_pi_min": 1.0062984836426587,
+    "boundary_angle_over_pi_median": 1.011602267274378,
+    "boundary_vertices_near_pi": 6,
+    "note": "boundary-pair tightness is trivial (boundary arc); see angles"
+   }
+  }
+ },
+ "caveats": [
+  "Not A_inf(g): one triangulation and one conformal class per run.",
+  "Steiner-graph certification is numerical evidence, not a proof.",
+  "No hyperelliptic symmetry is imposed; the branched-cover model was not run."
+ ],
+ "runs": [
+  {
+   "genus": 2,
+   "restart": 0,
+   "seed": null,
+   "n_vertices": 419,
+   "n_edges": 1194,
+   "n_boundary": 72,
+   "hemisphere_scale_c": 2.6451702162235087,
+   "start": {
+    "area": 30.118802334783062,
+    "area_over_2pi": 4.793556271588443,
+    "min_triangle_slack": 0.04008401592312521,
+    "median_face_fatness": 0.5918282741521651,
+    "min_boundary_angle_over_pi": 1.2289938839913443,
+    "max_violation_edge_graph": 9.976370859954287e-05,
+    "k3_violation": 9.976370860043104e-05,
+    "k16_violation": 9.976370860265149e-05,
+    "exact_lower_bound": 0.0,
+    "certified": true,
+    "strictly_feasible": true
+   },
+   "stages": [
+    {
+     "penalty_weight": 100.0,
+     "nit": 150,
+     "objective": 54.26570702588505,
+     "seconds": 83.47,
+     "area": 14.168424493063876,
+     "area_over_2pi": 2.2549747938953972,
+     "min_triangle_slack": 0.04451787209190994,
+     "median_face_fatness": 0.491405039931596,
+     "min_boundary_angle_over_pi": 1.1026924980738022,
+     "max_violation_edge_graph": 3.1086244689504383e-15,
+     "k3_violation": 0.002252276195644054
+    },
+    {
+     "penalty_weight": 1000.0,
+     "nit": 150,
+     "objective": 54.24066573176699,
+     "seconds": 71.25,
+     "area": 14.160626215008023,
+     "area_over_2pi": 2.2537336593952033,
+     "min_triangle_slack": 0.04195980323912596,
+     "median_face_fatness": 0.4915695938909409,
+     "min_boundary_angle_over_pi": 1.1047976363936138,
+     "max_violation_edge_graph": 3.1086244689504383e-15,
+     "k3_violation": 0.0002916801171619632
+    },
+    {
+     "penalty_weight": 10000.0,
+     "nit": 150,
+     "objective": 54.23746257351744,
+     "seconds": 92.18,
+     "area": 14.157096978692529,
+     "area_over_2pi": 2.253171963990253,
+     "min_triangle_slack": 0.04248127375749966,
+     "median_face_fatness": 0.492129577156841,
+     "min_boundary_angle_over_pi": 1.1051643451166928,
+     "max_violation_edge_graph": 3.1086244689504383e-15,
+     "k3_violation": 4.988371664049751e-05
+    }
+   ],
+   "final": {
+    "mode": "scale",
+    "scale": 1.015291802644533,
+    "area": 14.575527757973282,
+    "area_over_2pi": 2.3197672908545783,
+    "min_triangle_slack": 0.04313088901188766,
+    "median_face_fatness": 0.49212957715684147,
+    "min_boundary_angle_over_pi": 1.106362285493845,
+    "max_violation_edge_graph": 3.1086244689504383e-15,
+    "k3_violation": 3.9968028886505635e-15,
+    "k16_violation": 9.999999998866471e-05,
+    "exact_lower_bound": 0.0,
+    "certified": true,
+    "strictly_feasible": true,
+    "structure": {
+     "handle_region": "core faces (subdivided punctured closed surface); collar = fan collar + quad-strip ring",
+     "handle_faces": 100,
+     "collar_faces": 672,
+     "handle_edges": 163,
+     "collar_edges": 1031,
+     "handle_area": 1.8077074892484655,
+     "collar_area": 12.767820268724815,
+     "handle_area_fraction": 0.12402346722982924,
+     "handle_to_collar_area_ratio": 0.14158309337080058,
+     "handle_to_collar_mean_face_area_ratio": 0.9514383874517798,
+     "handle_mean_edge_length": 0.25730762053033673,
+     "collar_mean_edge_length": 0.263403252202458,
+     "handle_to_collar_mean_edge_length_ratio": 0.9768581761191162,
+     "handle_total_edge_length_to_collar_area": 3.2849101306024067
+    },
+    "active_web": {
+     "boundary_angle_over_pi_min": 1.106362285493845,
+     "boundary_angle_over_pi_median": 1.1265432793211163,
+     "boundary_vertices_near_pi": 0,
+     "note": "boundary-pair tightness is trivial (boundary arc); see angles"
+    },
+    "conformal_factor": {
+     "min": -0.8533618930097784,
+     "max": 0.5714231050731388,
+     "mean_interior": -0.46786104306174453
+    }
+   },
+   "seconds": 763.9
+  },
+  {
+   "genus": 3,
+   "restart": 0,
+   "seed": null,
+   "n_vertices": 417,
+   "n_edges": 1226,
+   "n_boundary": 40,
+   "hemisphere_scale_c": 1.8829023419496353,
+   "start": {
+    "area": 27.14870838387707,
+    "area_over_2pi": 4.320851137854417,
+    "min_triangle_slack": 0.05135915888826069,
+    "median_face_fatness": 0.7379158582893515,
+    "min_boundary_angle_over_pi": 1.3142543593208054,
+    "max_violation_edge_graph": 4.440892098500626e-16,
+    "k3_violation": 4.440892098500626e-16,
+    "k16_violation": 9.997499316849456e-05,
+    "exact_lower_bound": 0.0,
+    "certified": true,
+    "strictly_feasible": true
+   },
+   "stages": [
+    {
+     "penalty_weight": 100.0,
+     "nit": 150,
+     "objective": 55.516967838604955,
+     "seconds": 35.26,
+     "area": 14.66422792815553,
+     "area_over_2pi": 2.3338843613921756,
+     "min_triangle_slack": 0.04435909164346255,
+     "median_face_fatness": 0.6757601873146848,
+     "min_boundary_angle_over_pi": 1.0788841116318266,
+     "max_violation_edge_graph": 4.440892098500626e-16,
+     "k3_violation": 0.002052527626375422
+    },
+    {
+     "penalty_weight": 1000.0,
+     "nit": 150,
+     "objective": 55.49509402348151,
+     "seconds": 32.79,
+     "area": 14.537976000134114,
+     "area_over_2pi": 2.313790742972685,
+     "min_triangle_slack": 0.040468691631496315,
+     "median_face_fatness": 0.6781266481689696,
+     "min_boundary_angle_over_pi": 1.0886083929406543,
+     "max_violation_edge_graph": 4.440892098500626e-16,
+     "k3_violation": 0.0003035810290592522
+    },
+    {
+     "penalty_weight": 10000.0,
+     "nit": 150,
+     "objective": 55.49242492426726,
+     "seconds": 40.05,
+     "area": 14.536700264752241,
+     "area_over_2pi": 2.3135877033805827,
+     "min_triangle_slack": 0.04047794633622501,
+     "median_face_fatness": 0.6783370628588195,
+     "min_boundary_angle_over_pi": 1.08928664003298,
+     "max_violation_edge_graph": 4.440892098500626e-16,
+     "k3_violation": 2.0272139115373733e-05
+    }
+   ],
+   "final": {
+    "mode": "scale",
+    "scale": 1.015485979941732,
+    "area": 14.977961079506402,
+    "area_over_2pi": 2.3838165432414646,
+    "min_triangle_slack": 0.04110478700127032,
+    "median_face_fatness": 0.6783370628588207,
+    "min_boundary_angle_over_pi": 1.0920550490056768,
+    "max_violation_edge_graph": 4.440892098500626e-16,
+    "k3_violation": 4.440892098500626e-16,
+    "k16_violation": 9.999999997223341e-05,
+    "exact_lower_bound": 0.0,
+    "certified": true,
+    "strictly_feasible": true,
+    "structure": {
+     "handle_region": "core faces (subdivided punctured closed surface); collar = fan collar + quad-strip ring",
+     "handle_faces": 148,
+     "collar_faces": 656,
+     "handle_edges": 237,
+     "collar_edges": 989,
+     "handle_area": 2.9071014934557926,
+     "collar_area": 12.07085958605061,
+     "handle_area_fraction": 0.1940919380164123,
+     "handle_to_collar_area_ratio": 0.24083632758145182,
+     "handle_to_collar_mean_face_area_ratio": 1.0674907492799486,
+     "handle_mean_edge_length": 0.23616728083224509,
+     "collar_mean_edge_length": 0.24438552331468322,
+     "handle_to_collar_mean_edge_length_ratio": 0.9663718113455685,
+     "handle_total_edge_length_to_collar_area": 4.636922926510083
+    },
+    "active_web": {
+     "boundary_angle_over_pi_min": 1.0920550490056768,
+     "boundary_angle_over_pi_median": 1.1035459352720354,
+     "boundary_vertices_near_pi": 0,
+     "note": "boundary-pair tightness is trivial (boundary arc); see angles"
+    },
+    "conformal_factor": {
+     "min": -0.9233548818582263,
+     "max": 0.9319947232084372,
+     "mean_interior": -0.2886236655626934
+    }
+   },
+   "seconds": 426.2
+  },
+  {
+   "genus": 4,
+   "restart": 0,
+   "seed": null,
+   "n_vertices": 439,
+   "n_edges": 1322,
+   "n_boundary": 16,
+   "hemisphere_scale_c": 0.9586839002169665,
+   "start": {
+    "area": 28.510462616846095,
+    "area_over_2pi": 4.53758105530775,
+    "min_triangle_slack": 0.06537407392020977,
+    "median_face_fatness": 0.9658716923339806,
+    "min_boundary_angle_over_pi": 1.2789383882467005,
+    "max_violation_edge_graph": 8.881784197001252e-16,
+    "k3_violation": 8.881784197001252e-16,
+    "k16_violation": 9.974537084822543e-05,
+    "exact_lower_bound": 0.0,
+    "certified": true,
+    "strictly_feasible": true
+   },
+   "stages": [
+    {
+     "penalty_weight": 100.0,
+     "nit": 150,
+     "objective": 59.64262934966721,
+     "seconds": 23.82,
+     "area": 16.781595088391427,
+     "area_over_2pi": 2.670873811284168,
+     "min_triangle_slack": 0.08051401814830013,
+     "median_face_fatness": 0.9426426114459265,
+     "min_boundary_angle_over_pi": 1.0002414868422493,
+     "max_violation_edge_graph": 8.881784197001252e-16,
+     "k3_violation": 0.003525164919694568
+    },
+    {
+     "penalty_weight": 1000.0,
+     "nit": 150,
+     "objective": 59.62524418136522,
+     "seconds": 18.87,
+     "area": 16.78815961184293,
+     "area_over_2pi": 2.671918587640517,
+     "min_triangle_slack": 0.08089863836300842,
+     "median_face_fatness": 0.9428094880533529,
+     "min_boundary_angle_over_pi": 1.0002963495792043,
+     "max_violation_edge_graph": 8.881784197001252e-16,
+     "k3_violation": 0.00024434295779496296
+    },
+    {
+     "penalty_weight": 10000.0,
+     "nit": 150,
+     "objective": 59.62375709463665,
+     "seconds": 17.32,
+     "area": 16.791278726445817,
+     "area_over_2pi": 2.672415010147637,
+     "min_triangle_slack": 0.08096822313467944,
+     "median_face_fatness": 0.942767568028827,
+     "min_boundary_angle_over_pi": 1.0003158763030497,
+     "max_violation_edge_graph": 8.881784197001252e-16,
+     "k3_violation": 3.5390355915598803e-05
+    }
+   ],
+   "final": {
+    "mode": "scale",
+    "scale": 1.0109937833651754,
+    "area": 17.160318775233108,
+    "area_over_2pi": 2.7311495581110083,
+    "min_triangle_slack": 0.08185837023928533,
+    "median_face_fatness": 0.9427675680288272,
+    "min_boundary_angle_over_pi": 1.0062984836426587,
+    "max_violation_edge_graph": 8.881784197001252e-16,
+    "k3_violation": 8.881784197001252e-16,
+    "k16_violation": 9.999999998822062e-05,
+    "exact_lower_bound": 0.0,
+    "certified": true,
+    "strictly_feasible": true,
+    "structure": {
+     "handle_region": "core faces (subdivided punctured closed surface); collar = fan collar + quad-strip ring",
+     "handle_faces": 196,
+     "collar_faces": 680,
+     "handle_edges": 315,
+     "collar_edges": 1007,
+     "handle_area": 3.2544481425735476,
+     "collar_area": 13.905870632659557,
+     "handle_area_fraction": 0.1896496321076844,
+     "handle_to_collar_area_ratio": 0.2340341161329444,
+     "handle_to_collar_mean_face_area_ratio": 0.8119550967877663,
+     "handle_mean_edge_length": 0.20114109654004034,
+     "collar_mean_edge_length": 0.22008468100778644,
+     "handle_to_collar_mean_edge_length_ratio": 0.9139259289606082,
+     "handle_total_edge_length_to_collar_area": 4.556309136179196
+    },
+    "active_web": {
+     "boundary_angle_over_pi_min": 1.0062984836426587,
+     "boundary_angle_over_pi_median": 1.011602267274378,
+     "boundary_vertices_near_pi": 6,
+     "note": "boundary-pair tightness is trivial (boundary arc); see angles"
+    },
+    "conformal_factor": {
+     "min": -0.8976482133650221,
+     "max": 0.7458606076297637,
+     "mean_interior": -0.23174047922642402
+    }
+   },
+   "seconds": 204.1
+  }
+ ],
+ "seconds": 768.8
+}
