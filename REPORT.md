@@ -983,6 +983,37 @@ deliberately bad starts found a lower-area basin. The hunt found no counterexamp
 
 ---
 
+### Higher genus (g = 2, 3, 4): conformal-factor search and `HigherGenusFilling`
+
+**Numerics** (`scripts/higher_genus_teichmuller_systole.py`,
+`benchmarks/genus_2_3_4_teichmuller.json`). Piecewise-flat fillings with at least 400 vertices.
+Variables: an interior-vertex discrete conformal factor over a hemisphere-profile base.
+Optimizer: L-BFGS-B with Steiner-Dijkstra distance subgradients and penalties 1e2 to 1e4.
+Certification: k = 16 Steiner graph plus the exact corner-cut bound. One restart per genus,
+150 iterations per stage.
+
+| g | V | n_b | certified area / 2π |
+| :---: | :---: | :---: | :---: |
+| 2 | 419 | 72 | 2.320 |
+| 3 | 417 | 40 | 2.384 |
+| 4 | 439 | 16 | 2.731 |
+
+These numbers are upper bounds for a restricted model: one triangulation and one conformal
+class. They are **not** the infimum `A_inf(g)`. They are well above the 1.0–1.2 · 2π that the
+edge-length searches in §4.4–4.5 reach. No hyperelliptic symmetry was imposed. No counterexample
+was found.
+
+**Lean** (`GromovFillingArea/HigherGenusFilling.lean`, PASS, 0 warnings): Euler-characteristic
+bookkeeping for cutting the g handles (`eulerChar_cut_handles`). The pants count `2g − 1`.
+Riemann–Hurwitz for the hyperelliptic quotient (`χ = 1`, a disk). The quotient pseudometric of
+an isometric involution (`invDist_triangle`) and its boundary lower bound. The handle-neck
+dichotomy with an assumed collar inequality (`handle_neck_dichotomy`).
+
+**Negative finding.** The hyperelliptic involution acts on `∂M` as the half-turn. So the quotient
+disk fills a circle of length π, not 2π. Lifting the genus-0 bound gives only `Area(M) ≥ π`
+(`hyperelliptic_lift_area`, `hyperelliptic_lift_short`). The quotient argument alone does not
+prove 2π for hyperelliptic fillings. The pinching branch of the dichotomy is not formalized.
+
 ## Appendix: reproducing
 
 ```bash
