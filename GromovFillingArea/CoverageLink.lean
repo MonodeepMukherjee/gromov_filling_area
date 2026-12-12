@@ -8,7 +8,7 @@ module
 public import GromovFillingArea.CircleDistCoeff
 public import GromovFillingArea.EmbeddedAreaFormula
 public import GromovFillingArea.WindNumberDegree
-public import GromovFillingArea.RiemannianParamFilling
+public import GromovFillingArea.RiemannianCLZ
 
 /-!
 # The coverage link (Lemma 3.4 of Chen–Li–Zhong, last input)
@@ -25,7 +25,9 @@ This module discharges the `coverage` field of `RiemannianCLZFilling` for a
 * `fillMap`: the mixed Fourier map on the filling itself, with `mixMap distFun = fillMap ∘ param`;
 * `conj_fillMap_boundary`: on the boundary `conj (fillMap (ι s)) = curve s` (circle-distance
   coefficients, `fourierCoeffOn_circDist`);
-* `coverage`: the field, via `mem_range_of_windNumber_ne_zero` applied to `conj ∘ fillMap`.
+* `coverage_of_boundary_relation`: the field, via `mem_range_of_windNumber_ne_zero`
+  applied to `conj ∘ fillMap`;
+* `hausdorff_bound_of_boundary_relation`: `56ζ(3)/π² ≤ μH[2]` with only `area_formula` assumed.
 -/
 
 @[expose] public section
@@ -208,7 +210,7 @@ theorem conj_fillMap_boundary (F : RiemannianParamFilling M) {n : ℕ}
   rw [fillMap, curve, Finset.sum_range]
   simp only [hc, map_mul, map_sum, map_ofNat, Complex.conj_ofReal, conj_ex'_neg, Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [mixCoeff, dif_pos k.isLt]
+  rw [mixCoeff, dite_eq_left k.isLt]
   simp only [Fin.eta, oddFreq]
   push_cast
   ring
@@ -217,7 +219,7 @@ theorem conj_fillMap_boundary (F : RiemannianParamFilling M) {n : ℕ}
 theorem abs_jac2_conj (f : E2 →L[ℝ] ℂ) :
     |jac2 ((conjL : ℂ →L[ℝ] ℂ).comp f)| = |jac2 f| := by
   have h : jac2 ((conjL : ℂ →L[ℝ] ℂ).comp f) = -jac2 f := by
-    simp only [jac2, ContinuousLinearMap.coe_comp', Function.comp_apply,
+    simp only [jac2, ContinuousLinearMap.coe_comp, Function.comp_apply,
       ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply, RCLike.conj_conj]
     simp only [Complex.mul_im, Complex.conj_re, Complex.conj_im]
     ring
@@ -237,7 +239,7 @@ theorem coverage_of_boundary_relation (F : RiemannianParamFilling M)
   set G : E2 → ℂ := fun x => conjL (mixMap F.distFun U j x)
   have hGg : G = g ∘ F.param := rfl
   have hgl : LipschitzWith (Real.toNNReal (2 * ∑ k, |U j k|)) g := by
-    have h := Complex.conjLIE.lipschitz.comp (lipschitzWith_fillMap F U j)
+    have h := Complex.conjLIE.lipschitzWith.comp (lipschitzWith_fillMap F U j)
     rw [one_mul] at h
     exact h
   have hGl : LipschitzWith (Real.toNNReal (2 * ∑ k, |U j k|) * F.lip) G := by
@@ -270,5 +272,18 @@ theorem coverage_of_boundary_relation (F : RiemannianParamFilling M)
     exact hr
   have h := curveArea_le_integral_abs_jac2_of_lipschitz (by omega) rfl hgap hGl hD hint' hcover
   simpa only [hfd, abs_jac2_conj] using h
+
+/-- **Chen–Li–Zhong with coverage proved.** For a Riemannian-parametrized filling on a measurable
+domain whose boundary loop is a product of squares (every compact surface), the only remaining
+analytic assumption is the `area_formula` field of `RiemannianParamFilling`. -/
+theorem hausdorff_bound_of_boundary_relation (F : RiemannianParamFilling M)
+    (hrel : TopologicalSurfaceFilling.boundaryClass F.ι F.isometry_ι.continuous ∈
+      TopologicalSurfaceFilling.squares (FundamentalGroup M (F.ι 0)))
+    (hD : MeasurableSet F.dom) :
+    ENNReal.ofReal (56 * (riemannZeta 3).re / Real.pi ^ 2) ≤
+      MeasureTheory.Measure.hausdorffMeasure 2 (Set.univ : Set M) :=
+  RiemannianCLZFilling.hausdorff_bound
+    { toRiemannianParamFilling := F
+      coverage := coverage_of_boundary_relation F hrel hD }
 
 end FourierJordan

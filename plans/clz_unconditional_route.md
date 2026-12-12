@@ -164,3 +164,25 @@ multiplicity area formula and no winding/degree theory, so coverage needs both t
   `A₀ : E2 →L F` and `η > 0` there is a contraction `P : F →L E2` with
   `√det(AᵀA) - η ≤ |det(P ∘ A)|` for `A` near `A₀` (explicit orthonormal tangent frame;
   `P = 0` at degenerate `A₀`). Next: step 3, countable partition + injective `param` ⇒ sum.
+
+## Coverage DONE (2026-12-12, `CircleDistCoeff` + `CoverageLink`, PASS)
+- `fourierCoeffOn_circDist`: odd coefficients of `θ ↦ ‖s - θ‖` are `-(ρₙ/2) e^{-ins}`.
+- `CoverageLink`: Lipschitz image bound (Rademacher + null Lipschitz images), `fillMap` on the
+  filling (`mixMap distFun = fillMap ∘ param`, Lipschitz), boundary identity
+  `conj (fillMap (ι s)) = curve s`, `|jac2 (conj ∘ f)| = |jac2 f|`, and
+  `coverage_of_boundary_relation` (the `coverage` field, given `boundaryClass ∈ squares` and
+  `MeasurableSet dom`).
+- `hausdorff_bound_of_boundary_relation`: `56ζ(3)/π² ≤ μH[2](M)` for a `RiemannianParamFilling`
+  with that boundary relation. **Only remaining assumption: `area_formula`.**
+- `EmbeddedAreaSum` step 3 (verified 2026-12-12): `embedded_area_formula`: for `param`
+  Lipschitz and INJECTIVE on measurable finite-measure `dom`, `emb` 1-Lipschitz,
+  `(4/π)∫_dom √det G ≤ μH[2](M)` — exactly the `area` hypothesis of `embedded_hausdorff_bound`.
+  (`ApproxFDerivGeneral`: Mathlib's `norm_fderiv_sub_le` generalized to `E → F`.)
+  CLZ for injective Nash-embedded fillings now rests only on Lemma 3.4 (`EmbCoverage`).
+
+## GOAL REACHED (2026-12-12, `CLZUnconditional`, PASS)
+`clz_hausdorff_bound`: `56ζ(3)/π² ≤ μH[2](M)` with NO assumed analytic fields. Hypotheses:
+`param` Lipschitz, onto, injective on measurable finite-measure `dom`; 1-Lipschitz `emb : M → ℝᴺ`
+infinitesimal isometry along `param` a.e.; boundary loop ∈ squares (every compact surface).
+Combines `embedded_area_formula` (EmbeddedAreaSum), `embedded_hausdorff_bound` (GramLimit) and
+`embCoverage_of_boundary_relation` (coverage from raw data; integrability via Lipschitz bound).

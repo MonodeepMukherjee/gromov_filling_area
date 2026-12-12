@@ -222,3 +222,5 @@ public import GromovFillingArea.WindingCovering
 public import GromovFillingArea.OddModeAE
 public import GromovFillingArea.OddModeEnergy
 public import GromovFillingArea.TangentProjection
+public import GromovFillingArea.CircleDistCoeff
+public import GromovFillingArea.CoverageLink
