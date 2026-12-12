@@ -4,11 +4,14 @@
 
 * proof-pipeline.svg        -- the three steps of the unconditional pi^2/2 bound
 * verification-timeline.svg -- compiler-in-the-loop telemetry from benchmarks/results.jsonl
+* library-map.svg           -- Lean lines/theorems grouped by theme
+* barrier-map.svg           -- proved bounds vs n-anchor numerical ceilings
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -17,6 +20,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.dates as mdates  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
@@ -163,7 +167,119 @@ def verification_timeline() -> None:
     print(f"timeline: {total} runs, {rate:.1f}% pass, {len(stamps)} modules")
 
 
+THEMES = [
+    ("Certified numerics (decide +kernel)", r"^(Certified|Oriented.*Certificate)"),
+    ("Fourier / Kuratowski / ζ(3)", r"^(Fourier|Kuratowski|Zeta|Odd|Parseval|L2Energy"
+                                     r"|Spectral|SharpFirstMode|CircleDist|MultiMode"
+                                     r"|WeightedZeta|OptimalCalibration)"),
+    ("Pu, conformal & Riemannian", r"^(Pu|Conformal|Stereographic|Riemannian|Isothermal"
+                                    r"|Radial|Hemisphere|LeviCivita|Uniformized)"),
+    ("Anchor maps & ℓ∞ₙ geometry", r"^(LInf|Linf|NAnchor|ThreeAnchor|ThreePoint|Diamond"
+                                    r"|QuarterCircle|Brunn|Zonotope|Planar|Tilted|Lipschitz"
+                                    r"|NearlyLinear|Cube|Strip|TightSpan|Zust)"),
+    ("Topology: Brouwer, winding, covering", r"^(Brouwer|Wind|Disk|Boundary|Degree|Hex"
+                                              r"|Coverage|Topological|Fundamental|Square"
+                                              r"|Tangent)"),
+    ("Urysohn width & coarea", r"^(Urysohn|Slice|Incidence|DiscreteCoarea)"),
+    ("Antipodal gluing & higher genus", r"^(Antipodal|Higher|Teichmuller|Jenkins|Loewner"
+                                         r"|Harmonic|Branched|Handle|Cap|Angular)"),
+]
+
+
+def library_map() -> None:
+    """Lines and theorems of the Lean library, grouped by mathematical theme."""
+    stats: dict[str, list[int]] = {name: [0, 0, 0] for name, _ in THEMES}
+    stats["Foundations & misc."] = [0, 0, 0]
+    thm = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+)?(?:theorem|lemma)\s")
+    for path in sorted((ROOT / "GromovFillingArea").glob("*.lean")):
+        text = path.read_text().splitlines()
+        key = next((n for n, rx in THEMES if re.match(rx, path.stem)), "Foundations & misc.")
+        stats[key][0] += len(text)
+        stats[key][1] += sum(1 for ln in text if thm.match(ln))
+        stats[key][2] += 1
+    items = sorted(stats.items(), key=lambda kv: kv[1][0])
+    names = [k for k, _ in items]
+    lines = np.array([v[0] for _, v in items])
+    thms = np.array([v[1] for _, v in items])
+    mods = np.array([v[2] for _, v in items])
+    palette = [MUTED, "#9333ea", AMBER, RED, TEAL, BLUE, "#0891b2", "#4f46e5"]
+
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13, 4.8), sharey=True,
+                                 gridspec_kw={"width_ratios": [3, 2]})
+    y = np.arange(len(names))
+    ax.barh(y, lines / 1000, color=palette[: len(names)], height=0.7)
+    for yi, (ln, md) in enumerate(zip(lines, mods)):
+        ax.text(ln / 1000 + 0.4, yi, f"{ln / 1000:.1f}k lines · {md} modules",
+                va="center", fontsize=10, color=INK)
+    ax.set_yticks(y, names, fontsize=11)
+    ax.set_xlabel("thousand lines of kernel-checked Lean")
+    ax.set_xlim(0, lines.max() / 1000 * 1.45)
+    bx.barh(y, thms, color=palette[: len(names)], height=0.7, alpha=0.55)
+    for yi, t in enumerate(thms):
+        bx.text(t + 8, yi, str(t), va="center", fontsize=10)
+    bx.set_xlabel("theorems & lemmas")
+    bx.set_xlim(0, thms.max() * 1.25)
+    for a in (ax, bx):
+        a.spines[["top", "right"]].set_visible(False)
+    fig.suptitle(f"The library at a glance: {lines.sum() / 1000:.0f}k lines, "
+                 f"{thms.sum():,} theorems, {mods.sum()} modules, 0 sorry",
+                 x=0.01, ha="left", fontsize=13, weight="bold")
+    fig.tight_layout()
+    fig.savefig(OUT / "library-map.svg", facecolor="white")
+    plt.close(fig)
+    print(f"library: {lines.sum()} lines, {thms.sum()} theorems, {mods.sum()} modules")
+
+
+def barrier_map() -> None:
+    """Proved bounds vs numerical ceilings of the n-anchor method."""
+    m = np.array([2, 3, 4, 5, 6, 8])
+    ceil = np.array([np.pi**2 / 2, 5.9928, 6.5047, 6.8085, 7.0127, 7.2682])
+    fit_m = m[2:]
+    b, a = np.polyfit(1 / fit_m, ceil[2:], 1)
+    mm = np.linspace(2, 40, 300)
+    zeta3 = 1.2020569031595942
+    clz = 56 * zeta3 / np.pi**2
+
+    fig, ax = plt.subplots(figsize=(13, 5))
+    ax.axhspan(0, np.pi**2 / 2, color=TEAL, alpha=0.10)
+    ax.axhspan(np.pi**2 / 2, 2 * np.pi**2 / 3, color=BLUE, alpha=0.08)
+    ax.axhline(8, color=RED, lw=2.2)
+    ax.text(40, 8.08, "Gromov's conjecture: hemisphere = 8", ha="right", color=RED,
+            fontsize=11, weight="bold")
+    ax.axhline(clz, color=AMBER, lw=1.6, ls="--")
+    ax.text(40, clz + 0.08, f"constant-calibration ceiling 56ζ(3)/π² ≈ {clz:.2f}",
+            ha="right", color=AMBER, fontsize=10)
+    ax.text(39.5, 2.2, "proved for every\nisometric filling\n(≤ π²/2 ≈ 4.93)",
+            ha="right", color=TEAL, fontsize=10)
+    ax.text(39.5, 5.25, "proved for Lipschitz fillings (≤ 2π²/3 ≈ 6.58)",
+            ha="right", color=BLUE, fontsize=10)
+    ax.plot(mm[mm >= 4], a + b / mm[mm >= 4], color=INK, lw=1.2, ls=":",
+            label=f"fit a + b/m → {a:.3f}")
+    ax.plot(m, ceil, "o-", color=INK, ms=8, lw=2,
+            label="numerical ceiling of the m-anchor ℓ∞ₘ argument")
+    for mi, ci in zip(m, ceil):
+        ax.annotate(f"{ci:.2f}", (mi, ci), textcoords="offset points", xytext=(0, 10 if mi == 8 else -18),
+                    ha="center", fontsize=9, color=INK)
+    ax.set_xscale("log")
+    ax.set_xticks([2, 3, 4, 5, 6, 8, 12, 20, 40], ["2", "3", "4", "5", "6", "8", "12",
+                                                    "20", "40"])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlim(1.8, 42)
+    ax.set_ylim(0, 8.7)
+    ax.set_xlabel("effective number of boundary anchors m")
+    ax.set_ylabel("μH² lower bound (Mathlib units)")
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 0.17), frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title("Where proofs stand and how far anchor maps could reach",
+                 loc="left", fontsize=13, weight="bold")
+    fig.tight_layout()
+    fig.savefig(OUT / "barrier-map.svg", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     proof_pipeline()
     verification_timeline()
+    library_map()
+    barrier_map()

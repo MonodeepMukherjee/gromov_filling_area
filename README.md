@@ -10,7 +10,7 @@
 ![axioms](https://img.shields.io/badge/custom%20axioms-0-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache%202.0-lightgrey)
 
-**~80,000 lines of kernel-checked Lean** · **~3,500 theorems** · **200+ modules** ·
+**~90,000 lines of kernel-checked Lean** · **~4,000 theorems** · **280 modules** ·
 **1,000+ logged verification runs** · **0 `sorry` · 0 custom axioms**
 
 **Can a disk spanning a circle of length 2π have less area than the round hemisphere?
@@ -56,6 +56,11 @@ conjecture reads `8 ≤ μH[2](M)`. Each step below is a Lean theorem whose
 1.27   3.14   4.93      5.85        6.58   ┊ oriented LPs 6.61–6.69   ┊ ceiling 56ζ(3)/π² ≈ 6.82
                                            └──── numerical frontier ──┘ for constant calibrations
 ```
+
+<img src="docs/assets/barrier-map.svg" alt="Proved lower bounds (pi^2/2 for all fillings,
+2pi^2/3 for Lipschitz fillings) against the numerical ceilings of m-anchor sup-norm arguments,
+which rise from 4.93 to 7.27 and extrapolate to about 8.03; the constant-calibration ceiling
+56 zeta(3)/pi^2 and the conjectured value 8 are marked" width="100%">
 
 ### Highlights
 
@@ -883,6 +888,10 @@ directly after `no_boundary_retraction` was added.
 ---
 
 ## Verified Declarations Index
+
+<img src="docs/assets/library-map.svg" alt="Lean lines and theorem counts per theme:
+certified numerics dominate, followed by anchor-map geometry, Pu/conformal, Fourier/zeta,
+topology, antipodal gluing and Urysohn width" width="100%">
 
 All 178 theorems below are kernel-checked, with no `sorry`, no `admit`, and no
 custom `axiom`.
