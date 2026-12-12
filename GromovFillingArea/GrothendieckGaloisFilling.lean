@@ -16,14 +16,14 @@ Combinatorial side of Grothendieck's correspondence: a degree-`d` dessin is a tr
 triple `(σ₀, σ₁, σ_∞)` of permutations of `{0, …, d-1}` with `σ₀ σ₁ σ_∞ = 1`; its genus is
 given by Riemann–Hurwitz, `2 - 2g = c(σ₀) + c(σ₁) + c(σ_∞) - d`.
 
-Permutations are encoded as maps `ℕ → ℕ` restricted to `[0, d)` so that every check is a
-kernel `decide` over raw `Nat` arithmetic.
+Permutations are encoded as maps `ℕ → ℕ` restricted to `[0, d)`, so every predicate is a
+decidable `Bool` over raw `Nat` arithmetic.
 
 * `cycleCount`: number of cycles, counted as orbit minima.
 * `one_le_cycleCount`: every permutation of a nonempty set has a cycle.
 * `IsDessin.degree_ge`: a genus-`g` dessin has degree `d ≥ 2g + 1`.
-* `cyclicDessin_isDessin`, `cyclicDessin_genus`: the cyclic dessin of degree `2g + 1`
-  realizes genus `g` for every `g ≤ 9`, so the degree bound is sharp on `g = 0..9`.
+* `cyclicDessin_isDessin`, `cyclicDessin_genus`, `min_dessin_degree`: the cyclic dessin
+  of degree `2g + 1` realizes genus `g` for every `g`, so the degree bound is sharp.
 * `BelyiPullbackModel.area_ge`: if a degree-`d` Belyi map pulls back a form of total mass `A`
   on `S²` whose pullback has comass `≤ c` on the filling, then `Area(M) ≥ d A / c`.
 * `BelyiPullbackModel.two_pi_le_area`: in particular `Area(M) ≥ 2π` once `2π c ≤ d A`.
@@ -103,35 +103,118 @@ def cycShift (d s : ℕ) (i : ℕ) : ℕ := (i + s) % d
 /-- `σ_∞` of the cyclic dessin, `i ↦ i + d - 2 (mod d)`. -/
 def cycInf (d : ℕ) (i : ℕ) : ℕ := (i + (d - 2)) % d
 
-/-- The cyclic dessin of degree `2g + 1` is a dessin, for every `g ≤ 9`. -/
-theorem cyclicDessin_isDessin (g : Fin 10) :
+/-- Closed form of the iterates of a cyclic shift. -/
+lemma iter_cycShift {d i : ℕ} (s k : ℕ) (hi : i < d) :
+    iter (cycShift d s) k i = (i + k * s) % d := by
+  induction k with
+  | zero => simp [iter, Nat.mod_eq_of_lt hi]
+  | succ k ih =>
+    simp only [iter, ih, cycShift, Nat.mod_add_mod]
+    congr 1
+    ring
+
+/-- `cycInf` is the shift by `d - 2`. -/
+lemma cycInf_eq (d : ℕ) : cycInf d = cycShift d (d - 2) := rfl
+
+/-- A positive point that some iterate sends to `0` is not an orbit minimum. -/
+lemma isOrbitMin_false {d : ℕ} {f : ℕ → ℕ} {i k : ℕ} (hi : 0 < i) (hk : k < d)
+    (h0 : iter f k i = 0) : IsOrbitMin d f i = false := by
+  unfold IsOrbitMin
+  rw [List.all_eq_false]
+  exact ⟨k, List.mem_range.mpr hk, by simp [h0]; omega⟩
+
+/-- A permutation in which every point of `(0, d)` reaches `0` within `d` steps is a
+single cycle. -/
+lemma cycleCount_eq_one {d : ℕ} (hd : 0 < d) (f : ℕ → ℕ)
+    (hit : ∀ i, 0 < i → i < d → ∃ k < d, iter f k i = 0) : cycleCount d f = 1 := by
+  obtain ⟨n, rfl⟩ : ∃ n, d = n + 1 := ⟨d - 1, by omega⟩
+  unfold cycleCount
+  rw [List.range_succ_eq_map, List.filter_cons_of_pos (isOrbitMin_zero _ f)]
+  suffices h : List.filter (IsOrbitMin (n + 1) f) (List.map Nat.succ (List.range n)) = [] by
+    simp [h]
+  rw [List.filter_eq_nil_iff]
+  intro x hx
+  obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
+  have hi' := List.mem_range.mp hi
+  obtain ⟨k, hk, h0⟩ := hit (i + 1) (by omega) (by omega)
+  simp [isOrbitMin_false (by omega : 0 < i + 1) hk h0]
+
+/-- Shifts are permutations of `[0, d)`. -/
+lemma isPermOn_cycShift {d : ℕ} (hd : 0 < d) (s : ℕ) : IsPermOn d (cycShift d s) = true := by
+  simp only [IsPermOn, Bool.and_eq_true, List.all_eq_true, List.mem_range, cycShift]
+  refine ⟨fun i _ => decide_eq_true (Nat.mod_lt _ hd),
+    fun i hi j hj => decide_eq_true fun h => ?_⟩
+  have := Nat.ModEq.add_right_cancel' s h
+  rwa [Nat.ModEq, Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] at this
+
+/-- Every point of `(0, d)` reaches `0` under the unit shift. -/
+lemma hit_shift_one {d : ℕ} : ∀ i, 0 < i → i < d →
+    ∃ k < d, iter (cycShift d 1) k i = 0 := fun i hi hid =>
+  ⟨d - i, by omega, by
+    rw [iter_cycShift 1 _ hid, mul_one, Nat.add_sub_cancel' hid.le, Nat.mod_self]⟩
+
+/-- Every point of `(0, 2g+1)` reaches `0` under the shift by `2g - 1`. -/
+lemma hit_shift_inf (g : ℕ) : ∀ i, 0 < i → i < 2 * g + 1 →
+    ∃ k < 2 * g + 1, iter (cycInf (2 * g + 1)) k i = 0 := by
+  intro i hi hid
+  rw [cycInf_eq]
+  obtain ⟨h, rfl⟩ : ∃ h, g = h + 1 := ⟨g - 1, by omega⟩
+  have e : 2 * (h + 1) + 1 - 2 = 2 * h + 1 := by omega
+  rcases Nat.even_or_odd i with ⟨j, rfl⟩ | ⟨j, rfl⟩
+  · refine ⟨j, by omega, ?_⟩
+    rw [iter_cycShift _ _ hid, e, show j + j + j * (2 * h + 1) = j * (2 * (h + 1) + 1) by ring]
+    exact Nat.mul_mod_left _ _
+  · refine ⟨j + h + 2, by omega, ?_⟩
+    rw [iter_cycShift _ _ hid, e, show 2 * j + 1 + (j + h + 2) * (2 * h + 1) =
+      (j + h + 1) * (2 * (h + 1) + 1) by ring]
+    exact Nat.mul_mod_left _ _
+
+/-- `σ₀ σ₁ σ_∞ = 1` for the cyclic dessin of odd degree. -/
+lemma cyclic_prod_one (g i : ℕ) (hi : i < 2 * g + 1) :
+    cycShift (2 * g + 1) 1 (cycShift (2 * g + 1) 1 (cycInf (2 * g + 1) i)) = i := by
+  unfold cycShift cycInf
+  rw [Nat.mod_add_mod, add_assoc, Nat.mod_add_mod]
+  rcases Nat.eq_zero_or_pos g with rfl | hg
+  · omega
+  rw [show i + (2 * g + 1 - 2) + (1 + 1) = i + (2 * g + 1) by omega, Nat.add_mod_right,
+    Nat.mod_eq_of_lt hi]
+
+/-- The cyclic dessin of degree `2g + 1` is a dessin, for every genus `g`. -/
+theorem cyclicDessin_isDessin (g : ℕ) :
     IsDessin (2 * g + 1) (cycShift (2 * g + 1) 1) (cycShift (2 * g + 1) 1)
       (cycInf (2 * g + 1)) := by
-  refine ⟨by omega, ?_, ?_, ?_, ?_, ?_⟩ <;> revert g <;> decide +kernel
+  refine ⟨by omega, isPermOn_cycShift (by omega) 1, isPermOn_cycShift (by omega) 1,
+    isPermOn_cycShift (by omega) _, ?_, ?_⟩
+  · simp only [List.all_eq_true, List.mem_range, decide_eq_true_eq]
+    exact fun i hi => cyclic_prod_one g i hi
+  · simp only [IsTransitive, List.all_eq_true, List.any_eq_true, List.mem_range,
+      decide_eq_true_eq]
+    intro i hi
+    refine ⟨0, by omega, i, hi, ?_⟩
+    simp only [iter]
+    rw [show (fun x => cycShift (2 * g + 1) 1 x) = cycShift (2 * g + 1) 1 from rfl,
+      iter_cycShift 1 i (by omega), zero_add, mul_one, Nat.mod_eq_of_lt hi]
 
-/-- The cyclic dessin of degree `2g + 1` has genus exactly `g`, for every `g ≤ 9`
+/-- The cyclic dessin of degree `2g + 1` has genus exactly `g`, for every `g`
 (`σ₀, σ₁, σ_∞` are all single `(2g+1)`-cycles). -/
-theorem cyclicDessin_genus (g : Fin 10) :
+theorem cyclicDessin_genus (g : ℕ) :
     twiceGenus (2 * g + 1) (cycShift (2 * g + 1) 1) (cycShift (2 * g + 1) 1)
-      (cycInf (2 * g + 1)) = 2 * (g : ℕ) := by
-  have key : ∀ g : Fin 10,
-      cycleCount (2 * g + 1) (cycShift (2 * g + 1) 1) = 1 ∧
-        cycleCount (2 * g + 1) (cycInf (2 * g + 1)) = 1 := by decide +kernel
-  obtain ⟨h₁, h₂⟩ := key g
+      (cycInf (2 * g + 1)) = 2 * g := by
   unfold twiceGenus
-  rw [h₁, h₂]
+  rw [cycleCount_eq_one (by omega) _ hit_shift_one,
+    cycleCount_eq_one (by omega) _ (hit_shift_inf g)]
   push_cast
   ring
 
-/-- **Sharpness on `g = 0..9`.** For each genus `g ≤ 9` the minimal dessin degree is
-exactly `2g + 1`. -/
-theorem min_dessin_degree (g : Fin 10) :
+/-- **Sharpness in every genus.** For each `g` the minimal dessin degree is exactly
+`2g + 1`. -/
+theorem min_dessin_degree (g : ℕ) :
     (∃ s₀ s₁ s₂, IsDessin (2 * g + 1) s₀ s₁ s₂ ∧
-        twiceGenus (2 * g + 1) s₀ s₁ s₂ = 2 * (g : ℕ)) ∧
-      ∀ d s₀ s₁ s₂, IsDessin d s₀ s₁ s₂ → twiceGenus d s₀ s₁ s₂ = 2 * (g : ℕ) →
-        2 * (g : ℕ) + 1 ≤ d :=
+        twiceGenus (2 * g + 1) s₀ s₁ s₂ = 2 * g) ∧
+      ∀ d s₀ s₁ s₂, IsDessin d s₀ s₁ s₂ → twiceGenus d s₀ s₁ s₂ = 2 * g →
+        2 * g + 1 ≤ d :=
   ⟨⟨_, _, _, cyclicDessin_isDessin g, cyclicDessin_genus g⟩,
-    fun _ _ _ _ h hg => h.degree_ge hg⟩
+    fun _ _ _ _ h hg => h.degree_ge (by exact_mod_cast hg)⟩
 
 /-- Analytic data of a Belyi pullback bound on a filling `M`: a degree-`d` Belyi map
 `β : M → S²`, a form `ω` on `S²` of total mass `A > 0`, and a comass bound `c > 0` for
