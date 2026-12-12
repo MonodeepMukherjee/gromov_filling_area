@@ -8,7 +8,10 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Int.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Push
 
@@ -42,11 +45,9 @@ open Finset
 @[expose] public section
 
 noncomputable section
-
-open Classical
 namespace MengerEdgeDisjoint
 
-variable {V E : Type*} [DecidableEq V] [DecidableEq E]
+variable {V E : Type*} [DecidableEq V]
   (src tgt : E → V)
 
 /-- The contribution of edge `e` to the net outflow at `x`. -/
@@ -68,20 +69,24 @@ def outCut [Fintype E] (X : Finset V) : ℕ := #{e | src e ∈ X ∧ tgt e ∉ X
 def resid (F : Finset E) (u v : V) : Prop :=
   ∃ e, (e ∉ F ∧ src e = u ∧ tgt e = v) ∨ (e ∈ F ∧ tgt e = u ∧ src e = v)
 
-/-- Vertices reachable from `S` in at most `k` residual steps. -/
-def reach [Fintype V] (F : Finset E) (S : Finset V) : ℕ → Finset V
-  | 0 => S
-  | k + 1 => reach F S k ∪ univ.filter (fun v => ∃ u ∈ reach F S k, resid src tgt F u v)
+instance [Fintype E] [DecidableEq E] (F : Finset E) : DecidableRel (resid src tgt F) :=
+  fun _ _ => by
+  unfold resid; infer_instance
 
-omit [DecidableEq E] in
-theorem reach_mono [Fintype V] (F : Finset E) (S : Finset V) (k : ℕ) :
+/-- Vertices reachable from `S` in at most `k` residual steps. -/
+def reach [Fintype V] [Fintype E] [DecidableEq E] (F : Finset E) (S : Finset V) : ℕ → Finset V
+  | 0 => S
+  | k + 1 =>
+    reach F S k ∪ univ.filter (fun v => ∃ u ∈ reach F S k, resid src tgt F u v)
+
+theorem reach_mono [Fintype V] [Fintype E] [DecidableEq E] (F : Finset E) (S : Finset V) (k : ℕ) :
     reach src tgt F S k ⊆ reach src tgt F S (k + 1) := subset_union_left
 
-theorem netOut_insert {F : Finset E} {e : E} (he : e ∉ F) (x : V) :
+theorem netOut_insert [DecidableEq E] {F : Finset E} {e : E} (he : e ∉ F) (x : V) :
     netOut src tgt (insert e F) x = netOut src tgt F x + w src tgt e x := by
   rw [netOut, sum_insert he, add_comm]; rfl
 
-theorem netOut_erase {F : Finset E} {e : E} (he : e ∈ F) (x : V) :
+theorem netOut_erase [DecidableEq E] {F : Finset E} {e : E} (he : e ∈ F) (x : V) :
     netOut src tgt (F.erase e) x = netOut src tgt F x - w src tgt e x := by
   rw [netOut, netOut, ← add_sum_erase F _ he]; ring
 
@@ -91,10 +96,11 @@ def ind (a x : V) : ℤ := if x = a then 1 else 0
 /-- **Augmentation by layers.** For every `v` reachable in `k` residual steps there is a unit
 flow sending one more unit from some `s₀ ∈ S` to `v`, agreeing with `F` on every edge with an
 endpoint outside `reach k`. -/
-theorem augment [Fintype V] (F : Finset E) (S : Finset V) :
+theorem augment [Fintype V] [Fintype E] [DecidableEq E] (F : Finset E) (S : Finset V) :
     ∀ k, ∀ v ∈ reach src tgt F S k, ∃ s₀ ∈ S, ∃ G : Finset E,
       (∀ x, netOut src tgt G x = netOut src tgt F x + ind s₀ x - ind v x) ∧
       ∀ e, (src e ∉ reach src tgt F S k ∨ tgt e ∉ reach src tgt F S k) → (e ∈ G ↔ e ∈ F) := by
+  classical
   intro k
   induction k with
   | zero =>
@@ -143,9 +149,10 @@ enters `X`. -/
 theorem sum_netOut (F : Finset E) (X : Finset V) :
     ∑ x ∈ X, netOut src tgt F x =
       ∑ e ∈ F, ((if src e ∈ X then 1 else 0) - (if tgt e ∈ X then 1 else 0) : ℤ) := by
-  rw [netOut, sum_comm]
+  simp only [netOut]
+  rw [sum_comm]
   refine sum_congr rfl fun e _ => ?_
-  simp only [w, sum_sub_distrib, sum_ite_eq, sum_ite_eq']
+  simp only [w, sum_sub_distrib, sum_ite_eq']
 
 /-- On a cut, the value is the net outflow of the cut. -/
 theorem value_eq_sum_cut {S T : Finset V} {F : Finset E} (hF : IsFlow src tgt S T F)
@@ -154,8 +161,8 @@ theorem value_eq_sum_cut {S T : Finset V} {F : Finset E} (hF : IsFlow src tgt S 
   refine sum_subset hSX fun x hxX hxS => hF x hxS (disjoint_left.1 hXT hxX)
 
 /-- **Weak duality.** Every unit flow is at most every cut. -/
-theorem value_le_outCut [Fintype E] {S T : Finset V} {F : Finset E} (hF : IsFlow src tgt S T F)
-    {X : Finset V} (hSX : S ⊆ X) (hXT : Disjoint X T) :
+theorem value_le_outCut [Fintype E] {S T : Finset V} {F : Finset E}
+    (hF : IsFlow src tgt S T F) {X : Finset V} (hSX : S ⊆ X) (hXT : Disjoint X T) :
     value src tgt S F ≤ outCut src tgt X := by
   rw [value_eq_sum_cut src tgt hF hSX hXT, sum_netOut, outCut]
   calc ∑ e ∈ F, ((if src e ∈ X then 1 else 0) - (if tgt e ∈ X then 1 else 0) : ℤ)
@@ -168,16 +175,18 @@ theorem value_le_outCut [Fintype E] {S T : Finset V} {F : Finset E} (hF : IsFlow
 /-- **Menger's theorem (edge version, unit-capacity max-flow ≥ min-cut).** If the source set
 `S` and sink set `T` are disjoint and every `S`–`T` cut has at least `k` edges, there is a unit
 `S`–`T` flow of value at least `k`. -/
-theorem menger_edge [Fintype V] [Fintype E] {S T : Finset V} (hST : Disjoint S T) (k : ℕ)
+theorem menger_edge [Finite V] [Fintype E] {S T : Finset V} (hST : Disjoint S T) (k : ℕ)
     (hcut : ∀ X : Finset V, S ⊆ X → Disjoint X T → k ≤ outCut src tgt X) :
     ∃ F : Finset E, IsFlow src tgt S T F ∧ (k : ℤ) ≤ value src tgt S F := by
+  classical
+  have := Fintype.ofFinite V
   have hne : ({F | IsFlow src tgt S T F} : Finset (Finset E)).Nonempty :=
-    ⟨∅, by simp [IsFlow, netOut]⟩
+    ⟨∅, by simp only [mem_filter, mem_univ, true_and]; intro x _ _; simp [netOut]⟩
   obtain ⟨F, hFmem, hFmax⟩ := exists_max_image _ (value src tgt S) hne
   have hF : IsFlow src tgt S T F := by simpa using hFmem
   refine ⟨F, hF, ?_⟩
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   set R : Finset V := {v | ∃ j, v ∈ reach src tgt F S j} with hR
   have hSR : S ⊆ R := fun v hv => by simp only [hR, mem_filter, mem_univ, true_and]; exact ⟨0, hv⟩
   have hclosed : ∀ u v, u ∈ R → resid src tgt F u v → v ∈ R := by
@@ -191,7 +200,7 @@ theorem menger_edge [Fintype V] [Fintype E] {S T : Finset V} (hST : Disjoint S T
   · -- No augmenting path: the reachable set is a saturated cut.
     have hk := hcut R hSR hRT
     have hval : value src tgt S F = outCut src tgt R := by
-      rw [value_eq_sum_cut src tgt hF hSR hRT, sum_netOut, outCut, Nat.cast_card_filter]
+      rw [value_eq_sum_cut src tgt hF hSR hRT, sum_netOut, outCut, natCast_card_filter]
       have h1 : ∀ e ∈ F, ((if src e ∈ R then 1 else 0) - (if tgt e ∈ R then 1 else 0) : ℤ) =
           if src e ∈ R ∧ tgt e ∉ R then 1 else 0 := by
         intro e he
@@ -213,21 +222,23 @@ theorem menger_edge [Fintype V] [Fintype E] {S T : Finset V} (hST : Disjoint S T
     have htS : t ∉ S := fun h => disjoint_left.1 hST h htT
     have hGflow : IsFlow src tgt S T G := by
       intro x hxS hxT
-      rw [hG, hF x hxS hxT, ind, ind, if_neg (fun h => hxS (h ▸ hs₀)),
-        if_neg (fun h => hxT (h ▸ htT))]
-      ring
+      have h1 : x ≠ s₀ := fun h => hxS (h ▸ hs₀)
+      have h2 : x ≠ t := fun h => hxT (h ▸ htT)
+      simp [hG, hF x hxS hxT, ind, h1, h2]
     have hGval : value src tgt S G = value src tgt S F + 1 := by
-      simp only [value, hG, sum_sub_distrib, sum_add_distrib, ind, sum_ite_eq', if_pos hs₀,
-        if_neg htS]
+      simp only [value, hG, sum_sub_distrib, sum_add_distrib, ind, sum_ite_eq', hs₀, htS,
+        ite_true, ite_false]
       ring
     have := hFmax G (by simpa using hGflow)
     omega
 
 /-- **Max-flow = min-cut** for unit capacities: some cut and some unit flow have equal size. -/
-theorem menger_maxflow_mincut [Fintype V] [Fintype E] {S T : Finset V} (hST : Disjoint S T) :
+theorem menger_maxflow_mincut [Finite V] [Fintype E] {S T : Finset V} (hST : Disjoint S T) :
     ∃ X : Finset V, S ⊆ X ∧ Disjoint X T ∧ ∃ F : Finset E, IsFlow src tgt S T F ∧
       value src tgt S F = outCut src tgt X ∧
       ∀ Y : Finset V, S ⊆ Y → Disjoint Y T → outCut src tgt X ≤ outCut src tgt Y := by
+  classical
+  have := Fintype.ofFinite V
   have hne : ({X | S ⊆ X ∧ Disjoint X T} : Finset (Finset V)).Nonempty := ⟨S, by simp [hST]⟩
   obtain ⟨X, hXmem, hXmin⟩ := exists_min_image _ (outCut src tgt) hne
   simp only [mem_filter, mem_univ, true_and] at hXmem

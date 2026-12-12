@@ -59,3 +59,84 @@ machinery (`NearlyLinear*`) already exists, giving
 - Risks: M2 (pulled-back norm vs Euclidean gradient) is the likely obstruction; if the
   Euclidean-gradient normalisation fails for non-round metrics, fall back to the
   `RectifiableIsometricFilling` class that assumes the area formula.
+
+## M3 status (2026-12-12)
+- `FourierFrameJacobian` (PASS): `ae_mixMap_jacobian_le_frame` (frame S x, slices C-Lipschitz),
+  `jac_frame_eq`. `FourierCoeffLipschitz/LineDeriv` generalized to C-Lipschitz slices.
+- `FourierJacobianIntegral` (PASS): `ae_sum_abs_jac2_le` (Σ|J₂Gⱼ| ≤ ρ a.e. when
+  1 ≤ ρ·|frameDet S|) and `sum_integral_jac2_le`: Σⱼ ∫_D |J₂Gⱼ| ≤ ∫_D ρ.
+  This is the `jacobian` field with I n U j := ∫_D |jac2 (fderiv Gⱼ)|, Area := ∫_D ρ.
+- NEXT: connect to a param class (A x θ = dist (param x) (γ θ); frame/metric from param;
+  ρ = √det g = Riemannian area density; Area = μH-area via area formula) and M4 coverage.
+
+## M3 blocker (2026-12-12)
+Remaining link `∫_D ρ ≤ μH[2](M)·(π/4)` (Riemannian area density vs Hausdorff measure of the
+image) is an *area formula for Lipschitz maps into a metric space* (Kirchheim). Neither Mathlib
+nor this repo has it (only `RectifiableIsometricFilling.area_formula`, a hypothesis about
+1-Lipschitz maps into ℓ∞³, which does not apply). Options: (a) add it as a named field of a
+`RiemannianParamFilling` class (conditional theorem, same status as the Rectifiable class);
+(b) prove it for C¹ immersed charts (Mathlib change of variables + Hausdorff measure on a
+Riemannian manifold) - large.
+
+## M4 status (2026-12-12)
+- `FourierCoverageArea` (PASS): `volume_le_lintegral_abs_jac2`: if `G` has derivative `G'`
+  within measurable `D` and `S ⊆ G '' D`, then `volume S ≤ ∫⁻_D |jac2 G'|` (Mathlib
+  `addHaar_image_le_lintegral_abs_det_fderiv` via `cplxE2 : ℂ ≃ₗᵢ ℝ²`, `det = jac2`).
+- NEXT (topological half): `windNumber ≠ 0` set of the boundary trace ⊆ `G '' D`
+  (via `no_boundary_retraction`), and `curveArea ≤ volume {windNumber ≠ 0}`; then the
+  signed-vs-absolute gap (`I n U j` uses `|jac2|`, so coverage needs only the absolute form).
+
+## M3 DONE (2026-12-12, option (a))
+`RiemannianParamFilling` (PASS): isometric filling + Lipschitz `param : E2 → M` on `dom`,
+frame/density fields (`dens_spec`, `grad_le`) and the assumed `area_formula`
+`ofReal(4/π ∫_dom dens) ≤ μH[2] univ`. Theorem `sum_integral_le`: for orthogonal U,
+Σⱼ ∫_dom |jac2 (fderiv Gⱼ)| ≤ ∫_dom dens (= `jacobian` field, Area = ∫ dens).
+NEXT: M4 coverage (needs `curveArea ≤ ∫|J₂ Gⱼ|`; covering + area formula for G_j∘param, in
+the same assumed-area-formula spirit or a separate named field), then M5 assembly.
+- `FourierCoverageTopology` (PASS): `even_windingNumber_map_boundaryClass` (∂ ∈ squares ⇒ any
+  `N → S¹` has even boundary degree), `ofReal_integral_abs_le_volume_ne_zero`, and the assembled
+  `curveArea_le_integral_abs_jac2` (coverage field, given `|w| ≤ 1` and `{w ≠ 0} ⊆ G '' D`).
+- Remaining M4 hypotheses: (i) `|windNumber| ≤ 1` for `gap > 0` (embedded curve; star-shaped
+  about 0 via `curve_sub_norm_ge`/`norm_dcurve_ge`); (ii) analytic `windNumber y` = topological
+  degree of `θ ↦ arg(curve θ - y)` (log-lift), so odd ⇒ `y ∈ G '' D` by the parity lemma.
+
+## M4/M5 done in named-field style (2026-12-12)
+`RiemannianCLZFilling` (RiemannianCLZ.lean): RiemannianParamFilling + assumed `coverage`
+(Lemma 3.4). Theorems `riemannian_bound` (14ζ(3)/π ≤ ∫dens) and `hausdorff_bound`
+(56ζ(3)/π² ≤ μH[2] univ). Assumed: area_formula, coverage. Proved: jacobian (M1–M3).
+Mathlib has `addHaar_image_le_lintegral_abs_det_fderiv` (non-injective, ≥ image measure) but no
+multiplicity area formula and no winding/degree theory, so coverage needs both to be proved.
+
+## Scope class written (2026-12-12, `EmbeddedParamFilling`, verified)
+- `EmbeddedParamFilling M N`: `LipschitzParamFilling` + 1-Lipschitz `emb : M → ℝᴺ` that is an
+  infinitesimal isometry along `param` at interior points (Nash-type; covers smooth Riemannian
+  fillings). `ae_differentiableAt_embParam` (Rademacher), `parallelogram_norm_clm` (metric
+  differential `‖Df·‖` is Euclidean), `abs_grad_le_metricDiff`: `|∇(u∘param) v| ≤ ‖Df v‖` for
+  1-Lipschitz `u`. Next: normalize by `Df` (Gram matrix) so M2a/M2b apply verbatim; a.e.-θ
+  differentiability via Fubini.
+- `RiemannianFromEmbedding` (verified 2026-12-12): `EmbeddedRiemannianData M N` →
+  `RiemannianParamFilling M`; `grad_le` is now a theorem from the embedding + the linear-algebra
+  frame condition `‖Df(x)(S x v)‖ ≤ ‖v‖`. Open: construct `frame`/`dens` from the Gram matrix of
+  `Df` (degenerate points: scale kernel directions), and the area formula (still a field).
+- Item (i) DONE (PASS, no Kirszbraun): `FourierCurveWindingBound.abs_windNumber_curve_le`:
+  `1 ≤ N`, `m 0 = 1`, `gap > 0`, `y ∉ range curve` ⇒ `|windNumber| ≤ 1`. Pieces:
+  `WindNumberInteger` (windNumber ∈ ℤ), `WindNumberHomotopy` (constant along a homotopy
+  avoiding a moving point), `WindNumberCircle` (round circle: 1 inside, 0 outside), and the
+  extension `R̃ = P ∘ diskProj` (diskProj 1-Lipschitz via variational inequality) + Banach.
+- Gap to `curveArea_le_integral_abs_jac2`: it asks `|w| ≤ 1` for *all* y; weaken to
+  `y ∉ range curve` using `volume (range curve) = 0` (image of `(s,t) ↦ curve s`, jac2 = 0,
+  via `volume_le_lintegral_abs_jac2`). Then item (ii) (`WindNumberHomotopy` also helps there).
+- Gap CLOSED (`FourierCoverageCurve`, PASS): `volume_range_curve` (curve is null: image of
+  `p ↦ curve (p 0)`, jac2 = 0); `curveArea_le_integral_abs_jac2_of_gap`: with `1 ≤ N`,
+  `m 0 = 1`, `gap > 0`, coverage needs only `{windNumber ≠ 0} ⊆ G '' D`. That containment
+  (item (ii): analytic winding ↔ topological degree + parity lemma) is the last M4 input.
+- `GramFrame` (verified 2026-12-12): Gram–Schmidt frame of the δ-regularized Gram matrix of
+  `Df` (`‖Df(S v)‖ ≤ ‖v‖`, `√D·|det S| = 1`, density bounded/measurable/integrable).
+  `EmbeddedRiemannianData.ofGram` needs only the embedding + area formula for `√det(G+δI)`.
+  Open: δ → 0 (dominated convergence: `√det(G+δI) ↓ √det G`) to use the true area formula.
+- Item (ii) DONE (`WindNumberDegree`, PASS): `windNumber_even_of_notMem` (analytic winding =
+  boundary degree of `p ↦ (g p - y)/‖g p - y‖` via the lift `arg(z0-y) + Im ∫₀ˢ z'/(z-y)` and
+  `AddCircle.windingNumber_eq_div`; even by the parity lemma) and
+  `mem_range_of_windNumber_ne_zero`: gap > 0, `g ∘ ι = curve` ⇒ `{w ≠ 0} ⊆ range g`.
+- M4 now only needs the param link (M5): `range g ⊆ G '' D`, where `g` is the mixed Fourier
+  map on the filling `N` and `G = g ∘ param` on the chart domain `D` (param onto `N`).

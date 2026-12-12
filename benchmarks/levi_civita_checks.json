@@ -1,0 +1,84 @@
+{
+ "christoffel_closed_form_hemisphere": true,
+ "christoffel_closed_form_generic": true,
+ "hemisphere_K": "1",
+ "hemisphere_area": "2*pi",
+ "hemisphere_boundary_kg": "0",
+ "gauss_bonnet_hemisphere": "2*pi",
+ "jacobi_first_conjugate_K1": 3.1415926535919882,
+ "caps": [
+  {
+   "theta": 0.2,
+   "area_norm": 3.17321921267405,
+   "dist_minus_half_L": -0.2241381101193648,
+   "filling": false
+  },
+  {
+   "theta": 0.3246178478904452,
+   "area_norm": 3.225830902179703,
+   "dist_minus_half_L": -0.3527646493842357,
+   "filling": false
+  },
+  {
+   "theta": 0.4492356957808903,
+   "area_norm": 3.3055838496020855,
+   "dist_minus_half_L": -0.46585064323402436,
+   "filling": false
+  },
+  {
+   "theta": 0.5738535436713355,
+   "area_norm": 3.415117557655816,
+   "dist_minus_half_L": -0.5577766558075117,
+   "filling": false
+  },
+  {
+   "theta": 0.6984713915617806,
+   "area_norm": 3.558213056995336,
+   "dist_minus_half_L": -0.6232514324178595,
+   "filling": false
+  },
+  {
+   "theta": 0.8230892394522258,
+   "area_norm": 3.7400819268046117,
+   "dist_minus_half_L": -0.657393964378397,
+   "filling": false
+  },
+  {
+   "theta": 0.947707087342671,
+   "area_norm": 3.9677929976689597,
+   "dist_minus_half_L": -0.6558091911094444,
+   "filling": false
+  },
+  {
+   "theta": 1.0723249352331161,
+   "area_norm": 4.250900109419296,
+   "dist_minus_half_L": -0.6146561654227551,
+   "filling": false
+  },
+  {
+   "theta": 1.1969427831235613,
+   "area_norm": 4.602373266718053,
+   "dist_minus_half_L": -0.5307076247726683,
+   "filling": false
+  },
+  {
+   "theta": 1.3215606310140062,
+   "area_norm": 5.040001650314481,
+   "dist_minus_half_L": -0.40140004455239753,
+   "filling": false
+  },
+  {
+   "theta": 1.4461784789044514,
+   "area_norm": 5.588553014919423,
+   "dist_minus_half_L": -0.22487339713280186,
+   "filling": false
+  },
+  {
+   "theta": 1.5707963267948966,
+   "area_norm": 6.283185307179585,
+   "dist_minus_half_L": 0.0,
+   "filling": true
+  }
+ ],
+ "caps_min_area_norm_among_fillings": 6.283185307179585
+}

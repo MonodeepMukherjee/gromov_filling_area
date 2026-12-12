@@ -1,0 +1,1379 @@
+{
+ "script": "scripts/jenkins_strebel_extremals.py",
+ "seed": 20261211,
+ "two_pi": 6.283185307179586,
+ "hemisphere_reference": {
+  "q": "-(dz/z)^2 on the punctured disk (half-infinite cylinder, |q|-area infinite)",
+  "rho": "sech(y)",
+  "area": 6.283185307179586,
+  "area_formula": "int_0^inf 2pi sech^2 y dy = 2pi",
+  "trajectory_rho_lengths": {
+   "0.0": 6.283185307179586,
+   "0.5": 5.572047381890167,
+   "1.0": 4.071845090539863,
+   "2.0": 1.6700846588258758,
+   "4.0": 0.2300839217575724
+  },
+  "normalisation_l_ge_L_holds": false,
+  "note": "a |q| metric is flat; the hemisphere has curvature 1, so it is not |q| for any q; it is rho^2|q| with horizontal leaves shorter than L = 2pi."
+ },
+ "single_cylinder": [
+  {
+   "genus": 0,
+   "graphs_optimised": 36,
+   "best": {
+    "genus": 0,
+    "edges": 3,
+    "vertices": 4,
+    "valences": [
+     3,
+     1,
+     1,
+     1
+    ],
+    "zeros_orders": [
+     1
+    ],
+    "simple_poles": 3,
+    "face_word": "e0 e1 e1' e2 e2' e0'",
+    "edge_lengths": [
+     1.047198,
+     1.047198,
+     1.047198
+    ],
+    "cylinders": [
+     {
+      "L": 6.283185307179586,
+      "h_star_grid": 1.480960979386122,
+      "h_star_upper": 1.4842114768496575
+     }
+    ],
+    "worst_pair_face_positions": [
+     1.0471975511965976,
+     3.141592653589793
+    ],
+    "max_obstruction_M": 8.772981689857207,
+    "area_lower": 9.305152266185171,
+    "area_upper": 9.325575744089083,
+    "area_ratio_to_2pi_lower": 1.480960979386122
+   },
+   "top5": [
+    {
+     "genus": 0,
+     "edges": 3,
+     "vertices": 4,
+     "valences": [
+      3,
+      1,
+      1,
+      1
+     ],
+     "zeros_orders": [
+      1
+     ],
+     "simple_poles": 3,
+     "face_word": "e0 e1 e1' e2 e2' e0'",
+     "edge_lengths": [
+      1.047198,
+      1.047198,
+      1.047198
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.480960979386122,
+       "h_star_upper": 1.4842114768496575
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.0471975511965976,
+      3.141592653589793
+     ],
+     "max_obstruction_M": 8.772981689857207,
+     "area_lower": 9.305152266185171,
+     "area_upper": 9.325575744089083,
+     "area_ratio_to_2pi_lower": 1.480960979386122
+    },
+    {
+     "genus": 0,
+     "edges": 3,
+     "vertices": 4,
+     "valences": [
+      3,
+      1,
+      1,
+      1
+     ],
+     "zeros_orders": [
+      1
+     ],
+     "simple_poles": 3,
+     "face_word": "e0 e0' e1 e1' e2 e2'",
+     "edge_lengths": [
+      1.047198,
+      1.047198,
+      1.047198
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.480960979386122,
+       "h_star_upper": 1.4842114768496575
+      }
+     ],
+     "worst_pair_face_positions": [
+      0.0,
+      2.0943951023931953
+     ],
+     "max_obstruction_M": 8.772981689857207,
+     "area_lower": 9.305152266185171,
+     "area_upper": 9.325575744089083,
+     "area_ratio_to_2pi_lower": 1.480960979386122
+    },
+    {
+     "genus": 0,
+     "edges": 6,
+     "vertices": 7,
+     "valences": [
+      3,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     "zeros_orders": [
+      1
+     ],
+     "simple_poles": 3,
+     "face_word": "e0 e1 e2 e2' e1' e3 e4 e4' e3' e0' e5 e5'",
+     "edge_lengths": [
+      0.523599,
+      0.523599,
+      0.523599,
+      0.523599,
+      0.523599,
+      0.523599
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.4809609793861223,
+       "h_star_upper": 1.4842114768496577
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.617993877991495,
+      4.7123889803846915
+     ],
+     "max_obstruction_M": 8.77298168985721,
+     "area_lower": 9.305152266185173,
+     "area_upper": 9.325575744089084,
+     "area_ratio_to_2pi_lower": 1.4809609793861223
+    },
+    {
+     "genus": 0,
+     "edges": 5,
+     "vertices": 6,
+     "valences": [
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     "zeros_orders": [
+      1,
+      1
+     ],
+     "simple_poles": 4,
+     "face_word": "e0 e1 e1' e2 e2' e0' e3 e3' e4 e4'",
+     "edge_lengths": [
+      0.490224,
+      0.451825,
+      0.105149,
+      1.047198,
+      1.047197
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.4809610380587857,
+       "h_star_upper": 1.484211535393825
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.0943950441487282,
+      4.188790478444689
+     ],
+     "max_obstruction_M": 8.772982384992623,
+     "area_lower": 9.30515263483639,
+     "area_upper": 9.325576111932936,
+     "area_ratio_to_2pi_lower": 1.4809610380587857
+    },
+    {
+     "genus": 0,
+     "edges": 4,
+     "vertices": 5,
+     "valences": [
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "zeros_orders": [
+      1
+     ],
+     "simple_poles": 3,
+     "face_word": "e0 e1 e2 e2' e1' e3 e3' e0'",
+     "edge_lengths": [
+      1.047198,
+      1.037856,
+      0.009341,
+      1.047198
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.4809610819973549,
+       "h_star_upper": 1.4842115792361668
+      }
+     ],
+     "worst_pair_face_positions": [
+      3.141592055564939,
+      5.235987738415105
+     ],
+     "max_obstruction_M": 8.772982905563104,
+     "area_lower": 9.305152910910563,
+     "area_upper": 9.325576387402494,
+     "area_ratio_to_2pi_lower": 1.4809610819973549
+    }
+   ]
+  },
+  {
+   "genus": 1,
+   "graphs_optimised": 2,
+   "best": {
+    "genus": 1,
+    "edges": 3,
+    "vertices": 2,
+    "valences": [
+     3,
+     3
+    ],
+    "zeros_orders": [
+     1,
+     1
+    ],
+    "simple_poles": 0,
+    "face_word": "e0 e1 e2 e0' e1' e2'",
+    "edge_lengths": [
+     1.047362,
+     1.060041,
+     1.03419
+    ],
+    "cylinders": [
+     {
+      "L": 6.283185307179586,
+      "h_star_grid": 1.570652283924284,
+      "h_star_upper": 1.5737175358190902
+     }
+    ],
+    "worst_pair_face_positions": [
+     2.6261751088602177,
+     5.764699800874239
+    ],
+    "max_obstruction_M": 9.86779438798628,
+    "area_lower": 9.868699353041121,
+    "area_upper": 9.887958898709371,
+    "area_ratio_to_2pi_lower": 1.570652283924284
+   },
+   "top5": [
+    {
+     "genus": 1,
+     "edges": 3,
+     "vertices": 2,
+     "valences": [
+      3,
+      3
+     ],
+     "zeros_orders": [
+      1,
+      1
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e0' e1' e2'",
+     "edge_lengths": [
+      1.047362,
+      1.060041,
+      1.03419
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.570652283924284,
+       "h_star_upper": 1.5737175358190902
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.6261751088602177,
+      5.764699800874239
+     ],
+     "max_obstruction_M": 9.86779438798628,
+     "area_lower": 9.868699353041121,
+     "area_upper": 9.887958898709371,
+     "area_ratio_to_2pi_lower": 1.570652283924284
+    },
+    {
+     "genus": 1,
+     "edges": 2,
+     "vertices": 1,
+     "valences": [
+      4
+     ],
+     "zeros_orders": [
+      2
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e0' e1'",
+     "edge_lengths": [
+      1.570796,
+      1.570796
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5707963267948966,
+       "h_star_upper": 1.5738612981518667
+      }
+     ],
+     "worst_pair_face_positions": [
+      0.0,
+      3.141592653589793
+     ],
+     "max_obstruction_M": 9.869604401089358,
+     "area_lower": 9.869604401089358,
+     "area_upper": 9.888862184086399,
+     "area_ratio_to_2pi_lower": 1.5707963267948966
+    }
+   ]
+  },
+  {
+   "genus": 2,
+   "graphs_optimised": 36,
+   "best": {
+    "genus": 2,
+    "edges": 6,
+    "vertices": 3,
+    "valences": [
+     4,
+     4,
+     4
+    ],
+    "zeros_orders": [
+     2,
+     2,
+     2
+    ],
+    "simple_poles": 0,
+    "face_word": "e0 e1 e2 e1' e3 e4 e3' e5 e4' e5' e0' e2'",
+    "edge_lengths": [
+     0.944223,
+     0.84295,
+     0.230416,
+     0.129632,
+     0.004044,
+     0.990328
+    ],
+    "cylinders": [
+     {
+      "L": 6.283185307179586,
+      "h_star_grid": 1.5059139586158508,
+      "h_star_upper": 1.5091107104192198
+     }
+    ],
+    "worst_pair_face_positions": [
+     2.017589694114859,
+     6.052768940080068
+    ],
+    "max_obstruction_M": 9.07110740301625,
+    "area_lower": 9.461936458651762,
+    "area_upper": 9.48202224261339,
+    "area_ratio_to_2pi_lower": 1.5059139586158508
+   },
+   "top5": [
+    {
+     "genus": 2,
+     "edges": 6,
+     "vertices": 3,
+     "valences": [
+      4,
+      4,
+      4
+     ],
+     "zeros_orders": [
+      2,
+      2,
+      2
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e1' e3 e4 e3' e5 e4' e5' e0' e2'",
+     "edge_lengths": [
+      0.944223,
+      0.84295,
+      0.230416,
+      0.129632,
+      0.004044,
+      0.990328
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5059139586158508,
+       "h_star_upper": 1.5091107104192198
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.017589694114859,
+      6.052768940080068
+     ],
+     "max_obstruction_M": 9.07110740301625,
+     "area_lower": 9.461936458651762,
+     "area_upper": 9.48202224261339,
+     "area_ratio_to_2pi_lower": 1.5059139586158508
+    },
+    {
+     "genus": 2,
+     "edges": 6,
+     "vertices": 3,
+     "valences": [
+      5,
+      4,
+      3
+     ],
+     "zeros_orders": [
+      3,
+      2,
+      1
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e0' e1' e2 e3 e4 e3' e5 e4' e5' e2'",
+     "edge_lengths": [
+      0.71457,
+      0.099157,
+      0.32441,
+      0.728711,
+      0.273032,
+      1.001713
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5100660767582066,
+       "h_star_upper": 1.5132540572302662
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.680575017815602,
+      4.95706295150978
+     ],
+     "max_obstruction_M": 9.121198224703688,
+     "area_lower": 9.488024986357486,
+     "area_upper": 9.508055658419105,
+     "area_ratio_to_2pi_lower": 1.5100660767582066
+    },
+    {
+     "genus": 2,
+     "edges": 6,
+     "vertices": 3,
+     "valences": [
+      4,
+      4,
+      4
+     ],
+     "zeros_orders": [
+      2,
+      2,
+      2
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e1' e3 e2' e3' e4 e5 e4' e0' e5'",
+     "edge_lengths": [
+      0.773491,
+      0.283422,
+      0.0,
+      0.74439,
+      1.056912,
+      0.283378
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5260643042363196,
+       "h_star_upper": 1.5292189333814246
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.3403351573313733,
+      5.226317062880266
+     ],
+     "max_obstruction_M": 9.315489042657129,
+     "area_lower": 9.58854481418888,
+     "area_upper": 9.608365933683006,
+     "area_ratio_to_2pi_lower": 1.5260643042363196
+    },
+    {
+     "genus": 2,
+     "edges": 5,
+     "vertices": 2,
+     "valences": [
+      6,
+      4
+     ],
+     "zeros_orders": [
+      4,
+      2
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e1' e3 e4 e3' e4' e0' e2'",
+     "edge_lengths": [
+      1.03766,
+      0.434397,
+      0.400371,
+      1.206523,
+      0.062642
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5415642630116935,
+       "h_star_upper": 1.5446872377742769
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.0376599611008417,
+      4.782512834753433
+     ],
+     "max_obstruction_M": 9.505681507979142,
+     "area_lower": 9.6859339274282,
+     "area_upper": 9.705556156571156,
+     "area_ratio_to_2pi_lower": 1.5415642630116935
+    },
+    {
+     "genus": 2,
+     "edges": 6,
+     "vertices": 3,
+     "valences": [
+      6,
+      3,
+      3
+     ],
+     "zeros_orders": [
+      4,
+      1,
+      1
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e1' e3' e4 e5 e0' e4' e2' e5'",
+     "edge_lengths": [
+      0.492065,
+      0.617026,
+      0.433477,
+      0.183554,
+      0.925544,
+      0.489927
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5632038703182431,
+       "h_star_upper": 1.5662836989913016
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.1090913730769465,
+      3.942173021388777
+     ],
+     "max_obstruction_M": 9.774425360711739,
+     "area_lower": 9.82189959010985,
+     "area_upper": 9.84125072437704,
+     "area_ratio_to_2pi_lower": 1.5632038703182431
+    }
+   ]
+  },
+  {
+   "genus": 3,
+   "graphs_optimised": 20,
+   "best": {
+    "genus": 3,
+    "edges": 7,
+    "vertices": 2,
+    "valences": [
+     9,
+     5
+    ],
+    "zeros_orders": [
+     7,
+     3
+    ],
+    "simple_poles": 0,
+    "face_word": "e0 e1 e2 e3 e2' e4 e5 e4' e5' e0' e3' e6 e1' e6'",
+    "edge_lengths": [
+     0.182996,
+     0.427502,
+     0.372642,
+     0.268583,
+     0.450041,
+     1.013884,
+     0.425944
+    ],
+    "cylinders": [
+     {
+      "L": 6.283185307179586,
+      "h_star_grid": 1.567156644199931,
+      "h_star_upper": 1.5702287199665943
+     }
+    ],
+    "worst_pair_face_positions": [
+     2.0744071829502158,
+     5.429739424004288
+    ],
+    "max_obstruction_M": 9.823919789839957,
+    "area_lower": 9.846735600885873,
+    "area_upper": 9.866038022205514,
+    "area_ratio_to_2pi_lower": 1.567156644199931
+   },
+   "top5": [
+    {
+     "genus": 3,
+     "edges": 7,
+     "vertices": 2,
+     "valences": [
+      9,
+      5
+     ],
+     "zeros_orders": [
+      7,
+      3
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e2' e4 e5 e4' e5' e0' e3' e6 e1' e6'",
+     "edge_lengths": [
+      0.182996,
+      0.427502,
+      0.372642,
+      0.268583,
+      0.450041,
+      1.013884,
+      0.425944
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.567156644199931,
+       "h_star_upper": 1.5702287199665943
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.0744071829502158,
+      5.429739424004288
+     ],
+     "max_obstruction_M": 9.823919789839957,
+     "area_lower": 9.846735600885873,
+     "area_upper": 9.866038022205514,
+     "area_ratio_to_2pi_lower": 1.567156644199931
+    },
+    {
+     "genus": 3,
+     "edges": 6,
+     "vertices": 1,
+     "valences": [
+      12
+     ],
+     "zeros_orders": [
+      10
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e1' e4 e2' e4' e5 e3' e0' e5'",
+     "edge_lengths": [
+      0.842093,
+      0.563288,
+      0.327167,
+      0.28338,
+      0.702688,
+      0.422976
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5702221147188284,
+       "h_star_upper": 1.5732882047164816
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.8039614065535141,
+      4.945554060143307
+     ],
+     "max_obstruction_M": 9.86238995820828,
+     "area_lower": 9.865996520209801,
+     "area_upper": 9.885261331833545,
+     "area_ratio_to_2pi_lower": 1.5702221147188284
+    },
+    {
+     "genus": 3,
+     "edges": 7,
+     "vertices": 2,
+     "valences": [
+      8,
+      6
+     ],
+     "zeros_orders": [
+      6,
+      4
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e0' e1' e2 e3 e2' e4 e5 e6 e5' e6' e3' e4'",
+     "edge_lengths": [
+      0.408435,
+      0.316291,
+      0.435642,
+      0.212291,
+      0.480164,
+      0.372979,
+      0.91579
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5702423530589162,
+       "h_star_upper": 1.5733084036157508
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.837864457588436,
+      5.979457111178229
+     ],
+     "max_obstruction_M": 9.862644189360008,
+     "area_lower": 9.866123681450883,
+     "area_upper": 9.885388245260655,
+     "area_ratio_to_2pi_lower": 1.5702423530589162
+    },
+    {
+     "genus": 3,
+     "edges": 7,
+     "vertices": 2,
+     "valences": [
+      9,
+      5
+     ],
+     "zeros_orders": [
+      7,
+      3
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e4 e3' e1' e5 e6 e2' e6' e4' e0' e5'",
+     "edge_lengths": [
+      0.709536,
+      0.204138,
+      0.451364,
+      0.515365,
+      0.699933,
+      0.401825,
+      0.159431
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5702876098048681,
+       "h_star_upper": 1.5733535721682603
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.9542915237663068,
+      5.098952138931871
+     ],
+     "max_obstruction_M": 9.863212710026742,
+     "area_lower": 9.866408037972098,
+     "area_upper": 9.88567204764613,
+     "area_ratio_to_2pi_lower": 1.5702876098048681
+    },
+    {
+     "genus": 3,
+     "edges": 7,
+     "vertices": 2,
+     "valences": [
+      9,
+      5
+     ],
+     "zeros_orders": [
+      7,
+      3
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e0' e2 e3 e4 e5 e2' e5' e6 e4' e1' e3' e6'",
+     "edge_lengths": [
+      0.562092,
+      0.464885,
+      0.423381,
+      0.47941,
+      0.464021,
+      0.371426,
+      0.376377
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5703705248307813,
+       "h_star_upper": 1.5734363256278416
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.386874105950058,
+      5.531534721115622
+     ],
+     "max_obstruction_M": 9.864254341029215,
+     "area_lower": 9.86692900844466,
+     "area_upper": 9.886192002967489,
+     "area_ratio_to_2pi_lower": 1.5703705248307813
+    }
+   ]
+  },
+  {
+   "genus": 4,
+   "graphs_optimised": 16,
+   "best": {
+    "genus": 4,
+    "edges": 9,
+    "vertices": 2,
+    "valences": [
+     15,
+     3
+    ],
+    "zeros_orders": [
+     13,
+     1
+    ],
+    "simple_poles": 0,
+    "face_word": "e0 e1 e2 e3 e4 e5 e6 e7 e6' e1' e2' e8 e7' e5' e0' e3' e8' e4'",
+    "edge_lengths": [
+     0.015127,
+     0.445028,
+     0.136061,
+     0.247096,
+     0.686522,
+     0.050639,
+     0.229798,
+     0.190802,
+     1.140521
+    ],
+    "cylinders": [
+     {
+      "L": 6.283185307179586,
+      "h_star_grid": 1.5671247978323233,
+      "h_star_upper": 1.5701969359061112
+     }
+    ],
+    "worst_pair_face_positions": [
+     0.5962153628214885,
+     3.952479563583597
+    ],
+    "max_obstruction_M": 9.823520527924002,
+    "area_lower": 9.846535504256833,
+    "area_upper": 9.865838317063684,
+    "area_ratio_to_2pi_lower": 1.5671247978323233
+   },
+   "top5": [
+    {
+     "genus": 4,
+     "edges": 9,
+     "vertices": 2,
+     "valences": [
+      15,
+      3
+     ],
+     "zeros_orders": [
+      13,
+      1
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e4 e5 e6 e7 e6' e1' e2' e8 e7' e5' e0' e3' e8' e4'",
+     "edge_lengths": [
+      0.015127,
+      0.445028,
+      0.136061,
+      0.247096,
+      0.686522,
+      0.050639,
+      0.229798,
+      0.190802,
+      1.140521
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5671247978323233,
+       "h_star_upper": 1.5701969359061112
+      }
+     ],
+     "worst_pair_face_positions": [
+      0.5962153628214885,
+      3.952479563583597
+     ],
+     "max_obstruction_M": 9.823520527924002,
+     "area_lower": 9.846535504256833,
+     "area_upper": 9.865838317063684,
+     "area_ratio_to_2pi_lower": 1.5671247978323233
+    },
+    {
+     "genus": 4,
+     "edges": 8,
+     "vertices": 1,
+     "valences": [
+      16
+     ],
+     "zeros_orders": [
+      14
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e2' e0' e4 e5 e6 e7 e6' e7' e1' e4' e5' e3'",
+     "edge_lengths": [
+      0.299782,
+      0.239072,
+      0.358613,
+      0.166084,
+      0.417457,
+      0.29911,
+      0.883307,
+      0.478166
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5696588500200295,
+       "h_star_upper": 1.572726038124295
+      }
+     ],
+     "worst_pair_face_positions": [
+      2.139404821174569,
+      5.161461792624872
+     ],
+     "max_obstruction_M": 9.855315621784804,
+     "area_lower": 9.862457423730255,
+     "area_upper": 9.881729134961331,
+     "area_ratio_to_2pi_lower": 1.5696588500200295
+    },
+    {
+     "genus": 4,
+     "edges": 8,
+     "vertices": 1,
+     "valences": [
+      16
+     ],
+     "zeros_orders": [
+      14
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e2' e4 e0' e5 e6 e3' e5' e4' e6' e7 e1' e7'",
+     "edge_lengths": [
+      0.230425,
+      0.28582,
+      0.125493,
+      0.613668,
+      0.228489,
+      0.344057,
+      0.751019,
+      0.562622
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.569845688983173,
+       "h_star_upper": 1.5729125127504684
+      }
+     ],
+     "worst_pair_face_positions": [
+      0.5162448233332744,
+      3.548555949604185
+     ],
+     "max_obstruction_M": 9.85766194887621,
+     "area_lower": 9.863631367558286,
+     "area_upper": 9.882900789592666,
+     "area_ratio_to_2pi_lower": 1.569845688983173
+    },
+    {
+     "genus": 4,
+     "edges": 8,
+     "vertices": 1,
+     "valences": [
+      16
+     ],
+     "zeros_orders": [
+      14
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e0' e1' e3 e4 e5 e3' e5' e6 e4' e7 e2' e6' e7'",
+     "edge_lengths": [
+      0.232268,
+      0.543365,
+      0.291071,
+      0.876781,
+      0.327518,
+      0.189922,
+      0.490756,
+      0.189912
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5700786461673821,
+       "h_star_upper": 1.5731450157880358
+      }
+     ],
+     "worst_pair_face_positions": [
+      3.046636745854357,
+      6.093273723014782
+     ],
+     "max_obstruction_M": 9.860587820603198,
+     "area_lower": 9.865095080715312,
+     "area_upper": 9.884361649262186,
+     "area_ratio_to_2pi_lower": 1.5700786461673821
+    },
+    {
+     "genus": 4,
+     "edges": 9,
+     "vertices": 2,
+     "valences": [
+      12,
+      6
+     ],
+     "zeros_orders": [
+      10,
+      4
+     ],
+     "simple_poles": 0,
+     "face_word": "e0 e1 e2 e3 e0' e2' e3' e4 e5 e6 e7 e5' e6' e4' e8 e1' e8' e7'",
+     "edge_lengths": [
+      0.371002,
+      0.590407,
+      0.202077,
+      0.133259,
+      0.179443,
+      0.66226,
+      0.413026,
+      0.205627,
+      0.384492
+     ],
+     "cylinders": [
+      {
+       "L": 6.283185307179586,
+       "h_star_grid": 1.5701347121396572,
+       "h_star_upper": 1.573200972480574
+      }
+     ],
+     "worst_pair_face_positions": [
+      1.6677472021389987,
+      4.718167798464404
+     ],
+     "max_obstruction_M": 9.861292057063537,
+     "area_lower": 9.865447353608543,
+     "area_upper": 9.88471323553058,
+     "area_ratio_to_2pi_lower": 1.5701347121396572
+    }
+   ]
+  }
+ ],
+ "single_cylinder_exact_examples": {
+  "segment(2 poles)": {
+   "area": 9.869604401089358,
+   "ratio": 1.5707963267948966
+  },
+  "3-star(3 poles, 1 simple zero)": {
+   "area": 9.305152266185173,
+   "ratio": 1.480960979386122
+  }
+ },
+ "terraced_disks": [
+  {
+   "levels": 2,
+   "hairs_per_level": 8,
+   "grid": 240,
+   "collar": 0.0,
+   "deficit_without_collar": 2.220446049250313e-15,
+   "discrete_filling_deficit": 2.220446049250313e-15,
+   "area": 8.553657147610776,
+   "area_ratio_to_2pi": 1.361356816555577,
+   "cylinders": [
+    {
+     "L": 6.283185,
+     "h": 0.785398
+    },
+    {
+     "L": 4.607669,
+     "h": 0.785398
+    }
+   ],
+   "seconds": 2.2
+  },
+  {
+   "levels": 4,
+   "hairs_per_level": 8,
+   "grid": 240,
+   "collar": 0.0,
+   "deficit_without_collar": 2.220446049250313e-15,
+   "discrete_filling_deficit": 2.220446049250313e-15,
+   "area": 7.5666967075018405,
+   "area_ratio_to_2pi": 1.2042771838760873,
+   "cylinders": [
+    {
+     "L": 6.283185,
+     "h": 0.392699
+    },
+    {
+     "L": 5.864306,
+     "h": 0.392699
+    },
+    {
+     "L": 4.607669,
+     "h": 0.392699
+    },
+    {
+     "L": 2.513274,
+     "h": 0.392699
+    }
+   ],
+   "seconds": 5.0
+  },
+  {
+   "levels": 6,
+   "hairs_per_level": 12,
+   "grid": 240,
+   "collar": 0.0,
+   "deficit_without_collar": 2.220446049250313e-15,
+   "discrete_filling_deficit": 2.220446049250313e-15,
+   "area": 7.237709894132195,
+   "area_ratio_to_2pi": 1.1519173063162573,
+   "cylinders": [
+    {
+     "L": 6.283185,
+     "h": 0.261799
+    },
+    {
+     "L": 6.283185,
+     "h": 0.261799
+    },
+    {
+     "L": 5.654867,
+     "h": 0.261799
+    },
+    {
+     "L": 4.39823,
+     "h": 0.261799
+    },
+    {
+     "L": 3.141593,
+     "h": 0.261799
+    },
+    {
+     "L": 1.884956,
+     "h": 0.261799
+    }
+   ],
+   "seconds": 8.6
+  },
+  {
+   "levels": 8,
+   "hairs_per_level": 16,
+   "grid": 240,
+   "collar": 0.06451416015625,
+   "deficit_without_collar": 0.06467699690764128,
+   "discrete_filling_deficit": 2.220446049250313e-15,
+   "area": 7.314077503961331,
+   "area_ratio_to_2pi": 1.1640715889126776,
+   "cylinders": [
+    {
+     "L": 6.283185,
+     "h": 0.260864
+    },
+    {
+     "L": 6.283185,
+     "h": 0.19635
+    },
+    {
+     "L": 5.445427,
+     "h": 0.19635
+    },
+    {
+     "L": 5.445427,
+     "h": 0.19635
+    },
+    {
+     "L": 4.607669,
+     "h": 0.19635
+    },
+    {
+     "L": 3.769911,
+     "h": 0.19635
+    },
+    {
+     "L": 2.094395,
+     "h": 0.19635
+    },
+    {
+     "L": 1.256637,
+     "h": 0.19635
+    }
+   ],
+   "seconds": 73.9
+  },
+  {
+   "levels": 12,
+   "hairs_per_level": 24,
+   "grid": 240,
+   "collar": 0.025543212890625,
+   "deficit_without_collar": 0.030928923745316084,
+   "discrete_filling_deficit": 2.220446049250313e-15,
+   "area": 7.069215820695085,
+   "area_ratio_to_2pi": 1.1251006416470526,
+   "cylinders": [
+    {
+     "L": 6.283185,
+     "h": 0.156443
+    },
+    {
+     "L": 6.283185,
+     "h": 0.1309
+    },
+    {
+     "L": 6.283185,
+     "h": 0.1309
+    },
+    {
+     "L": 6.283185,
+     "h": 0.1309
+    },
+    {
+     "L": 5.026548,
+     "h": 0.1309
+    },
+    {
+     "L": 5.026548,
+     "h": 0.1309
+    },
+    {
+     "L": 5.026548,
+     "h": 0.1309
+    },
+    {
+     "L": 3.769911,
+     "h": 0.1309
+    },
+    {
+     "L": 3.769911,
+     "h": 0.1309
+    },
+    {
+     "L": 2.513274,
+     "h": 0.1309
+    },
+    {
+     "L": 1.256637,
+     "h": 0.1309
+    },
+    {
+     "L": 1.256637,
+     "h": 0.1309
+    }
+   ],
+   "seconds": 144.3
+  },
+  {
+   "levels": 16,
+   "hairs_per_level": 24,
+   "grid": 240,
+   "collar": 0.058929443359375,
+   "deficit_without_collar": 0.07949610433314813,
+   "discrete_filling_deficit": 2.220446049250313e-15,
+   "area": 7.0322475834112135,
+   "area_ratio_to_2pi": 1.1192169639459302,
+   "cylinders": [
+    {
+     "L": 6.283185,
+     "h": 0.157104
+    },
+    {
+     "L": 6.283185,
+     "h": 0.098175
+    },
+    {
+     "L": 6.283185,
+     "h": 0.098175
+    },
+    {
+     "L": 6.283185,
+     "h": 0.098175
+    },
+    {
+     "L": 6.283185,
+     "h": 0.098175
+    },
+    {
+     "L": 5.026548,
+     "h": 0.098175
+    },
+    {
+     "L": 5.026548,
+     "h": 0.098175
+    },
+    {
+     "L": 5.026548,
+     "h": 0.098175
+    },
+    {
+     "L": 5.026548,
+     "h": 0.098175
+    },
+    {
+     "L": 3.769911,
+     "h": 0.098175
+    },
+    {
+     "L": 3.769911,
+     "h": 0.098175
+    },
+    {
+     "L": 2.513274,
+     "h": 0.098175
+    },
+    {
+     "L": 2.513274,
+     "h": 0.098175
+    },
+    {
+     "L": 1.256637,
+     "h": 0.098175
+    },
+    {
+     "L": 1.256637,
+     "h": 0.098175
+    },
+    {
+     "L": 1.256637,
+     "h": 0.098175
+    }
+   ],
+   "seconds": 178.3
+  }
+ ],
+ "summary": {
+  "min_single_cylinder_area_lower_bound": 9.305152266185171,
+  "all_single_cylinder_above_2pi": true,
+  "min_terraced_area": 7.0322475834112135,
+  "all_terraced_above_2pi": true,
+  "equality_attained_by_flat_q": false,
+  "remark": "single-cylinder: exact closed-form filling condition, grid + Lipschitz bound; terraced: discrete Dijkstra model (not a certificate), areas decrease towards 2pi as levels/hairs grow, consistent with the hemisphere being a limit of flat JS fillings, never attained."
+ },
+ "seconds": 557.2
+}

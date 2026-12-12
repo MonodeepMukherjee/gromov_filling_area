@@ -13,3 +13,5 @@ Traceback (most recent call last):
 OSError: [Errno 28] No space left on device
 [n=11] R_n=6.751686 fourier_true=5.654535 cert_bound=6.684175 beats=True (366.4 s)
 [n=9] R_n=6.697655 fourier_true=6.697655 cert_bound=6.592466 beats=True (628.8 s)
+[n=13] R_n=6.771292 fourier_true=5.611218 cert_bound=6.755785 beats=True (762.3 s)
+wrote benchmarks/oriented_certificates_n9_13.json and benchmarks/oriented_certificates_n9_13.jsonl

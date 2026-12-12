@@ -1035,6 +1035,158 @@ Data: `benchmarks/results.jsonl` (verification telemetry),
 `benchmarks/midpoint_subdivision_sprint.json` and
 `benchmarks/marathon_24h_{discovery.jsonl,summary.json}`.
 
+---
+
+## Teichmüller genus 0–7 scaffold (`TeichmullerGenusInduction`, 2026-12-11)
+
+**Status: genus 0 proved; genus 1–7 conditional. This does not prove the conjecture for g ≥ 1.**
+
+- `gromov_filling_genus_0`: the sharp `2π` bound for conformal metrics on the round hemisphere with
+  the standard boundary parametrization. It is `PuCrofton`'s theorem, and it is unconditional.
+- Proved lemmas: pants combinatorics (`2g−1` pants, `3g−2` cuffs, `dim T_{g,1} = 6g−4`), collar lemma
+  bounds `0 < collarArea ℓ ≤ 4`, `collarModulus ℓ > 0`, thick–thin dichotomy, and the extremal-length
+  inequality `arcMass² ≤ area · energy` (Cauchy–Schwarz) for `TeichmullerFilling g X`.
+- `gromov_filling_genus_1` … `gromov_filling_genus_7` assume `DMReducible`. A `DMReducible` filling
+  is either Pu-calibrated (its arc family has extremal-length constant `≤ π/2`), or it reduces by a
+  lossless cut-and-cap to lower genus. The proof is structural induction. Both the calibration and
+  the surgery are **hypotheses**. The calibration is the open content for `g ≥ 2`, and the genus-1
+  case of BCIK is not formalized.
+- Numerics: `scripts/teichmuller_genus_0_to_7.py` → `benchmarks/teichmuller_g0_to_g7.json` covers
+  exact FN and collar data and DM sweeps for `g = 0..7`. Explicit hemisphere-plus-pinched-handle fillings
+  give `A_inf(g) ≤ 2π(1 + 2·10⁻⁵)`, and the surplus goes to `0` as the cuffs pinch. These are **upper** bounds.
+  `A_inf(g) ≥ 2π` is not, and cannot be, verified by finite sampling.
+
+## Jenkins–Strebel cylinder decompositions (`JenkinsStrebelFilling`, 2026-12-11)
+
+**Lean (`GromovFillingArea/JenkinsStrebelFilling.lean`, PASS, 0 sorry/axiom/warnings).**
+`JenkinsStrebel.Decomposition M μ ι`: finitely many disjoint flat cylinders, each the
+measure-preserving image of `(0,L_j)×(0,h_j)`, with a null critical graph. Proved:
+`rect_area_ge` (Fubini + Cauchy–Schwarz on one cylinder: trajectory length `≥ ℓ` ⇒
+`Area_ρ ≥ ℓ²h/L`), `rect_area_eq_iff` (equality ⇔ `ρ = ℓ/L` a.e.), `area_eq`
+(`Area_{|q|} = ∑ L_j h_j`), `extremal_area` (`(∑ ℓ_j h_j)² ≤ Area_ρ · ∑ L_j h_j`),
+`conformal_comparison` (normalisation `ℓ_j = L_j` ⇒ `Area_{|q|} ≤ Area_ρ`) and
+`area_ge_hemisphere` (plus `Area_{|q|} ≥ 2π` ⇒ `PuCrofton.conformalArea 1 ≤ Area_ρ`).
+`rectDecomposition` shows the structure is non-vacuous.
+
+**Not a proof of the conjecture.** The normalisation "every horizontal trajectory of `C_j` has
+`ρ`-length `≥ L_j`" is a hypothesis; it does not follow from `d_ρ ≥ d_{S¹}` on the boundary.
+The round hemisphere is `ρ²|q|` for `q = -(dz/z)²` (Mercator, `ρ = sech y`), and its
+trajectories have length `2π sech y < 2π` (`mercator_trajectory_short`), so the extremal case
+lies outside the hypotheses. No `|q|` metric is round (flat vs. curvature 1), so no flat
+Jenkins–Strebel filling has area exactly `2π`.
+
+**Numerics (`scripts/jenkins_strebel_extremals.py` → `benchmarks/jenkins_strebel_extremals.json`).**
+(A) Single-cylinder fillings `S¹_{2π}×[0,h]` glued onto a one-face ribbon graph: the filling
+condition is exactly `4h² ≥ max (θ−D)(2π−θ−D)`, so `E(q) = 2πh*` (grid + Lipschitz bracket).
+Best areas found: genus 0: 9.3052 (3-star, matches the exact `2√2π²/3`), genus 1: 9.8687,
+genus 2: 9.4619, genus 3: 9.8467, genus 4: 9.8465. All are far above `2π ≈ 6.2832`; genus ≥ 1
+uses only vertices of valence ≥ 3, and the search is random-sampled, so it is not exhaustive.
+(B) Terraced, pleated multi-cylinder disks (a Dijkstra model, not a certificate): area falls
+from 8.554 (2 levels) to 7.032 (16 levels, ratio 1.119), always above `2π`. This fits the
+hemisphere being a limit of flat Jenkins–Strebel fillings that is never attained.
+
+## Urysohn width (`UrysohnWidth`, `UrysohnFilling`, `UrysohnStar`, …, 2026-12-12)
+
+**Definitions (`UrysohnWidth`, PASS).** `fibreWidth f = sup_y diam f⁻¹(y)`;
+`widthInto X Y = inf` over continuous `f : X → Y`; `urysohnWidth k X = inf` over continuous maps
+to finite geometric simplicial complexes `K ⊂ ℝ^N` (Mathlib `Geometry.SimplicialComplex`) whose
+faces have `≤ k + 1` vertices. Basic lemmas: `UW_l ≤ UW_k` for `k ≤ l`; expanding maps
+(`c·d ≤ d∘φ`) give `c·UW_k(X) ≤ UW_k(X')`, which covers scaling and isometric embeddings (the
+naive "monotone under 1-Lipschitz maps" is false, since a space can collapse to a point);
+`UW_k ≤ diam`; `UW_0 = diam` for connected spaces.
+
+**Headline theorems (`UrysohnSummary`, PASS).** `filling_width_bounds F` and
+`hemisphere_width_spectrum` collect the results below into one statement each.
+
+**Lower bounds for every isometric filling `M` of `S¹_{2π}`** (these use only the isometric
+boundary):
+
+| Target | Bound | Module | Sharp? |
+| :--- | :--- | :--- | :--- |
+| `ℝ`, or anything injecting continuously into `ℝ` (e.g. complexes in `ℝ¹`) | `π` | `UrysohnFilling` | yes: `widthInto Hemi ℝ = π` |
+| finite discrete (`UW_0`) | `π` | `UrysohnFilling` | yes: `UW_0(Hemi) = π` |
+| any star tree (abstract; concrete `N`-pod `Pod N ⊂ ℝ^N`) | `2π/3` | `UrysohnStar`, `UrysohnStarPod` | yes: `widthInto Hemi (Pod 3) = 2π/3` |
+| any **connected-Helly** target (three pairwise-meeting connected sets share a point) | `2π/3` | `UrysohnTree` | yes (tripod) |
+| **every finite tree** (straight edges in a real inner product space, `IsTreeSet`) | `2π/3` | `UrysohnTreeWedge`, `UrysohnTreeSet` | yes (tripod) |
+
+* Real Borsuk–Ulam on `S¹` (`exists_antipodal_eq`) gives the `π` bounds.
+* The star bound uses a long zero-free arc plus the universal-chord IVT.
+* The tree bound (`UrysohnTree`): the images of the three closed thirds of `S¹` are connected
+  and pairwise meet, so by Helly they share a point. That point's fibre meets all three thirds,
+  and any such three points include a pair at distance `≥ 2π/3`. A circle is not Helly, which
+  matches the fact that cycle-graph targets defeat every boundary-only bound.
+* Finite trees are Helly (`UrysohnTreeSet`): induction over attaching segments at single points,
+  via the wedge lemma (`UrysohnTreeWedge`: Helly survives one-point unions of closed pieces
+  with retractions). Helly also holds for `ℝ` and `Pod N`; the circle is not Helly.
+* A discrete Borsuk–Ulam on `ℤ/2m` and a coarse version for `ε`-nets (`UrysohnCoarse`) are
+  the Menger-side counterparts.
+
+**Hemisphere (`UrysohnHemisphere`, `UrysohnHemisphereComplex`, PASS).** An explicit tripod map,
+with boundary meridians at azimuths `π/3, π, 5π/3`, gives `widthInto Hemi (Pod 3) = 2π/3`. Its
+realization in a geometric star complex in `ℝ⁴` gives **`UW_1(Hemi) ≤ 2π/3 < π = UW_0(Hemi)`**.
+`UrysohnTreeComplex` (PASS) defines `treeWidth k X`, the Urysohn width over connected-Helly
+(tree) complexes, so `UW_k ≤ treeWidth k`. It proves `treeWidth k M ≥ 2π/3` for every filling
+and the sharp value **`treeWidth 1 Hemi = 2π/3`**; the star complex is Helly because it injects
+into `Pod 3`.
+`UrysohnPodClassification` (PASS) proves `widthInto Hemi (Pod 2) = π` and
+`widthInto Hemi (Pod N) = 2π/3` for all `N ≥ 3`. `UrysohnTree.not_connectedHelly_circle` (PASS)
+shows the circle is not Helly.
+
+**Topology enters: covering maps (`UrysohnCover`, `UrysohnHemisphereCircle`, PASS).** For
+simply connected, locally path-connected fillings, every map `f : M → Y` lifts through a
+surjective covering `E → Y` (Mathlib `IsCoveringMap.existsUnique_continuousMap_lifts`), and
+lifting only shrinks fibres. Hence:
+* `fibreWidth f ≥ 2π/3` when `E` is connected-Helly;
+* `fibreWidth f ≥ π` when `E` injects into `ℝ`.
+
+The hemisphere is simply connected and locally path-connected (transported from the disk), so
+**`widthInto Hemi S¹ = π`**. This is a width bound for a target with a cycle, which no
+boundary-only argument can give. For a finite graph `Y`, the universal-cover tree plus the
+Helly property of trees would give the full `UW_1(D) ≥ 2π/3` for disk fillings (open item 2).
+
+**Area link.**
+* `DiscreteCoarea` (PASS) proves the finite layer-cake/coarea identity, the discrete Eilenberg
+  inequality, and the graph coarea formula `Σ_e (Δφ)⁺ = Σ_t outCut{φ ≤ t}`, which links level
+  sets to `MengerEdgeDisjoint.outCut`. It also proves `k·(b − a) ≤ Σ_e (Δφ)⁺` when every
+  separating cut has `≥ k` edges.
+* `UrysohnCoarea` (PASS) proves that a connected set has `μH[1] ≥` the distance between any two
+  of its points, and the width-based bound `∫ ℓ ≤ C·μH[2]`. **Hypotheses:** the continuous coarea
+  inequality (not in Mathlib) and connected fibre pieces. Both are assumptions, exactly as in
+  `SliceCoareaBound`.
+
+**Open (not proved).**
+1. ~~Helly for finite trees~~: done for straight-edge tree sets (`UrysohnTreeSet`). Infinite
+   trees (universal covers of graphs) remain open.
+2. A genuine `UW_1(M) ≥ c` over all 1-complexes. Boundary-only arguments cannot give this,
+   because a cycle-graph target has small boundary fibres; the filling topology must enter.
+   For **simply connected** fillings, `UrysohnCover` reduces this to two missing facts: that
+   the universal cover of a finite graph is a tree, and Helly for that (infinite) tree. Together they
+   would give `UW_1(D) ≥ 2π/3`, hence `UW_1(Hemi) = 2π/3`. Neither fact is in Mathlib.
+3. Turning width into area. Width–volume inequalities (Gromov; Guth;
+   Liokumovich–Lishak–Nabutovsky–Rotman) give `UW_1 ≤ C·√area` for surfaces. Combined with
+   (2), they yield only `area ≥ (c/C)²`; this is not expected to approach `2π` and is not
+   pursued here.
+
+**Numerics (`scripts/urysohn_width_numerics.py` → `benchmarks/urysohn_width.json`).**
+Round hemisphere, great-circle metric; fibres estimated by binning map values. The run below
+uses bin `0.004`, 30 000 interior and 1 440 boundary samples, under `memguard` (3 GB).
+
+| Map | Estimated width | Exact / Lean |
+| :--- | :---: | :--- |
+| polar angle `H → ℝ` | `3.1416` | `= π` (`widthInto Hemi ℝ = π`) |
+| distance to a boundary point | `3.1416` | `≥ π` (Lean) |
+| `N`-pod, `N = 3` (tripod) | `2.1008` (bin `0.01`: `2.1124`) | `= 2π/3 ≈ 2.0944` (Lean) |
+| `N`-pod, `N = 5, 7` | `2.518`, `2.700` | `2π⌊N/2⌋/N` (meridian endpoints) |
+| `N`-pod, `N` even | `3.1416` | opposite meridians are antipodal |
+| PL coarea of the polar angle (6 180-vertex mesh) | `∫ length = 6.2801` vs PL area `6.2816` | coarea = area exactly for `|∇f| = 1` |
+| integer graph coarea identity (`DiscreteCoarea`) | `18066 = 18066` | proved |
+
+The binned estimates overshoot the true fibre width by `O(bin)` and converge to `2π/3`.
+The `N`-pod rows use the symmetric `N`-sector map, which is worse than the tripod for
+`N ≠ 3`. Lean shows `widthInto Hemi (Pod N) = 2π/3` for every `N ≥ 3`, by using only three of
+the legs (`UrysohnPodClassification`). No numerics were run on the `benchmarks/` discrete
+fillings: their meshes are regenerated from seeds and not stored, so this is left open.
+
 ## Cyclic symmetry reduction, genus 0–10 (`CyclicSymmetricFilling`, 2026-12-12)
 
 **Question.** Can Lie-group or finite symmetry (hyperelliptic, Hurwitz-type, `PSL(2,ℝ)`
@@ -1061,3 +1213,54 @@ and `cyclic_two_eq_pi`, which recovers the hyperelliptic `π` bound.
 
 Symmetry therefore shrinks the search space for candidate minimizers. A lower bound still has
 to come from a factor-`n` sharper inequality on the quotient orbifold, and that remains open.
+
+## Chen–Li–Zhong route for Riemannian-parametrized fillings (2026-12-12)
+
+Goal: `μH[2] ≥ 56ζ(3)/π²` (Riemannian `14ζ(3)/π`), by discharging the `jacobian` and `coverage`
+fields of `FourierJordanData`. Plan and status: `plans/clz_unconditional_route.md`.
+
+**Proved (no extra hypotheses).** The `jacobian` side, for any Lipschitz parametrization with a
+measurable metric frame:
+
+| Module | Content |
+|---|---|
+| `FourierJacobianPointwise`, `OddEnergyHalf`, `FourierGradientEnergy` | pointwise algebra `Σⱼ\|J₂Gⱼ\| ≤ ½Σ(‖pₖ‖²+‖qₖ‖²)`; odd modes carry ≤ half the Parseval energy |
+| `ParamAeDifferentiable`, `FourierCoeffLineDeriv`, `FourierCoeffLipschitz` | Rademacher on `E×ℝ` + Fubini; line derivative of Fourier coefficients (differentiation under the integral) |
+| `FourierGradientJacobian`, `FourierFrameJacobian` | a.e. `Σⱼ\|J₂Gⱼ\| ≤ 1` (Euclidean) and in a frame `S x` (Riemannian) |
+| `FourierJacobianIntegral` | `Σⱼ ∫_D \|J₂Gⱼ\| ≤ ∫_D ρ` for `ρ ≥ 1/\|det S\|` |
+
+**Assumed (fields of the classes).** `RiemannianParamFilling.area_formula`
+(`(4/π)∫_dom dens ≤ μH[2](M)`, Kirchheim; true for compact Riemannian surfaces) and
+`RiemannianCLZFilling.coverage` (Lemma 3.4, degree + multiplicity area formula). The metric
+description (`dens_spec`, `grad_le`) is also part of the class.
+
+**Result.** `RiemannianCLZFilling.hausdorff_bound`: `56ζ(3)/π² ≤ μH[2](M) ` (≈ 6.82 vs. the
+unconditional `2π²/3 ≈ 6.58`), conditional on the two fields above.
+
+**Negative finding.** Numerics (`scripts/clz_norm_fourier_test.py`,
+`benchmarks/clz_norm_fourier_test.json`) show the odd-mode Jacobian estimate is exact for the
+Euclidean norm but exceeds the bound by 0.5–6% for ℓᵖ/ℓ^∞ norms, so the route does not extend
+to general `LipschitzParamFilling`.
+
+**Not done.** Proving `coverage` (needs a multiplicity area formula and winding/degree theory;
+Mathlib has only `addHaar_image_le_lintegral_abs_det_fderiv`) and `area_formula`.
+
+## Bing metrization layers and disjoint packing (`BingMetrizationBound`, 2026-12-12)
+
+Verified (`[PASS]`, 0 warnings, no `sorry`/`axiom`):
+
+* `IsDiscreteLayer B ε` (pairwise `ε`-separated layer, `ε > 0`) and
+  `IsDiscreteLayer.pairwise_disjoint`.
+* Stars `star x G = St(x, G)`, `mem_star_comm`, and `StarRefines`.
+* The Frink/Bing chain pseudometric `chainDist G` of a sequence of covers: infimum over
+  finite chains of step weights, a step `x → y` costing `2⁻ⁿ` when `y ∈ St(x, G n)`.
+  Proved: `chainDist_comm`, `chainDist_triangle`, `chainDist_self` (when each `G n`
+  covers), the dyadic bound `chainDist_le_of_mem_star`, and the structure
+  `toPseudoMetric`.
+* Disjoint layer packing `sum_measure_le_of_disjoint` and the boundary packing bound
+  `card_mul_le_measure`: if the boundary maps into the filling with no shortcuts and
+  `N` boundary points are pairwise `2r`-separated, the interior `r`-balls are disjoint,
+  so `N · c ≤ Area(M)` whenever each ball has area `≥ c`.
+
+Limit: this reduces area lower bounds to lower bounds on the area of interior balls,
+which is the hard part of the conjecture; it does not by itself give `2π`.

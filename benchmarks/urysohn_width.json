@@ -1,0 +1,111 @@
+{
+  "script": "scripts/urysohn_width_numerics.py",
+  "args": {
+    "n": 30000,
+    "n_bdry": 1440,
+    "bin": 0.004,
+    "block": 2000,
+    "mesh": 6000,
+    "max_legs": 8,
+    "out": "benchmarks/urysohn_width.json"
+  },
+  "pi": 3.141592653589793,
+  "two_pi_over_3": 2.0943951023931953,
+  "interval_polar_angle": {
+    "width": 3.141592653589793,
+    "worst_bin": 392,
+    "lean_lower_bound": 3.141592653589793,
+    "ratio_to_pi": 1.0
+  },
+  "interval_dist_to_boundary_point": {
+    "width": 3.141592653589793,
+    "worst_bin": 392,
+    "ratio_to_pi": 1.0
+  },
+  "npod_maps": {
+    "2": {
+      "width": 3.141592653589793,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 3.141592653589793,
+      "ratio_to_two_pi_over_3": 1.5
+    },
+    "3": {
+      "width": 2.100847394422739,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 2.0943951023931953,
+      "ratio_to_two_pi_over_3": 1.003080742512323
+    },
+    "4": {
+      "width": 3.141592653589793,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 3.141592653589793,
+      "ratio_to_two_pi_over_3": 1.5
+    },
+    "5": {
+      "width": 2.517788914995459,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 2.5132741228718345,
+      "ratio_to_two_pi_over_3": 1.2021556544505216
+    },
+    "6": {
+      "width": 3.141592653589793,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 3.141592653589793,
+      "ratio_to_two_pi_over_3": 1.5
+    },
+    "7": {
+      "width": 2.7002185965769194,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 2.6927937030769655,
+      "ratio_to_two_pi_over_3": 1.2892594112216313
+    },
+    "8": {
+      "width": 3.141592653589793,
+      "worst_fibre": [
+        -1,
+        0
+      ],
+      "centre_fibre_boundary_diam": 3.141592653589793,
+      "ratio_to_two_pi_over_3": 1.5
+    }
+  },
+  "best_tree_map": {
+    "legs": 3,
+    "width": 2.100847394422739
+  },
+  "pl_coarea": {
+    "vertices": 6360,
+    "triangles": 12358,
+    "pl_area": 6.281566323348434,
+    "two_pi": 6.283185307179586,
+    "pl_coarea_integral_of_level_lengths": 6.280099777454,
+    "coarea_over_area": 0.9997665318140504,
+    "graph_coarea_lhs_sum_pos_part": 18222,
+    "graph_coarea_rhs_sum_outCut": 18222,
+    "graph_coarea_identity_holds": true
+  },
+  "summary": {
+    "widthInto_R_hemisphere": "= pi (Lean lower bound pi, polar angle attains it)",
+    "UW1_hemisphere_upper": 2.100847394422739,
+    "tree_targets": "2 pi / 3 = Lean lower bound for every finite tree (UrysohnTreeSet); tripod attains it (UrysohnHemisphere); binned estimate overshoots by O(bin)"
+  },
+  "seconds": 2.8
+}

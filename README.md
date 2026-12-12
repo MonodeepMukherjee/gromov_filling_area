@@ -73,6 +73,7 @@ conjecture reads `8 ≤ μH[2](M)`. Each step below is a Lean theorem whose
 | Status | Examples |
 | :--- | :--- |
 | ✅ **Proved, no extra hypotheses** | `π²/2` bound; antipodal quotient `M/~`; planar isodiametric and Brunn–Minkowski inequalities; Kuratowski/Fourier/`ζ(3)` machinery |
+| 🔶 **Conditional** | `56ζ(3)/π² ≈ 6.82` for Riemannian-parametrized fillings (`RiemannianCLZ`): `jacobian` fully proved; assumes the Kirchheim area formula and Lemma 3.4 covering as class fields |
 | 🟡 **Proved under a stated structural hypothesis** | `2π²/3` (Lipschitz parametrization); sharp `8` (conformal hemisphere chart); `8 ⇐ mean half-ball ≥ 4` (cap-excess route, see the [gap audit](plans/gap_audit.md)) |
 | 🔬 **Numerical evidence only** | oriented calibrations `6.61`–`6.69`; ceiling `56ζ(3)/π²`; extremal metrics for genus 0–4 |
 | ❌ **Not proved** | the conjecture itself; uniformization or a Lipschitz parametrization for general fillings (Mathlib has neither) |
