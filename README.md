@@ -93,6 +93,8 @@ which rise from 4.93 to 7.27 and extrapolate to about 8.03; the constant-calibra
 
 ### How it was built
 
+<img src="docs/assets/result-map.svg" alt="Map from the Lean toolkits (Kuratowski maps, Fourier/zeta(3), Brouwer and winding, Crofton) to the four headline bounds, with dashed arrows to the open conjecture" width="100%">
+
 Every proof was written by an LLM agent (Claude) inside a **compiler-in-the-loop** harness.
 After each edit, [`scripts/verify_and_log.py`](scripts/verify_and_log.py) rebuilds the module
 with Lake, rejects any `sorry`, and appends a telemetry record to
@@ -105,7 +107,7 @@ Promising ones become Lean targets. See
 <img src="docs/assets/verification-timeline.svg" alt="Daily Lean verification runs, accepted
 versus rejected, with the cumulative number of verified modules" width="100%">
 
-Regenerate both figures with `.venv/bin/python3 scripts/make_readme_figures.py`.
+Regenerate all figures with `.venv/bin/python3 scripts/make_readme_figures.py`.
 
 ---
 
@@ -2144,6 +2146,8 @@ Steps (c)–(d) of `plans/sixteen_pi_sq_27.md`, with no area-formula hypothesis,
 
 ## Numerical Exploration (Genus 0–2)
 
+<img src="docs/assets/higher-genus.svg" alt="Left: Jenkins-Strebel collar model area over 2 pi for genus 0 to 100, plateauing near pi/2, and the Teichmueller sweep at 1. Right: number of cyclic branched-cover signatures per genus 0 to 10" width="100%">
+
 `scripts/explore_genus2.py` is a numerical side experiment that runs alongside
 the formal proofs. It builds orientable simplicial triangulations of genus
 `g ∈ {0, 1, 2}` with one boundary cycle of `n_b = 16` vertices. Each starts as an
@@ -2976,6 +2980,8 @@ hemisphere.
 ---
 
 ## Counterexample Search (Genus 2 & 3) & Two-Band Decomposition
+
+<img src="docs/assets/counterexample-hunt.svg" alt="Area over 2 pi for 47 adversarially optimized genus 2 and 3 fillings by family, plus the best genus 0-2 searches; every point lies above 1" width="100%">
 
 ### Adversarial genus-2 / genus-3 hunt (`n_b = 24`, certified on `k = 32`)
 

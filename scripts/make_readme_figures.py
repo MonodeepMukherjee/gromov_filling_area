@@ -258,7 +258,8 @@ def barrier_map() -> None:
     ax.plot(m, ceil, "o-", color=INK, ms=8, lw=2,
             label="numerical ceiling of the m-anchor ℓ∞ₘ argument")
     for mi, ci in zip(m, ceil):
-        ax.annotate(f"{ci:.2f}", (mi, ci), textcoords="offset points", xytext=(0, 10 if mi == 8 else -18),
+        ax.annotate(f"{ci:.2f}", (mi, ci), textcoords="offset points", 
+                    xytext=(0, 10 if mi == 8 else -18),
                     ha="center", fontsize=9, color=INK)
     ax.set_xscale("log")
     ax.set_xticks([2, 3, 4, 5, 6, 8, 12, 20, 40], ["2", "3", "4", "5", "6", "8", "12",
@@ -277,9 +278,160 @@ def barrier_map() -> None:
     plt.close(fig)
 
 
+def load_bench(name: str):
+    with open(ROOT / "benchmarks" / name) as fh:
+        return json.load(fh)
+
+
+def counterexample_hunt() -> None:
+    """Every adversarial genus 0-3 filling found stays above the hemisphere."""
+    hunt = load_bench("counterexample_hunt_g2_g3.json")
+    search = load_bench("genus_search.json")["best_strictly_feasible"]
+    fam_color = {"neck": BLUE, "collar": TEAL, "shortcut": AMBER}
+    rng = np.random.default_rng(0)
+
+    fig, ax = plt.subplots(figsize=(13, 4.8))
+    ax.axhspan(0, 1, color=RED, alpha=0.06)
+    ax.axhline(1, color=RED, lw=2)
+    ax.text(-0.45, 0.93, "a counterexample would land here (area < 2π)",
+            color=RED, fontsize=10, va="top")
+    for g in (0, 1, 2):
+        v = search[str(g)]["area_over_2pi"]
+        ax.plot(g, v, "D", color=INK, ms=10, zorder=4)
+        ax.text(g + 0.1, v, f"{v:.2f}", va="center", fontsize=10)
+    seen = set()
+    for run in hunt["runs"]:
+        fin = run.get("final") or {}
+        if not fin.get("strictly_feasible"):
+            continue
+        g, fam = run["genus"], run["family"]
+        x = g + rng.uniform(-0.22, 0.22)
+        ax.plot(x, fin["area_over_2pi"], "o", ms=8, alpha=0.8, color=fam_color[fam],
+                label=None if fam in seen else f"genus 2–3 hunt: {fam} family")
+        seen.add(fam)
+    for g in (2, 3):
+        best = hunt["summary"][str(g)]["best_area_over_2pi"]
+        ax.annotate(f"best {best:.2f}", (g, best), xytext=(g + 0.28, best - 0.18),
+                    arrowprops=dict(arrowstyle="->", color=INK), fontsize=10)
+    ax.plot([], [], "D", color=INK, label="genus 0–2 piecewise-flat search (best)")
+    ax.set_xticks([0, 1, 2, 3], ["genus 0", "genus 1", "genus 2", "genus 3"])
+    ax.set_xlim(-0.5, 3.7)
+    ax.set_ylim(0, max(2.8, ax.get_ylim()[1]))
+    ax.set_ylabel("area / 2π  (hemisphere = 1)")
+    ax.legend(loc="upper left", frameon=False, ncol=2)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title(f"Adversarial counterexample hunt: {len(hunt['runs'])} optimized genus 2–3 "
+                 "fillings, none below the hemisphere", loc="left", fontsize=13,
+                 weight="bold")
+    fig.tight_layout()
+    fig.savefig(OUT / "counterexample-hunt.svg", facecolor="white")
+    plt.close(fig)
+
+
+def higher_genus() -> None:
+    """Model families of higher genus fillings: area vs genus."""
+    js = load_bench("jenkins_strebel_g0_to_100.json")["rows"]
+    te = load_bench("teichmuller_g0_to_g7.json")["genera"]
+    cyc = load_bench("cyclic_symmetric_fillings.json")
+    two_pi = 2 * np.pi
+
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13, 4.6),
+                                 gridspec_kw={"width_ratios": [3, 2]})
+    g = np.array([r["g"] for r in js])
+    ratio = np.array([r["area_min"] / two_pi for r in js])
+    ax.plot(g, ratio, color=AMBER, lw=2.4,
+            label="Jenkins–Strebel collar model, g = 0–100")
+    tg = sorted(int(k) for k in te)
+    ax.plot(tg, [te[str(k)]["A_upper_min"] / two_pi for k in tg], "s-", color=BLUE,
+            ms=6, label="Fenchel–Nielsen / Teichmüller sweep, g = 0–7")
+    ax.axhline(1, color=RED, lw=1.8)
+    ax.text(100, 1.03, "hemisphere (2π)", ha="right", color=RED, fontsize=10)
+    ax.axhline(np.pi / 2, color=MUTED, ls=":", lw=1)
+    ax.text(100, np.pi / 2 + 0.03, "plateau: area → π²", ha="right", color=MUTED,
+            fontsize=9)
+    ax.set_xlabel("genus g")
+    ax.set_ylabel("area / 2π")
+    ax.set_ylim(0.8, 1.8)
+    ax.legend(loc="lower right", frameon=False)
+    ax.set_title("Higher-genus model fillings never beat 2π", loc="left",
+                 fontsize=12, weight="bold")
+
+    cg = [c["g"] for c in cyc]
+    bx.bar(cg, [c["num_signatures"] for c in cyc], color=TEAL, alpha=0.8)
+    bx.set_xlabel("genus g")
+    bx.set_ylabel("cyclic branched-cover signatures")
+    best = max(c["best_lift_bound_over_2pi"] for c in cyc)
+    bx.set_title(f"Cyclic-symmetric sweep: {sum(c['num_signatures'] for c in cyc)} "
+                 f"signatures;\nlifted lower bound {best:.2f} · 2π = π at every genus",
+                 loc="left", fontsize=12, weight="bold")
+    for a in (ax, bx):
+        a.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "higher-genus.svg", facecolor="white")
+    plt.close(fig)
+
+
+RESULT_NODES = {
+    # key: (x, y, label, color)
+    "kur": (0.10, 0.80, "Kuratowski &\ndistance maps", MUTED),
+    "four": (0.10, 0.55, "Fourier / ζ(3)\nenergy", MUTED),
+    "brouwer": (0.10, 0.30, "Brouwer,\nwinding, degree", MUTED),
+    "crofton": (0.10, 0.07, "Crofton &\nisodiametric", MUTED),
+    "pi2": (0.42, 0.80, "π²/2 ≈ 4.93\nevery filling", TEAL),
+    "nanch": (0.42, 0.52, "2π²/3 ≈ 6.58\nLipschitz fillings", BLUE),
+    "clz": (0.42, 0.25, "56ζ(3)/π² ≈ 6.82\nRiemannian (conditional)", AMBER),
+    "pu": (0.42, 0.04, "8 (sharp)\nconformal hemisphere", TEAL),
+    "goal": (0.82, 0.45, "Gromov's conjecture\nμH²(M) ≥ 8", RED),
+}
+RESULT_EDGES = [("kur", "pi2"), ("brouwer", "pi2"), ("kur", "nanch"), ("brouwer", "nanch"),
+                ("four", "clz"), ("brouwer", "clz"), ("four", "nanch"),
+                ("crofton", "pu"), ("pi2", "goal"), ("nanch", "goal"), ("clz", "goal"),
+                ("pu", "goal")]
+
+
+def result_map() -> None:
+    """How the toolkits feed the headline bounds."""
+    fig, ax = plt.subplots(figsize=(13, 5.4))
+    ax.set_xlim(-0.04, 1.0)
+    ax.set_ylim(-0.08, 0.95)
+    ax.axis("off")
+    for a, b in RESULT_EDGES:
+        xa, ya, *_ = RESULT_NODES[a]
+        xb, yb, *_ = RESULT_NODES[b]
+        dashed = b == "goal"
+        ax.annotate("", xy=(xb - 0.09, yb), xytext=(xa + 0.09, ya),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.2,
+                                    ls="--" if dashed else "-",
+                                    connectionstyle="arc3,rad=0.05"))
+    for key, (x, y, label, col) in RESULT_NODES.items():
+        fg = "white" if col != MUTED else INK
+        wt = "bold" if col != MUTED else "normal"
+        ax.text(x, y, label, ha="center", va="center", fontsize=11, color=(0, 0, 0, 0),
+                weight=wt,
+                bbox=dict(boxstyle="round,pad=0.55", fc=col if col != MUTED else "#eef2f6",
+                          ec=col, lw=1.5))
+        rows = label.split("\n")
+        for i, row in enumerate(rows):
+            dy = (len(rows) - 1) / 2 - i
+            ax.text(x, y + 0.045 * dy, row, ha="center", va="center", fontsize=11,
+                    color=fg, weight=wt)
+    ax.text(0.10, 0.93, "Lean toolkits", ha="center", fontsize=12, color=MUTED,
+            weight="bold")
+    ax.text(0.42, 0.93, "kernel-checked bounds", ha="center", fontsize=12, color=MUTED,
+            weight="bold")
+    ax.text(0.82, 0.62, "open — dashed arrows are\nthe gaps still to close",
+            ha="center", fontsize=10, color=RED)
+    fig.tight_layout()
+    fig.savefig(OUT / "result-map.svg", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     proof_pipeline()
     verification_timeline()
     library_map()
     barrier_map()
+    counterexample_hunt()
+    higher_genus()
+    result_map()
