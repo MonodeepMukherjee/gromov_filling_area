@@ -3755,6 +3755,32 @@ sparse filling lamination. The data give no support to an "active web whose cros
   already on the `N_b = 48` mesh. Genus 3 at `N_b = 48` was run in the extended campaign
   (`1.20778`).
 
+## Grothendieck–Galois / Belyi Covers (Genus 0–9)
+
+Module `GromovFillingArea/GrothendieckGaloisFilling.lean` (zero `sorry`/`axiom`) formalizes the
+combinatorial side of dessins d'enfants: transitive triples `(σ₀, σ₁, σ_∞)` with
+`σ₀σ₁σ_∞ = 1` and Riemann–Hurwitz genus `2 - 2g = c(σ₀) + c(σ₁) + c(σ_∞) - d`.
+
+* `IsDessin.degree_ge`: a genus-`g` dessin has degree `d ≥ 2g + 1`.
+* `cyclicDessin_isDessin`, `cyclicDessin_genus`, `min_dessin_degree`: for every `g ≤ 9`
+  the cyclic dessin of degree `2g + 1` realizes genus `g` (kernel `decide`), so the bound
+  is sharp on `g = 0..9`.
+* `BelyiPullbackModel.area_ge` / `two_pi_le_area_round`: *conditional* — if a degree-`d`
+  Belyi map pulls back the round form (mass `4π`) with comass `c ≤ 2d` on the filling, then
+  `Area(M) ≥ 2π`. The analytic inputs (Belyi map on the filling, area formula, comass
+  bound) are hypotheses, not theorems: **this does not prove the filling area conjecture
+  for genus 1–9.**
+
+`scripts/grothendieck_galois_genus0_9.py` enumerates explicit families plus seeded random
+triples for `d ≤ 24`, classifies monodromy groups (sympy), and confirms minimal degree
+`2g+1` for each `g ≤ 9` in the sample (log: `logs/grothendieck_galois_genus0_9.json`).
+The "pullback ratio" `2d/e_max` in figure (c) uses a heuristic comass proxy and is not a
+bound.
+
+![Extremal dessins](docs/figures/grothendieck_dessins_genus0_9.png)
+![Belyi degree / area phase diagram](docs/figures/galois_belyi_area_bounds_g0_9.png)
+![Pullback ratio spectrum](docs/figures/monodromy_orbit_pullback_spectrum.png)
+
 ## Python Numerical Pipeline
 
 The Lean library proves bounds. The Python side searches for the metrics and

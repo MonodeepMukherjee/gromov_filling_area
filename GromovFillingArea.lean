@@ -227,3 +227,4 @@ public import GromovFillingArea.CoverageLink
 public import GromovFillingArea.ApproxFDerivGeneral
 public import GromovFillingArea.EmbeddedAreaSum
 public import GromovFillingArea.CLZUnconditional
+public import GromovFillingArea.GrothendieckGaloisFilling
