@@ -5,7 +5,7 @@ Authors: Monodeep
 -/
 module
 
-public import GromovFillingArea.CertifiedZustSplitN10M05S8_8
+public import GromovFillingArea.CertifiedZustSplitN10M05S7
 public import Mathlib.Tactic.IntervalCases
 
 /-! Slice `(a0, a1) = (8, 9)` of the kernel box enumeration of

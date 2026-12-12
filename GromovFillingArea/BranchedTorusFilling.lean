@@ -8,6 +8,7 @@ module
 public import GromovFillingArea.Basic
 public import GromovFillingArea.LoewnerTorusBound
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Conformal Loewner averaging and the 4-point branched torus of a filling
@@ -88,7 +89,8 @@ theorem conformal_loewner {x₁ y₁ x₂ y₂ L : ℝ} (f : ℝ → ℝ → ℝ
       (hf.comp continuous_swap).pow 2
     exact continuous_parametric_intervalIntegral_of_continuous' hF 0 1
   have hI : L ^ 2 / ℓ ^ 2 ≤ ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f t s ^ 2 := by
-    have := integral_mono_on zero_le_one intervalIntegrable_const
+    have := integral_mono_on zero_le_one
+      (intervalIntegrable_const (μ := MeasureTheory.volume))
       (hcont.intervalIntegrable 0 1) (fun s _ => hpt s)
     simpa using this
   have hdet0 : 0 ≤ |x₁ * y₂ - x₂ * y₁| := abs_nonneg _
@@ -106,18 +108,18 @@ theorem dist_opposite_arcs {x y : ℝ} (hx : Real.pi / 2 ≤ x ∧ x ≤ Real.pi
   have hπ := Real.pi_pos
   rw [dist_eq_norm, ← AddCircle.coe_sub, AddCircle.norm_eq]
   set k := round ((2 * Real.pi)⁻¹ * (x - y))
-  have hr := abs_sub_round ((2 * Real.pi)⁻¹ * (x - y))
+  have hr : |(2 * Real.pi)⁻¹ * (x - y) - (k : ℝ)| ≤ 1 / 2 := abs_sub_round _
   have e : (2 * Real.pi)⁻¹ * (x - y) * (2 * Real.pi) = x - y := by field_simp
   have hlo : -(3 : ℝ) / 4 ≤ (2 * Real.pi)⁻¹ * (x - y) := by
     rw [le_inv_mul_iff₀ (by positivity)]; linarith
   have hhi : (2 * Real.pi)⁻¹ * (x - y) ≤ -1 / 4 := by
     rw [inv_mul_le_iff₀ (by positivity)]; linarith
-  have hk1 : (-1 : ℝ) ≤ k := by
+  have hk1 : (-2 : ℝ) < k := by
     have := (abs_le.mp hr).2; linarith
-  have hk2 : (k : ℝ) ≤ 0 := by
+  have hk2 : (k : ℝ) < 1 := by
     have := (abs_le.mp hr).1; linarith
-  have hk1' : (-1 : ℤ) ≤ k := by exact_mod_cast hk1
-  have hk2' : k ≤ 0 := by exact_mod_cast hk2
+  have hk1' : (-2 : ℤ) < k := by exact_mod_cast hk1
+  have hk2' : k < 1 := by exact_mod_cast hk2
   rcases (show k = -1 ∨ k = 0 by omega) with h | h
   · rw [h]; push_cast
     rw [abs_of_nonneg (by linarith)]; linarith
@@ -155,5 +157,90 @@ theorem branched_torus_area_bound {areaM : ℝ} (T : BranchedTorusModel areaM) :
   have h := conformal_loewner T.f T.cont T.det_ne T.shortest Real.pi_pos.le T.loop_ge
   rw [← T.area_eq] at h
   linarith
+
+/-- Averaging the loop bound over the loop family: if every loop `t ↦ (t, s)` has
+`ℓ ∫₀¹ f(t, s) dt ≥ L`, then `∫∫ f² ≥ L² / ℓ²`. -/
+lemma averaged_sq_bound {ℓ L : ℝ} (f : ℝ → ℝ → ℝ) (hf : Continuous (Function.uncurry f))
+    (hℓ : 0 < ℓ) (hL : 0 ≤ L) (hloop : ∀ s : ℝ, L ≤ ℓ * ∫ t in (0 : ℝ)..1, f t s) :
+    L ^ 2 / ℓ ^ 2 ≤ ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f t s ^ 2 := by
+  have hpt : ∀ s : ℝ, L ^ 2 / ℓ ^ 2 ≤ ∫ t in (0 : ℝ)..1, f t s ^ 2 := by
+    intro s
+    have hcs := sq_intervalIntegral_le (g := fun t => f t s)
+      (hf.comp (Continuous.prodMk continuous_id continuous_const))
+    have h1 : L / ℓ ≤ ∫ t in (0 : ℝ)..1, f t s := by
+      rw [div_le_iff₀ hℓ, mul_comm]; exact hloop s
+    have h2 : (L / ℓ) ^ 2 ≤ (∫ t in (0 : ℝ)..1, f t s) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) h1 2
+    rw [div_pow] at h2
+    exact h2.trans hcs
+  have hcont : Continuous fun s => ∫ t in (0 : ℝ)..1, f t s ^ 2 := by
+    have hF : Continuous (Function.uncurry fun s t => f t s ^ 2) :=
+      (hf.comp continuous_swap).pow 2
+    exact continuous_parametric_intervalIntegral_of_continuous' hF 0 1
+  have := integral_mono_on zero_le_one
+    (intervalIntegrable_const (μ := MeasureTheory.volume))
+    (hcont.intervalIntegrable 0 1) (fun s _ => hpt s)
+  simpa using this
+
+/-- Fubini on the unit square for continuous integrands. -/
+lemma iterated_swap (g : ℝ → ℝ → ℝ) (hg : Continuous (Function.uncurry g)) :
+    ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, g t s
+      = ∫ t in (0 : ℝ)..1, ∫ s in (0 : ℝ)..1, g t s := by
+  simp only [intervalIntegral.integral_of_le zero_le_one]
+  have hint : MeasureTheory.Integrable (Function.uncurry fun s t => g t s)
+      ((MeasureTheory.volume.restrict (Set.Ioc (0 : ℝ) 1)).prod
+        (MeasureTheory.volume.restrict (Set.Ioc (0 : ℝ) 1))) := by
+    rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
+    exact ((hg.comp continuous_swap).continuousOn.integrableOn_compact
+      (isCompact_Icc.prod isCompact_Icc)).mono_set
+      (Set.prod_mono Set.Ioc_subset_Icc_self Set.Ioc_subset_Icc_self)
+  exact MeasureTheory.integral_integral_swap hint
+
+/-- **Rectangular conformal Loewner bound.** On the rectangular torus with sides `a, b`
+and conformal factor `f` (lattice coordinates), if horizontal loops have length `≥ L₁`
+and vertical loops length `≥ L₂`, then `Area = a b ∫∫ f² ≥ L₁ L₂`. -/
+theorem rectangular_loewner {a b L₁ L₂ : ℝ} (f : ℝ → ℝ → ℝ)
+    (hf : Continuous (Function.uncurry f)) (ha : 0 < a) (hb : 0 < b)
+    (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂)
+    (hh : ∀ s : ℝ, L₁ ≤ a * ∫ t in (0 : ℝ)..1, f t s)
+    (hv : ∀ t : ℝ, L₂ ≤ b * ∫ s in (0 : ℝ)..1, f t s) :
+    L₁ * L₂ ≤ a * b * ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f t s ^ 2 := by
+  set I := ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f t s ^ 2
+  have h1 : L₁ ^ 2 / a ^ 2 ≤ I := averaged_sq_bound f hf ha hL₁ hh
+  have hswap : Continuous (Function.uncurry fun x y => f y x) := hf.comp continuous_swap
+  have h2' := averaged_sq_bound (fun x y => f y x) hswap hb hL₂ hv
+  have hsq : Continuous (Function.uncurry fun t s => f t s ^ 2) := hf.pow 2
+  have h2 : L₂ ^ 2 / b ^ 2 ≤ I := by
+    have e : I = ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f s t ^ 2 :=
+      iterated_swap (fun t s => f t s ^ 2) hsq
+    rw [e]; exact h2'
+  have hI : 0 ≤ I := (div_nonneg (sq_nonneg _) (sq_nonneg _)).trans h1
+  have e1 : L₁ ^ 2 ≤ a ^ 2 * I := by rwa [div_le_iff₀ (by positivity), mul_comm] at h1
+  have e2 : L₂ ^ 2 ≤ b ^ 2 * I := by rwa [div_le_iff₀ (by positivity), mul_comm] at h2
+  have hp : (L₁ * L₂) ^ 2 ≤ (a * b * I) ^ 2 := by
+    have := mul_le_mul e1 e2 (sq_nonneg _) (by positivity)
+    nlinarith
+  exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hp
+
+/-- Rectangular flat model of the branched torus (the equator is a real curve with real
+points, so the conformal class is rectangular): both loop families have length `≥ π`. -/
+structure RectBranchedTorusModel (areaM : ℝ) where
+  a : ℝ
+  b : ℝ
+  a_pos : 0 < a
+  b_pos : 0 < b
+  f : ℝ → ℝ → ℝ
+  cont : Continuous (Function.uncurry f)
+  horiz_ge : ∀ s : ℝ, Real.pi ≤ a * ∫ t in (0 : ℝ)..1, f t s
+  vert_ge : ∀ t : ℝ, Real.pi ≤ b * ∫ s in (0 : ℝ)..1, f t s
+  area_eq : 4 * areaM = a * b * ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f t s ^ 2
+
+/-- **Rectangular branched-torus bound.** `Area(M) ≥ π² / 4 ≈ 2.467`. -/
+theorem rect_branched_torus_area_bound {areaM : ℝ} (T : RectBranchedTorusModel areaM) :
+    Real.pi ^ 2 / 4 ≤ areaM := by
+  have h := rectangular_loewner T.f T.cont T.a_pos T.b_pos Real.pi_pos.le Real.pi_pos.le
+    T.horiz_ge T.vert_ge
+  rw [← T.area_eq] at h
+  nlinarith
 
 end BranchedTorus

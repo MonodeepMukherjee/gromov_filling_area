@@ -85,6 +85,7 @@ section Hyp
 variable {Φ : IsometricFilling M} {dom : Set E2} {param : E2 → M} {lip : NNReal}
   {emb : M → EuclideanSpace ℝ (Fin N)}
 
+omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 /-- Gradient bound for a 1-Lipschitz `u` from the infinitesimal isometry at `x`. -/
 theorem abs_grad_le_of_iso {u : M → ℝ} (hu : LipschitzWith 1 u) {x : E2}
     (hiso : ∀ ε > 0, ∀ᶠ y in 𝓝 x,
@@ -123,20 +124,23 @@ theorem grad_le_gram (hp : LipschitzWith lip param) (he : LipschitzWith 1 emb)
   exact opNorm_comp_frame_le (fun v => abs_grad_le_of_iso hu hiso hA hL v)
     (gramFrame_spec hδ _)
 
+omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 /-- The uniform bound `√det(G + δI) ≤ lip² + δ` along the parametrization. -/
 theorem gramDens_fderiv_le (hp : LipschitzWith lip param) (he : LipschitzWith 1 emb)
     {δ : ℝ} (hδ : 0 < δ) (x : E2) :
     gramDens δ (fderiv ℝ (emb ∘ param) x) ≤ (lip : ℝ) ^ 2 + δ := by
   refine (gramDens_le hδ _).trans ?_
   have := norm_fderiv_le_of_lipschitz ℝ (he.comp hp) (x₀ := x)
-  simp only [NNReal.coe_mul, NNReal.coe_one, one_mul] at this
+  simp only [one_mul] at this
   gcongr
 
+omit [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 theorem aestronglyMeasurable_gramDens (δ : ℝ) (μ : Measure E2) :
     AEStronglyMeasurable (fun x => gramDens δ (fderiv ℝ (emb ∘ param) x)) μ :=
   ((continuous_gramDens δ).measurable.comp
     (measurable_fderiv ℝ (emb ∘ param))).aestronglyMeasurable
 
+omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 theorem integrableOn_gramDens (hdom : volume dom ≠ ⊤) (hp : LipschitzWith lip param)
     (he : LipschitzWith 1 emb) {δ : ℝ} (hδ : 0 < δ) :
     IntegrableOn (fun x => gramDens δ (fderiv ℝ (emb ∘ param) x)) dom := by
@@ -170,6 +174,7 @@ theorem continuous_gramDens_delta {F : Type*} [NormedAddCommGroup F] [InnerProdu
   unfold gramDens gramD gramP gramR gramQ
   fun_prop
 
+omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
 /-- **Dominated convergence** in `δ`. -/
 theorem tendsto_integral_gramDens (hdom : volume dom ≠ ⊤) (hp : LipschitzWith lip param)
     (he : LipschitzWith 1 emb) :

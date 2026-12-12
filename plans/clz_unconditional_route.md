@@ -42,7 +42,16 @@ machinery (`NearlyLinear*`) already exists, giving
   derivative `L θ` at `x₀` and weight `‖w θ‖ ≤ 1`, `x ↦ ∫ u_θ(x)•w θ` has derivative
   `∫ (L θ).smulRight (w θ)` (Mathlib `hasFDerivAt_integral_of_dominated_loc_of_lip`).
   Scope decision: theorem restricted to Riemannian-type fillings (see numerics below).
-  Remaining for M2: a.e.-in-θ differentiability at a.e. x (Fubini + Rademacher).
+- **M2c done (`OddModeAE`, 2026-12-12)**: jointly continuous 1-Lipschitz family ⇒ for Haar-a.e.
+  `x`, a.e. `u_θ` is differentiable at `x` (Rademacher + `Measure.ae_ae_comm`), and the
+  weighted coefficient has derivative `∫ (fderiv (u_θ) x).smulRight (w θ)` at a.e. `x`.
+- **M2d done (`OddModeEnergy`, 2026-12-12)**: `odd_gradient_energy_le`: `a²+b² ≤ 1` on
+  `AddCircle T` ⇒ `∑ₖ(‖p_{2k+1}‖²+‖q_{2k+1}‖²) ≤ 1/2` (Parseval + M2a + conj symmetry).
+  Glue left for M3: instantiate M2c with `α = AddCircle T`, `w = fourier (-n)`, so the
+  derivative coefficients are `fourierCoeff` of `∂ᵢu_θ(x)`.
+- (was) Remaining for M2 (M2d): identify these coefficients with `fourierCoeff` on `AddCircle (2π)`
+  and apply Parseval (`tsum_sq_fourierCoeff`) + M2a with `‖∇u_θ(x)‖ ≤ 1` to get
+  `∑ₖ (‖pₖ‖²+‖qₖ‖²)/2 ≤ 1/2·⨍‖∇u_θ‖² ≤ 1/2` at a.e. `x` (Euclidean metric).
 - **Numerics (2026-12-11, `scripts/m2_random_norm_numerics.py`)**: the pointwise odd-mode
   Jacobian sum is U-invariant, `T(v) = Σ_{m odd>0} Im(conj âₘ b̂ₘ)`, linear in each `v(θᵢ)`.
   Ratio `R(n) = sup T · λ(B_n) / (π · 1/4)` (affine-invariant; disk sup is exactly 1/4).
@@ -140,3 +149,14 @@ multiplicity area formula and no winding/degree theory, so coverage needs both t
   `mem_range_of_windNumber_ne_zero`: gap > 0, `g ∘ ι = curve` ⇒ `{w ≠ 0} ⊆ range g`.
 - M4 now only needs the param link (M5): `range g ⊆ G '' D`, where `g` is the mixed Fourier
   map on the filling `N` and `G = g ∘ param` on the chart domain `D` (param onto `N`).
+- `GramLimit` (verified 2026-12-12): δ → 0 by dominated convergence. `embedded_hausdorff_bound`:
+  `56ζ(3)/π² ≤ μH[2](M)` for a Nash-embedded Lipschitz-parametrized filling, assuming only
+  (a) the TRUE area formula `(4/π)∫_dom √det G ≤ μH[2]`, (b) Lemma 3.4 (`EmbCoverage`).
+  Remaining unconditional work: (a) Kirchheim area formula, (b) degree/coverage argument.
+- `EmbeddedAreaFormula` step 1 (verified 2026-12-12): `hausdorffMeasure_two_E2`
+  (`μH[2] = (4/π)λ` on E2), projected-piece bound
+  `(4/π)∫⁻_s |det D(P∘f)| ≤ μH[2](f '' s) ≤ μH[2](M)` for 1-Lipschitz `P`, `P∘f` injective on `s`.
+  Next: (2) `|det(P_{x₀}∘Df(x))| ≥ √det G(x) - η` near `x₀` (P = orth. proj onto range Df(x₀));
+  (3) countable partition of dom (Lusin/`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`),
+  images disjoint via injectivity of `param` ⇒ sum. NOTE: needs `param` injective a.e. on dom
+  (multiplicity 1) — add as hypothesis.

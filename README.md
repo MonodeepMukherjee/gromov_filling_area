@@ -13,6 +13,14 @@
 **~80,000 lines of kernel-checked Lean** · **~3,500 theorems** · **200+ modules** ·
 **850 logged verification runs** · **0 `sorry` · 0 custom axioms**
 
+**Can a disk spanning a circle of length 2π have less area than the round hemisphere?
+Gromov bet no in 1983. Here, every step toward answering that is checked by the Lean kernel:
+82% of the way for Lipschitz fillings and 62% for all fillings, unconditionally.**
+
+<img src="docs/assets/bound-ladder.svg" alt="Bar chart of the verified lower bounds:
+4/π, π, π²/2, 16π²/27, 2π²/3 and the sharp bound 8 for conformally round fillings"
+width="100%">
+
 </div>
 
 > **Gromov (1983).** Every isometric filling of the circle of length `2π` has area at least

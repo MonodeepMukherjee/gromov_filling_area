@@ -213,3 +213,12 @@ public import GromovFillingArea.StripSectionArea
 public import GromovFillingArea.GramFrame
 public import GromovFillingArea.LoewnerTorusBound
 public import GromovFillingArea.WindNumberDegree
+public import GromovFillingArea.BranchedTorusFilling
+public import GromovFillingArea.GramLimit
+public import GromovFillingArea.EmbeddedAreaFormula
+public import GromovFillingArea.WeightedProjectionBound
+public import GromovFillingArea.TiltedProjectionDual
+public import GromovFillingArea.WindingCovering
+public import GromovFillingArea.OddModeAE
+public import GromovFillingArea.HeintzeKarcherFocal
+public import GromovFillingArea.OddModeEnergy

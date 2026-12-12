@@ -67,7 +67,7 @@ theorem projW_iUnion_le (X : ℕ → Set (Fin n → ℝ)) :
         exact measure_iUnion_le _
     _ = ∑' m, projW P w (X m) := by
         simp only [projW]
-        rw [Summable.tsum_finsetSum fun k _ => ENNReal.summable]
+        rw [Summable.tsum_finsetSum fun k _ => CompleteLattice.summable]
 
 /-! ### Weighted determinant sums -/
 
@@ -134,6 +134,7 @@ def GoodScale (η : ℝ) (A : (Fin 2 → ℝ) →L[ℝ] (Fin n → ℝ)) (δ : �
 variable {P w} {g : (Fin 2 → ℝ) → Fin n → ℝ} {A : (Fin 2 → ℝ) →L[ℝ] (Fin n → ℝ)}
   {B : Set (Fin 2 → ℝ)} {δ : ℝ≥0} {η : ℝ}
 
+omit [Fintype ι] in
 theorem approximatesLinearOn_proj (h : ApproximatesLinearOn g A B δ) (k : ι) :
     ApproximatesLinearOn (P k ∘ g) ((P k).comp A) B ((‖P k‖₊ + 1) * δ) := by
   intro x hx y hy
@@ -146,13 +147,10 @@ theorem approximatesLinearOn_proj (h : ApproximatesLinearOn g A B δ) (k : ι) :
   calc ‖P k (g x - g y - A (x - y))‖ ≤ ‖P k‖ * ‖g x - g y - A (x - y)‖ :=
         (P k).le_opNorm _
     _ ≤ ‖P k‖ * ((δ : ℝ) * ‖x - y‖) := by gcongr
-    _ ≤ (‖P k‖ + 1) * ((δ : ℝ) * ‖x - y‖) := by
-        gcongr
-        · exact mul_nonneg δ.2 (norm_nonneg _)
-        · linarith
+    _ ≤ (‖P k‖ + 1) * ((δ : ℝ) * ‖x - y‖) :=
+        mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg δ.2 (norm_nonneg _))
     _ = (((‖P k‖₊ + 1) * δ : ℝ≥0) : ℝ) * ‖x - y‖ := by
         push_cast
-        rw [coe_nnnorm]
         ring
 
 /-- On a piece, `projW (g B) ≤ (wS + η wS + W η²) λ(B)`. -/
@@ -249,7 +247,7 @@ theorem exists_conorm (hη : 0 ≤ η) (hS : η < wS P w A) :
   have hker : LinearMap.ker (A : (Fin 2 → ℝ) →ₗ[ℝ] (Fin n → ℝ)) = ⊥ := by
     refine LinearMap.ker_eq_bot'.2 fun u hu0 => hinj ?_
     change P k (A u) = P k (A 0)
-    rw [show A u = 0 from hu0, map_zero]
+    simp [show A u = 0 from hu0]
   obtain ⟨K, hK0, hK⟩ := LinearMap.exists_antilipschitzWith _ hker
   refine ⟨(K : ℝ)⁻¹, inv_pos.2 hK0, fun u => ?_⟩
   have h := ContinuousLinearMap.bound_of_antilipschitz A hK u
@@ -398,7 +396,7 @@ theorem projW_le_hausdorff (hκ : 0 < κ) (hP : PlaneBound P w κ)
     calc projW P w T ≤ projW P w (⋃ m, g '' (Q ∩ g ⁻¹' t m)) := projW_mono P w hsub
       _ ≤ ∑' m, projW P w (g '' (Q ∩ g ⁻¹' t m)) := projW_iUnion_le P w _
       _ ≤ ∑' m, c * ⨆ _ : (t m).Nonempty, Metric.ediam (t m) ^ (2 : ℝ) :=
-          ENNReal.tsum_le_tsum fun m =>
+          tsum_le_tsum fun m =>
             projW_image_le_ediam hκ hP hgood h hη0 hη1 hS (t m)
       _ = _ := ENNReal.tsum_mul_left
   have : c⁻¹ * projW P w T ≤ Measure.hausdorffMeasure 2 T := by
@@ -466,8 +464,8 @@ theorem projW_image_le_eta (hκ : 0 < κ) (hP : PlaneBound P w κ) {C : ℝ≥0}
       exact mem_image_of_mem g ⟨hxK, hx⟩
   have h0 : projW P w (g '' (K \ ⋃ m, Q m)) = 0 := by
     refine Finset.sum_eq_zero fun k _ => ?_
-    rw [image_image, NearlyLinear.volume_image_eq_zero ((P k).lipschitz.comp hg) hnull,
-      mul_zero]
+    rw [image_image, show (fun x => P k (g x)) = P k ∘ g from rfl,
+      NearlyLinear.volume_image_eq_zero ((P k).lipschitzWith.comp hg) hnull, mul_zero]
   have hdeg : ∀ m, projW P w (g '' (degPart P w η A Q) m) ≤
       ENNReal.ofReal ((bigW w + 2) * η) * volume ((degPart P w η A Q) m) := by
     intro m
@@ -488,7 +486,7 @@ theorem projW_image_le_eta (hκ : 0 < κ) (hP : PlaneBound P w κ) {C : ℝ≥0}
       ENNReal.ofReal ((bigW w + 2) * η) * volume K := by
     calc ∑' m, projW P w (g '' (degPart P w η A Q) m)
         ≤ ∑' m, ENNReal.ofReal ((bigW w + 2) * η) * volume ((degPart P w η A Q) m) :=
-          ENNReal.tsum_le_tsum hdeg
+          tsum_le_tsum hdeg
       _ = ENNReal.ofReal ((bigW w + 2) * η) * volume (⋃ m, (degPart P w η A Q) m) := by
           rw [ENNReal.tsum_mul_left, measure_iUnion hQd_disj hQd_meas]
       _ ≤ ENNReal.ofReal ((bigW w + 2) * η) * volume K := by
@@ -520,7 +518,7 @@ theorem projW_image_le_eta (hκ : 0 < κ) (hP : PlaneBound P w κ) {C : ℝ≥0}
     calc ∑' m, projW P w (disjointed (ndegImage P w g η A Q) m)
         ≤ ∑' m, ENNReal.ofReal (cst w κ η) *
             Measure.hausdorffMeasure 2 (disjointed (ndegImage P w g η A Q) m) :=
-          ENNReal.tsum_le_tsum hW
+          tsum_le_tsum hW
       _ = ENNReal.ofReal (cst w κ η) *
             Measure.hausdorffMeasure 2 (⋃ m, disjointed (ndegImage P w g η A Q) m) := by
           rw [ENNReal.tsum_mul_left,

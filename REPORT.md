@@ -1264,3 +1264,44 @@ Verified (`[PASS]`, 0 warnings, no `sorry`/`axiom`):
 
 Limit: this reduces area lower bounds to lower bounds on the area of interior balls,
 which is the hard part of the conjecture; it does not by itself give `2π`.
+
+## Loewner torus and 4-point branched covers (`LoewnerTorusBound`, `BranchedTorusFilling`, 2026-12-12)
+
+**Lattices (fully proved).** A lattice `ℤv₁ + ℤv₂` is encoded by its Gram form
+`Q(m,n) = A m² + 2B mn + C n²`.
+- `exists_gauss_reduced`: Lagrange–Gauss reduction. A shortest vector exists (finite-box
+  argument), it is primitive, Bézout extends it to a unimodular basis, and rounding gives
+  `Q(p) ≤ Q(q)`, `|⟪p,q⟫| ≤ Q(p)/2`.
+- `hermite_two`: `AC − B² ≥ (3/4) s⁴` (γ₂ = 2/√3).
+- `loewner_flat_torus`: `Area(ℝ²/Λ) ≥ (√3/2) sys₁²`; `hexagonal_systole`/`hexagonal_area`
+  give equality.
+
+**Conformal averaging (fully proved).** `conformal_loewner`: a metric `f² g₀` on a flat torus
+whose loops parallel to a shortest vector have length `≥ L` has area `≥ (√3/2) L²`.
+`rectangular_loewner`: on a rectangular torus, loop families of lengths `≥ L₁, L₂` force
+`Area ≥ L₁ L₂`. Cauchy–Schwarz and Fubini on `[0,1]²` are proved as well.
+
+**Filling geometry.** `dist_opposite_arcs` / `filling_dist_opposite_arcs` (proved): with
+branch points `0, π/2, π, 3π/2`, the arcs `[π/2, π]` and `[3π/2, 2π]` are `≥ π/2` apart in
+any isometric filling. The branched-cover construction (doubling, the double cover over four
+boundary points, uniformization, loop topology) is **not** formalized. It enters as the
+fields of `BranchedTorusModel` / `RectBranchedTorusModel`, with lifted area `4·Area(M)`
+(not `2·Area(M)`). Conditional results:
+- hexagonal: `Area(M) ≥ √3π²/8 ≈ 2.137`;
+- rectangular: `Area(M) ≥ π²/4 ≈ 2.467`. The torus is rectangular because the boundary
+  circle is the fixed set of the doubling reflection.
+
+Disk fillings already satisfy `2π` (Gromov via Pu), and genus 1 by this route is
+Bangert–Croke–Ivanov–Katz (2005). So these bounds are infrastructure, not new results.
+
+**Numerics** (`scripts/loewner_systolic_attack.py`, `benchmarks/loewner_systolic_results.json`).
+The bound `4A ≥ max(L₁²ρ, L₂²/ρ)` is computed with `L₁ = 2min(a₁,a₃)`, `L₂ = 2min(a₂,a₄)`
+and `ρ = K(1−λ)/K(λ)`, where `λ` is the cross-ratio of the branch points' conformal positions.
+- Hemisphere, best quadruple: `3.962`, at arcs `(152.6°, 27.4°, 152.6°, 27.4°)`.
+- Searching boundary correspondences to weaken the bound (3 Fourier modes, local search)
+  never went below the identity's `3.957` on the grid. This is a conjecture that the
+  method is limited to about 3.96, not a proof.
+- The method saturates far below `2π`: averaging 4-point branched tori alone cannot reach
+  the conjecture.
+- Not done: genus ≥ 1 Albanese/Jacobian bounds and cyclic ℤ/k covers. The ℤ/k covers
+  have genus > 1, where Loewner's inequality does not apply.

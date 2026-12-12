@@ -1,0 +1,45 @@
+{
+  "n": 36,
+  "num_quadruples": 58905,
+  "two_pi": 6.283185307179586,
+  "Q1": {
+    "hexagonal_loewner_bound": 2.136832034161521,
+    "rectangular_bound": 2.4674011002723395
+  },
+  "Q2_hemisphere": {
+    "sup_bound": 3.9570963595583732,
+    "argmax_quadruple_deg": [
+      140.0,
+      170.0,
+      320.0,
+      350.0
+    ]
+  },
+  "Q3_minimax": {
+    "min_over_phi_sup_bound": 3.957096359558373,
+    "phi_params": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.000125
+    ],
+    "floor_pi2_over_4": 2.4674011002723395
+  },
+  "elapsed_s": 46.435652017593384,
+  "Q2_hemisphere_continuous": {
+    "sup_bound": 3.9620422100066555,
+    "arcs_deg": [
+      152.608,
+      27.392,
+      152.608,
+      27.392
+    ],
+    "method": "Nelder-Mead over (a1,a2,a3), 40 restarts"
+  },
+  "notes": [
+    "Q3 is a local search (3 Fourier modes, 6 restarts); phi=id was never beaten, not proved minimax.",
+    "Genus>=1 Albanese/Jacobian and cyclic Z/k covers not computed."
+  ]
+}

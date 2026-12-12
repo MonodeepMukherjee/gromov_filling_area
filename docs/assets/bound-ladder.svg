@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Helvetica,Arial,sans-serif">
+<rect width="900" height="340" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#222">Kernel-checked lower bounds on μH[2] of a filling (Gromov conjecture: ≥ 8)</text>
+<text x="140" y="72" font-size="15" text-anchor="end" fill="#222">4/π</text>
+<rect x="150" y="50" width="91.7" height="34" rx="3" fill="#9db4d6"/>
+<text x="249.7" y="65" font-size="13" fill="#222">1.273 · 16%</text>
+<text x="249.7" y="80" font-size="11" fill="#666">isometric</text>
+<text x="140" y="114" font-size="15" text-anchor="end" fill="#222">π</text>
+<rect x="150" y="92" width="226.2" height="34" rx="3" fill="#9db4d6"/>
+<text x="384.2" y="107" font-size="13" fill="#222">3.142 · 39%</text>
+<text x="384.2" y="122" font-size="11" fill="#666">isometric</text>
+<text x="140" y="156" font-size="15" text-anchor="end" fill="#222">π²/2</text>
+<rect x="150" y="134" width="355.3" height="34" rx="3" fill="#2f6db5"/>
+<text x="513.3" y="149" font-size="13" fill="#222">4.935 · 62%</text>
+<text x="513.3" y="164" font-size="11" fill="#666">any isometric filling</text>
+<text x="140" y="198" font-size="15" text-anchor="end" fill="#222">16π²/27</text>
+<rect x="150" y="176" width="421.1" height="34" rx="3" fill="#7fb8a4"/>
+<text x="579.1" y="191" font-size="13" fill="#222">5.849 · 73%</text>
+<text x="579.1" y="206" font-size="11" fill="#666">Lipschitz</text>
+<text x="140" y="240" font-size="15" text-anchor="end" fill="#222">2π²/3</text>
+<rect x="150" y="218" width="473.7" height="34" rx="3" fill="#1f8a63"/>
+<text x="622" y="233" font-size="13" text-anchor="end" fill="#fff">6.580 · 82%</text>
+<text x="622" y="248" font-size="11" text-anchor="end" fill="#e8f5ef">Lipschitz</text>
+<text x="140" y="282" font-size="15" text-anchor="end" fill="#222">8 (sharp)</text>
+<rect x="150" y="260" width="576.0" height="34" rx="3" fill="#c47a1d"/>
+<text x="734.0" y="275" font-size="13" fill="#222">8.000 · 100%</text>
+<text x="734.0" y="290" font-size="11" fill="#666">conformally round</text>
+<line x1="726.0" y1="44" x2="726.0" y2="306" stroke="#c0392b" stroke-dasharray="5,4"/>
+<text x="726.0" y="336" font-size="12" text-anchor="middle" fill="#c0392b">conjecture 8</text>
+<line x1="641.1" y1="44" x2="641.1" y2="306" stroke="#888" stroke-dasharray="5,4"/>
+<text x="641.1" y="322" font-size="12" text-anchor="end" fill="#888">56ζ(3)/π² ≈ 6.82 ceiling</text>
+</svg>
