@@ -224,3 +224,6 @@ public import GromovFillingArea.OddModeEnergy
 public import GromovFillingArea.TangentProjection
 public import GromovFillingArea.CircleDistCoeff
 public import GromovFillingArea.CoverageLink
+public import GromovFillingArea.ApproxFDerivGeneral
+public import GromovFillingArea.EmbeddedAreaSum
+public import GromovFillingArea.CLZUnconditional
