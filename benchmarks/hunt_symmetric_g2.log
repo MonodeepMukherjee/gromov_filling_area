@@ -1,0 +1,78 @@
+  [g=2 r=0 power start ] A/2pi=3.8284 (33.0 s)
+  [g=2 r=0 power w=1e+02] A/2pi=1.0670 nit=1500 (223.65 s)
+  [g=2 r=0 power w=1e+03] A/2pi=1.0629 nit=1500 (166.06 s)
+  [g=2 r=0 power w=1e+04] A/2pi=1.0632 nit=1500 (220.29 s)
+  [g=2 r=0 power final ] A/2pi=1.1144 certified=True strict=True (829 s)
+  [g=2 r=1 bump start ] A/2pi=2.1974 (23.3 s)
+  [g=2 r=1 bump w=1e+02] A/2pi=1.0898 nit=1500 (241.7 s)
+  [g=2 r=1 bump w=1e+03] A/2pi=1.0762 nit=1500 (844.99 s)
+  [g=2 r=1 bump w=1e+04] A/2pi=1.0754 nit=1389 (791.03 s)
+  [g=2 r=1 bump final ] A/2pi=1.1163 certified=True strict=True (2213 s)
+  [g=2 r=2 power start ] A/2pi=2.3068 (38.9 s)
+  [g=2 r=2 power w=1e+02] A/2pi=1.0826 nit=1500 (138.13 s)
+  [g=2 r=2 power w=1e+03] A/2pi=1.0785 nit=1500 (98.94 s)
+  [g=2 r=2 power w=1e+04] A/2pi=1.0762 nit=1500 (86.05 s)
+  [g=2 r=2 power final ] A/2pi=1.1161 certified=True strict=True (477 s)
+  [g=2 r=3 bump start ] A/2pi=4.6764 (12.7 s)
+  [g=2 r=3 bump w=1e+02] A/2pi=1.0656 nit=1500 (132.58 s)
+  [g=2 r=3 bump w=1e+03] A/2pi=1.0629 nit=1500 (97.65 s)
+  [g=2 r=3 bump w=1e+04] A/2pi=1.0638 nit=1500 (146.25 s)
+  [g=2 r=3 bump final ] A/2pi=1.1176 certified=True strict=True (497 s)
+  [g=2 r=4 power start ] A/2pi=3.0038 (29.4 s)
+  [g=2 r=4 power w=1e+02] A/2pi=1.0781 nit=1500 (161.99 s)
+  [g=2 r=4 power w=1e+03] A/2pi=1.0740 nit=1500 (87.75 s)
+  [g=2 r=4 power w=1e+04] A/2pi=1.0747 nit=1500 (80.39 s)
+  [g=2 r=4 power final ] A/2pi=1.1188 certified=True strict=True (486 s)
+  [g=2 r=5 bump start ] A/2pi=2.5048 (18.9 s)
+  [g=2 r=5 bump w=1e+02] A/2pi=1.0774 nit=1500 (77.85 s)
+  [g=2 r=5 bump w=1e+03] A/2pi=1.0768 nit=1500 (89.24 s)
+  [g=2 r=5 bump w=1e+04] A/2pi=1.0751 nit=1500 (73.92 s)
+  [g=2 r=5 bump final ] A/2pi=1.1180 certified=True strict=True (340 s)
+{
+ "2": {
+  "restarts": 6,
+  "strictly_feasible": 6,
+  "best_area_over_2pi": 1.1143604105620413,
+  "best_restart": 0,
+  "best_family": "power",
+  "median_area_over_2pi": 1.1169455409206495,
+  "ratios": [
+   1.1143604105620413,
+   1.1161462208282906,
+   1.1163081185935062,
+   1.1175829632477927,
+   1.1179726616660783,
+   1.1188042401771405
+  ],
+  "by_family": {
+   "power": {
+    "n": 3,
+    "best": 1.1143604105620413,
+    "median": 1.1161462208282906
+   },
+   "bump": {
+    "n": 3,
+    "best": 1.1163081185935062,
+    "median": 1.1175829632477927
+   }
+  },
+  "best_penalized_over_2pi_before_restore": 1.0632230847832043,
+  "any_certified_below_one": false,
+  "best_structure": {
+   "handle_region": "core faces (subdivided punctured closed surface); collar = fan collar + quad-strip ring",
+   "handle_faces": 100,
+   "collar_faces": 126,
+   "handle_edges": 153,
+   "collar_edges": 198,
+   "handle_area": 2.912762587404001,
+   "collar_area": 4.088970371142027,
+   "handle_area_fraction": 0.4160059523333866,
+   "handle_to_collar_area_ratio": 0.7123462199581755,
+   "handle_to_collar_mean_face_area_ratio": 0.897556237147301,
+   "handle_mean_edge_length": 0.3635956839342548,
+   "collar_mean_edge_length": 0.3073378706824957,
+   "handle_to_collar_mean_edge_length_ratio": 1.1830487506366498,
+   "handle_total_edge_length_to_collar_area": 13.604926079815
+  }
+ }
+}
