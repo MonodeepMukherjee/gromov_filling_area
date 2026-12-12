@@ -160,3 +160,7 @@ multiplicity area formula and no winding/degree theory, so coverage needs both t
   (3) countable partition of dom (Lusin/`exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`),
   images disjoint via injectivity of `param` ⇒ sum. NOTE: needs `param` injective a.e. on dom
   (multiplicity 1) — add as hypothesis.
+- `TangentProjection` step 2 (verified 2026-12-12): `exists_tangentProjection`: for any
+  `A₀ : E2 →L F` and `η > 0` there is a contraction `P : F →L E2` with
+  `√det(AᵀA) - η ≤ |det(P ∘ A)|` for `A` near `A₀` (explicit orthonormal tangent frame;
+  `P = 0` at degenerate `A₀`). Next: step 3, countable partition + injective `param` ⇒ sum.

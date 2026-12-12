@@ -221,3 +221,4 @@ public import GromovFillingArea.TiltedProjectionDual
 public import GromovFillingArea.WindingCovering
 public import GromovFillingArea.OddModeAE
 public import GromovFillingArea.OddModeEnergy
+public import GromovFillingArea.TangentProjection

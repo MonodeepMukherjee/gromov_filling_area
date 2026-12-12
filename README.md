@@ -11,7 +11,7 @@
 ![License](https://img.shields.io/badge/license-Apache%202.0-lightgrey)
 
 **~80,000 lines of kernel-checked Lean** · **~3,500 theorems** · **200+ modules** ·
-**850 logged verification runs** · **0 `sorry` · 0 custom axioms**
+**1,000+ logged verification runs** · **0 `sorry` · 0 custom axioms**
 
 **Can a disk spanning a circle of length 2π have less area than the round hemisphere?
 Gromov bet no in 1983. Here, every step toward answering that is checked by the Lean kernel:
@@ -97,6 +97,11 @@ the full library is rebuilt in CI on every push. Numerical experiments in
 Promising ones become Lean targets. See
 [Neuro-Symbolic Architecture](#neuro-symbolic-architecture).
 
+<img src="docs/assets/verification-timeline.svg" alt="Daily Lean verification runs, accepted
+versus rejected, with the cumulative number of verified modules" width="100%">
+
+Regenerate both figures with `.venv/bin/python3 scripts/make_readme_figures.py`.
+
 ---
 
 ## Contents
@@ -137,6 +142,12 @@ Lean's standard `propext`, `Classical.choice` and `Quot.sound`: no `sorry` and n
 axioms. It supersedes `gromov_universal_pi_bound` (`π ≈ 3.14`, `SharpFirstMode`) and
 `gromov_universal_four_div_pi_bound` (`4/π ≈ 1.27`, `UniversalAreaBound`), which are kept.
 The proof uses only two boundary points, `0` and `π/2`:
+
+<p align="center"><img src="docs/assets/proof-pipeline.svg" alt="Three panels: a filling
+with anchors ι(0), ι(π/2); its image under q in the sup-norm plane, bounded by the diamond of
+area π²/2; the diamond mapped to a disk, covered by Brouwer's no-retraction theorem"
+width="100%"></p>
+
 
 1. **Quarter-circle pair map.** `q(x) = (d(x, ι 0), d(x, ι (π/2)))` is 1-Lipschitz into the
    **sup-norm** plane `Fin 2 → ℝ` (`quarterPairMap_lipschitzWith`). There Mathlib's `μH[2]`

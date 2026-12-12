@@ -109,7 +109,7 @@ theorem tan_inner {A : E2 →L[ℝ] F} (h : 0 < gramD 0 A) :
   · field_simp
   · ring
   · field_simp
-    try (rw [sD, hD]; ring)
+    rw [sD, hD]
   · field_simp
   · ring
   · field_simp; rw [sD, hD]; ring
@@ -119,8 +119,8 @@ theorem orthonormal_tan {A : E2 →L[ℝ] F} (h : 0 < gramD 0 A) :
   obtain ⟨-, -, -, -, h11, h12, h22⟩ := tan_inner h
   rw [orthonormal_iff_ite]
   intro i j
-  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Fin.mk_one, h11, h22, h12, real_inner_comm (tanU₁ A)] <;> simp
+  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Fin.mk_one, h11, h22, h12, real_inner_comm (tanU₁ A)] <;> simp
 
 theorem det_tan_comp {A : E2 →L[ℝ] F} (h : 0 < gramD 0 A) :
     ((pairProjection (tanU₁ A) (tanU₂ A)).comp A).det = gramDens 0 A := by

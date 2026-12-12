@@ -375,9 +375,9 @@ theorem slit_of_lt (h : IsHex V) (hβ : OnEdges V β) (hc : Continuous β) {w : 
     ring
   have hs : 0 ≤ -z.re / ‖β θ‖ := div_nonneg (by linarith) hn.le
   have := hw j
-  rw [hwz, ell_smul, hb, ell_edge h] at this
+  have hl : ell V j (β θ) = 1 := by rw [hb, ell_edge h]
+  rw [hwz, ell_smul, hl, mul_one] at this
   have e2 : (1 : ℝ) - z.re / ‖β θ‖ = 1 + -z.re / ‖β θ‖ := by ring
-  simp only [mul_one] at this
   linarith
 
 /-- **Hexagon covering.** If `f ∘ ι` runs along the edges of the hexagon `V`, then `range f`
@@ -393,7 +393,7 @@ theorem closedHex_subset_range (h : IsHex V) (hβ : OnEdges V β) (hc : Continuo
   have ht : Tendsto (fun r : ℝ => (r : ℂ) * w) (𝓝[<] 1) (𝓝 w) := by
     have := ((continuous_ofReal.mul continuous_const).tendsto (1 : ℝ) :
       Tendsto (fun r : ℝ => (r : ℂ) * w) (𝓝 1) (𝓝 (((1 : ℝ) : ℂ) * w)))
-    simp only [ofReal_one, one_mul] at this
+    rw [show (((1 : ℝ) : ℂ) * w) = w by simp] at this
     exact this.mono_left nhdsWithin_le_nhds
   refine hclosed.mem_of_tendsto ht ?_
   filter_upwards [Ioo_mem_nhdsLT (by norm_num : (0 : ℝ) < 1)] with r hr
