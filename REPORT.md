@@ -1034,3 +1034,30 @@ Data: `benchmarks/results.jsonl` (verification telemetry),
 `benchmarks/intense_{two,four}_hour_discovery.json`,
 `benchmarks/midpoint_subdivision_sprint.json` and
 `benchmarks/marathon_24h_{discovery.jsonl,summary.json}`.
+
+## Cyclic symmetry reduction, genus 0–10 (`CyclicSymmetricFilling`, 2026-12-12)
+
+**Question.** Can Lie-group or finite symmetry (hyperelliptic, Hurwitz-type, `PSL(2,ℝ)`
+uniformization) prove `FillingArea ≥ 2π` genus by genus?
+
+**Answer: not by itself.**
+- Invariant metrics under `PSL(2,ℝ)` are closed hyperbolic surfaces, not isometric fillings.
+- A finite isometry group acting on a filling reduces to a quotient orbifold.
+- A `ℤ/n` action that rotates the boundary has a quotient whose boundary has length `2π/n`.
+  Lifting the genus-0 bound then gives only `Area ≥ 2π/n`. This lift *assumes* the genus-0
+  bound for disks with cone points, which is not known.
+
+**Lean (verified, 0 sorry, 0 warnings):** `riemannHurwitz_cyclic`, `iterate_boundary`,
+`orbit_boundary_lower`, `cyclic_lift_area`, `cyclic_lift_short` (`2π/n < 2π` for `n ≥ 2`),
+and `cyclic_two_eq_pi`, which recovers the hyperelliptic `π` bound.
+
+**Numerics** (`scripts/cyclic_symmetric_fillings.py`, `benchmarks/cyclic_symmetric_fillings.json`):
+- The script enumerates every Riemann–Hurwitz-admissible, realizable `ℤ/n` signature that
+  acts freely on the boundary.
+- Counts for `g = 1..10`: 4, 8, 14, 20, 19, 33, 37, 36, 52, 64 signatures.
+- The largest order is exactly `n = 4g + 2` in every genus 1–10, the Wiman bound, with
+  quotient a disk with cone points `(2, 2g+1)`.
+- The best symmetric lift bound in every genus is `π = 2π · ½`, from `n = 2`.
+
+Symmetry therefore shrinks the search space for candidate minimizers. A lower bound still has
+to come from a factor-`n` sharper inequality on the quotient orbifold, and that remains open.
