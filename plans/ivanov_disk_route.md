@@ -1,6 +1,6 @@
 # Route F: the disk case `2π ≤ Area` via distance-function 1-forms (Ivanov)
 
-Status (2026-12-13): scoped, not started in Lean. Listed as route F in
+Status (2026-12-13): PDF checked in full (see "PDF check" below); step 8 done in Lean. Listed as route F in
 `breakthrough_routes_2026-12.md`.
 
 ## Where the repo stands
@@ -58,14 +58,14 @@ hypothesis is needed.
    positively cyclically ordered. Ex 3.2: `fᵢ = d(pᵢ,·)` for cyclically ordered pᵢ.
 6. Def 3.3: `I(f) = (1/2π)∫_D Σᵢ dfᵢ ∧ dfᵢ₊₁`, indices mod n.
 7. Lemma 3.4 + Remark 3.5 (Stokes): `I(f) = (1/2π)∫_∂D Σ fᵢ dfᵢ₊₁` depends only on `f|∂D`.
-8. [S] Prop 3.7, pointwise: `Σ ξᵢ∧ξᵢ₊₁ = 2·area(polygon ξ₁..ξₙ) ≤ 2|B*|` for cyclic ξᵢ in
+8. [checked, see PDF check] Prop 3.7, pointwise: `Σ ξᵢ∧ξᵢ₊₁ = 2·area(polygon ξ₁..ξₙ) ≤ 2|B*|` for cyclic ξᵢ in
    B*. Integrated, this gives `I(f) ≤ vol_ht`. For a Riemannian metric `|B*| = π`, so the
    pointwise bound is `Σ det(ξᵢ,ξᵢ₊₁) ≤ 2π`, the area of an inscribed polygon. This is the
    sharp step that replaces CLZ's lossy frame inequality.
-9. [S] Prop 3.8: if φ0 has minimal geodesics, equally spaced boundary points give
+9. [CORRECTED below] Prop 3.8: if φ0 has minimal geodesics, equally spaced boundary points give
    `I(f) ≥ vol_ht(φ0) - ε`, with an O(1/n) error (Sec 4 states `2π(1-2/n)` for the Pu
    case; constant unverified).
-10. [S] Sec 5, any filling φ with boundary distances ≥ those of φ0 (φ0 = hemisphere):
+10. [checked] Sec 5, any filling φ with boundary distances ≥ those of φ0 (φ0 = hemisphere):
     `f_p(x) = sup_q (d_φ0(p,q) - d_φ(x,q))` is forward 1-Lipschitz for φ, and on ∂D
     `f_p = d_φ0(p,·)` (Lemma 5.1). Lemmas 5.3-5.5 say `(f_{p_i})` is cyclic for φ; this is
     a combinatorial fact about six points on a circle. Then
@@ -94,3 +94,47 @@ hypothesis is needed.
 - Milestone 2 below should be restated as step 8, not as `|det(u,v)| ≤ ‖u‖‖v‖`; that bound
   only gives π per pair and is not sharp. Before any Lean, read §3.6-5 of the PDF to confirm
   the [S] items.
+
+
+## PDF check (2026-12-13, full text of arXiv:0910.2257 v-latest, 16 pp.)
+All of §2.2-5 read verbatim. Corrections and confirmations to the chain above:
+
+- Step 5 (Def 3.1): the condition is `d_x fᵢ ∈ U*_x` (unit sphere, `φ*(dfᵢ) = 1`), not just
+  `B*_x`; cyclicity is the triple condition "for i<j<k with dfᵢ,dfⱼ,dfₖ distinct, the triple
+  is positively ordered". Ex 3.2 uses Cor 2.7 + Lemma 2.3.
+- Step 8 CONFIRMED, via Lemma 3.6: for cyclic f, `Σ dfᵢ∧dfᵢ₊₁ = 2|conv{dfᵢ}|` pointwise, so
+  `I(f) = (1/π)∫|conv{dfᵢ}| ≤ vol_ht`. The proof also handles coincident covectors: after
+  removing repeats, either they are distinct and form an inscribed convex polygon, or they
+  alternate between two points `w₁,w₂` (n even) and the sum is 0.
+  GAP for Lean: `sum_det_cyclic_le_two_pi` assumes a monotone angle lift with total turn
+  2π. Still needed: "triple-cyclic unit covectors ⇒ (monotone lift, total 2π) or the
+  alternating case (sum = 0)". This is Lemma 3.6's combinatorics; elementary.
+- Step 9 CORRECTED: Prop 3.8 uses a countable dense set of boundary points and monotone
+  convergence (Levy), with no rate. It needs φ0 to have minimal geodesics.
+- Step 10 CONFIRMED: Lemmas 5.1, 5.3, 5.4, 5.5 as summarized; 5.5 has a short algebraic
+  proof with `[abc] ∈ {±1}` and the identities (5.3)-(5.7), after a perturbation making all
+  six points distinct.
+
+### Major finding: §4 is a shorter route that skips §5 and Prop 3.8
+§4 proves directly: if φ is a reversible Finsler metric on D with `L(∂D) = 2π` and every
+boundary distance realized by a boundary arc (i.e. D is an isometric filling of the
+circle of length 2π), then `vol_ht(D, φ) ≥ 2π`. Proof:
+1. pᵢ equally spaced (arcs of length 2π/n), `fᵢ = d_φ(pᵢ, ·)`; f is cyclic by Ex 3.2.
+   Ex 3.2 needs only Cor 2.7 and Lemma 2.3, and Lemma 2.3 needs only that the directions
+   are unique and distinct (Cor 2.7 gives this at differentiability points) plus disk
+   topology. NO minimal-geodesics hypothesis on φ.
+2. `f|∂D` is the circle distance, so each `Iᵢ = ∫ dfᵢ∧dfᵢ₊₁` is the area of the rectangle
+   traced by `(fᵢ, fᵢ₊₁)` on ∂D: vertices `(0,2π/n), (2π/n,0), (π,π-2π/n), (π-2π/n,π)`,
+   area `2·(2π/n)·(π-2π/n)`. Hence `I(f) = 2π(1-2/n)` (CONFIRMED).
+3. Prop 3.7: `vol_ht ≥ 2π(1-2/n)`; let n → ∞.
+This is exactly the repo's disk target, so the hard combinatorics (Lemmas 5.3-5.5) and the
+hemisphere computation (step 9) are NOT needed.
+
+### Revised milestones (route F via §4)
+- M2 DONE: `IvanovPolygonBound` (angle-lift form).
+- M2b: triple-cyclic unit covectors ⇒ `Σ det ≤ 2π` (Lemma 3.6 combinatorics).
+- M3: boundary term: for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
+  of `F(∂D)`; and the rectangle area `2·(2π/n)(π-2π/n)` for the circle-distance loop.
+- M4: Lemma 2.3 / Cor 2.7 in the Riemannian case: at a differentiability point, `d_x fᵢ`
+  is the unit covector of the unique direction to pᵢ, and directions follow boundary order.
+- M5: the regularity bridge (step 10 of the table), unchanged and still the main GAP.
