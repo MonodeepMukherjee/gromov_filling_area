@@ -138,6 +138,8 @@ hemisphere computation (step 9) are NOT needed.
   `ivanov_I_eq` (I = 2π(1-2/n)).
 - M3b (open): Stokes, the remaining part of M3: for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
   of `F(∂D)`; and the rectangle area `2·(2π/n)(π-2π/n)` for the circle-distance loop.
-- M4: Lemma 2.3 / Cor 2.7 in the Riemannian case: at a differentiability point, `d_x fᵢ`
+- M4a DONE 2026-12-13: `IvanovGradient` (Lemma 2.6 / Cor 2.7 at a point, inner-product
+  tangent space: `d_x f = ±⟪v,·⟫`, direction unique). M4b (open): Lemma 2.3 ordering.
+- M4 (original): at a differentiability point, `d_x fᵢ`
   is the unit covector of the unique direction to pᵢ, and directions follow boundary order.
 - M5: the regularity bridge (step 10 of the table), unchanged and still the main GAP.

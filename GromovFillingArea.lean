@@ -111,6 +111,7 @@ public import GromovFillingArea.LinfAnchorFilling
 public import GromovFillingArea.IvanovPushforward
 public import GromovFillingArea.IvanovPolygonBound
 public import GromovFillingArea.IvanovBoundaryTerm
+public import GromovFillingArea.IvanovDistanceGradient
 public import GromovFillingArea.LInfThreeShellSlicing
 public import GromovFillingArea.OddCalibrationCeiling
 public import GromovFillingArea.OptimalCalibration
