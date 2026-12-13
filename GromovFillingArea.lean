@@ -254,3 +254,4 @@ public import GromovFillingArea.KawasakiRiemannRochBounds
 public import GromovFillingArea.MeusnierCurvatureBounds
 public import GromovFillingArea.KahlerBergmanTeichmuller
 public import GromovFillingArea.ContactLegendrianTangency
+public import GromovFillingArea.TropicalAmoebaBounds

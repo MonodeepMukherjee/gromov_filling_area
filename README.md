@@ -4177,3 +4177,8 @@ Apache 2.0. See file headers.
 
 - **Contact Geometry & Legendrian Tangency (`GromovFillingArea.ContactLegendrianTangency`)**: Unconditional proofs of Legendrian tangency vanishing (`dz - y*dx = 0`), Bennequin-Eliashberg self-linking bounds, and Reeb-calibrated symplectic area floors across `g = 0..99`.
   - ![Contact Legendrian Tangency](docs/figures/contact_legendrian_tangency_g0_99.png)
+
+## Tropical Geometry & Complex Amoeba Area Bounds
+
+- **Tropical Geometry & Complex Amoebas (`GromovFillingArea.TropicalAmoebaBounds`)**: Unconditional proofs of Passare-Rullgard Newton-polygon amoeba bounds, tropical metric graph cycle inequalities (`g = E - V + 1`), and Ronkin Monge-Ampere measure area floors across `g = 0..99`.
+  - ![Tropical Amoeba Bounds](docs/figures/tropical_amoeba_g0_99.png)
