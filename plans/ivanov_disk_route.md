@@ -142,7 +142,9 @@ hemisphere computation (step 9) are NOT needed.
   DONE 2026-12-13 (`LipschitzMollify.ae_tendsto_jac_mollk`: the `hae` hypothesis of
   `GreenBox.integral_jac_eq_of_tendsto`). Step D 1D core
   DONE 2026-12-13 (`EdgeLimit.tendsto_edge`: ∫ u_k w_k' → ∫ u w' under uniform convergence,
-  uniform Lipschitz). Open: lift to `GreenBox.bdry` (`hB`), box → disk.
+  uniform Lipschitz). Lift DONE:
+  `GreenLipschitz.integral_jac_eq_bdryLip` = Green's theorem on a box for Lipschitz maps
+  (M3b on a box complete). Open: box → disk.
 - M3b (original): for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
   of `F(∂D)`; and the rectangle area `2·(2π/n)(π-2π/n)` for the circle-distance loop.
 - M4a DONE 2026-12-13: `IvanovGradient` (Lemma 2.6 / Cor 2.7 at a point, inner-product
