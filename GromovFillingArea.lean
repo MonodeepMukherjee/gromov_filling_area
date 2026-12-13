@@ -236,3 +236,4 @@ public import GromovFillingArea.ExteriorCalculusCalibration
 public import GromovFillingArea.MobiusConformalArea
 public import GromovFillingArea.JordanCurveFillingBound
 public import GromovFillingArea.TensorAreaCalibration
+public import GromovFillingArea.DouglasRadoMinimalEnergy
