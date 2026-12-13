@@ -4111,3 +4111,15 @@ If this work is useful to you, please cite it via [`CITATION.cff`](CITATION.cff)
 ## License
 
 Apache 2.0. See file headers.
+
+## Minimal Surface, Orbifold & Systolic-Crofton Bounds
+
+- **Douglas–Rado Minimal Surface Energy (`GromovFillingArea.DouglasRadoMinimalEnergy`)**: Unconditional pointwise AM–GM area-energy inequality (`Area ≤ E(u)`), conformal equality rigidity, and Fourier Douglas boundary energy bounds (`E_D ≥ 2π`).
+  - ![Douglas-Rado Energy](docs/figures/douglas_rado_energy_g0_9.png)
+  - ![Conformal Efficiency](docs/figures/douglas_conformal_efficiency.png)
+- **2D Riemannian Orbifolds & Hurwitz `(2,3,7)` Quotients (`GromovFillingArea.OrbifoldFillingBounds`)**: Proves cone defect `1 - 1/m ≥ 1/2`, Hurwitz minimal hyperbolic Euler characteristic `χ_orb = -1/42`, and quotient covering area scaling `|Γ| · Area_orb(O) ≥ 2π`.
+  - ![Orbifold Hurwitz Bounds](docs/figures/orbifold_hurwitz_area_bounds_g0_9.png)
+  - ![Orbifold Cone Metric](docs/figures/orbifold_cone_conformal_metric.png)
+- **Systolic Geometry & Santaló–Crofton Density (`GromovFillingArea.SystolicPuCroftonBounds`)**: Proves Pu's `ℝℙ²` antipodal gluing inequality `(2/π) sys² ≥ 2π`, Bavard's Klein bottle bound, Loewner's torus ratio `√3/2 > 2/π`, and kinematic Crofton chordal lower bounds.
+  - ![Systolic Bounds](docs/figures/systolic_pu_klein_loewner_bounds.png)
+  - ![Crofton Density](docs/figures/crofton_kinematic_chord_density.png)
