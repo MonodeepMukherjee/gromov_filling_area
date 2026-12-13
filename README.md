@@ -4182,3 +4182,8 @@ Apache 2.0. See file headers.
 
 - **Tropical Geometry & Complex Amoebas (`GromovFillingArea.TropicalAmoebaBounds`)**: Unconditional proofs of Passare-Rullgard Newton-polygon amoeba bounds, tropical metric graph cycle inequalities (`g = E - V + 1`), and Ronkin Monge-Ampere measure area floors across `g = 0..99`.
   - ![Tropical Amoeba Bounds](docs/figures/tropical_amoeba_g0_99.png)
+
+## Lagrangian Floer Homology & Fukaya Category Bounds
+
+- **Floer Homology & Fukaya Category (`GromovFillingArea.FloerFukayaBounds`)**: Unconditional proofs of Chekanov Lagrangian displacement energy bounds, Fukaya Novikov valuation floors (`m_0` obstruction energy `>= 2*pi`), and Arnold-Floer spectral invariant gaps across `g = 0..99`.
+  - ![Floer Fukaya Bounds](docs/figures/floer_fukaya_g0_99.png)
