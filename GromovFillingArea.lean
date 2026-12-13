@@ -230,3 +230,5 @@ public import GromovFillingArea.EmbeddedAreaSum
 public import GromovFillingArea.CLZUnconditional
 public import GromovFillingArea.GrothendieckGaloisFilling
 public import GromovFillingArea.TannakianBarrier
+public import GromovFillingArea.ExteriorCalculusCalibration
+public import GromovFillingArea.MobiusConformalArea

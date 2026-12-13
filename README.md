@@ -3802,6 +3802,31 @@ bound.
 
 ![CLZ gap on the hemisphere](docs/figures/clz_gap_hemisphere.png)
 
+## Exterior Calculus Calibration
+
+* **`ExteriorCalculusCalibration`** (Lean, PASS) has three conditional reductions to `2π ≤ A`:
+  Stokes–comass calibration (`area_ge_two_pi_of_calibration`), the 1-Lipschitz hemisphere
+  pullback (`area_ge_two_pi_of_hemisphere_pullback`) and the Hodge–Dirichlet flux bound
+  (`dirichlet_hodge_area_bound`). Each one takes the key analytic inequality as a structure
+  field or hypothesis: Stokes domination, the pullback area inequality, or Cauchy–Schwarz plus
+  conformal domination. The Lean proofs are the algebra that follows from those inequalities.
+  They do not establish the inequalities themselves.
+
+![Exterior calculus calibration, genus 0–9](docs/figures/exterior_calculus_calibration_g0_9.png)
+![DEC comass density (polar)](docs/figures/dec_comass_density_polar.png)
+
+## Mobius Conformal Area
+
+* **`MobiusConformalArea`** (Lean, PASS; numerics in `scripts/mobius_conformal_area.py`) has
+  two reductions. Hersch/Li–Yau barycentric Möbius balancing gives
+  `area_ge_two_pi_of_mobius_balance`, and PSU(1,1) invariance of the Jacobian-weighted area
+  gives `area_ge_two_pi_of_mobius_invariance`. Both are conditional. The balancing bound
+  `L ≤ A_conf`, conformal domination `A_conf ≤ A`, and the identity `∫ J = 2π` are assumed
+  as structure fields, not proved.
+
+![Mobius conformal area, genus 0–9](docs/figures/mobius_conformal_area_g0_9.png)
+![Mobius disk Jacobian density](docs/figures/mobius_disk_jacobian_density.png)
+
 ## Python Numerical Pipeline
 
 The Lean library proves bounds. The Python side searches for the metrics and
