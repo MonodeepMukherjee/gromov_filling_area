@@ -115,7 +115,13 @@ def source_issues(module: str, file_path: str) -> list:
     first = next((l.strip() for l in code.splitlines() if l.strip()), "")
     if first != "module":
         issues.append(f"{file_path}: first command must be `module`, found `{first[:40]}`")
-    if not re.search(r"@\[expose\]\s+public\s+section", code):
+    # Import-only aggregator files (e.g. the root GromovFillingArea.lean) declare nothing,
+    # so they need no exposed section.
+    import_only = all(
+        re.match(r"(module|(public\s+)?import\s)", l.strip())
+        for l in code.splitlines() if l.strip()
+    )
+    if not import_only and not re.search(r"@\[expose\]\s+public\s+section", code):
         issues.append(f"{file_path}: missing `@[expose] public section`")
     for k, line in enumerate(code.splitlines(), 1):
         for tok in ("axiom", "admit"):
