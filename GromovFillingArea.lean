@@ -245,3 +245,5 @@ public import GromovFillingArea.TensorAreaCalibration
 public import GromovFillingArea.DouglasRadoMinimalEnergy
 public import GromovFillingArea.OrbifoldFillingBounds
 public import GromovFillingArea.SystolicPuCroftonBounds
+public import GromovFillingArea.BakryEmeryOptimalTransport
+public import GromovFillingArea.HarmonicEellsSampsonBounds

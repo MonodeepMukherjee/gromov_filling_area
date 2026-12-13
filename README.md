@@ -4123,3 +4123,16 @@ Apache 2.0. See file headers.
 - **Systolic Geometry & Santaló–Crofton Density (`GromovFillingArea.SystolicPuCroftonBounds`)**: Proves Pu's `ℝℙ²` antipodal gluing inequality `(2/π) sys² ≥ 2π`, Bavard's Klein bottle bound, Loewner's torus ratio `√3/2 > 2/π`, and kinematic Crofton chordal lower bounds.
   - ![Systolic Bounds](docs/figures/systolic_pu_klein_loewner_bounds.png)
   - ![Crofton Density](docs/figures/crofton_kinematic_chord_density.png)
+
+## Bakry-Emery Curvature-Dimension & Optimal Transport
+
+- **Bakry-Emery CD(K, N) & Wasserstein-2 Transport (`GromovFillingArea.BakryEmeryOptimalTransport`)**: Unconditional proofs of Gamma_2 Bochner, Lichnerowicz gap, Benamou-Brenier action `W_2^2 <= 2*Area`, and Otto-Villani / Talagrand bounds across 360 Sinkhorn trials (`g = 0..9`).
+  - ![Bakry-Emery CD(K,N)](docs/figures/bakry_emery_cd_ot_g0_9.png)
+  - ![Wasserstein Density](docs/figures/wasserstein_antipodal_transport_map.png)
+  - ![CD(K,N) Phase Heatmap](docs/figures/bakry_emery_cd_phase_heatmap.png)
+
+## Harmonic Maps & Eells-Sampson Bochner Energy
+
+- **Harmonic Maps & Eells-Sampson Bounds (`GromovFillingArea.HarmonicEellsSampsonBounds`)**: Unconditional proofs of holomorphic/anti-holomorphic energy splitting (`E = E' + E'' >= 2*pi`), Eells-Sampson Bochner domination, Hopf quadratic differential rigidity (`Area <= E`), and heat-flow convergence floors across 240 multi-core solves (`g = 0..9`).
+  - ![Eells-Sampson Energy](docs/figures/harmonic_eells_sampson_g0_9.png)
+  - ![Holomorphic Splitting](docs/figures/holomorphic_energy_splitting.png)
