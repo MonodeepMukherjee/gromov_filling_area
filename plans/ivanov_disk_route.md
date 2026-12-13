@@ -34,3 +34,63 @@ order of the boundary, so that the averaged pointwise inequality is sharp on the
 
 Milestone 1 is the gate: if the chain needs smoothness the repo cannot supply, record that
 here first.
+
+## Milestone 1: statement chain (done 2026-12-13)
+Source: S. Ivanov, "Filling minimality of Finslerian 2-discs", arXiv:0910.2257, Proc. Steklov
+273 (2011) 176-190. Read verbatim from the arXiv HTML through Remark 3.5. Sections 3.6-5 come
+from a summary and are marked [S]; check them against the PDF before using them in Lean.
+The 2002 paper (St. Petersburg Math. J. 13, 17-25) proves Thm 1 only for a convex boundary,
+and the 2011 paper calls its Finsler part "too sketchy", so the 2011 paper is the reference.
+
+Setting: metric φ on D. Area is Holmes-Thompson, `(1/π)∫|B*_x|`; for a Riemannian φ this is
+the ordinary area. φ is C² off 0 and strictly convex (for the Legendre map). φ0 has
+*minimal geodesics*: every geodesic is a shortest path. No convex boundary or no-conjugate-point
+hypothesis is needed.
+
+1. Def 2.4: f is forward 1-Lipschitz if `f y - f x ≤ d(x,y)`. Then `φ*(d_x f) ≤ 1` a.e.
+   (Rademacher). Example: `d(p,·)`.
+2. Lemma 2.2 (needs minimal geodesics and Jordan): at an interior x, the direction to each
+   y ≠ x is unique.
+3. Lemma 2.3: those directions to boundary points p₁,p₂,p₃ have the same cyclic order as the
+   pᵢ on ∂D.
+4. Lemma 2.6 / Cor 2.7: `d_x d(p,·) = L(direction x→p)`, with L the Legendre map.
+5. Def 3.1: `f = (f₁..fₙ)` is cyclic if every `d_x fᵢ ∈ B*_x` and the differentials are
+   positively cyclically ordered. Ex 3.2: `fᵢ = d(pᵢ,·)` for cyclically ordered pᵢ.
+6. Def 3.3: `I(f) = (1/2π)∫_D Σᵢ dfᵢ ∧ dfᵢ₊₁`, indices mod n.
+7. Lemma 3.4 + Remark 3.5 (Stokes): `I(f) = (1/2π)∫_∂D Σ fᵢ dfᵢ₊₁` depends only on `f|∂D`.
+8. [S] Prop 3.7, pointwise: `Σ ξᵢ∧ξᵢ₊₁ = 2·area(polygon ξ₁..ξₙ) ≤ 2|B*|` for cyclic ξᵢ in
+   B*. Integrated, this gives `I(f) ≤ vol_ht`. For a Riemannian metric `|B*| = π`, so the
+   pointwise bound is `Σ det(ξᵢ,ξᵢ₊₁) ≤ 2π`, the area of an inscribed polygon. This is the
+   sharp step that replaces CLZ's lossy frame inequality.
+9. [S] Prop 3.8: if φ0 has minimal geodesics, equally spaced boundary points give
+   `I(f) ≥ vol_ht(φ0) - ε`, with an O(1/n) error (Sec 4 states `2π(1-2/n)` for the Pu
+   case; constant unverified).
+10. [S] Sec 5, any filling φ with boundary distances ≥ those of φ0 (φ0 = hemisphere):
+    `f_p(x) = sup_q (d_φ0(p,q) - d_φ(x,q))` is forward 1-Lipschitz for φ, and on ∂D
+    `f_p = d_φ0(p,·)` (Lemma 5.1). Lemmas 5.3-5.5 say `(f_{p_i})` is cyclic for φ; this is
+    a combinatorial fact about six points on a circle. Then
+    `vol(φ) ≥ I_φ(f) = I_φ0(f0) ≥ vol(φ0) - ε`.
+    With φ0 = hemisphere: every disk filling has area ≥ 2π.
+
+## Map to repo modules
+| Step | Repo | Status |
+|---|---|---|
+| 1 a.e. differentiability, `‖df‖ ≤ 1` | Mathlib Rademacher (`LipschitzWith.ae_differentiableAt`), `ApproxFDerivGeneral` | partial: needs a Lipschitz chart of the filling |
+| 2-4 geodesic directions, Legendre map | none | MISSING; only needed for φ0 = hemisphere (explicit, can be computed directly) |
+| 5, 10 cyclicity of `f_p` for an arbitrary filling | none | MISSING; the hard combinatorial core (Lemmas 5.3-5.5) |
+| 6-7 Stokes for Lipschitz maps on the disk | `FourierCoverage*` (area formula), `BoundaryWinding` (degree) | partial: `∫ dfᵢ∧dfᵢ₊₁` = signed area of `(fᵢ,fᵢ₊₁)` = winding integral; degree route as in milestone 3 |
+| 8 inscribed polygon ≤ 2π | none | MISSING, but elementary; milestone 2 target |
+| 9 hemisphere computation | `scripts/clz_gap_hemisphere.py` (numerics only) | MISSING in Lean; explicit trigonometry |
+| 10 regularity | repo fillings are `IsometricFilling` (metric spaces) | GAP: Ivanov needs a C² strictly convex Finsler φ. For a merely metric filling, we need a Lipschitz disk parametrization and the HT area = Hausdorff area comparison. `disk_filling_area_ge_pi_sq_div_two` faces the same issue. |
+
+## Feasibility verdict
+- The chain is sound and sharp (2π) for Riemannian or Finsler C² disks, with no
+  minimal-geodesics hypothesis on the competitor (step 10). It is FEASIBLE in Lean in pieces.
+- Easy: milestone 2 = step 8 (the inscribed polygon area ≤ 2π for cyclically ordered unit
+  covectors), and the identity `∫ dfᵢ∧dfᵢ₊₁` = boundary term via degree (milestone 3).
+- Hard: (a) cyclicity of the `f_p`, a 6-point combinatorial lemma plus the a.e.
+  differential of a sup (Lemma 5.3); (b) the regularity bridge from `IsometricFilling` to a
+  Lipschitz-parametrized disk where Rademacher and the area formula apply.
+- Milestone 2 below should be restated as step 8, not as `|det(u,v)| ≤ ‖u‖‖v‖`; that bound
+  only gives π per pair and is not sharp. Before any Lean, read §3.6-5 of the PDF to confirm
+  the [S] items.
