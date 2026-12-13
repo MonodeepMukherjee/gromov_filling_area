@@ -94,3 +94,22 @@ hypothesis is needed.
 - Milestone 2 below should be restated as step 8, not as `|det(u,v)| ≤ ‖u‖‖v‖`; that bound
   only gives π per pair and is not sharp. Before any Lean, read §3.6-5 of the PDF to confirm
   the [S] items.
+
+## Update 2026-12-13: PDF read verbatim (§3.6–§5)
+- Lemma 3.6 (verbatim): for a cyclic f, `I(f) = (1/π)∫_D |conv{d_x fᵢ}| dx`. The proof splits
+  into a convex inscribed polygon (fan triangles at 0) or the degenerate case where the
+  points alternate between w₁ and w₂ (the sum is 0).
+- Prop 3.7 (verbatim): `I(f) ≤ vol_ht`, from `conv ⊂ B*_x`.
+- §4 (verbatim) is the disk case directly. With n equally spaced pᵢ and boundary distances equal
+  to circle distances, `Fᵢ = (fᵢ, fᵢ₊₁)` maps ∂D onto a rectangle of area
+  `2·(2π/n)(π − 2π/n)`, so `I(f) = 2π(1 − 2/n)`. For the disk this needs neither §5 nor
+  Prop 3.8: steps 9–10 are unnecessary. The remaining hypothesis is that `(d(pᵢ,·))` is cyclic
+  (Example 3.2), which Ivanov derives from minimal geodesics (Lemma 2.3).
+  **Open point:** §4 is stated for every reversible φ, so cyclicity there must rest only on
+  non-crossing shortest paths from x to the boundary. Check this before formalizing.
+- Milestone 2 Lean: `GromovFillingArea/IvanovPolygon.lean` proves the Riemannian Prop 3.7
+  pointwise bound in angle form, `Σ rᵢrᵢ₊₁ sin αᵢ ≤ 2π` (αᵢ ≥ 0, Σαᵢ = 2π, rᵢ ≤ 1), and the
+  §4 constant `2π(1 − 2/n)`.
+- Remaining for the disk, in order: (a) cyclicity of the distance differentials;
+  (b) Stokes / degree: `∫ dfᵢ∧dfᵢ₊₁` = the area enclosed by `Fᵢ(∂D)`; (c) the regularity bridge
+  from `IsometricFilling` to a Lipschitz disk.
