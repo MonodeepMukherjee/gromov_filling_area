@@ -3827,6 +3827,22 @@ bound.
 ![Mobius conformal area, genus 0–9](docs/figures/mobius_conformal_area_g0_9.png)
 ![Mobius disk Jacobian density](docs/figures/mobius_disk_jacobian_density.png)
 
+## Tensor Calculus & Tensor-Network Area Bounds
+
+`GromovFillingArea/TensorAreaCalibration.lean`. **Proved unconditionally:**
+pointwise 2x2 metric algebra: `2 det g / tr g ≤ √det g` (HM ≤ GM of the eigenvalues),
+the Hopf identity `|T|² = (tr g/2)² − det g`, and `√det g ≤ tr g / 2`; finite-sum
+bookkeeping showing `k` disjoint cuts of weight `≥ π` carry total weight `≥ kπ`.
+**Conditional:** the Gauss-Bonnet identity enters as a hypothesis; with `∫K ≤ 0` it
+gives only `∫k_g ≥ 2π(1 − 2g)`. The stronger `∫k_g ≥ 2π + 4πg` is false
+(`gauss_bonnet_stronger_claim_fails`), and no lemma here yields `Area ≥ 2π` for a
+filling: the existence of two disjoint cuts of weight `≥ π` is assumed, not derived.
+Figures from `scripts/tensor_filling_analysis.py` are illustrative model data only.
+
+![Metric-tensor bounds](docs/figures/tensor_metric_determinant_bounds_g0_9.png)
+![Hopf tensor and curvature](docs/figures/stress_energy_hopf_tensor_field.png)
+![Tensor-network min cuts](docs/figures/tensor_network_cut_area_law.png)
+
 ## Jordan Curves, Carathéodory Maps and the Planar Route
 
 * **`JordanCurveFillingBound`** (Lean, PASS, 14 constants audited: only `propext`,
