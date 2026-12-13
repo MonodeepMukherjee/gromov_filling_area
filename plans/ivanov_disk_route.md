@@ -138,8 +138,9 @@ hemisphere computation (step 9) are NOT needed.
   `ivanov_I_eq` (I = 2π(1-2/n)).
 - M3b smooth case DONE 2026-12-13: `IvanovBox.integral_jac_congr_boundary` (Lemma 3.4 for
   C² maps on a box). Lipschitz approximation: step A (`LipschitzMollify`, pre-existing) and
-  step B DONE 2026-12-13 (`LipschitzMollify.fderiv_moll_apply`: D(φ⋆f)v = φ⋆(Df v)). Open:
-  step C (a.e. convergence, Lebesgue differentiation), step D (boundary terms), box → disk.
+  step B DONE 2026-12-13 (`LipschitzMollify.fderiv_moll_apply`: D(φ⋆f)v = φ⋆(Df v)). Step C
+  DONE 2026-12-13 (`LipschitzMollify.ae_tendsto_jac_mollk`: the `hae` hypothesis of
+  `GreenBox.integral_jac_eq_of_tendsto`). Open: step D (boundary terms, `hB`), box → disk.
 - M3b (original): for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
   of `F(∂D)`; and the rectangle area `2·(2π/n)(π-2π/n)` for the circle-distance loop.
 - M4a DONE 2026-12-13: `IvanovGradient` (Lemma 2.6 / Cor 2.7 at a point, inner-product
