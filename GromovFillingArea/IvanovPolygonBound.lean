@@ -98,7 +98,7 @@ theorem runMax_attained (α : ℕ → ℝ) : ∀ i, ∃ k ≤ i, runMax α i = �
   | 0 => ⟨0, le_refl _, rfl⟩
   | i + 1 => by
     obtain ⟨k, hk, he⟩ := runMax_attained α i
-    show ∃ k ≤ i + 1, max (runMax α i) (α (i + 1)) = α k
+    change ∃ k ≤ i + 1, max (runMax α i) (α (i + 1)) = α k
     rcases le_total (runMax α i) (α (i + 1)) with h | h
     · exact ⟨i + 1, le_refl _, max_eq_right h⟩
     · exact ⟨k, hk.trans (Nat.le_succ i), (max_eq_left h).trans he⟩
