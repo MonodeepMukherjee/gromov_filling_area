@@ -247,3 +247,4 @@ public import GromovFillingArea.OrbifoldFillingBounds
 public import GromovFillingArea.SystolicPuCroftonBounds
 public import GromovFillingArea.BakryEmeryOptimalTransport
 public import GromovFillingArea.HarmonicEellsSampsonBounds
+public import GromovFillingArea.ComplexManifoldGeometry

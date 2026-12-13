@@ -4136,3 +4136,10 @@ Apache 2.0. See file headers.
 - **Harmonic Maps & Eells-Sampson Bounds (`GromovFillingArea.HarmonicEellsSampsonBounds`)**: Unconditional proofs of holomorphic/anti-holomorphic energy splitting (`E = E' + E'' >= 2*pi`), Eells-Sampson Bochner domination, Hopf quadratic differential rigidity (`Area <= E`), and heat-flow convergence floors across 240 multi-core solves (`g = 0..9`).
   - ![Eells-Sampson Energy](docs/figures/harmonic_eells_sampson_g0_9.png)
   - ![Holomorphic Splitting](docs/figures/holomorphic_energy_splitting.png)
+
+## Complex Riemann Surface & 3D Manifold Geometry
+
+- **Complex Manifold & 3D Visualizations (`GromovFillingArea.ComplexManifoldGeometry`)**: Cauchy-Riemann Jacobian domination, Wirtinger/Kahler bounds, and 2-hour holomorphic optimization (`g = 0..9`).
+  - ![3D Manifolds](docs/figures/geometric_manifolds_3d_g0_g2.png)
+  - ![Complex Riemann Surface](docs/figures/complex_riemann_surface_3d.png)
+  - ![2hr Kahler Optimization](docs/figures/complex_kahler_2hr_g0_9.png)
