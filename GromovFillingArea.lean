@@ -116,6 +116,7 @@ public import GromovFillingArea.IvanovSplice
 public import GromovFillingArea.IvanovBoxBoundary
 public import GromovFillingArea.MollifyDeriv
 public import GromovFillingArea.MollifyConverge
+public import GromovFillingArea.EdgeLimit
 public import GromovFillingArea.LInfThreeShellSlicing
 public import GromovFillingArea.OddCalibrationCeiling
 public import GromovFillingArea.OptimalCalibration
