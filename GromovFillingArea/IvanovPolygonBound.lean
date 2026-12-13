@@ -65,6 +65,112 @@ theorem sum_det_cyclic_le_two_pi (n : ℕ) (r θ : ℕ → ℝ)
     _ = θ n - θ 0 := sum_range_sub θ n
     _ = 2 * π := by rw [hwrap]; ring
 
+/-! ### M2b: cyclically ordered covectors (Ivanov, Def. 3.1(2) and Lemma 3.6)
+
+Measure the unit covectors `wᵢ` by their counterclockwise angle `αᵢ ∈ [0, 2π]` from `w₀`
+(so `α₀ = 0`, and the wrap `wₙ = w₀` has `αₙ = 0`). A triple `(w₀, wⱼ, wₖ)` of distinct
+covectors is positively ordered iff `αⱼ < αₖ`, so Ivanov's cyclicity, applied to the
+triples through index `0`, says: the nonzero `αᵢ` are nondecreasing in `i`. Coincident
+covectors are allowed, including Ivanov's alternating case. The proof telescopes the
+potential `Ψᵢ = h(maxⱼ≤ᵢ αⱼ) + sin αᵢ`, `h x = x - sin x`. -/
+
+/-- `h x = x - sin x` is monotone. -/
+theorem sub_sin_mono {x y : ℝ} (hxy : x ≤ y) : x - sin x ≤ y - sin y := by
+  have h := lipschitzWith_sin.dist_le_mul y x
+  simp only [NNReal.coe_one, one_mul, Real.dist_eq] at h
+  have := (le_abs_self (sin y - sin x)).trans h
+  rw [abs_of_nonneg (sub_nonneg.2 hxy)] at this
+  linarith
+
+/-- Running maximum `maxⱼ≤ᵢ αⱼ`. -/
+noncomputable def runMax (α : ℕ → ℝ) : ℕ → ℝ
+  | 0 => α 0
+  | i + 1 => max (runMax α i) (α (i + 1))
+
+theorem le_runMax (α : ℕ → ℝ) : ∀ i, ∀ j ≤ i, α j ≤ runMax α i
+  | 0, j, hj => by rw [Nat.le_zero.1 hj]; exact le_refl _
+  | i + 1, j, hj => by
+    rcases Nat.lt_or_eq_of_le hj with h | h
+    · exact (le_runMax α i j (Nat.lt_succ_iff.1 h)).trans (le_max_left _ _)
+    · rw [h]; exact le_max_right _ _
+
+theorem runMax_attained (α : ℕ → ℝ) : ∀ i, ∃ k ≤ i, runMax α i = α k
+  | 0 => ⟨0, le_refl _, rfl⟩
+  | i + 1 => by
+    obtain ⟨k, hk, he⟩ := runMax_attained α i
+    show ∃ k ≤ i + 1, max (runMax α i) (α (i + 1)) = α k
+    rcases le_total (runMax α i) (α (i + 1)) with h | h
+    · exact ⟨i + 1, le_refl _, max_eq_right h⟩
+    · exact ⟨k, hk.trans (Nat.le_succ i), (max_eq_left h).trans he⟩
+
+/-- A nonzero angle is the running maximum. -/
+theorem eq_runMax {n : ℕ} {α : ℕ → ℝ} (h0 : ∀ i, 0 ≤ α i)
+    (hord : ∀ j k, j < k → k < n → α j ≠ 0 → α k ≠ 0 → α j ≤ α k)
+    {i : ℕ} (hi : i < n) (hne : α i ≠ 0) : α i = runMax α i := by
+  refine le_antisymm (le_runMax α i i le_rfl) ?_
+  obtain ⟨k, hk, he⟩ := runMax_attained α i
+  rw [he]
+  by_cases hk0 : α k = 0
+  · rw [hk0]; exact h0 i
+  rcases Nat.lt_or_eq_of_le hk with h | h
+  · exact hord k i h hi hk0 hne
+  · rw [h]
+
+/-- **M2b.** Unit covectors at angles `θ₀ + αᵢ`, cyclically ordered in Ivanov's sense
+(nonzero `αᵢ` nondecreasing), satisfy `Σᵢ sin(αᵢ₊₁ - αᵢ) ≤ 2π`. -/
+theorem sum_sin_cyclic_le_two_pi (n : ℕ) (α : ℕ → ℝ) (h0 : ∀ i, 0 ≤ α i)
+    (h2π : ∀ i, α i ≤ 2 * π) (hα0 : α 0 = 0) (hαn : α n = 0)
+    (hord : ∀ j k, j < k → k < n → α j ≠ 0 → α k ≠ 0 → α j ≤ α k) :
+    ∑ i ∈ range n, sin (α (i + 1) - α i) ≤ 2 * π := by
+  set Ψ : ℕ → ℝ := fun i => (runMax α i - sin (runMax α i)) + sin (α i) with hΨ
+  have step : ∀ i ∈ range n, sin (α (i + 1) - α i) ≤ Ψ (i + 1) - Ψ i := by
+    intro i hi
+    have hi' := mem_range.1 hi
+    have hM : runMax α (i + 1) = max (runMax α i) (α (i + 1)) := rfl
+    have hmono := sub_sin_mono (le_max_left (runMax α i) (α (i + 1)))
+    simp only [hΨ, hM]
+    by_cases ha : α i = 0 <;> by_cases hb : α (i + 1) = 0
+    · rw [hb] at hmono; rw [ha, hb]; simp only [sub_zero, sin_zero]; linarith
+    · have hb' : α (i + 1) = runMax α (i + 1) := by
+        have : i + 1 < n := by
+          rcases Nat.lt_or_eq_of_le (Nat.succ_le_of_lt hi') with h | h
+          · exact h
+          · subst h; exact absurd hαn hb
+        exact eq_runMax h0 hord this hb
+      rw [hM] at hb'
+      rw [← hb'] at hmono; rw [ha, ← hb', sub_zero, sin_zero]; linarith
+    · rw [hb] at hmono ⊢; rw [zero_sub, sin_neg, sin_zero]; linarith
+    · have ha' := eq_runMax h0 hord hi' ha
+      have hb' : α (i + 1) = runMax α (i + 1) := by
+        have : i + 1 < n := by
+          rcases Nat.lt_or_eq_of_le (Nat.succ_le_of_lt hi') with h | h
+          · exact h
+          · subst h; exact absurd hαn hb
+        exact eq_runMax h0 hord this hb
+      rw [hM] at hb'
+      have hab : α i ≤ α (i + 1) := by
+        rw [ha', hb']; exact le_max_left _ _
+      rw [← hb', ← ha']
+      have := sin_le (sub_nonneg.2 hab)
+      linarith
+  have hMn : runMax α n ≤ 2 * π := by
+    obtain ⟨k, -, he⟩ := runMax_attained α n
+    rw [he]; exact h2π k
+  calc _ ≤ ∑ i ∈ range n, (Ψ (i + 1) - Ψ i) := sum_le_sum step
+    _ = Ψ n - Ψ 0 := sum_range_sub Ψ n
+    _ ≤ 2 * π := by
+      have h2 := sub_sin_mono hMn
+      simp only [hΨ, hαn, sin_zero, add_zero, runMax, hα0, sub_zero, sin_two_pi] at h2 ⊢
+      linarith
+
+/-- M2b in covector form: `Σ det(wᵢ, wᵢ₊₁) ≤ 2π` for `wᵢ = (cos(θ₀+αᵢ), sin(θ₀+αᵢ))`. -/
+theorem sum_det_cyclic_unit_le_two_pi (n : ℕ) (θ₀ : ℝ) (α : ℕ → ℝ) (h0 : ∀ i, 0 ≤ α i)
+    (h2π : ∀ i, α i ≤ 2 * π) (hα0 : α 0 = 0) (hαn : α n = 0)
+    (hord : ∀ j k, j < k → k < n → α j ≠ 0 → α k ≠ 0 → α j ≤ α k) :
+    ∑ i ∈ range n, det2 (polar 1 (θ₀ + α i)) (polar 1 (θ₀ + α (i + 1))) ≤ 2 * π := by
+  simp only [det_polar, one_mul, add_sub_add_left_eq_sub]
+  exact sum_sin_cyclic_le_two_pi n α h0 h2π hα0 hαn hord
+
 end IvanovPolygon
 
 end

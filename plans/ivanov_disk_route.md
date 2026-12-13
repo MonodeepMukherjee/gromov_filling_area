@@ -132,7 +132,8 @@ hemisphere computation (step 9) are NOT needed.
 
 ### Revised milestones (route F via §4)
 - M2 DONE: `IvanovPolygonBound` (angle-lift form).
-- M2b: triple-cyclic unit covectors ⇒ `Σ det ≤ 2π` (Lemma 3.6 combinatorics).
+- M2b DONE 2026-12-13: `IvanovPolygon.sum_det_cyclic_unit_le_two_pi` (only triples through
+  index 0 needed; alternating case included; potential-function proof, no case analysis).
 - M3: boundary term: for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
   of `F(∂D)`; and the rectangle area `2·(2π/n)(π-2π/n)` for the circle-distance loop.
 - M4: Lemma 2.3 / Cor 2.7 in the Riemannian case: at a differentiability point, `d_x fᵢ`
