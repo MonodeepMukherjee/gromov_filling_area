@@ -136,7 +136,10 @@ hemisphere computation (step 9) are NOT needed.
   index 0 needed; alternating case included; potential-function proof, no case analysis).
 - M3a DONE 2026-12-13: `IvanovBoundary.boundary_term_eq` (rectangle term 2ε(π-ε)) and
   `ivanov_I_eq` (I = 2π(1-2/n)).
-- M3b (open): Stokes, the remaining part of M3: for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
+- M3b smooth case DONE 2026-12-13: `IvanovBox.integral_jac_congr_boundary` (Lemma 3.4 for
+  C² maps on a box). Open: Lipschitz approximation (a.e. Jacobian convergence for
+  `GreenBox.integral_jac_eq_of_tendsto`) and box → disk.
+- M3b (original): for Lipschitz `F = (fᵢ, fᵢ₊₁)` on the disk, `∫ det dF` = signed area
   of `F(∂D)`; and the rectangle area `2·(2π/n)(π-2π/n)` for the circle-distance loop.
 - M4a DONE 2026-12-13: `IvanovGradient` (Lemma 2.6 / Cor 2.7 at a point, inner-product
   tangent space: `d_x f = ±⟪v,·⟫`, direction unique). M4b metric half DONE 2026-12-13: `IvanovSplice.meet_only_at_start` (shortest
