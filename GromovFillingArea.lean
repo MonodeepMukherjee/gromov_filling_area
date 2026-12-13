@@ -109,6 +109,7 @@ public import GromovFillingArea.RotationCosines
 public import GromovFillingArea.FourierJordanBound
 public import GromovFillingArea.LinfAnchorFilling
 public import GromovFillingArea.IvanovPushforward
+public import GromovFillingArea.IvanovPolygonBound
 public import GromovFillingArea.LInfThreeShellSlicing
 public import GromovFillingArea.OddCalibrationCeiling
 public import GromovFillingArea.OptimalCalibration

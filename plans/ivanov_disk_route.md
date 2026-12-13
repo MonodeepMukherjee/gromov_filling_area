@@ -79,7 +79,7 @@ hypothesis is needed.
 | 2-4 geodesic directions, Legendre map | none | MISSING; only needed for φ0 = hemisphere (explicit, can be computed directly) |
 | 5, 10 cyclicity of `f_p` for an arbitrary filling | none | MISSING; the hard combinatorial core (Lemmas 5.3-5.5) |
 | 6-7 Stokes for Lipschitz maps on the disk | `FourierCoverage*` (area formula), `BoundaryWinding` (degree) | partial: `∫ dfᵢ∧dfᵢ₊₁` = signed area of `(fᵢ,fᵢ₊₁)` = winding integral; degree route as in milestone 3 |
-| 8 inscribed polygon ≤ 2π | none | MISSING, but elementary; milestone 2 target |
+| 8 inscribed polygon ≤ 2π | `IvanovPolygonBound.sum_det_cyclic_le_two_pi` | DONE 2026-12-13 (norm ≤ 1 covectors) |
 | 9 hemisphere computation | `scripts/clz_gap_hemisphere.py` (numerics only) | MISSING in Lean; explicit trigonometry |
 | 10 regularity | repo fillings are `IsometricFilling` (metric spaces) | GAP: Ivanov needs a C² strictly convex Finsler φ. For a merely metric filling, we need a Lipschitz disk parametrization and the HT area = Hausdorff area comparison. `disk_filling_area_ge_pi_sq_div_two` faces the same issue. |
 
