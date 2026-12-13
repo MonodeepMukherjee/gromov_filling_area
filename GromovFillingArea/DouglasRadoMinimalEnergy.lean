@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
 module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Linarith
