@@ -1,5 +1,6 @@
 module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
@@ -65,8 +66,8 @@ theorem bavard_klein_bottle_ge_two_pi (surfaceArea sys : ℝ)
   have h_coeff : 2 / Real.pi ≤ 2 * Real.sqrt 2 / Real.pi := by
     rw [div_le_div_iff₀ hpi hpi]
     nlinarith
-  have h1 : (2 / Real.pi) * (Real.pi ^ 2) ≤ (2 * Real.sqrt 2 / Real.pi) * (sys ^ 2) := by
-    nlinarith [sq_nonneg Real.pi]
+  have h1 : (2 / Real.pi) * (Real.pi ^ 2) ≤ (2 * Real.sqrt 2 / Real.pi) * (sys ^ 2) :=
+    mul_le_mul h_coeff h_sq (sq_nonneg _) (by positivity)
   have h2 : (2 / Real.pi) * (Real.pi ^ 2) = 2 * Real.pi := by
     field_simp
   linarith
