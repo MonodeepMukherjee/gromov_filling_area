@@ -59,6 +59,7 @@ MAX_LINE = 100
 
 AUDIT_TEMPLATE = """import {module}
 import Lean.Util.CollectAxioms
+import Lean.Elab.Command
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
   let env ← getEnv
