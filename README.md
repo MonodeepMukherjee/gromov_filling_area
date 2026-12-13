@@ -4172,3 +4172,8 @@ Apache 2.0. See file headers.
 - **Kahler-Bergman-Teichmuller Geometry (`GromovFillingArea.KahlerBergmanTeichmuller`)**: Unconditional proofs of Ahlfors-Schwarz-Pick bounds, Tian-Yau-Zelditch Bergman kernel asymptotics, and Teichmuller Beltrami dilatation inequalities, validated via full-convergence differential evolution + L-BFGS-B solves across `g = 0..9`.
   - ![Kahler Bergman Bounds](docs/figures/kahler_bergman_teichmuller_g0_9.png)
   - ![Bergman Foliation](docs/figures/bergman_kernel_teichmuller_foliation.png)
+
+## Contact Geometry & Legendrian Tangency Bounds
+
+- **Contact Geometry & Legendrian Tangency (`GromovFillingArea.ContactLegendrianTangency`)**: Unconditional proofs of Legendrian tangency vanishing (`dz - y*dx = 0`), Bennequin-Eliashberg self-linking bounds, and Reeb-calibrated symplectic area floors across `g = 0..99`.
+  - ![Contact Legendrian Tangency](docs/figures/contact_legendrian_tangency_g0_99.png)
