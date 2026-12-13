@@ -232,3 +232,4 @@ public import GromovFillingArea.GrothendieckGaloisFilling
 public import GromovFillingArea.TannakianBarrier
 public import GromovFillingArea.ExteriorCalculusCalibration
 public import GromovFillingArea.MobiusConformalArea
+public import GromovFillingArea.JordanCurveFillingBound

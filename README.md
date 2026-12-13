@@ -3827,6 +3827,49 @@ bound.
 ![Mobius conformal area, genus 0–9](docs/figures/mobius_conformal_area_g0_9.png)
 ![Mobius disk Jacobian density](docs/figures/mobius_disk_jacobian_density.png)
 
+## Jordan Curves, Carathéodory Maps and the Planar Route
+
+* **`JordanCurveFillingBound`** (Lean, PASS, 14 constants audited: only `propext`,
+  `Classical.choice`, `Quot.sound`). Let `ι` be the `1`-Lipschitz, `2π`-periodic boundary of a
+  filling and `Φ : M → E` a `1`-Lipschitz map into a strictly convex space, for example `ℂ`.
+  * `exists_antipodal_level` is the one-dimensional Borsuk–Ulam theorem: a continuous
+    `2π`-periodic `f` has `f t = f (t + π)` for some `t ∈ [0, π]`.
+    `exists_antipodal_chord_perp` applies it to planar curves.
+  * `not_antipodal_tight` is the **chord-collapse obstruction**: the antipodal chords at `t`
+    and `t + π/2` cannot both have length `π`. Tightness would put `γ (t + π/2)` and
+    `γ (t + 3π/2)` at the same midpoint.
+  * Hence `exists_antipodal_contraction` and `planar_projection_not_antipodal_isometric`:
+    **every** 1-Lipschitz projection of a filling to the plane strictly shortens some
+    antipodal chord. A planar Jordan-domain argument therefore never sees the hypothesis
+    `d(x, −x) = π`, and cannot by itself give `Area ≥ 2π`.
+  * `area_ge_of_dichotomy` and `area_ge_of_disjoint_split` are the measure reductions behind a
+    "planar piece vs. handles" split. They are bookkeeping only. Either branch with `c = 2π`
+    for all genera is the open conjecture, and it is **not** proved here.
+* **Numerics** (`scripts/jordan_curve_filling_compute.py`, 2 workers under `memguard`,
+  4046 s; data in `benchmarks/jordan_curve_filling_compute.json`). The normalized area is
+  `Area·π²/D²`, with `D` the minimum antipodal distance; the hemisphere has `2π`.
+  * 4000 star-shaped and multi-scale Jordan curves of length `2π`:
+    * The largest minimum Euclidean antipodal chord is 1.99977, below 2 (the circle) and
+      well below `π`. The largest mean squared chord is 4.000002. Both agree with the
+      Wirtinger bound `mean |γ(t) − γ(t+π)|² ≤ 4`.
+    * The largest area is 3.14157 ≤ π. The smallest `Area·π²/chord²` is 7.7533 ≈ π³/4,
+      reached by the circle.
+    * Discrete winding numbers take only the values {0, 1}. The winding-number area matches
+      the shoelace area to within 0.032.
+    * Theodorsen's conformal map converged for 3460 of 4000 curves. On those, the worst
+      relative error of `π∑n|aₙ|²` against the area is 0.116, from the least circular
+      converged curves.
+  * Adversarial conformal disk metrics (DE then L-BFGS-B, 6 runs): best value 6.572 > 2π.
+    Pu's inequality on the antipodal quotient `RP²` already forces `≥ 2π` for disks, so this
+    run checks the numerics and adds no new evidence.
+  * Genus 0–9 "wormhole handle" model: **under-converged**. The g = 0 baseline reached only
+    14.9, while the disk-only runs reached 6.57. The genus curve reflects the optimizer
+    budget, not geometry. Treat it as a smoke test.
+
+![Adversarial minimization and chord collapse](docs/figures/jordan_curve_adversarial_minimization.png)
+![Jordan interiors with conformal pullbacks](docs/figures/jordan_interior_conformal_density.png)
+![Genus 0–9 handle dichotomy (heuristic)](docs/figures/jordan_genus0_9_handle_dichotomy.png)
+
 ## Python Numerical Pipeline
 
 The Lean library proves bounds. The Python side searches for the metrics and
