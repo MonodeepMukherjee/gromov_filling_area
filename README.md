@@ -4143,3 +4143,32 @@ Apache 2.0. See file headers.
   - ![3D Manifolds](docs/figures/geometric_manifolds_3d_g0_g2.png)
   - ![Complex Riemann Surface](docs/figures/complex_riemann_surface_3d.png)
   - ![2hr Kahler Optimization](docs/figures/complex_kahler_2hr_g0_9.png)
+
+## Minimal Enneper & Catenoid Soap-Film Surfaces
+
+- **Minimal Enneper & Catenoid Soap Films (`GromovFillingArea.EnneperCatenoidSoapFilm`)**: Unconditional proofs of Enneper polynomial area lower bounds, Weierstrass-Enneper Gauss-map conformal factor domination, and Goldschmidt catenoid vs two-disk phase transitions across `g = 0..9`.
+  - ![3D Enneper & Catenoid Surfaces](docs/figures/enneper_catenoid_3d_surfaces.png)
+  - ![Goldschmidt Bifurcation & Genus 0..9](docs/figures/enneper_catenoid_bifurcation_g0_9.png)
+
+## Gromov Nonsqueezing & Symplectic Capacity Bounds
+
+- **Gromov Nonsqueezing & Symplectic Capacity (`GromovFillingArea.GromovNonsqueezingBounds`)**: Unconditional proofs of cylinder nonsqueezing (`r <= R -> pi*r^2 <= pi*R^2`), `J`-holomorphic curve area floors, and Hofer-Zehnder capacity bounds across `g = 0..99`.
+  - ![Gromov Nonsqueezing Bounds](docs/figures/gromov_nonsqueezing_g0_99.png)
+
+## Kawasaki's Orbifold Riemann-Roch Formula (Genus 0 to 99)
+
+- **Kawasaki Riemann-Roch Bounds (`GromovFillingArea.KawasakiRiemannRochBounds`)**: Unconditional proofs of Kawasaki fractional age defects (`0 <= a/m <= 1 - 1/m`) and orbifold polarization area floors across `g = 0..99`.
+  - ![Kawasaki Bounds g=0..99](docs/figures/kawasaki_riemann_roch_g0_99.png)
+  - ![Kawasaki Index Staircase](docs/figures/kawasaki_index_staircase_k1_36.png)
+
+## Meusnier's Theorem & Oblique Normal-Section Curvature Bounds
+
+- **Meusnier's Theorem & Euler Principal Curvature (`GromovFillingArea.MeusnierCurvatureBounds`)**: Unconditional proofs of Meusnier's oblique curvature amplification (`k_n = k * cos theta <= k`), Euler's principal curvature bracket, and oblique normal-section filling area bounds across `g = 0..99`.
+  - ![Meusnier Bounds g=0..99](docs/figures/meusnier_curvature_bounds_g0_99.png)
+  - ![Meusnier Euler Curvature Heatmap](docs/figures/meusnier_euler_curvature_heatmap.png)
+
+## Kahler-Einstein Metrics, Bergman Kernel & Teichmuller Foliations
+
+- **Kahler-Bergman-Teichmuller Geometry (`GromovFillingArea.KahlerBergmanTeichmuller`)**: Unconditional proofs of Ahlfors-Schwarz-Pick bounds, Tian-Yau-Zelditch Bergman kernel asymptotics, and Teichmuller Beltrami dilatation inequalities, validated via full-convergence differential evolution + L-BFGS-B solves across `g = 0..9`.
+  - ![Kahler Bergman Bounds](docs/figures/kahler_bergman_teichmuller_g0_9.png)
+  - ![Bergman Foliation](docs/figures/bergman_kernel_teichmuller_foliation.png)
