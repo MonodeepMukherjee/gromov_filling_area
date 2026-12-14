@@ -256,3 +256,4 @@ public import GromovFillingArea.KahlerBergmanTeichmuller
 public import GromovFillingArea.ContactLegendrianTangency
 public import GromovFillingArea.TropicalAmoebaBounds
 public import GromovFillingArea.FloerFukayaBounds
+public import GromovFillingArea.EikonalCoareaBounds

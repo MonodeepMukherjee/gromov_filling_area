@@ -4187,3 +4187,8 @@ Apache 2.0. See file headers.
 
 - **Floer Homology & Fukaya Category (`GromovFillingArea.FloerFukayaBounds`)**: Unconditional proofs of Chekanov Lagrangian displacement energy bounds, Fukaya Novikov valuation floors (`m_0` obstruction energy `>= 2*pi`), and Arnold-Floer spectral invariant gaps across `g = 0..99`.
   - ![Floer Fukaya Bounds](docs/figures/floer_fukaya_g0_99.png)
+
+## Riemannian Eikonal Equation & Coarea Filling Bounds
+
+- **Eikonal Equation & Coarea Formula (`GromovFillingArea.EikonalCoareaBounds`)**: Unconditional proofs of Eikonal unit-gradient coarea area bounds (`Area >= R * avgLevelLen >= 2*pi`), 1-Lipschitz subsolution domination (`|grad u|_g <= 1`), and antipodal wavefront triangle bounds across `g = 0..99`.
+  - ![Eikonal Coarea Bounds](docs/figures/eikonal_coarea_g0_99.png)
