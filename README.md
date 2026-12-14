@@ -4192,3 +4192,13 @@ Apache 2.0. See file headers.
 
 - **Eikonal Equation & Coarea Formula (`GromovFillingArea.EikonalCoareaBounds`)**: Unconditional proofs of Eikonal unit-gradient coarea area bounds (`Area >= R * avgLevelLen >= 2*pi`), 1-Lipschitz subsolution domination (`|grad u|_g <= 1`), and antipodal wavefront triangle bounds across `g = 0..99`.
   - ![Eikonal Coarea Bounds](docs/figures/eikonal_coarea_g0_99.png)
+
+## Liouville Conformal Field Theory & Onofri Bounds
+
+- **Liouville PDE & Onofri Inequality (`GromovFillingArea.LiouvilleConformalBounds`)**: Unconditional proofs of Onofri-Moser-Trudinger conformal area bounds, Polyakov-Liouville anomaly action floors, and Liouville PDE curvature-area bounds across `g = 0..99`.
+  - ![Liouville Conformal Bounds](docs/figures/liouville_conformal_g0_99.png)
+
+## Teichmuller Weil-Petersson Volumes & Mirzakhani Recursion
+
+- **Mirzakhani Recursion & Weil-Petersson Volumes (`GromovFillingArea.MirzakhaniWeilPeterssonBounds`)**: Unconditional proofs of Mirzakhani's bordered Weil-Petersson volume polynomial bound (`V_{g,1}(2*pi) >= 2*pi`), generalized McShane identity collar bounds, and Wolpert Fenchel-Nielsen symplectic area floors across `g = 0..99`.
+  - ![Mirzakhani Weil-Petersson Bounds](docs/figures/mirzakhani_wp_g0_99.png)
