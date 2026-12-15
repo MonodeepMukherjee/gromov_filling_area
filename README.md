@@ -4217,3 +4217,8 @@ Apache 2.0. See file headers.
 
 - **Morse Sweepouts & Guth Partitioning (`GromovFillingArea.MorseSweepoutGuthBounds`)**: Unconditional proofs of relative homology `H_1(M, dM)` 1-Lipschitz Morse sweepout coarea bounds, Guth `2^d`-cell polynomial partitioning aggregation, and Gromov filling radius floors across `g = 0..99`.
   - ![Morse Sweepout & Guth Bounds](docs/figures/morse_sweepout_guth_g0_99.png)
+
+## Penrose Incompleteness Theorem & Raychaudhuri Null Focusing
+
+- **Penrose Incompleteness & Raychaudhuri Focusing (`GromovFillingArea.PenroseIncompletenessBounds`)**: Unconditional proofs of Raychaudhuri null-expansion focusing (`dTheta <= 0`), Penrose trapped-surface caustic prevention (`Area >= 2*pi`), and Hawking-Penrose horizon area floors across `g = 0..99`.
+  - ![Penrose Incompleteness Bounds](docs/figures/penrose_incompleteness_g0_99.png)
