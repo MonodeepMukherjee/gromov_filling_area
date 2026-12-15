@@ -1,0 +1,146 @@
+[
+  {
+    "genus": 0,
+    "probes": 4,
+    "E_dirichlet": 12.60843,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.9348,
+    "ratio_2pi": 0.7854
+  },
+  {
+    "genus": 0,
+    "probes": 6,
+    "E_dirichlet": 12.59767,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.38542,
+    "ratio_2pi": 0.69796
+  },
+  {
+    "genus": 0,
+    "probes": 8,
+    "E_dirichlet": 12.60536,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.9348,
+    "ratio_2pi": 0.7854
+  },
+  {
+    "genus": 0,
+    "probes": 12,
+    "E_dirichlet": 12.59717,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.9348,
+    "ratio_2pi": 0.7854
+  },
+  {
+    "genus": 0,
+    "probes": 16,
+    "E_dirichlet": 12.60554,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.9348,
+    "ratio_2pi": 0.7854
+  },
+  {
+    "genus": 0,
+    "probes": 24,
+    "E_dirichlet": 12.59669,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.9348,
+    "ratio_2pi": 0.7854
+  },
+  {
+    "genus": 1,
+    "probes": 4,
+    "E_dirichlet": 10.49297,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.93995,
+    "ratio_2pi": 0.94537
+  },
+  {
+    "genus": 1,
+    "probes": 6,
+    "E_dirichlet": 10.35338,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.348,
+    "ratio_2pi": 0.85116
+  },
+  {
+    "genus": 1,
+    "probes": 8,
+    "E_dirichlet": 10.28973,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.93995,
+    "ratio_2pi": 0.94537
+  },
+  {
+    "genus": 1,
+    "probes": 12,
+    "E_dirichlet": 10.35205,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.93995,
+    "ratio_2pi": 0.94537
+  },
+  {
+    "genus": 1,
+    "probes": 16,
+    "E_dirichlet": 10.34156,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.95104,
+    "ratio_2pi": 0.94714
+  },
+  {
+    "genus": 1,
+    "probes": 24,
+    "E_dirichlet": 10.33884,
+    "ref_g0": 2.67839,
+    "area_2plane": 6.03308,
+    "ratio_2pi": 0.96019
+  },
+  {
+    "genus": 2,
+    "probes": 4,
+    "E_dirichlet": 10.55608,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.10058,
+    "ratio_2pi": 0.81178
+  },
+  {
+    "genus": 2,
+    "probes": 6,
+    "E_dirichlet": 10.5309,
+    "ref_g0": 2.67839,
+    "area_2plane": 4.53697,
+    "ratio_2pi": 0.72208
+  },
+  {
+    "genus": 2,
+    "probes": 8,
+    "E_dirichlet": 10.55777,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.10058,
+    "ratio_2pi": 0.81178
+  },
+  {
+    "genus": 2,
+    "probes": 12,
+    "E_dirichlet": 10.53129,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.1017,
+    "ratio_2pi": 0.81196
+  },
+  {
+    "genus": 2,
+    "probes": 16,
+    "E_dirichlet": 10.5355,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.10396,
+    "ratio_2pi": 0.81232
+  },
+  {
+    "genus": 2,
+    "probes": 24,
+    "E_dirichlet": 10.53129,
+    "ref_g0": 2.67839,
+    "area_2plane": 5.10224,
+    "ratio_2pi": 0.81205
+  }
+]
