@@ -4232,3 +4232,8 @@ Apache 2.0. See file headers.
 
 - **Atiyah-Singer & Dirac Spinors (`GromovFillingArea.AtiyahSingerDiracBounds`)**: Unconditional proofs of Schrodinger-Lichnerowicz spinor energy positivity, Bar-Hijazi-Lott Dirac eigenvalue area bounds (`4*pi <= lam_1^2 * Area`), and Atiyah-Patodi-Singer index floors across `g = 0..99`.
   - ![Atiyah-Singer Dirac Bounds](docs/figures/atiyah_singer_dirac_g0_99.png)
+
+## Hopf-Rinow Theorem & Cut-Locus Geodesic Completeness
+
+- **Hopf-Rinow Geodesic Completeness (`GromovFillingArea.HopfRinowGeodesicBounds`)**: Unconditional proofs of Hopf-Rinow pole-radius bounds, surjective exponential-map star-domain integration, and injectivity-radius floors across `g = 0..99`.
+  - ![Hopf-Rinow Bounds](docs/figures/hopf_rinow_geodesic_g0_99.png)

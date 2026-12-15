@@ -266,3 +266,4 @@ public import GromovFillingArea.MorseSweepoutGuthBounds
 public import GromovFillingArea.PenroseIncompletenessBounds
 public import GromovFillingArea.ComplexParallelTransportBounds
 public import GromovFillingArea.AtiyahSingerDiracBounds
+public import GromovFillingArea.HopfRinowGeodesicBounds
