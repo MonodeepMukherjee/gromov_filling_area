@@ -4237,3 +4237,18 @@ Apache 2.0. See file headers.
 
 - **Hopf-Rinow Geodesic Completeness (`GromovFillingArea.HopfRinowGeodesicBounds`)**: Unconditional proofs of Hopf-Rinow pole-radius bounds, surjective exponential-map star-domain integration, and injectivity-radius floors across `g = 0..99`.
   - ![Hopf-Rinow Bounds](docs/figures/hopf_rinow_geodesic_g0_99.png)
+
+## Non-Abelian SU(2) Chern-Simons & Yang-Mills-Higgs Bounds (500 Genera)
+
+- **SU(2) Chern-Simons & Bogomolnyi Bounds (`GromovFillingArea.ChernSimonsGaugeBounds`)**: Unconditional proofs of non-abelian SU(2) Bogomolnyi self-duality energy bounds, Yang-Mills Cauchy-Schwarz flux inequalities, and Witten semiclassical torsion floors across all 500 genera (`g = 0..499`).
+  - ![Chern-Simons Bounds 500 Genera](docs/figures/chern_simons_gauge_g0_499.png)
+
+## Ricci-Bourguignon Flow & Yamabe Conformal Bounds (500 Genera)
+
+- **Ricci-Bourguignon & Yamabe Flow (`GromovFillingArea.RicciBourguignonYamabeBounds`)**: Unconditional proofs of Escobar boundary Yamabe quotient area bounds, Ricci-Bourguignon flow monotone dissipation, and conformal soliton floors across all 500 genera (`g = 0..499`).
+  - ![Ricci-Bourguignon Yamabe Bounds 500 Genera](docs/figures/ricci_bourguignon_yamabe_g0_499.png)
+
+## Neumann Boundary Calibration & Cossarini Wall Systems (500 Genera)
+
+- **Neumann Boundary & Cossarini Wall Systems (`GromovFillingArea.NeumannBoundaryCalibrationBounds`, `GromovFillingArea.CossariniWallSystemBounds`)**: Unconditional proofs of forced homogeneous Neumann derivatives (`d_nu d_x = 0`), Green-Stokes calibration, and Cossarini wall-crossing bounds across `g = 0..499`.
+  - ![Neumann & Cossarini Bounds 500 Genera](docs/figures/neumann_cossarini_g0_499.png)
