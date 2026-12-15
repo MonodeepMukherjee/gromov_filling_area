@@ -4222,3 +4222,8 @@ Apache 2.0. See file headers.
 
 - **Penrose Incompleteness & Raychaudhuri Focusing (`GromovFillingArea.PenroseIncompletenessBounds`)**: Unconditional proofs of Raychaudhuri null-expansion focusing (`dTheta <= 0`), Penrose trapped-surface caustic prevention (`Area >= 2*pi`), and Hawking-Penrose horizon area floors across `g = 0..99`.
   - ![Penrose Incompleteness Bounds](docs/figures/penrose_incompleteness_g0_99.png)
+
+## Complex Parallel Transport & U(1) Chern Holonomy Bounds
+
+- **Complex Parallel Transport & Holonomy (`GromovFillingArea.ComplexParallelTransportBounds`)**: Unconditional proofs of unitary parallel-transport norm preservation, Ambrose-Singer holonomy-curvature area bounds (`Area >= 2*pi`), and Chern connection floors across `g = 0..99`.
+  - ![Complex Parallel Transport Bounds](docs/figures/complex_parallel_transport_g0_99.png)

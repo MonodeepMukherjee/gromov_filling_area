@@ -264,3 +264,4 @@ public import GromovFillingArea.InjectiveBanachMonotonicity
 public import GromovFillingArea.JacobiFieldComparisonBounds
 public import GromovFillingArea.MorseSweepoutGuthBounds
 public import GromovFillingArea.PenroseIncompletenessBounds
+public import GromovFillingArea.ComplexParallelTransportBounds
