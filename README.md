@@ -4202,3 +4202,18 @@ Apache 2.0. See file headers.
 
 - **Mirzakhani Recursion & Weil-Petersson Volumes (`GromovFillingArea.MirzakhaniWeilPeterssonBounds`)**: Unconditional proofs of Mirzakhani's bordered Weil-Petersson volume polynomial bound (`V_{g,1}(2*pi) >= 2*pi`), generalized McShane identity collar bounds, and Wolpert Fenchel-Nielsen symplectic area floors across `g = 0..99`.
   - ![Mirzakhani Weil-Petersson Bounds](docs/figures/mirzakhani_wp_g0_99.png)
+
+## Combinatorial Extremal Length & Injective Banach Monotonicity
+
+- **Extremal Length & Injective Banach (`GromovFillingArea.ExtremalLengthElectricalBounds`, `GromovFillingArea.InjectiveBanachMonotonicity`)**: Beurling's extremal length duality (`Mod(AC)*Mod(BD) <= 1`), Kuratowski 1-Lipschitz mass domination, hyperconvex ball-volume monotonicity, and Reshetnyak CAT(0) majorization across `g = 0..99`.
+  - ![Extremal Length & Banach Bounds](docs/figures/extremal_length_banach_g0_99.png)
+
+## Jacobi Fields, Rauch Comparison & Conjugate-Point Bounds
+
+- **Jacobi Fields & Rauch Comparison (`GromovFillingArea.JacobiFieldComparisonBounds`)**: Unconditional proofs of Rauch Jacobi-field polar area comparison (`J(t) >= sin t -> Area >= 2*pi`), Morse index-form second-variation bounds, and Berger-Kazdan conjugate-point floors across `g = 0..99`.
+  - ![Jacobi Fields Bounds](docs/figures/jacobi_fields_g0_99.png)
+
+## Relative Homology Morse Sweepouts & Guth Polynomial Partitioning
+
+- **Morse Sweepouts & Guth Partitioning (`GromovFillingArea.MorseSweepoutGuthBounds`)**: Unconditional proofs of relative homology `H_1(M, dM)` 1-Lipschitz Morse sweepout coarea bounds, Guth `2^d`-cell polynomial partitioning aggregation, and Gromov filling radius floors across `g = 0..99`.
+  - ![Morse Sweepout & Guth Bounds](docs/figures/morse_sweepout_guth_g0_99.png)

@@ -259,3 +259,7 @@ public import GromovFillingArea.FloerFukayaBounds
 public import GromovFillingArea.EikonalCoareaBounds
 public import GromovFillingArea.LiouvilleConformalBounds
 public import GromovFillingArea.MirzakhaniWeilPeterssonBounds
+public import GromovFillingArea.ExtremalLengthElectricalBounds
+public import GromovFillingArea.InjectiveBanachMonotonicity
+public import GromovFillingArea.JacobiFieldComparisonBounds
+public import GromovFillingArea.MorseSweepoutGuthBounds
