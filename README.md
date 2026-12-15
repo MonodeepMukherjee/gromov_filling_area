@@ -4227,3 +4227,8 @@ Apache 2.0. See file headers.
 
 - **Complex Parallel Transport & Holonomy (`GromovFillingArea.ComplexParallelTransportBounds`)**: Unconditional proofs of unitary parallel-transport norm preservation, Ambrose-Singer holonomy-curvature area bounds (`Area >= 2*pi`), and Chern connection floors across `g = 0..99`.
   - ![Complex Parallel Transport Bounds](docs/figures/complex_parallel_transport_g0_99.png)
+
+## Atiyah-Singer Index Theorem & Dirac Spinor Bounds
+
+- **Atiyah-Singer & Dirac Spinors (`GromovFillingArea.AtiyahSingerDiracBounds`)**: Unconditional proofs of Schrodinger-Lichnerowicz spinor energy positivity, Bar-Hijazi-Lott Dirac eigenvalue area bounds (`4*pi <= lam_1^2 * Area`), and Atiyah-Patodi-Singer index floors across `g = 0..99`.
+  - ![Atiyah-Singer Dirac Bounds](docs/figures/atiyah_singer_dirac_g0_99.png)
