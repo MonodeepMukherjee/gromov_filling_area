@@ -4252,3 +4252,8 @@ Apache 2.0. See file headers.
 
 - **Neumann Boundary & Cossarini Wall Systems (`GromovFillingArea.NeumannBoundaryCalibrationBounds`, `GromovFillingArea.CossariniWallSystemBounds`)**: Unconditional proofs of forced homogeneous Neumann derivatives (`d_nu d_x = 0`), Green-Stokes calibration, and Cossarini wall-crossing bounds across `g = 0..499`.
   - ![Neumann & Cossarini Bounds 500 Genera](docs/figures/neumann_cossarini_g0_499.png)
+
+## Hyperelliptic Riemann Surfaces & Banach Manifold Bounds (500 Genera)
+
+- **Hyperelliptic Riemann Surfaces & Banach Manifolds (`GromovFillingArea.HyperellipticBanachManifold`)**: Unconditional proofs of 2-sheeted hyperelliptic branched-cover area bounds (`2 * sheetArea >= 2*pi`), Ebin Banach-manifold gauge-slice energy domination, and Weierstrass branch-point floors across all 500 genera (`g = 0..499`).
+  - ![Hyperelliptic & Banach Bounds 500 Genera](docs/figures/hyperelliptic_banach_g0_499.png)

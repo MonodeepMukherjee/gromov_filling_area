@@ -271,3 +271,4 @@ public import GromovFillingArea.ChernSimonsGaugeBounds
 public import GromovFillingArea.RicciBourguignonYamabeBounds
 public import GromovFillingArea.NeumannBoundaryCalibrationBounds
 public import GromovFillingArea.CossariniWallSystemBounds
+public import GromovFillingArea.HyperellipticBanachManifold
