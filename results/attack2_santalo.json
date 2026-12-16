@@ -1,0 +1,30 @@
+[
+  {
+    "handle_detour_amp": 0.0,
+    "santalo_flux": 39.47823,
+    "area_lower_bound": 6.28316,
+    "two_pi": 6.28319,
+    "excess_over_2pi": -3e-05
+  },
+  {
+    "handle_detour_amp": 0.15,
+    "santalo_flux": 40.48354,
+    "area_lower_bound": 6.44316,
+    "two_pi": 6.28319,
+    "excess_over_2pi": 0.15997
+  },
+  {
+    "handle_detour_amp": 0.3,
+    "santalo_flux": 41.48885,
+    "area_lower_bound": 6.60316,
+    "two_pi": 6.28319,
+    "excess_over_2pi": 0.31997
+  },
+  {
+    "handle_detour_amp": 0.45,
+    "santalo_flux": 42.49416,
+    "area_lower_bound": 6.76316,
+    "two_pi": 6.28319,
+    "excess_over_2pi": 0.47997
+  }
+]
