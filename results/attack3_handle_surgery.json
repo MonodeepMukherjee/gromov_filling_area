@@ -1,0 +1,47 @@
+{
+  "L_star": 2.98579,
+  "samples": [
+    {
+      "systole_L": 0.3,
+      "hyperbolic_collar_area": 3.98504,
+      "two_caps_area_L2_pi": 0.02865,
+      "net_area_saved": 3.95639,
+      "reduces_to_g_minus_1": true
+    },
+    {
+      "systole_L": 0.6,
+      "hyperbolic_collar_area": 3.94062,
+      "two_caps_area_L2_pi": 0.11459,
+      "net_area_saved": 3.82603,
+      "reduces_to_g_minus_1": true
+    },
+    {
+      "systole_L": 1.0,
+      "hyperbolic_collar_area": 3.83807,
+      "two_caps_area_L2_pi": 0.31831,
+      "net_area_saved": 3.51976,
+      "reduces_to_g_minus_1": true
+    },
+    {
+      "systole_L": 1.4,
+      "hyperbolic_collar_area": 3.69109,
+      "two_caps_area_L2_pi": 0.62389,
+      "net_area_saved": 3.0672,
+      "reduces_to_g_minus_1": true
+    },
+    {
+      "systole_L": 2.9858,
+      "hyperbolic_collar_area": 2.82662,
+      "two_caps_area_L2_pi": 2.83773,
+      "net_area_saved": -0.01112,
+      "reduces_to_g_minus_1": false
+    },
+    {
+      "systole_L": 2.0,
+      "hyperbolic_collar_area": 3.40367,
+      "two_caps_area_L2_pi": 1.27324,
+      "net_area_saved": 2.13043,
+      "reduces_to_g_minus_1": true
+    }
+  ]
+}
