@@ -1,0 +1,41 @@
+{
+  "l_riem_star": 2.853105,
+  "results": [
+    {
+      "genus": 2,
+      "disjoint_cuffs": 4,
+      "bers_bound": 5.7745,
+      "min_bnd_collar_area": 0.44541,
+      "thick_riem_collar_pack": 1.69845,
+      "two_pi_target": 6.28319,
+      "margin_over_2pi": -4.58473
+    },
+    {
+      "genus": 3,
+      "disjoint_cuffs": 7,
+      "bers_bound": 6.8002,
+      "min_bnd_collar_area": 0.44541,
+      "thick_riem_collar_pack": 1.56267,
+      "two_pi_target": 6.28319,
+      "margin_over_2pi": -4.72052
+    },
+    {
+      "genus": 4,
+      "disjoint_cuffs": 10,
+      "bers_bound": 7.4742,
+      "min_bnd_collar_area": 0.44541,
+      "thick_riem_collar_pack": 1.48266,
+      "two_pi_target": 6.28319,
+      "margin_over_2pi": -4.80053
+    },
+    {
+      "genus": 5,
+      "disjoint_cuffs": 13,
+      "bers_bound": 7.9773,
+      "min_bnd_collar_area": 0.44541,
+      "thick_riem_collar_pack": 1.42804,
+      "two_pi_target": 6.28319,
+      "margin_over_2pi": -4.85514
+    }
+  ]
+}
