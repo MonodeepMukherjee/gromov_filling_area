@@ -45,3 +45,34 @@ theorem det_sq_le_one_of_norm_sq_le_one (x₁ y₁ x₂ y₂ : ℝ)
   linarith
 
 end GromovFillingArea.SignedCoareaKernel
+
+/-!
+## Triangle-Inequality Metric Coupling on Antipodal Coarea Coordinates
+
+Formalizes the triangle-inequality coupling `|Φ_i(x) - Φ_j(x)| ≤ d_{S^1}(θ_i, θ_j)` for
+antipodal distance functions `Φ_i(x) = (1/2) * (d(x, p_i) - d(x, q_i))`.
+-/
+
+namespace GromovFillingArea.SignedCoareaKernel
+
+/-- Triangle-inequality bound for antipodal distance differences:
+    If `|d(x, p_i) - d(x, p_j)| ≤ d(p_i, p_j)` and `|d(x, q_i) - d(x, q_j)| ≤ d(q_i, q_j)`,
+    then `|(1/2)(d(x, p_i) - d(x, q_i)) - (1/2)(d(x, p_j) - d(x, q_j))| ≤
+          (1/2)(d(p_i, p_j) + d(q_i, q_j))`. -/
+theorem antipodal_diff_triangle_coupling
+    (dx_pi dx_qi dx_pj dx_qj d_pipj d_qiqj : ℝ)
+    (hp : |dx_pi - dx_pj| ≤ d_pipj)
+    (hq : |dx_qi - dx_qj| ≤ d_qiqj) :
+
+    |(dx_pi - dx_qi) / 2 - (dx_pj - dx_qj) / 2| ≤ (d_pipj + d_qiqj) / 2 := by
+  have h_id :
+      (dx_pi - dx_qi) / 2 - (dx_pj - dx_qj) / 2 =
+        ((dx_pi - dx_pj) - (dx_qi - dx_qj)) / 2 := by ring
+  rw [h_id, abs_div]
+  have h_two : |(2 : ℝ)| = 2 := by norm_num
+  rw [h_two]
+  have h_tri : |(dx_pi - dx_pj) - (dx_qi - dx_qj)| ≤ |dx_pi - dx_pj| + |dx_qi - dx_qj| :=
+    abs_sub _ _
+  linarith
+
+end GromovFillingArea.SignedCoareaKernel
