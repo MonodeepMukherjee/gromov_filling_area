@@ -3,6 +3,12 @@ module
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
+/-!
+# Surgery 5: Single Minimal Cylinder Bridge Gluing
+Formalizes the area-descent bound when joining two cut circles by a single minimal
+bridge of area `Lambda² / (2 * π)` halves the cap-gluing cost.
+-/
+
 @[expose] public section
 namespace GromovFillingArea.Surgery5CylinderBridge
 
