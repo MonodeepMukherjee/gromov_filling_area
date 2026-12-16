@@ -1,0 +1,202 @@
+[
+  {
+    "N": 6,
+    "kappa": 1.0,
+    "status": "optimal",
+    "sdp_certified_bound": 11.35424,
+    "hemisphere_lhs": 3.61417,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.80708,
+    "slack_pct": -80.708
+  },
+  {
+    "N": 8,
+    "kappa": 1.0,
+    "status": "optimal_inaccurate",
+    "sdp_certified_bound": 15.5025,
+    "hemisphere_lhs": 4.9346,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 2.4673,
+    "slack_pct": -146.73
+  },
+  {
+    "N": 12,
+    "kappa": 1.0,
+    "status": "optimal",
+    "sdp_certified_bound": 23.66217,
+    "hemisphere_lhs": 7.5319,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 3.76595,
+    "slack_pct": -276.595
+  },
+  {
+    "N": 16,
+    "kappa": 1.0,
+    "status": "optimal_inaccurate",
+    "sdp_certified_bound": 31.74504,
+    "hemisphere_lhs": 10.10476,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 5.05238,
+    "slack_pct": -405.238
+  },
+  {
+    "N": 20,
+    "kappa": 1.0,
+    "status": "optimal_inaccurate",
+    "sdp_certified_bound": 39.79545,
+    "hemisphere_lhs": 12.66728,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 6.33364,
+    "slack_pct": -533.364
+  },
+  {
+    "N": 6,
+    "kappa": 1.25,
+    "status": "optimal",
+    "sdp_certified_bound": 9.15282,
+    "hemisphere_lhs": 2.91343,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.45672,
+    "slack_pct": -45.672
+  },
+  {
+    "N": 8,
+    "kappa": 1.25,
+    "status": "optimal",
+    "sdp_certified_bound": 12.45187,
+    "hemisphere_lhs": 3.96355,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.98178,
+    "slack_pct": -98.178
+  },
+  {
+    "N": 12,
+    "kappa": 1.25,
+    "status": "optimal",
+    "sdp_certified_bound": 18.96173,
+    "hemisphere_lhs": 6.03571,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 3.01785,
+    "slack_pct": -201.785
+  },
+  {
+    "N": 16,
+    "kappa": 1.25,
+    "status": "optimal",
+    "sdp_certified_bound": 25.41965,
+    "hemisphere_lhs": 8.09133,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 4.04566,
+    "slack_pct": -304.566
+  },
+  {
+    "N": 20,
+    "kappa": 1.25,
+    "status": "optimal_inaccurate",
+    "sdp_certified_bound": 31.85511,
+    "hemisphere_lhs": 10.1398,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 5.0699,
+    "slack_pct": -406.99
+  },
+  {
+    "N": 6,
+    "kappa": 1.75,
+    "status": "optimal",
+    "sdp_certified_bound": 6.67426,
+    "hemisphere_lhs": 2.12448,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.06224,
+    "slack_pct": -6.224
+  },
+  {
+    "N": 8,
+    "kappa": 1.75,
+    "status": "optimal",
+    "sdp_certified_bound": 8.99057,
+    "hemisphere_lhs": 2.86179,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.43089,
+    "slack_pct": -43.089
+  },
+  {
+    "N": 12,
+    "kappa": 1.75,
+    "status": "optimal",
+    "sdp_certified_bound": 13.60534,
+    "hemisphere_lhs": 4.33071,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 2.16536,
+    "slack_pct": -116.536
+  },
+  {
+    "N": 16,
+    "kappa": 1.75,
+    "status": "optimal",
+    "sdp_certified_bound": 18.20202,
+    "hemisphere_lhs": 5.79388,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 2.89694,
+    "slack_pct": -189.694
+  },
+  {
+    "N": 20,
+    "kappa": 1.75,
+    "status": "optimal_inaccurate",
+    "sdp_certified_bound": 22.78944,
+    "hemisphere_lhs": 7.25411,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 3.62705,
+    "slack_pct": -262.705
+  },
+  {
+    "N": 6,
+    "kappa": 4.0,
+    "status": "optimal",
+    "sdp_certified_bound": 3.47958,
+    "hemisphere_lhs": 1.10758,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 0.55379,
+    "slack_pct": 44.621
+  },
+  {
+    "N": 8,
+    "kappa": 4.0,
+    "status": "optimal",
+    "sdp_certified_bound": 4.3167,
+    "hemisphere_lhs": 1.37405,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 0.68702,
+    "slack_pct": 31.298
+  },
+  {
+    "N": 12,
+    "kappa": 4.0,
+    "status": "optimal",
+    "sdp_certified_bound": 6.18956,
+    "hemisphere_lhs": 1.9702,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 0.9851,
+    "slack_pct": 1.49
+  },
+  {
+    "N": 16,
+    "kappa": 4.0,
+    "status": "optimal",
+    "sdp_certified_bound": 8.13629,
+    "hemisphere_lhs": 2.58986,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.29493,
+    "slack_pct": -29.493
+  },
+  {
+    "N": 20,
+    "kappa": 4.0,
+    "status": "optimal",
+    "sdp_certified_bound": 10.10681,
+    "hemisphere_lhs": 3.2171,
+    "two_pi": 6.28319,
+    "ratio_to_2pi": 1.60855,
+    "slack_pct": -60.855
+  }
+]

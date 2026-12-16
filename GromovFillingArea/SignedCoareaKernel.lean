@@ -76,3 +76,30 @@ theorem antipodal_diff_triangle_coupling
   linarith
 
 end GromovFillingArea.SignedCoareaKernel
+
+/-!
+## Gram-Wedge Determinant Identity for SDP Relaxation
+
+Formalizes the exact algebraic identity `det(v₁, v₂)² + ⟨v₁, v₂⟩² ≤ 1` for sub-unit vectors
+in `T_x M`, which underpins the `2N × 2N` Hermitian SDP relaxation `[[G, -S], [S, G]] ≽ 0`.
+-/
+
+namespace GromovFillingArea.SignedCoareaKernel
+
+/-- Exact Gram-wedge bound: for sub-unit vectors `v₁ = (x₁, y₁)` and `v₂ = (x₂, y₂)`,
+    if the Gram entry satisfies `c ≤ x₁ * x₂ + y₁ * y₂` with `0 ≤ c`, then
+    `(x₁ * y₂ - y₁ * x₂)^2 + c^2 ≤ 1`. -/
+theorem wedge_sq_add_gram_lb_sq_le_one (x₁ y₁ x₂ y₂ c : ℝ)
+    (h₁ : x₁ ^ 2 + y₁ ^ 2 ≤ 1) (h₂ : x₂ ^ 2 + y₂ ^ 2 ≤ 1)
+    (hc_nonneg : 0 ≤ c) (hc_le : c ≤ x₁ * x₂ + y₁ * y₂) :
+    (x₁ * y₂ - y₁ * x₂) ^ 2 + c ^ 2 ≤ 1 := by
+  have h_lag :
+      (x₁ * y₂ - y₁ * x₂) ^ 2 + (x₁ * x₂ + y₁ * y₂) ^ 2 =
+        (x₁ ^ 2 + y₁ ^ 2) * (x₂ ^ 2 + y₂ ^ 2) := by ring
+  have h_prod : (x₁ ^ 2 + y₁ ^ 2) * (x₂ ^ 2 + y₂ ^ 2) ≤ 1 := by
+    have h0 : 0 ≤ x₁ ^ 2 + y₁ ^ 2 := by positivity
+    nlinarith
+  have h_csq : c ^ 2 ≤ (x₁ * x₂ + y₁ * y₂) ^ 2 := by nlinarith
+  linarith
+
+end GromovFillingArea.SignedCoareaKernel
