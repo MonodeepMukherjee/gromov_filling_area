@@ -1,0 +1,26 @@
+{
+  "initial_genus": 2,
+  "final_genus": 0,
+  "final_main_area": 6.286243,
+  "total_discarded_handle_area": 0.6352,
+  "total_initial_vs_final_sum": 6.921443,
+  "two_pi_target": 6.283185,
+  "surgeries": [
+    {
+      "step": 432,
+      "time": 0.864,
+      "pinched_neck": 0.1768,
+      "new_genus": 1,
+      "excised_handle_area": 0.3176,
+      "post_surgery_main_area": 7.63698
+    },
+    {
+      "step": 617,
+      "time": 1.234,
+      "pinched_neck": 0.1786,
+      "new_genus": 0,
+      "excised_handle_area": 0.3176,
+      "post_surgery_main_area": 6.84433
+    }
+  ]
+}
