@@ -1,0 +1,94 @@
+{
+  "nadirashvili_torus_g1": 45.58575,
+  "bolza_surface_g2": 50.26548,
+  "genus_comparison": [
+    {
+      "genus": 0,
+      "branch_degree_floor": 1,
+      "knpp_ceiling": 25.13274,
+      "linear_8pi_g_plus_1": 25.13274,
+      "improvement_gap": 0.0,
+      "strictly_sharper": false
+    },
+    {
+      "genus": 1,
+      "branch_degree_floor": 2,
+      "knpp_ceiling": 50.26548,
+      "linear_8pi_g_plus_1": 50.26548,
+      "improvement_gap": 0.0,
+      "strictly_sharper": false
+    },
+    {
+      "genus": 2,
+      "branch_degree_floor": 2,
+      "knpp_ceiling": 50.26548,
+      "linear_8pi_g_plus_1": 75.39822,
+      "improvement_gap": 25.13274,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 3,
+      "branch_degree_floor": 3,
+      "knpp_ceiling": 75.39822,
+      "linear_8pi_g_plus_1": 100.53096,
+      "improvement_gap": 25.13274,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 4,
+      "branch_degree_floor": 3,
+      "knpp_ceiling": 75.39822,
+      "linear_8pi_g_plus_1": 125.66371,
+      "improvement_gap": 50.26548,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 5,
+      "branch_degree_floor": 4,
+      "knpp_ceiling": 100.53096,
+      "linear_8pi_g_plus_1": 150.79645,
+      "improvement_gap": 50.26548,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 6,
+      "branch_degree_floor": 4,
+      "knpp_ceiling": 100.53096,
+      "linear_8pi_g_plus_1": 175.92919,
+      "improvement_gap": 75.39822,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 7,
+      "branch_degree_floor": 5,
+      "knpp_ceiling": 125.66371,
+      "linear_8pi_g_plus_1": 201.06193,
+      "improvement_gap": 75.39822,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 8,
+      "branch_degree_floor": 5,
+      "knpp_ceiling": 125.66371,
+      "linear_8pi_g_plus_1": 226.19467,
+      "improvement_gap": 100.53096,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 9,
+      "branch_degree_floor": 6,
+      "knpp_ceiling": 150.79645,
+      "linear_8pi_g_plus_1": 251.32741,
+      "improvement_gap": 100.53096,
+      "strictly_sharper": true
+    },
+    {
+      "genus": 10,
+      "branch_degree_floor": 6,
+      "knpp_ceiling": 150.79645,
+      "linear_8pi_g_plus_1": 276.46015,
+      "improvement_gap": 125.66371,
+      "strictly_sharper": true
+    }
+  ]
+}
