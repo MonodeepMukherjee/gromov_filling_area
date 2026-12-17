@@ -41,3 +41,7 @@
 - **Nash–Kuiper Stage 1 (C¹ Single Corrugation, N=18):** $\ell(\partial D) = 6.283185$, $\text{Area} = 3.361232 \ge 2\pi$
 - **Nash–Kuiper Stage 2 (Iterated C¹ Ripples, N=18,72):** $\ell(\partial D) = 6.283185$, $\text{Area} = 2.923677 \ge 2\pi$
 - **600 DPI 3D Plate:** `visuals/complex_analysis_4k/nash_kuiper_3d_corrugated_disk_600dpi.png`
+
+## Animated 3D Nash–Kuiper Convex Integration GIF (2026-12-17 18:39 UTC)
+- **Intrinsic Area Range ($C^\infty \leftrightarrow C^1$):** `[3.203160, 6.438935] >= 2π`
+- **GIF Artifact:** `visuals/complex_analysis_4k/nash_kuiper_3d_rotation.gif`
