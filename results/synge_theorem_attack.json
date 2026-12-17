@@ -1,0 +1,7 @@
+{
+  "synge_max_mean_curvature_along_systole": 0.0,
+  "forced_neg_curvature_g1_with_hemi_cap": 12.566371,
+  "forced_neg_curvature_g2_with_hemi_cap": 25.132741,
+  "mean_K_g1_at_area_2pi": -1.0,
+  "mean_K_g2_at_area_2pi": -3.0
+}
