@@ -1,0 +1,7 @@
+{
+  "triangle_side_L": 1.5,
+  "midpoint_dist_spherical": 1.473969,
+  "midpoint_dist_euclidean_cat0": 1.299043,
+  "midpoint_dist_hyperbolic": 1.204184,
+  "cat0_thinness_verified": true
+}
