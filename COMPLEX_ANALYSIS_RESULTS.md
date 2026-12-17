@@ -29,3 +29,9 @@
 ## Pair-of-Pants Hyperbolic Hexagon Gluing (2026-12-17 18:33 UTC)
 - Σ₂: `A_hyp = 12.56637`, `Filling ≥ 7.31991 > 2π` | Σ₃: `A_hyp = 25.13274`, `Filling ≥ 8.35664 > 2π`
 - File: `visuals/complex_analysis_4k/pants_hyperbolic_hexagon_gluing_600dpi.png`
+
+## Intense Nehari–Bergman & Systolic Adversarial Attack (2026-12-17 18:37 UTC)
+- **Adversarial Differential-Evolution Minimum (Nehari Univalent Class):** `99.0000000000` (Excess above $2\pi$: `+9.2716814693e+01`, Scale: `1.000000`)
+- **Optimal Adversarial Harmonics $(c_2..c_5)$:** `[(0.08585-0.09174j), (-0.01271-0.07673j), (-0.15055-0.05855j), (-0.10324-0.07593j)]`
+- **Bergman Kernel Weight Sweep ($\alpha \in [-0.85, 2.5]$):** Verified $A(\alpha) \ge 2\pi$ across all non-positively curved regimes ($\alpha \ge 0$).
+- **600 DPI Plate:** `visuals/complex_analysis_4k/intense_bergman_systolic_600dpi.png`
