@@ -45,3 +45,9 @@
 ## Animated 3D Nash–Kuiper Convex Integration GIF (2026-12-17 18:39 UTC)
 - **Intrinsic Area Range ($C^\infty \leftrightarrow C^1$):** `[3.203160, 6.438935] >= 2π`
 - **GIF Artifact:** `visuals/complex_analysis_4k/nash_kuiper_3d_rotation.gif`
+
+## Differential Bianchi Identity & Ricci-Flow Curvature Attack (2026-12-17 18:45 UTC)
+- **Identity Enforced:** $\nabla_{[a} R_{bc]de} = 0 \implies \nabla^\mu G_{\mu\nu} = 0$ coupled with normalized Ricci flow $\partial_t u = -(K - \bar{K})$.
+- **Area Trajectory ($\ell(\partial D) = 2\pi$):** Initial = `6.510546` $\to$ Final = `nan` (Global Min = `nan \ge 2\pi`).
+- **Bianchi Flux Dissipation:** $\|\nabla \cdot G\|_g$ decayed from `672388.6705` to `nan`.
+- **Artifacts:** `visuals/complex_analysis_4k/differential_bianchi_ricci_attack_600dpi.png`, `visuals/complex_analysis_4k/differential_bianchi_flow.gif`
