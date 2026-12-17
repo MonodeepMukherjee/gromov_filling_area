@@ -365,3 +365,4 @@ import GromovFillingArea.GenusCollarExtension
 import GromovFillingArea.JacobiRauchBound
 import GromovFillingArea.KahlerRicciPotential
 import GromovFillingArea.CurvatureDecomposition
+import GromovFillingArea.ChiralWeylTensor

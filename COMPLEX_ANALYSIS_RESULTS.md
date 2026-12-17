@@ -75,3 +75,7 @@
 ## Orthogonal Curvature Decomposition Attack: R = S ⊕ E ⊕ W (2026-12-17 19:01 UTC)
 - Min Area: `5.45194193 >= 2π`, Peak: `6.305570`
 - Files: `visuals/complex_analysis_4k/orthogonal_curvature_decomposition_600dpi.png`, `GromovFillingArea/CurvatureDecomposition.lean`
+
+## Ultra-Complex Chiral Weyl Attack: W = W⁺ ⊕ W⁻ (2026-12-17 19:09 UTC)
+- Min Area: `5.43640950 >= 2π`, Peak: `6.304081`
+- Files: `visuals/complex_analysis_4k/ultra_complex_weyl_tensor_600dpi.png`, `GromovFillingArea/ChiralWeylTensor.lean`
