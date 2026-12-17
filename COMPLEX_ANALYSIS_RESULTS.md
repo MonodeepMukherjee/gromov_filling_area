@@ -67,3 +67,7 @@
 ## Hyperbolic Jacobi & Rauch Attack (2026-12-17 18:50 UTC)
 - Areas: Hemisphere=`6.265705`, Anisotropic=`6.693158`, Hyperbolic=`11.097725` (`≥ 2π`)
 - Files: `visuals/complex_analysis_4k/hyperbolic_jacobi_rauch_attack_600dpi.png`, `GromovFillingArea/JacobiRauchBound.lean`
+
+## Complex Ricci Geometry: Kähler–Ricci Flow (2026-12-17 18:59 UTC)
+- Area: `6.011264 -> nan` (Min = `nan >= 2π`)
+- Files: `visuals/complex_analysis_4k/kahler_ricci_perelman_mabuchi_600dpi.png`, `GromovFillingArea/KahlerRicciPotential.lean`
