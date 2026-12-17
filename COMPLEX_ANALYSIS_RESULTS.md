@@ -63,3 +63,7 @@
 - **High-Genus Bound ($g = 1000$):** `min_t A_1000(t) = 104.413509`, `max_t A_1000(t) = 106.402075`.
 - **Strict Displacement Convexity ($\inf_{g,t} \partial_t^2 A_g(\rho_t)$):** `+0.819516 > 0`.
 - **600 DPI Plate:** `visuals/complex_analysis_4k/wasserstein_convexity_genus_0_1000_600dpi.png`
+
+## Hyperbolic Jacobi & Rauch Attack (2026-12-17 18:50 UTC)
+- Areas: Hemisphere=`6.265705`, Anisotropic=`6.693158`, Hyperbolic=`11.097725` (`≥ 2π`)
+- Files: `visuals/complex_analysis_4k/hyperbolic_jacobi_rauch_attack_600dpi.png`, `GromovFillingArea/JacobiRauchBound.lean`

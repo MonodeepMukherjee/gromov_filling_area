@@ -362,3 +362,4 @@ import GromovFillingArea.PullbackMetricBound
 import GromovFillingArea.HemisphereConformalInstantiation
 import GromovFillingArea.WassersteinConvexity
 import GromovFillingArea.GenusCollarExtension
+import GromovFillingArea.JacobiRauchBound
