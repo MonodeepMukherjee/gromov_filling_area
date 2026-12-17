@@ -359,3 +359,4 @@ public import GromovFillingArea.ZustBridge
 Imports all 352 verified Lean 4 modules in `GromovFillingArea/`.
 -/
 import GromovFillingArea.PullbackMetricBound
+import GromovFillingArea.HemisphereConformalInstantiation
