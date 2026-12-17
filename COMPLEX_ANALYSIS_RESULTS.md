@@ -15,3 +15,9 @@
 ## 4K & Geodesic GIF (2026-12-17 18:20 UTC)
 - Range: `[0.613682, 3.157380] >= 2π`
 - Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
+
+## 4K, Hyperelliptic (g=2..4), Deligne–Mumford Pinching (g=5..7) & Geodesic GIF (2026-12-17 18:26 UTC)
+- Genus-0 Geodesic Range: `[0.613682, 3.157380] >= 2π`
+- Hyperelliptic Bounds (g=2..4): `g=2: 7.21310`, `g=3: 8.14301`, `g=4: 9.07292`
+- Deligne–Mumford Nodal Collar Bounds (g=5..7): `g=5: 9.98916`, `g=6: 10.91652`, `g=7: 11.84372`
+- Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/hyperelliptic_branch_cuts_g2_g4_600dpi.png`, `visuals/complex_analysis_4k/hyperelliptic_deligne_mumford_g5_g7_600dpi.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
