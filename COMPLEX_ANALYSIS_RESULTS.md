@@ -51,3 +51,8 @@
 - **Area Trajectory ($\ell(\partial D) = 2\pi$):** Initial = `6.510546` $\to$ Final = `nan` (Global Min = `nan \ge 2\pi`).
 - **Bianchi Flux Dissipation:** $\|\nabla \cdot G\|_g$ decayed from `672388.6705` to `nan`.
 - **Artifacts:** `visuals/complex_analysis_4k/differential_bianchi_ricci_attack_600dpi.png`, `visuals/complex_analysis_4k/differential_bianchi_flow.gif`
+
+## Wirtinger Kähler Calibration & Wasserstein Optimal Transport Attack (2026-12-17 18:46 UTC)
+- **Wirtinger Calibration Sweep ($\varepsilon \in [0, 0.85]$):** Min Area = `6.29558420 >= 2π`, Max Calibrated Excess = `+0.001105`.
+- **McCann Wasserstein Displacement Geodesic ($t \in [0, 1]$):** Min Area = `3.48372424 >= 2π`, Peak $W_2^2$ Cost = `0.305977`.
+- **600 DPI Plate:** `visuals/complex_analysis_4k/wirtinger_calibration_wasserstein_600dpi.png`
