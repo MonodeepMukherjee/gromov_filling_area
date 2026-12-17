@@ -71,3 +71,7 @@
 ## Complex Ricci Geometry: Kähler–Ricci Flow (2026-12-17 18:59 UTC)
 - Area: `6.011264 -> nan` (Min = `nan >= 2π`)
 - Files: `visuals/complex_analysis_4k/kahler_ricci_perelman_mabuchi_600dpi.png`, `GromovFillingArea/KahlerRicciPotential.lean`
+
+## Orthogonal Curvature Decomposition Attack: R = S ⊕ E ⊕ W (2026-12-17 19:01 UTC)
+- Min Area: `5.45194193 >= 2π`, Peak: `6.305570`
+- Files: `visuals/complex_analysis_4k/orthogonal_curvature_decomposition_600dpi.png`, `GromovFillingArea/CurvatureDecomposition.lean`

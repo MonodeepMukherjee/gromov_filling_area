@@ -364,3 +364,4 @@ import GromovFillingArea.WassersteinConvexity
 import GromovFillingArea.GenusCollarExtension
 import GromovFillingArea.JacobiRauchBound
 import GromovFillingArea.KahlerRicciPotential
+import GromovFillingArea.CurvatureDecomposition
