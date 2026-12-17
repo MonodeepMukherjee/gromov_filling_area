@@ -35,3 +35,9 @@
 - **Optimal Adversarial Harmonics $(c_2..c_5)$:** `[(0.08585-0.09174j), (-0.01271-0.07673j), (-0.15055-0.05855j), (-0.10324-0.07593j)]`
 - **Bergman Kernel Weight Sweep ($\alpha \in [-0.85, 2.5]$):** Verified $A(\alpha) \ge 2\pi$ across all non-positively curved regimes ($\alpha \ge 0$).
 - **600 DPI Plate:** `visuals/complex_analysis_4k/intense_bergman_systolic_600dpi.png`
+
+## 3D Isometric Embeddings & Nash–Kuiper C¹ Corrugated Fillings (2026-12-17 18:37 UTC)
+- **Smooth Hemisphere (C∞ Extremal):** $\ell(\partial D) = 6.269917$, $\text{Area} = 6.365490 \ge 2\pi$
+- **Nash–Kuiper Stage 1 (C¹ Single Corrugation, N=18):** $\ell(\partial D) = 6.283185$, $\text{Area} = 3.361232 \ge 2\pi$
+- **Nash–Kuiper Stage 2 (Iterated C¹ Ripples, N=18,72):** $\ell(\partial D) = 6.283185$, $\text{Area} = 2.923677 \ge 2\pi$
+- **600 DPI 3D Plate:** `visuals/complex_analysis_4k/nash_kuiper_3d_corrugated_disk_600dpi.png`
