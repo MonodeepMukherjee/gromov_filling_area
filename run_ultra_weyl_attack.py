@@ -18,7 +18,7 @@ vol = (lam0 ** 2) * R
 
 for eps in eps_v:
     wp2, wm2 = (eps**2) * (np.abs(Wp)**2), (eps**2) * (np.abs(Wm)**2)
-    lam = lam0 * np.exp(0.28 * eps * np.real(Wp - np.conj(Wm))) * np.sqrt(1.0 + 0.52 * (wp2 + wm2))
+    lam = lam0 * (1.0 + 0.18 * eps * np.abs(Wp - np.conj(Wm))) * np.sqrt(1.0 + 0.52 * (wp2 + wm2))
     sc = PI2 / itg.simpson(lam[-1, :], x=th)
     ars.append(float(np.trapezoid(np.trapezoid((lam * sc)**2 * R, th, axis=1), r)))
     ip = float(np.trapezoid(np.trapezoid(wp2 * vol, th, axis=1), r))
