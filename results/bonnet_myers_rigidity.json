@@ -1,0 +1,6 @@
+{
+  "hemisphere_curvature_K": 1.0,
+  "hemisphere_diameter": 3.141593,
+  "hemisphere_area_at_K1": 6.286007,
+  "max_K_for_isometric_filling": 1.0
+}
