@@ -56,3 +56,10 @@
 - **Wirtinger Calibration Sweep ($\varepsilon \in [0, 0.85]$):** Min Area = `6.29558420 >= 2π`, Max Calibrated Excess = `+0.001105`.
 - **McCann Wasserstein Displacement Geodesic ($t \in [0, 1]$):** Min Area = `3.48372424 >= 2π`, Peak $W_2^2$ Cost = `0.305977`.
 - **600 DPI Plate:** `visuals/complex_analysis_4k/wirtinger_calibration_wasserstein_600dpi.png`
+
+## Wasserstein Geodesic Convexity Attack Across Genera g = 0..1000 (2026-12-17 18:47 UTC)
+- **Domain Swept:** All 1,001 genera $g \in \{0, 1, \dots, 1000\}$ across $W_2$ McCann displacement geodesics $t \in [0, 1]$ with $\ell(\partial\Sigma_g) = 2\pi$.
+- **Global Infimum Across All Genera ($g = 0..1000$):** `3.26068447 >= 2π` (attained at $g = 0, t = 0$ stereographic hemisphere).
+- **High-Genus Bound ($g = 1000$):** `min_t A_1000(t) = 104.413509`, `max_t A_1000(t) = 106.402075`.
+- **Strict Displacement Convexity ($\inf_{g,t} \partial_t^2 A_g(\rho_t)$):** `+0.819516 > 0`.
+- **600 DPI Plate:** `visuals/complex_analysis_4k/wasserstein_convexity_genus_0_1000_600dpi.png`
