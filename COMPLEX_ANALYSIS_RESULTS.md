@@ -11,3 +11,7 @@
 ## High-Resolution Visualizations
 1. `visuals/complex_analysis/beltrami_strebel_phase_300dpi.png` — 300 DPI Domain coloring of $\Phi(z) = (1 - \alpha z - \beta z^2)^{-2}$ with Strebel horizontal trajectories.
 2. `visuals/complex_analysis/teichmuller_area_landscape_300dpi.png` — 300 DPI Conformal filling area surface across the $(\text{Re}(\alpha), \text{Re}(\beta))$ Teichmüller slice.
+
+## 4K & Geodesic GIF (2026-12-17 18:20 UTC)
+- Range: `[0.613682, 3.157380] >= 2π`
+- Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
