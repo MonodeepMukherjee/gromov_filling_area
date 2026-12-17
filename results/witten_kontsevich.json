@@ -1,0 +1,106 @@
+[
+  {
+    "genus": 0,
+    "exponents": [
+      0,
+      0,
+      0
+    ],
+    "dim_M_gn": 0,
+    "exact_rational": "1/1",
+    "float_val": 1.0
+  },
+  {
+    "genus": 0,
+    "exponents": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "dim_M_gn": 1,
+    "exact_rational": "1/1",
+    "float_val": 1.0
+  },
+  {
+    "genus": 0,
+    "exponents": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "dim_M_gn": 2,
+    "exact_rational": "0/1",
+    "float_val": 0.0
+  },
+  {
+    "genus": 1,
+    "exponents": [
+      1
+    ],
+    "dim_M_gn": 1,
+    "exact_rational": "1/24",
+    "float_val": 0.04166667
+  },
+  {
+    "genus": 1,
+    "exponents": [
+      0,
+      2
+    ],
+    "dim_M_gn": 2,
+    "exact_rational": "1/24",
+    "float_val": 0.04166667
+  },
+  {
+    "genus": 1,
+    "exponents": [
+      1,
+      1,
+      1
+    ],
+    "dim_M_gn": 3,
+    "exact_rational": "1/12",
+    "float_val": 0.08333333
+  },
+  {
+    "genus": 2,
+    "exponents": [
+      4
+    ],
+    "dim_M_gn": 4,
+    "exact_rational": "1/1152",
+    "float_val": 0.00086806
+  },
+  {
+    "genus": 2,
+    "exponents": [
+      1,
+      4
+    ],
+    "dim_M_gn": 5,
+    "exact_rational": "1/384",
+    "float_val": 0.00260417
+  },
+  {
+    "genus": 2,
+    "exponents": [
+      2,
+      3
+    ],
+    "dim_M_gn": 5,
+    "exact_rational": "29/5760",
+    "float_val": 0.00503472
+  },
+  {
+    "genus": 3,
+    "exponents": [
+      7
+    ],
+    "dim_M_gn": 7,
+    "exact_rational": "1/82944",
+    "float_val": 1.206e-05
+  }
+]
