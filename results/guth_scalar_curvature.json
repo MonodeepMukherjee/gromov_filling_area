@@ -1,0 +1,7 @@
+{
+  "unit_hemisphere_scalar_curvature": 2.0,
+  "unit_hemisphere_uw1": 1.570796,
+  "c_hemi_constant": 2.221441,
+  "c_gromov_lawson_constant": 6.283185,
+  "max_kappa_at_sys_pi_hemi": 4.5
+}
