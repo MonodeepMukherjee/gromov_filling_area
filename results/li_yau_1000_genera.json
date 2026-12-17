@@ -1,0 +1,78 @@
+{
+  "genera_count": 1000,
+  "elapsed_sec": 0.7433,
+  "genus_999_Vc": 6295.75168,
+  "genus_999_li_yau_ceiling": 12591.50336,
+  "milestones": [
+    {
+      "genus": 0,
+      "branched_degree": 1,
+      "conformal_volume_Vc": 12.56637,
+      "li_yau_spectral_ceiling": 25.13274,
+      "normalized_slope": 2.0
+    },
+    {
+      "genus": 1,
+      "branched_degree": 2,
+      "conformal_volume_Vc": 25.13274,
+      "li_yau_spectral_ceiling": 50.26548,
+      "normalized_slope": 2.0
+    },
+    {
+      "genus": 2,
+      "branched_degree": 2,
+      "conformal_volume_Vc": 25.13274,
+      "li_yau_spectral_ceiling": 50.26548,
+      "normalized_slope": 1.333333
+    },
+    {
+      "genus": 10,
+      "branched_degree": 6,
+      "conformal_volume_Vc": 75.39822,
+      "li_yau_spectral_ceiling": 150.79645,
+      "normalized_slope": 1.090909
+    },
+    {
+      "genus": 50,
+      "branched_degree": 26,
+      "conformal_volume_Vc": 326.72564,
+      "li_yau_spectral_ceiling": 653.45127,
+      "normalized_slope": 1.019608
+    },
+    {
+      "genus": 100,
+      "branched_degree": 51,
+      "conformal_volume_Vc": 640.8849,
+      "li_yau_spectral_ceiling": 1281.7698,
+      "normalized_slope": 1.009901
+    },
+    {
+      "genus": 250,
+      "branched_degree": 126,
+      "conformal_volume_Vc": 1583.3627,
+      "li_yau_spectral_ceiling": 3166.72539,
+      "normalized_slope": 1.003984
+    },
+    {
+      "genus": 500,
+      "branched_degree": 251,
+      "conformal_volume_Vc": 3154.15902,
+      "li_yau_spectral_ceiling": 6308.31805,
+      "normalized_slope": 1.001996
+    },
+    {
+      "genus": 750,
+      "branched_degree": 376,
+      "conformal_volume_Vc": 4724.95535,
+      "li_yau_spectral_ceiling": 9449.9107,
+      "normalized_slope": 1.001332
+    },
+    {
+      "genus": 999,
+      "branched_degree": 501,
+      "conformal_volume_Vc": 6295.75168,
+      "li_yau_spectral_ceiling": 12591.50336,
+      "normalized_slope": 1.002
+    }
+  ]
+}
