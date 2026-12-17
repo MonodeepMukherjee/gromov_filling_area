@@ -1,0 +1,6 @@
+{
+  "sphere_cheeger_h": 1.0,
+  "sphere_cheeger_lb": 0.25,
+  "sphere_lambda1": 2.0,
+  "max_cheeger_g2_at_area_2pi": 5.656854
+}
