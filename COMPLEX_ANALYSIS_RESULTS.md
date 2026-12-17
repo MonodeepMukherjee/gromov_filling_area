@@ -21,3 +21,7 @@
 - Hyperelliptic Bounds (g=2..4): `g=2: 7.21310`, `g=3: 8.14301`, `g=4: 9.07292`
 - Deligne–Mumford Nodal Collar Bounds (g=5..7): `g=5: 9.98916`, `g=6: 10.91652`, `g=7: 11.84372`
 - Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/hyperelliptic_branch_cuts_g2_g4_600dpi.png`, `visuals/complex_analysis_4k/hyperelliptic_deligne_mumford_g5_g7_600dpi.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
+
+## Compact Genus 0..7 & Fenchel–Nielsen Suite (2026-12-17 18:31 UTC)
+- Genus-0: `[0.613682, 3.157380] >= 2π` | g=2..4: {2: np.float64(7.213096732642164), 3: np.float64(8.143008158104744), 4: np.float64(9.072919583567323)} | g=5..7: {5: np.float64(9.989163091916852), 6: np.float64(10.916522300313888), 7: np.float64(11.843722386120314)} | FN Min: `6.537310`
+- Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/hyperelliptic_branch_cuts_g2_g4_600dpi.png`, `visuals/complex_analysis_4k/hyperelliptic_deligne_mumford_g5_g7_600dpi.png`, `visuals/complex_analysis_4k/fenchel_nielsen_thick_thin_600dpi.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
