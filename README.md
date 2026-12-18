@@ -13,6 +13,7 @@
 | [`GromovFillingArea/OptimalTransport/McShaneCoareaDuality.lean`](GromovFillingArea/OptimalTransport/McShaneCoareaDuality.lean) | McShane–Whitney, Kantorovich Dipole & Coarea Chord Floor | `mcShaneExt_of_mem`, `lipschitzWith_mcShaneExt`, `mcShaneExt_le_of_extension`, `le_whitneyExt_of_extension`, `whitneyExt_dist`, `integral_chordFloor`, `integral_hemisphereSlice`, `chordFloor_le_hemisphereSlice`, `chord_gap_gt` |
 | [`GromovFillingArea/ConformalModulus/SchottkyCapacityDuality.lean`](GromovFillingArea/ConformalModulus/SchottkyCapacityDuality.lean) | Schottky Double & Extremal Length | `measure_univ_eq_two_mul`, `lintegral_eq_two_mul_of_symm`, `modulus_mono`, `modulus_mul_sq_le_area`, `sq_le_integral_mul_integral_inv`, `integral_hemisphere_profile`, `hemisphere_radial_length_area` |
 | [`GromovFillingArea/AdversarialMetric/DiscreteTriangleAreaFloor.lean`](GromovFillingArea/AdversarialMetric/DiscreteTriangleAreaFloor.lean) | Piecewise-Flat Triangle Metrics | `heronSq_pos`, `heronArea_pos`, `ValidTriangle.scale`, `heronArea_scale`, `heronArea_equilateral`, `sum_heronArea_pos`, `hemisphere_area_profile` |
+| [`GromovFillingArea/SpectralTeichmuller/WeilPeterssonHeatFloor.lean`](GromovFillingArea/SpectralTeichmuller/WeilPeterssonHeatFloor.lean) | Heat Traces, Weyl Term & Collars | `heatTrace_pos`, `heatTrace_antitone`, `one_le_heatTrace`, `weylLeading_ge_of_two_pi_le`, `collarArea_eq`, `collarArea_le_four`, `two_pi_le_hyperbolicFillingArea` |
 
 ## 2. Comparative Synthesis Matrix Across All Twelve Geometric Frameworks
 
@@ -30,6 +31,7 @@
 | **10. McShane–Whitney · Coarea · Kantorovich W1** | 1-Lipschitz Extension, Metric Coarea & Dipole OT | `Area = int_0^pi H^1({d(.,p)=t}) dt >= int chordFloor = pi^2/2` | $\pi^2/2 \approx 4.9348$ (all genera, proved) | Method ceiling: no boundary potential beats pi^2/2; gap 2*pi - pi^2/2 > 1.3 (Lean) | [Report](MCSHANE_COAREA_OT_RESULTS.md) · [Visual](visuals/mcshane_whitney_coarea_attack.png) |
 | **11. Schottky Double & Extremal Length** | Conformal Modulus, Cotangent Laplacian & Reflection | `Area >= Mod(Gamma(A0,A1)) * (pi-alpha)^2` | $\approx 3.962$ on $S^2_+$ (all genera, proved; not tight) | Mod exact $K(\sin\frac{\alpha}{2})/K(\cos\frac{\alpha}{2})$; handles break planar duality Mod·Mod* = 1 | [Report](SCHOTTKY_MODULUS_RESULTS.md) · [Visual](visuals/schottky_conformal_modulus_attack.png) |
 | **12. Seven-Hour Adversarial Search** | Piecewise-Flat Conformal Deformations, Annealing + L-BFGS-B + Yamabe Flow | `min Area + boundary-isometry penalty`, Laplace & Steklov spectra | numerical only (no new bound) | Searches genus 0–4 for admissible fillings below 2*pi; results within ~1% mesh error | [Report](INTENSE_7HR_RESULTS.md) · [Visual](visuals/intense_7hr_adversarial_attack.png) |
+| **13. Spectral / Teichmüller 100-Hour Search** | Fenchel–Nielsen Handle Lengths, Augmented Lagrangian + Parallel Tempering + Ricci–Yamabe Flow | `min Area` s.t. `d_M ≥ d_S1`; 60 Laplace & Steklov eigenvalues, discrete log det′, heat trace | numerical only (no new bound) | Genus 0–8 at N = 512; run in progress | [Report](SPECTRAL_TEICHMULLER_100HR_RESULTS.md) · [Visual](visuals/spectral_teichmuller_100hr_attack.png) |
 
 ## 3. High-Resolution (300 DPI) Visual Gallery
 
@@ -45,3 +47,4 @@
 10. **McShane–Whitney · Coarea · Kantorovich W1:** [`visuals/mcshane_whitney_coarea_attack.png`](visuals/mcshane_whitney_coarea_attack.png)
 11. **Schottky Double & Extremal Length:** [`visuals/schottky_conformal_modulus_attack.png`](visuals/schottky_conformal_modulus_attack.png)
 12. **Seven-Hour Adversarial Search:** [`visuals/intense_7hr_adversarial_attack.png`](visuals/intense_7hr_adversarial_attack.png)
+13. **Spectral / Teichmüller 100-Hour Search:** [`visuals/spectral_teichmuller_100hr_attack.png`](visuals/spectral_teichmuller_100hr_attack.png)
