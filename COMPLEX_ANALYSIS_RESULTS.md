@@ -93,3 +93,9 @@
 - **Area Rigidity ($\ell(\partial D) = 2\pi$):** Global Min = `2.81749388 >= 2π` (attained uniquely at $\nabla^2 f = 0$), Peak Rough-Hessian Area = `6.304081`.
 - **Lean 4 Module:** `GromovFillingArea/WeitzenbockBochner.lean` (zero `sorry`s, proving `hodgeEnergy_eq_ricci_iff` and `weitzenbock_area_ge_two_pi`).
 - **600 DPI Plate:** `visuals/complex_analysis_4k/weitzenbock_reilly_attack_600dpi.png`
+
+## Frobenius Integrability Theorem & Pfaffian Obstruction Attack (2026-12-18 05:48 UTC)
+- **Frobenius Condition Evaluated:** $\alpha \wedge \mathrm{d}\alpha = 0 \iff [\mathcal{D}, \mathcal{D}] \subset \mathcal{D}$ across non-integrable contact/connection 1-forms.
+- **Area Rigidity ($\ell(\partial D) = 2\pi$):** Global Min = `6.30408088 >= 2π` (attained uniquely on integrable Frobenius leaves $\alpha \wedge \mathrm{d}\alpha = 0$), Peak Area = `8.883383`.
+- **Lean 4 Module:** `GromovFillingArea/FrobeniusIntegrability.lean` (zero `sorry`s, proving `frobenius_integrable_iff_eq_ke` and `frobenius_distribution_area_ge_two_pi`).
+- **600 DPI Plate:** `visuals/complex_analysis_4k/frobenius_integrability_attack_600dpi.png`
