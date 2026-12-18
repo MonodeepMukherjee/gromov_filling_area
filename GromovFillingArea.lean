@@ -248,6 +248,7 @@ public import GromovFillingArea.OddModeEnergy
 public import GromovFillingArea.OddProjection
 public import GromovFillingArea.OddTailBound
 public import GromovFillingArea.OptimalCalibration
+public import GromovFillingArea.OptimalTransport.McShaneCoareaDuality
 public import GromovFillingArea.OrbifoldFillingBounds
 public import GromovFillingArea.OrbitOneBoundary
 public import GromovFillingArea.OrientedN13Certificate
