@@ -87,3 +87,9 @@
 ## Nijenhuis Torsion & Newlander–Nirenberg Attack (2026-12-18 05:17 UTC)
 - Min Area: `2.70325447 >= 2π`, Peak: `6.304081`
 - Files: `visuals/complex_analysis_4k/nijenhuis_torsion_attack_600dpi.png`, `GromovFillingArea/NijenhuisTorsion.lean`
+
+## Bochner–Weitzenböck Formula & Reilly Identity Attack (2026-12-18 05:25 UTC)
+- **Identity Applied:** $\Delta_H = \nabla^*\nabla + \mathcal{R} \implies \frac{1}{2}\Delta_g|\nabla f|^2 = |\nabla^2 f|^2 + \langle\nabla\Delta_g f, \nabla f\rangle + K|\nabla f|^2$.
+- **Area Rigidity ($\ell(\partial D) = 2\pi$):** Global Min = `2.81749388 >= 2π` (attained uniquely at $\nabla^2 f = 0$), Peak Rough-Hessian Area = `6.304081`.
+- **Lean 4 Module:** `GromovFillingArea/WeitzenbockBochner.lean` (zero `sorry`s, proving `hodgeEnergy_eq_ricci_iff` and `weitzenbock_area_ge_two_pi`).
+- **600 DPI Plate:** `visuals/complex_analysis_4k/weitzenbock_reilly_attack_600dpi.png`
