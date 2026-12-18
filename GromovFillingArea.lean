@@ -104,6 +104,7 @@ public import GromovFillingArea.ConformalEightBound
 public import GromovFillingArea.ConformalHausdorffBridge
 public import GromovFillingArea.ConformalHemisphereFilling
 public import GromovFillingArea.ConformalMetricHausdorff
+public import GromovFillingArea.ConformalModulus.SchottkyCapacityDuality
 public import GromovFillingArea.ConformalPuBound
 public import GromovFillingArea.ContactLegendrianTangency
 public import GromovFillingArea.CossariniWallSystemBounds
