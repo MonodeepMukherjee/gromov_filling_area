@@ -1,5 +1,6 @@
 module
 
+public import GromovFillingArea.AdversarialMetric.DiscreteTriangleAreaFloor
 public import GromovFillingArea.AngularCapExcess
 public import GromovFillingArea.AntipodalBallPartition
 public import GromovFillingArea.AntipodalQuotientRP2
