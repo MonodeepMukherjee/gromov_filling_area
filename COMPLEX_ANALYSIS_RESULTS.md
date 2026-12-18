@@ -83,3 +83,7 @@
 ## Ultra-Complex Chiral Weyl Attack: W = W⁺ ⊕ W⁻ (2026-12-17 19:11 UTC)
 - Min Area: `4.85390528 >= 2π`, Peak: `6.304081`
 - Files: `visuals/complex_analysis_4k/ultra_complex_weyl_tensor_600dpi.png`, `GromovFillingArea/ChiralWeylTensor.lean`
+
+## Nijenhuis Torsion & Newlander–Nirenberg Attack (2026-12-18 05:17 UTC)
+- Min Area: `2.70325447 >= 2π`, Peak: `6.304081`
+- Files: `visuals/complex_analysis_4k/nijenhuis_torsion_attack_600dpi.png`, `GromovFillingArea/NijenhuisTorsion.lean`
