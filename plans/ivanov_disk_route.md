@@ -154,3 +154,16 @@ hemisphere computation (step 9) are NOT needed.
 - M4 (original): at a differentiability point, `d_x fᵢ`
   is the unit covector of the unique direction to pᵢ, and directions follow boundary order.
 - M5: the regularity bridge (step 10 of the table), unchanged and still the main GAP.
+
+## 2026-12-18: route F assembled end to end (conditional on M4b + M5)
+- `IvanovPeriodicBoundary.boundary_term_shift`: periodic circle distance `cdist`; the rectangle
+  term `2ε(π-ε)` holds for every pair `a, a+ε` (not only `0, ε`).
+- `IvanovPolarAssembly.ivanov_polar_bound`: polar box `[0,2π]×[0,1]` (r=0 boundary, r=1 centre).
+  Green for Lipschitz maps + side-edge cancellation (periodic in θ) + constant centre edge ⇒
+  `∫∫ det D(fᵢ,fᵢ₊₁) = 2ε(π-ε)`; with `Σ det ≤ 2πρ` a.e. ⇒ `2π(1-2/n) ≤ ∫_box ρ`.
+- `IvanovPolarDisk`: Cauchy–Binet `jac = det A · det(wᵢ,wᵢ₊₁)` for frame covectors
+  `ξ(v) = ⟪w, Av⟫`, polygon bound ⇒ pointwise step; structure `CyclicFamily n ρ`;
+  `two_pi_le_area`: cyclic families for all n ≥ 2 ⇒ `2π ≤ ∫ ρ`. All PASS, 0 sorry.
+- Remaining to make it unconditional for Riemannian disks: produce a `CyclicFamily` from
+  `fᵢ = d(pᵢ,·)` in a Lipschitz polar chart: unit gradient a.e. (M4a, done pointwise),
+  cyclic order of directions (M4b, Jordan), and the chart itself (M5).

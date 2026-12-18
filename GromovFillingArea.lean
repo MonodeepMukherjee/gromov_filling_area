@@ -191,6 +191,9 @@ public import GromovFillingArea.IsothermalRadius
 public import GromovFillingArea.IvanovBoundaryTerm
 public import GromovFillingArea.IvanovBoxBoundary
 public import GromovFillingArea.IvanovDistanceGradient
+public import GromovFillingArea.IvanovPeriodicBoundary
+public import GromovFillingArea.IvanovPolarAssembly
+public import GromovFillingArea.IvanovPolarDisk
 public import GromovFillingArea.IvanovPolygonBound
 public import GromovFillingArea.IvanovPushforward
 public import GromovFillingArea.IvanovSplice
