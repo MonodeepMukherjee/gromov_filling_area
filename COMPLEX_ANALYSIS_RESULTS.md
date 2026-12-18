@@ -99,3 +99,7 @@
 - **Area Rigidity ($\ell(\partial D) = 2\pi$):** Global Min = `6.30408088 >= 2π` (attained uniquely on integrable Frobenius leaves $\alpha \wedge \mathrm{d}\alpha = 0$), Peak Area = `8.883383`.
 - **Lean 4 Module:** `GromovFillingArea/FrobeniusIntegrability.lean` (zero `sorry`s, proving `frobenius_integrable_iff_eq_ke` and `frobenius_distribution_area_ge_two_pi`).
 - **600 DPI Plate:** `visuals/complex_analysis_4k/frobenius_integrability_attack_600dpi.png`
+
+## Newlander–Nirenberg Theorem Attack (2026-12-18 05:59 UTC)
+- Min Area: `5.58940762 >= 2π`, Peak: `6.413789`
+- Files: `visuals/complex_analysis_4k/newlander_nirenberg_attack_600dpi.png`, `GromovFillingArea/NewlanderNirenberg.lean`
