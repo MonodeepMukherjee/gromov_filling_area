@@ -1,0 +1,85 @@
+[18.5 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[24.2 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[41.1 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[44.0 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[59.7 min] g=4 obj=10.3581 area=10.3263 defect=0.010
+[main 79c7db3] Intense 7h attack: interim checkpoint
+ 3 files changed, 23 insertions(+)
+ create mode 100644 INTENSE_7HR_RESULTS.md
+ create mode 100644 results/intense_7hr/state.json
+ create mode 100644 results/intense_7hr/tasks.jsonl
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   afcaee1..79c7db3  main -> main
+[65.9 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[76.6 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[85.4 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[94.2 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[105.3 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[main 3f496dd] Intense 7h attack: interim checkpoint
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (90%)
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   79c7db3..3f496dd  main -> main
+[115.9 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[122.2 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[135.6 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[144.7 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[160.5 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[main 549c287] Intense 7h attack: interim checkpoint
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (90%)
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   3f496dd..549c287  main -> main
+[166.4 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[177.5 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[185.9 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[199.9 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[210.8 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[main b56f9d5] Intense 7h attack: interim checkpoint
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (90%)
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   549c287..b56f9d5  main -> main
+[221.5 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[227.8 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[241.1 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[250.1 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[265.9 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[main a221d1b] Intense 7h attack: interim checkpoint
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (90%)
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   b56f9d5..a221d1b  main -> main
+[271.7 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[282.8 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[291.3 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[305.1 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[316.1 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[main 5541e2b] Intense 7h attack: interim checkpoint
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (91%)
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   a221d1b..5541e2b  main -> main
+[327.0 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[333.2 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[346.6 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[355.6 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+[371.3 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[main a016d15] Intense 7h attack: interim checkpoint
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (82%)
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   5541e2b..a016d15  main -> main
+[377.2 min] g=0 obj=6.2510 area=6.2416 defect=0.005
+[388.2 min] g=1 obj=7.2867 area=7.2774 defect=0.005
+[396.7 min] g=2 obj=8.2915 area=8.2737 defect=0.008
+[409.2 min] g=4 obj=10.3527 area=10.3258 defect=0.009
+[410.1 min] g=3 obj=9.3059 area=9.2899 defect=0.008
+saved visuals/intense_7hr_adversarial_attack.png
+[main 6ff865a] Intense 7h attack: final results and figure
+ 4 files changed, 12 insertions(+), 7 deletions(-)
+ rewrite results/intense_7hr/state.json (88%)
+ create mode 100644 visuals/intense_7hr_adversarial_attack.png
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   a016d15..6ff865a  main -> main
+DONE
