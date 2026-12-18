@@ -94,7 +94,7 @@ theorem odd_gradient_energy_le (a b : AddCircle T → ℝ)
         ∫ _t, (1 : ℝ) ∂(haarAddCircle (T := T)) :=
       integral_mono (ia.add ib) (integrable_const (1 : ℝ)) fun t => hab t
     have h1 : ∫ _t, (1 : ℝ) ∂(haarAddCircle (T := T)) = 1 := by
-      rw [integral_const, probReal_univ, one_smul]
+      rw [intervalIntegral.integral_const, probReal_univ, one_smul]
     exact hle.trans h1.le
   rw [sa.tsum_add sb]
   linarith

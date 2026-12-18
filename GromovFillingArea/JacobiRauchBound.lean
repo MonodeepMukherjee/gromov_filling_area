@@ -34,16 +34,16 @@ theorem jacobi_rauch_area_ge_two_pi (y : ℝ → ℝ → ℝ)
       ∫ s in (0 : ℝ)..(Real.pi / 2), ∫ θ in (0 : ℝ)..(2 * Real.pi),
         areaDensity (jacobiPolarForm y) s θ := by
   have h_scale : 2 * Real.pi = ∫ s in (0 : ℝ)..(Real.pi / 2), (2 * Real.pi * Real.sin s) := by
-    rw [integral_const_mul, integral_sin_zero_to_pi_div_two, mul_one]
-  rw [h_scale]
-  refine integral_mono_on (by positivity)
+    rw [intervalIntegral.integral_const_mul, integral_sin_zero_to_pi_div_two, mul_one]
+  conv_lhs => rw [h_scale]
+  refine intervalIntegral.integral_mono_on (by positivity)
     (continuous_sin.intervalIntegrable 0 (Real.pi / 2) |>.const_mul (2 * Real.pi)) h_outer_int ?_
   intro s hs
   have hsin : 0 ≤ Real.sin s := Real.sin_nonneg_of_nonneg_of_le_pi hs.1 (by linarith [hs.2])
   have hconst : ∫ _ in (0 : ℝ)..(2 * Real.pi), Real.sin s = 2 * Real.pi * Real.sin s := by
-    rw [integral_const, sub_zero, smul_eq_mul]
-  rw [← hconst]
-  refine integral_mono_on (by positivity) intervalIntegrable_const (h_inner_int s hs.1 hs.2) ?_
+    rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
+  conv_lhs => rw [← hconst]
+  refine intervalIntegral.integral_mono_on (by positivity) intervalIntegrable_const (h_inner_int s hs.1 hs.2) ?_
   intro θ _
   have hy := h_rauch s θ hs.1 hs.2
   rw [jacobi_areaDensity_eq (le_trans hsin hy)]

@@ -391,10 +391,8 @@ theorem closedHex_subset_range (h : IsHex V) (hβ : OnEdges V β) (hc : Continuo
   intro w hw
   have hclosed : IsClosed (range f) := (isCompact_range hf).isClosed
   have ht : Tendsto (fun r : ℝ => (r : ℂ) * w) (𝓝[<] 1) (𝓝 w) := by
-    have := ((continuous_ofReal.mul continuous_const).tendsto (1 : ℝ) :
-      Tendsto (fun r : ℝ => (r : ℂ) * w) (𝓝 1) (𝓝 (((1 : ℝ) : ℂ) * w)))
-    rw [show (((1 : ℝ) : ℂ) * w) = w by simp] at this
-    exact this.mono_left nhdsWithin_le_nhds
+    have := (Continuous.tendsto (f := fun r : ℝ => (r : ℂ) * w) (by fun_prop) 1)
+    simpa using this.mono_left nhdsWithin_le_nhds
   refine hclosed.mem_of_tendsto ht ?_
   filter_upwards [Ioo_mem_nhdsLT (by norm_num : (0 : ℝ) < 1)] with r hr
   refine hopen _ fun j => ?_

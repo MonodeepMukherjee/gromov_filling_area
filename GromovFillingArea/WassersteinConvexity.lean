@@ -90,7 +90,7 @@ theorem radialWassersteinArea_ge_two_pi (ρ₀ ρ₁ : ℝ → ℝ)
   unfold radialWassersteinArea
   have h_one : (1 : ℝ) ≤ ∫ r in (0 : ℝ)..1, mccannDensity ρ₀ ρ₁ t r * r := by
     rw [← radialCalibration_mass_eq_one]
-    refine integral_mono_on zero_le_one radialCalibration_intervalIntegrable hint ?_
+    refine intervalIntegral.integral_mono_on zero_le_one radialCalibration_intervalIntegrable hint ?_
     intro r hr
     unfold radialCalibration
     have hm := mccannDensity_ge_two ρ₀ ρ₁ hρ₀ hρ₁ ht0 ht1 hr.1 hr.2

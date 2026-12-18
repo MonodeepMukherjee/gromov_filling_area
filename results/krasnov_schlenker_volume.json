@@ -1,0 +1,47 @@
+{
+  "genus": 2,
+  "fuchsian_area": 18.84956,
+  "schlafli_slope_W": 0.375,
+  "samples": [
+    {
+      "bending_angle_L": 0.0,
+      "convex_core_vol": 0.0,
+      "mean_curvature_int": 0.0,
+      "renormalized_vol_W": 0.0,
+      "pleated_genus2_area": 18.84956,
+      "ratio_to_2pi": 3.0
+    },
+    {
+      "bending_angle_L": 1.5708,
+      "convex_core_vol": 0.7854,
+      "mean_curvature_int": 0.7854,
+      "renormalized_vol_W": 0.58905,
+      "pleated_genus2_area": 19.13975,
+      "ratio_to_2pi": 3.04619
+    },
+    {
+      "bending_angle_L": 3.14159,
+      "convex_core_vol": 1.57079,
+      "mean_curvature_int": 1.57079,
+      "renormalized_vol_W": 1.1781,
+      "pleated_genus2_area": 19.42993,
+      "ratio_to_2pi": 3.09237
+    },
+    {
+      "bending_angle_L": 6.28319,
+      "convex_core_vol": 3.1416,
+      "mean_curvature_int": 3.1416,
+      "renormalized_vol_W": 2.3562,
+      "pleated_genus2_area": 20.01031,
+      "ratio_to_2pi": 3.18474
+    },
+    {
+      "bending_angle_L": 12.56637,
+      "convex_core_vol": 6.28318,
+      "mean_curvature_int": 6.28318,
+      "renormalized_vol_W": 4.71239,
+      "pleated_genus2_area": 21.17106,
+      "ratio_to_2pi": 3.36948
+    }
+  ]
+}

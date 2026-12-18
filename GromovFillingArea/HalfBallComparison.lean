@@ -76,7 +76,7 @@ theorem le_haar_integral_boundaryBall_of_image (F : IsometricFilling M)
     c ≤ ∫ θ : Circle2Pi, boundaryBallMeasureReal F θ ∂haarAddCircle := by
   have h := integral_mono (integrable_const c) h_int
     (fun θ => (h_img θ).trans (toReal_volume_pairMap_le_boundaryBall F h_fin θ φ))
-  rw [integral_const, probReal_univ, one_smul] at h
+  rw [intervalIntegral.integral_const, probReal_univ, one_smul] at h
   exact h
 
 end

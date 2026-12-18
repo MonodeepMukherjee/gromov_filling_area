@@ -37,17 +37,44 @@ theorem kahler_potential_area_ge_two_pi (u : ℝ → ℝ → ℝ)
         areaDensity (hermitianMetricForm u) r θ) volume 0 1) :
     2 * Real.pi ≤
       ∫ r in (0 : ℝ)..1, ∫ θ in (0 : ℝ)..(2 * Real.pi), areaDensity (hermitianMetricForm u) r θ := by
-  rw [← stereographic_hemisphere_area_eq_two_pi]
-  refine integral_mono_on zero_le_one
+  conv_lhs => rw [← stereographic_hemisphere_area_eq_two_pi]
+  refine intervalIntegral.integral_mono_on zero_le_one
     (continuous_stereoRadialDensity.intervalIntegrable 0 1 |>.const_mul (2 * Real.pi) |>.congr ?*) h_outer_int ?_
   · intro r hr; rw [Set.uIoc_of_le zero_le_one] at hr
     have h_eq : ∀ θ ∈ Set.uIoc (0 : ℝ) (2 * Real.pi), areaDensity (conformalDiskForm stereoLam) r θ = stereoRadialDensity r :=
       fun θ _ => stereo_areaDensity_eq (le_of_lt hr.1) θ
-    rw [integral_congr h_eq, integral_const, sub_zero, smul_eq_mul]
+    rw [integral_congr h_eq, intervalIntegral.integral_const, sub_zero, smul_eq_mul]
   · intro r hr
-    refine integral_mono_on (by positivity)
+    refine intervalIntegral.integral_mono_on (by positivity)
       (continuous_const.intervalIntegrable 0 (2 * Real.pi) |>.congr ?*) (h_inner_int r hr.1 hr.2) ?_
     · intro θ _; exact (stereo_areaDensity_eq hr.1 θ).symm
     · intro θ _; rw [stereo_areaDensity_eq hr.1 θ]; exact hermitian_areaDensity_ge_stereo u hr.1 θ (hu r θ hr.1 hr.2)
+
+end GromovFillingArea.KahlerRicci
+
+namespace GromovFillingArea.KahlerRicci
+
+open Real
+
+/-- Radial antitone monotonicity of the Kähler–Einstein log-potential `u_KE(r) = log(2 / (1 + r²))`
+    on `0 ≤ r₁ ≤ r₂`: `u_KE(r₂) ≤ u_KE(r₁)`. -/
+theorem kahlerEinsteinLogPotential_antitone {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁) (h : r₁ ≤ r₂) :
+    kahlerEinsteinLogPotential r₂ ≤ kahlerEinsteinLogPotential r₁ := by
+  unfold kahlerEinsteinLogPotential
+  have hden₁ : 0 < 1 + r₁ ^ 2 := one_add_sq_pos r₁
+  have hden₂ : 0 < 1 + r₂ ^ 2 := one_add_sq_pos r₂
+  have hsq : r₁ ^ 2 ≤ r₂ ^ 2 := by nlinarith
+  have hdiv : 2 / (1 + r₂ ^ 2) ≤ 2 / (1 + r₁ ^ 2) := by
+    exact div_le_div_of_nonneg_left (by norm_num) hden₁ (by linarith)
+  exact Real.log_le_log (by positivity) hdiv
+
+/-- Boundary lower bound on `r ∈ [0, 1]`: `0 ≤ kahlerEinsteinLogPotential r`, with equality at `r = 1`. -/
+theorem kahlerEinsteinLogPotential_nonneg_on_unit {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    0 ≤ kahlerEinsteinLogPotential r := by
+  have hmono := kahlerEinsteinLogPotential_antitone hr0 hr1
+  have hat_one : kahlerEinsteinLogPotential 1 = 0 := by
+    unfold kahlerEinsteinLogPotential
+    norm_num
+  linarith
 
 end GromovFillingArea.KahlerRicci

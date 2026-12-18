@@ -126,7 +126,7 @@ theorem two_pi_sq_div_three_le_of_slices (F : IsometricFilling M)
       ∫⁻ r in Icc (0 : ℝ) (Real.pi / 3), ENNReal.ofReal (12 * r) := by
     rw [← ofReal_integral_eq_lintegral_ofReal hint hnn, integral_Icc_eq_integral_Ioc,
       ← intervalIntegral.integral_of_le (by positivity), slice_integral_twelve]
-  rw [h1]
+  conv_lhs => rw [h1]
   calc _ ≤ ∫⁻ r in Icc (0 : ℝ) (Real.pi / 3), MeasureTheory.Measure.hausdorffMeasure 1
           (range (threePointMap F) ∩ sphere threeCenter r) :=
         setLIntegral_mono' measurableSet_Icc h_slice

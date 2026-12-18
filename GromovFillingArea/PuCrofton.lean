@@ -158,7 +158,7 @@ theorem speed_eq (p τ : ℝ) :
 theorem integral_speed (p : ℝ) : ∫ τ, speed p τ = π := by
   have hc := sqrt_one_add_sq_pos p
   simp_rw [speed_eq]
-  rw [integral_const_mul,
+  rw [intervalIntegral.integral_const_mul,
     Measure.integral_comp_inv_mul_left (fun x : ℝ => (1 + x ^ 2)⁻¹) (√(1 + p ^ 2)),
     integral_univ_inv_one_add_sq, abs_of_pos hc, smul_eq_mul, ← mul_assoc,
     inv_mul_cancel₀ hc.ne', one_mul]

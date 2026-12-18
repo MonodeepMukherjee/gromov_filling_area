@@ -1,0 +1,65 @@
+{
+  "genera_count": 1000,
+  "elapsed_sec": 0.4366,
+  "loewner_g1_ratio": 1.154701,
+  "peak_higher_genus": 7,
+  "peak_ratio_g7": 0.172186,
+  "g1000_ratio": 0.015189,
+  "milestones": [
+    {
+      "genus": 1,
+      "systolic_ratio_bound": 1.154701,
+      "min_area_for_sys_pi": 8.54733
+    },
+    {
+      "genus": 2,
+      "systolic_ratio_bound": 0.076466,
+      "min_area_for_sys_pi": 129.071
+    },
+    {
+      "genus": 3,
+      "systolic_ratio_bound": 0.128061,
+      "min_area_for_sys_pi": 77.0694
+    },
+    {
+      "genus": 7,
+      "systolic_ratio_bound": 0.172186,
+      "min_area_for_sys_pi": 57.31946
+    },
+    {
+      "genus": 10,
+      "systolic_ratio_bound": 0.168765,
+      "min_area_for_sys_pi": 58.48146
+    },
+    {
+      "genus": 50,
+      "systolic_ratio_bound": 0.097428,
+      "min_area_for_sys_pi": 101.30172
+    },
+    {
+      "genus": 100,
+      "systolic_ratio_bound": 0.067506,
+      "min_area_for_sys_pi": 146.20366
+    },
+    {
+      "genus": 250,
+      "systolic_ratio_bound": 0.038817,
+      "min_area_for_sys_pi": 254.2621
+    },
+    {
+      "genus": 500,
+      "systolic_ratio_bound": 0.024587,
+      "min_area_for_sys_pi": 401.41364
+    },
+    {
+      "genus": 750,
+      "systolic_ratio_bound": 0.0186,
+      "min_area_for_sys_pi": 530.62206
+    },
+    {
+      "genus": 1000,
+      "systolic_ratio_bound": 0.015189,
+      "min_area_for_sys_pi": 649.79405
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "hyperbolic_disk_radius": 0.881374,
+  "hyperbolic_disk_diameter": 1.762747,
+  "hyperbolic_disk_area": 2.602581,
+  "disk_fails_isometric_condition": true,
+  "genus_1_geodesic_bnd_area": 6.283185,
+  "genus_2_geodesic_bnd_area": 18.849556
+}

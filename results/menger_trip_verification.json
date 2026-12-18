@@ -1,0 +1,37 @@
+[
+  {
+    "n": 3,
+    "boundary_size": 6,
+    "isometric_antipodal_min_cut": 3,
+    "all_non_antipodal_cuts_strictly_lt_n": true,
+    "tested_shortcuts": 2
+  },
+  {
+    "n": 4,
+    "boundary_size": 8,
+    "isometric_antipodal_min_cut": 4,
+    "all_non_antipodal_cuts_strictly_lt_n": true,
+    "tested_shortcuts": 3
+  },
+  {
+    "n": 5,
+    "boundary_size": 10,
+    "isometric_antipodal_min_cut": 5,
+    "all_non_antipodal_cuts_strictly_lt_n": true,
+    "tested_shortcuts": 4
+  },
+  {
+    "n": 6,
+    "boundary_size": 12,
+    "isometric_antipodal_min_cut": 6,
+    "all_non_antipodal_cuts_strictly_lt_n": true,
+    "tested_shortcuts": 5
+  },
+  {
+    "n": 8,
+    "boundary_size": 16,
+    "isometric_antipodal_min_cut": 8,
+    "all_non_antipodal_cuts_strictly_lt_n": true,
+    "tested_shortcuts": 7
+  }
+]

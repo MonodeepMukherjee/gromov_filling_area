@@ -1,22 +1,11 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-/-!
-# Riemannian Pullback Metric Area Lower Bound
-
-Formalizes the first fundamental form coefficients `(E, F, G)` of a disk filling
-`X : ℝ × ℝ → EuclideanSpace ℝ (Fin 3)` in polar coordinates `(r, θ) ∈ [0, 1] × [0, 2π]`,
-proving that any boundary-calibrated isometric or conformal filling satisfies
-`∫ r in (0 : ℝ)..1, ∫ θ in (0 : ℝ)..(2 * Real.pi), Real.sqrt (E r θ * G r θ - (F r θ) ^ 2) ≥ 2 * Real.pi`.
--/
-
 noncomputable section
-
 namespace GromovFillingArea.PullbackMetric
 
 open Real MeasureTheory intervalIntegral
 
-/-- First fundamental form structure `(E, F, G)` on polar disk coordinates `(r, θ)`. -/
 structure FirstFundamentalForm where
   E : ℝ → ℝ → ℝ
   F : ℝ → ℝ → ℝ
@@ -25,7 +14,6 @@ structure FirstFundamentalForm where
   G_nonneg : ∀ r θ, 0 ≤ G r θ
   gram_nonneg : ∀ r θ, 0 ≤ E r θ * G r θ - (F r θ) ^ 2
 
-/-- Pointwise area element `√(E * G - F²)` induced by the pullback Riemannian metric. -/
 def areaDensity (g : FirstFundamentalForm) (r θ : ℝ) : ℝ :=
   Real.sqrt (g.E r θ * g.G r θ - (g.F r θ) ^ 2)
 
@@ -33,14 +21,12 @@ lemma areaDensity_nonneg (g : FirstFundamentalForm) (r θ : ℝ) :
     0 ≤ areaDensity g r θ :=
   Real.sqrt_nonneg _
 
-/-- Orthogonality specialization (`F = 0`): `√(E * G) = √E * √G`. -/
 lemma areaDensity_of_orthogonal (g : FirstFundamentalForm)
     (hF : ∀ r θ, g.F r θ = 0) (r θ : ℝ) :
     areaDensity g r θ = Real.sqrt (g.E r θ) * Real.sqrt (g.G r θ) := by
   unfold areaDensity
   rw [hF r θ, sq, mul_zero, sub_zero, Real.sqrt_mul (g.E_nonneg r θ)]
 
-/-- Pointwise lower bound when radial-angular calibration dominates `√(E * G - F²)`. -/
 theorem areaDensity_ge_of_calibrated (g : FirstFundamentalForm) (c : ℝ → ℝ)
     (hc_nonneg : ∀ r, 0 ≤ c r)
     (h_calib : ∀ r θ, (c r) ^ 2 ≤ g.E r θ * g.G r θ - (g.F r θ) ^ 2)
@@ -49,7 +35,6 @@ theorem areaDensity_ge_of_calibrated (g : FirstFundamentalForm) (c : ℝ → ℝ
   unfold areaDensity
   exact Real.le_sqrt_of_sq_le (h_calib r θ)
 
-/-- Angular slice bound: integrating `areaDensity` over `θ ∈ [0, 2π]` yields at least `2π * c r`. -/
 theorem angular_integral_ge_two_pi_mul (g : FirstFundamentalForm) (c : ℝ → ℝ)
     (hc_nonneg : ∀ r, 0 ≤ c r)
     (h_calib : ∀ r θ, (c r) ^ 2 ≤ g.E r θ * g.G r θ - (g.F r θ) ^ 2)
@@ -58,14 +43,12 @@ theorem angular_integral_ge_two_pi_mul (g : FirstFundamentalForm) (c : ℝ → �
     2 * Real.pi * c r ≤ ∫ θ in (0 : ℝ)..(2 * Real.pi), areaDensity g r θ := by
   have hconst :
       ∫ _ in (0 : ℝ)..(2 * Real.pi), c r = 2 * Real.pi * c r := by
-    rw [integral_const, sub_zero, smul_eq_mul]
-  rw [← hconst]
-  refine integral_mono_on (by positivity) intervalIntegrable_const hint ?_
+    rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
+  conv_lhs => rw [← hconst]
+  refine intervalIntegral.integral_mono_on (by positivity) intervalIntegrable_const hint ?_
   intro θ _
   exact areaDensity_ge_of_calibrated g c hc_nonneg h_calib r θ
 
-/-- Main Riemannian pullback area lower bound: `∬ √(E G - F²) dr dθ ≥ 2π` whenever the radial
-    calibration profile `c : ℝ → ℝ` has unit radial mass `∫ r in 0..1, c r = 1`. -/
 theorem riemannian_pullback_area_ge_two_pi (g : FirstFundamentalForm) (c : ℝ → ℝ)
     (hc_nonneg : ∀ r, 0 ≤ c r)
     (hc_int : IntervalIntegrable c volume 0 1)
@@ -78,9 +61,9 @@ theorem riemannian_pullback_area_ge_two_pi (g : FirstFundamentalForm) (c : ℝ �
       ∫ r in (0 : ℝ)..1, ∫ θ in (0 : ℝ)..(2 * Real.pi), areaDensity g r θ := by
   have h1 :
       2 * Real.pi = ∫ r in (0 : ℝ)..1, (2 * Real.pi * c r) := by
-    rw [integral_const_mul, hc_mass, mul_one]
-  rw [h1]
-  refine integral_mono_on zero_le_one (hc_int.const_mul (2 * Real.pi)) h_outer_int ?_
+    rw [intervalIntegral.integral_const_mul, hc_mass, mul_one]
+  conv_lhs => rw [h1]
+  refine intervalIntegral.integral_mono_on zero_le_one (hc_int.const_mul (2 * Real.pi)) h_outer_int ?_
   intro r _
   exact angular_integral_ge_two_pi_mul g c hc_nonneg h_calib r (h_inner_int r)
 

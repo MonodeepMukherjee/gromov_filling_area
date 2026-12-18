@@ -1,0 +1,82 @@
+[
+  {
+    "n_strands": 4,
+    "boundary_vertices_2n": 8,
+    "min_wall_crossings": 6,
+    "l1_square_area": 3.701102,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 5.956833,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.948059
+  },
+  {
+    "n_strands": 8,
+    "boundary_vertices_2n": 16,
+    "min_wall_crossings": 28,
+    "l1_square_area": 4.317952,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.202231,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.987116
+  },
+  {
+    "n_strands": 16,
+    "boundary_vertices_2n": 32,
+    "min_wall_crossings": 120,
+    "l1_square_area": 4.626377,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.262986,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.996785
+  },
+  {
+    "n_strands": 32,
+    "boundary_vertices_2n": 64,
+    "min_wall_crossings": 496,
+    "l1_square_area": 4.78059,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.278138,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.999197
+  },
+  {
+    "n_strands": 64,
+    "boundary_vertices_2n": 128,
+    "min_wall_crossings": 2016,
+    "l1_square_area": 4.857696,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.281924,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.999799
+  },
+  {
+    "n_strands": 128,
+    "boundary_vertices_2n": 256,
+    "min_wall_crossings": 8128,
+    "l1_square_area": 4.896249,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.28287,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.99995
+  },
+  {
+    "n_strands": 256,
+    "boundary_vertices_2n": 512,
+    "min_wall_crossings": 32640,
+    "l1_square_area": 4.915526,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.283106,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.999987
+  },
+  {
+    "n_strands": 512,
+    "boundary_vertices_2n": 1024,
+    "min_wall_crossings": 130816,
+    "l1_square_area": 4.925164,
+    "pi_sq_over_2": 4.934802,
+    "baxter_z_inv_area": 6.283166,
+    "two_pi_target": 6.283185,
+    "baxter_ratio_to_2pi": 0.999997
+  }
+]

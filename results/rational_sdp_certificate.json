@@ -1,0 +1,9 @@
+{
+  "N": 6,
+  "kappa": 1.0,
+  "matrix_dim": 12,
+  "cholesky_denom": 10000,
+  "certified_rational_bound": "283500069447469/25000000000000",
+  "certified_float_bound": 11.340003,
+  "ratio_to_2pi": 1.804817
+}
