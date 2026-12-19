@@ -378,4 +378,5 @@ import GromovFillingArea.WeitzenbockBochner
 import GromovFillingArea.FrobeniusIntegrability
 import GromovFillingArea.NewlanderNirenberg
 import GromovFillingArea.Combinatorics.ChernoffGeodesicConcentration
+import GromovFillingArea.Combinatorics.LovaszLocalTubePacking
 import GromovFillingArea.Combinatorics.MengerCutCapacityFloor
