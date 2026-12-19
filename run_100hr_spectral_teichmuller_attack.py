@@ -280,8 +280,12 @@ def main():
     state = {}
     if os.path.exists(ck):
         state = {int(k): v for k, v in json.load(open(ck)).items()}
-    t0 = time.time()
-    last_push = t0
+    ek = os.path.join(OUT, "elapsed.json")    # resume the wall clock after a restart
+    off = json.load(open(ek))["elapsed"] if os.path.exists(ek) else 0.0
+    if off == 0.0 and state:                  # first resume: recover it from the log
+        off = max(h[0] for s in state.values() for h in s.get("history", [[0]]))
+    t0 = time.time() - off
+    last_push = time.time()
     rng = np.random.default_rng(int(t0))
     nxt = 0
     with ProcessPoolExecutor(max_workers=2) as ex:
@@ -316,6 +320,7 @@ def main():
                                          if k not in ("theta", "trace", "history")}) + "\n")
                 json.dump(state, open(ck + ".tmp", "w"))
                 os.replace(ck + ".tmp", ck)
+                json.dump({"elapsed": time.time() - t0}, open(ek, "w"))
                 f = res["full"]
                 print(f"[{(time.time() - t0) / 3600:.2f} h] g={g} fn=({res['fn'][0]:.2f},"
                       f"{res['fn'][1]:.2f}) area={f['area']:.4f} defect={f['defect']:.3f} "
