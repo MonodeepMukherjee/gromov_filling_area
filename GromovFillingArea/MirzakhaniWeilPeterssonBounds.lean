@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
 module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Linarith
@@ -31,7 +36,7 @@ theorem mirzakhani_wp_volume_ge_two_pi (volWP volZero cG higherTerms : ℝ)
       (1 / 2 : ℝ) * cG * ((2 * Real.pi) ^ 2) := by
     nlinarith
   have h2 : (1 / 2 : ℝ) * (1 / Real.pi) * ((2 * Real.pi) ^ 2) = 2 * Real.pi := by
-    field_simp; ring
+    field_simp
   linarith
 
 /-- Generalized McShane Identity Collar Area Bound:
