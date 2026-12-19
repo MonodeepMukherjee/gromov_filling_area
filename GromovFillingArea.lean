@@ -377,3 +377,4 @@ import GromovFillingArea.NijenhuisTorsion
 import GromovFillingArea.WeitzenbockBochner
 import GromovFillingArea.FrobeniusIntegrability
 import GromovFillingArea.NewlanderNirenberg
+import GromovFillingArea.Combinatorics.ChernoffGeodesicConcentration
