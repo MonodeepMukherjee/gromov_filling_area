@@ -25,7 +25,7 @@ def conformalDiskForm (lam : ℝ → ℝ → ℝ) : FirstFundamentalForm where
   E_nonneg _ _ := sq_nonneg _
   G_nonneg _ _ := mul_nonneg (sq_nonneg _) (sq_nonneg _)
   gram_nonneg _ _ := by
-    rw [sq, zero_mul, sub_zero]
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero]
     exact mul_nonneg (sq_nonneg _) (mul_nonneg (sq_nonneg _) (sq_nonneg _))
 
 lemma conformalDisk_gram_calib (lam : ℝ → ℝ → ℝ)
@@ -35,7 +35,7 @@ lemma conformalDisk_gram_calib (lam : ℝ → ℝ → ℝ)
       (conformalDiskForm lam).E r θ * (conformalDiskForm lam).G r θ -
         ((conformalDiskForm lam).F r θ) ^ 2 := by
   dsimp [conformalDiskForm, radialCalibration]
-  rw [sq, zero_mul, sub_zero]
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero]
   have h2 := h_lam r θ hr0 hr1
   calc (2 * r) ^ 2 = (2 * 2) * r ^ 2 := by ring
     _ ≤ ((lam r θ) ^ 2 * (lam r θ) ^ 2) * r ^ 2 := by gcongr
@@ -63,6 +63,7 @@ theorem conformal_disk_area_ge_two_pi (lam : ℝ → ℝ → ℝ)
   intro θ _
   exact Real.le_sqrt_of_sq_le (conformalDisk_gram_calib lam h_lam hr.1 hr.2 θ)
 
-theorem hemisphere_calibrated_factor_sq : 2 ≤ (Real.sqrt 2) ^ 2 := Real.sq_sqrt (by norm_num)
+theorem hemisphere_calibrated_factor_sq : 2 ≤ (Real.sqrt 2) ^ 2 :=
+  (Real.sq_sqrt (by norm_num)).ge
 
 end GromovFillingArea.PullbackMetric
