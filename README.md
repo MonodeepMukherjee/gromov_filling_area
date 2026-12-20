@@ -8,6 +8,7 @@
 `1,342 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ![Bound ladder](docs/readme/bound_ladder.png)
 
@@ -250,4 +251,4 @@ The conjecture **is not proved** here for genus ≥ 2. This repository contains:
 
 Every claim above is a `theorem` that the Lean kernel accepts.
 
-<sub>Cite via [`CITATION.cff`](CITATION.cff) · License: [`LICENSE`](LICENSE)</sub>
+<sub>Cite via [`CITATION.cff`](CITATION.cff) · License: [MIT](LICENSE)</sub>
