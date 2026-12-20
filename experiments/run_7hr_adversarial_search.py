@@ -40,7 +40,7 @@ import run_mcshane_coarea_ot_attack as R
 
 PI = math.pi
 OUT = os.environ.get("INTENSE_OUT", "results/intense_7hr")
-REPORT = os.environ.get("INTENSE_REPORT", "docs/reports/INTENSE_7HR_RESULTS.md")
+REPORT = os.environ.get("INTENSE_REPORT", "docs/reports/ADVERSARIAL_7HR_RESULTS.md")
 FIG = os.environ.get("INTENSE_FIG", "visuals/intense_7hr_adversarial_attack.png")
 WALL = int(os.environ.get("INTENSE_WALL", "24300"))
 TASK = int(os.environ.get("INTENSE_TASK", "900"))
@@ -216,7 +216,7 @@ def run_chain(g, seed, theta0, budget):
 def write_report(state, elapsed, final=False):
     lines = ["# Seven-hour adversarial filling search — results", "",
              f"*{'Final' if final else 'Interim'} report, {elapsed / 3600:.2f} h of compute. "
-             "Script `experiments/run_7hr_intense_attack.py` (2 workers under memguard). Lean: "
+             "Script `experiments/run_7hr_adversarial_search.py` (2 workers under memguard). Lean: "
              "`GromovFillingArea/AdversarialMetric/DiscreteTriangleAreaFloor.lean`. "
              f"Figure: `{FIG}`.*", "",
              "Each best state is re-validated against all 256 boundary sources. "
@@ -308,7 +308,7 @@ def main():
                 git_push("Intense 7h attack: interim checkpoint", [OUT, REPORT])
                 last_push = time.time()
     write_report(state, time.time() - t0, final=True)
-    subprocess.run([sys.executable, "experiments/render_7hr_intense_visuals.py"], env=os.environ)
+    subprocess.run([sys.executable, "experiments/render_7hr_adversarial_visuals.py"], env=os.environ)
     git_push("Intense 7h attack: final results and figure", [OUT, REPORT, FIG])
     print("DONE", flush=True)
 

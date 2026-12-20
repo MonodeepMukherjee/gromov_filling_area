@@ -123,7 +123,7 @@ end GromovFillingArea.ChiralWeyl
 """
 open(lean_file, "w", encoding="utf-8").write(lean_code)
 
-files = [p_weyl, lean_file, RPT, "experiments/run_ultra_weyl_attack.py"]
+files = [p_weyl, lean_file, RPT, "experiments/run_weyl_attack.py"]
 if os.path.exists("GromovFillingArea.lean"):
     txt = open("GromovFillingArea.lean", encoding="utf-8").read()
     imp = "import GromovFillingArea.ChiralWeylTensor"

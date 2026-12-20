@@ -482,8 +482,8 @@ these three, `hausdorffMeasure_quotient_eq` would turn Pu into Gromov's bound fo
 
 ### Hypercompute: oriented calibrations past `2π²/3`, and their `56ζ(3)/π²` ceiling (numerical)
 
-`scripts/hypercompute_systolic_breakthrough.py` →
-`benchmarks/hypercompute_breakthrough.{json,md}`; plan in `plans/hypercompute_next_bound.md`.
+`scripts/pair_projection_plateau_search.py` →
+`benchmarks/pair_projection_plateau.{json,md}`; plan in `plans/hypercompute_next_bound.md`.
 
 - **Signed (oriented) constant calibrations beat `2π²/3`, numerically.** Dropping `W ≥ 0` and
   using signed Plücker coordinates (a current calibration, valid for oriented rectifiable fillings)

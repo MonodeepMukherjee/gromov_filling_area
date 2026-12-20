@@ -1,6 +1,6 @@
-# Hypercompute Phase 3: probing the `2π²/3` pair-projection plateau
+# Phase 3: probing the `2π²/3` pair-projection plateau
 
-Generated 2026-12-05T15:26:35Z by `scripts/hypercompute_systolic_breakthrough.py` (workers = 2). Units: Mathlib `μH[2]` (hemisphere = 8).
+Generated 2026-12-05T15:26:35Z by `scripts/pair_projection_plateau_search.py` (workers = 2). Units: Mathlib `μH[2]` (hemisphere = 8).
 
 ## Prong A: oriented constant calibrations
 

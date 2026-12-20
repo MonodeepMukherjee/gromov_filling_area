@@ -1,7 +1,7 @@
 # Beyond `2π²/3`: oriented calibrations, their `56ζ(3)/π²` ceiling, and a formalization plan
 
-Source data: `benchmarks/hypercompute_breakthrough.{json,md}`, produced by
-`scripts/hypercompute_systolic_breakthrough.py` (stages `all`, `strong`, `report`). Units: Mathlib
+Source data: `benchmarks/pair_projection_plateau.{json,md}`, produced by
+`scripts/pair_projection_plateau_search.py` (stages `all`, `strong`, `report`). Units: Mathlib
 `μH[2]` (hemisphere = 8).
 
 ## 1. What the numerics say

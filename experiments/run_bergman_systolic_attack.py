@@ -169,7 +169,7 @@ with open(RPT, "a", encoding="utf-8") as f:
         f"- **600 DPI Plate:** `{p_intense}`\n"
     )
 
-subprocess.run(["git", "add", p_intense, RPT, "experiments/run_intense_bergman_systolic_attack.py"], check=True)
+subprocess.run(["git", "add", p_intense, RPT, "experiments/run_bergman_systolic_attack.py"], check=True)
 subprocess.run(["git", "commit", "-m", f"Add intense Nehari-Bergman & systolic adversarial attack (MinArea={min_area:.8f} >= 2pi)"], check=True)
 subprocess.run(["git", "push"], check=True)
 print(f"Done. Adversarial DE Min Area = {min_area:.10f} >= 2pi. Pushed to Git.")

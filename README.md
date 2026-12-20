@@ -27,6 +27,21 @@
 > - **Write-up:** [**docs/WRITEUP.md**](docs/WRITEUP.md) covers the engineering, the failure
 >   data, the routes I killed and why, and next steps.
 
+## Start here: a 30-minute reading path
+
+You don't need to read 442 modules. These files carry the main results, about 2,000 lines in
+all:
+
+| # | File | Why read it |
+| :-: | :--- | :--- |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (71 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. |
+| 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
+| 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
+| 5 | [`PuCrofton`](GromovFillingArea/PuCrofton.lean) → [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) | **The sharp 2π.** A Crofton formula for great circles proves Pu's inequality, with stability and rigidity, then transfers it to `8 ≤ μH²`. |
+
+Then read [docs/WRITEUP.md](docs/WRITEUP.md) for the engineering side and the failure data.
+
 ---
 
 ## 1. The problem

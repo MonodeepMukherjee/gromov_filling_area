@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hypercompute Phase 3: probing the 2 pi^2 / 3 pair-projection plateau.
+"""Phase 3: probing the 2 pi^2 / 3 pair-projection plateau.
 
 All areas are in Mathlib's unnormalized ``mu_H^2`` (the round hemisphere has ``mu_H^2 = 8``; on
 the sup-norm plane ``mu_H^2`` is Lebesgue area). ``2 pi^2/3 ~ 6.5797`` is the supremum of the
@@ -51,7 +51,7 @@ Every bound and LP value is searched for an integer relation with ``pi^2, pi, 1,
 ``mpmath`` when installed, otherwise an exact-integer LLL relation finder). Relations whose
 coefficients exceed the spurious-relation scale of the data's precision are flagged as such.
 
-Outputs: ``benchmarks/hypercompute_breakthrough.json`` and ``.md``.
+Outputs: ``benchmarks/pair_projection_plateau.json`` and ``.md``.
 """
 
 from __future__ import annotations
@@ -838,8 +838,8 @@ def ceilings() -> dict:
 
 
 def markdown(rep: dict) -> str:
-    L = ["# Hypercompute Phase 3: probing the `2π²/3` pair-projection plateau", "",
-         f"Generated {rep['generated_utc']} by `scripts/hypercompute_systolic_breakthrough.py` "
+    L = ["# Phase 3: probing the `2π²/3` pair-projection plateau", "",
+         f"Generated {rep['generated_utc']} by `scripts/pair_projection_plateau_search.py` "
          f"(workers = {rep['config']['workers']}). Units: Mathlib `μH[2]` (hemisphere = 8).", "",
          "## Prong A: oriented constant calibrations", "",
          "| n | family | signed | orbits | LP value | max ratio | verified bound | "
@@ -951,7 +951,7 @@ def main():
     ap.add_argument("--families", nargs="+", default=["1u", "1s", "2s", "12s"],
                     help="window spec + u(nsigned)/s(igned), e.g. 1u 1s 2s 12s")
     ap.add_argument("--quick", action="store_true", help="tiny smoke test")
-    ap.add_argument("--out", default="benchmarks/hypercompute_breakthrough")
+    ap.add_argument("--out", default="benchmarks/pair_projection_plateau")
     ap.add_argument("--stage", choices=["all", "strong", "report"], default="all",
                     help="strong: re-solve the anchor LPs with the strong oracle, merge results")
     ap.add_argument("--strong-cap", type=float, default=2400.0)

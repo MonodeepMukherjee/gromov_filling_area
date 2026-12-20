@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 import render_mcshane_coarea_ot_visuals as V  # noqa: E402  (dark style, tube embedding)
-import run_7hr_intense_attack as A  # noqa: E402
+import run_7hr_adversarial_search as A  # noqa: E402
 
 PI = math.pi
 COL = {0: "#ffffff", 1: "#7df9ff", 2: "#ffd166", 3: "#ff6ec7", 4: "#9b5de5"}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rational signed circulant calibrations for the oriented n-anchor bound (numerical comass).
 
-Setting (see ``plans/hypercompute_next_bound.md`` and ``hypercompute_systolic_breakthrough.py``).
+Setting (see ``plans/hypercompute_next_bound.md`` and ``pair_projection_plateau_search.py``).
 The anchor map ``q : M -> l^inf_n``, ``q_k(x) = d(x, iota(2 pi k / n))``, is 1-Lipschitz. For an
 *oriented* filling, Stokes plus the signed area formula give, for any weights ``W_ij`` (i < j)
 whose comass ratio is at most ``rho``,
@@ -63,7 +63,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 from discover_extremal_bound import ball_area  # noqa: E402
-from hypercompute_systolic_breakthrough import (  # noqa: E402
+from pair_projection_plateau_search import (  # noqa: E402
     Comass, PlanePool, boundary_curve, family_coords, fourier_relaxation, frame,
     orthonormal_pairs, pair_orbits, random_frames, signed_areas)
 

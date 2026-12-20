@@ -1,6 +1,6 @@
 # Seven-hour adversarial filling search — results
 
-*Final report, 6.84 h of compute. Script `experiments/run_7hr_intense_attack.py` (2 workers under memguard). Lean: `GromovFillingArea/AdversarialMetric/DiscreteTriangleAreaFloor.lean`. Figure: `visuals/intense_7hr_adversarial_attack.png`.*
+*Final report, 6.84 h of compute. Script `experiments/run_7hr_adversarial_search.py` (2 workers under memguard). Lean: `GromovFillingArea/AdversarialMetric/DiscreteTriangleAreaFloor.lean`. Figure: `visuals/intense_7hr_adversarial_attack.png`.*
 
 Each best state is re-validated against all 256 boundary sources. *Admissible* means a maximum boundary-distance defect of at most 0.02. The graph metric slightly overestimates distances, so admissibility is approximate.
 

@@ -48,7 +48,7 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.sparse.linalg import eigsh, splu
 
 import run_mcshane_coarea_ot_attack as R
-from run_7hr_intense_attack import graph, heron, lengths, yamabe_step
+from run_7hr_adversarial_search import graph, heron, lengths, yamabe_step
 
 PI = math.pi
 OUT = os.environ.get("ST_OUT", "results/intense_100hr")
