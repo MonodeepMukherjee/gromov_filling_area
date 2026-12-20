@@ -1,0 +1,2348 @@
+[WAIT] another lake build holds the build lock; waiting for it
+[FAIL] GromovFillingArea (73482.7 ms, 0 warnings, 0 constants axiom-audited)
+⚠ [6677/6879] Replayed GromovFillingArea.AtiyahSingerDiracBounds
+warning: GromovFillingArea/AtiyahSingerDiracBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6681/6879] Replayed GromovFillingArea.Attack2_SymplecticSantalo
+warning: GromovFillingArea/Attack2_SymplecticSantalo.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6685/6879] Replayed GromovFillingArea.BakryEmeryOptimalTransport
+warning: GromovFillingArea/BakryEmeryOptimalTransport.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7006/7541] Replayed GromovFillingArea.ComplexManifoldGeometry
+warning: GromovFillingArea/ComplexManifoldGeometry.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7008/7541] Replayed GromovFillingArea.ComplexParallelTransportBounds
+warning: GromovFillingArea/ComplexParallelTransportBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7012/7541] Replayed GromovFillingArea.ContactLegendrianTangency
+warning: GromovFillingArea/ContactLegendrianTangency.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: GromovFillingArea/ContactLegendrianTangency.lean:21:54: Variable name `dy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _dy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7014/7541] Replayed GromovFillingArea.CossariniWallSystemBounds
+warning: GromovFillingArea/CossariniWallSystemBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7018/7541] Replayed GromovFillingArea.DirichletEnergyBridge
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7019/7541] Ran GromovFillingArea.DirichletEnergyBridge:irArts
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7168/7631] Replayed GromovFillingArea.FloerFukayaBounds
+warning: GromovFillingArea/FloerFukayaBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7175/7631] Replayed GromovFillingArea.GromovNonsqueezingBounds
+warning: GromovFillingArea/GromovNonsqueezingBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7179/7631] Replayed GromovFillingArea.HarmonicEellsSampsonBounds
+warning: GromovFillingArea/HarmonicEellsSampsonBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: GromovFillingArea/HarmonicEellsSampsonBounds.lean:43:5: Variable name `h_area_nonneg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_area_nonneg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7331/7737] Replayed GromovFillingArea.HopfRinowGeodesicBounds
+warning: GromovFillingArea/HopfRinowGeodesicBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7335/7737] Replayed GromovFillingArea.HyperbolicManifoldsAttack
+warning: GromovFillingArea/HyperbolicManifoldsAttack.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7337/7737] Replayed GromovFillingArea.HyperellipticBanachManifold
+warning: GromovFillingArea/HyperellipticBanachManifold.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7353/7737] Replayed GromovFillingArea.JacobiFieldComparisonBounds
+warning: GromovFillingArea/JacobiFieldComparisonBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7405/7831] Replayed GromovFillingArea.KahlerBergmanTeichmuller
+warning: GromovFillingArea/KahlerBergmanTeichmuller.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7407/7831] Replayed GromovFillingArea.KawasakiRiemannRochBounds
+warning: GromovFillingArea/KawasakiRiemannRochBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7409/7831] Replayed GromovFillingArea.KeenHalpernBuserRiemannian
+warning: GromovFillingArea/KeenHalpernBuserRiemannian.lean:28:5: Variable name `hpi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GromovFillingArea/KeenHalpernBuserRiemannian.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7413/7831] Replayed GromovFillingArea.LiouvilleConformalBounds
+warning: GromovFillingArea/LiouvilleConformalBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: GromovFillingArea/LiouvilleConformalBounds.lean:35:5: Variable name `h_kin` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_kin
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7417/7831] Replayed GromovFillingArea.MeusnierCurvatureBounds
+warning: GromovFillingArea/MeusnierCurvatureBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7423/7831] Replayed GromovFillingArea.MorseSweepoutGuthBounds
+warning: GromovFillingArea/MorseSweepoutGuthBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7429/7831] Replayed GromovFillingArea.NeumannBoundaryCalibrationBounds
+warning: GromovFillingArea/NeumannBoundaryCalibrationBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7445/7831] Replayed GromovFillingArea.PenroseIncompletenessBounds
+warning: GromovFillingArea/PenroseIncompletenessBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7449/7831] Replayed GromovFillingArea.RicciBourguignonYamabeBounds
+warning: GromovFillingArea/RicciBourguignonYamabeBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7679/7945] Replayed GromovFillingArea.SignedCoareaKernel
+warning: GromovFillingArea/SignedCoareaKernel.lean:66:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                        ↓
+  ⏎    (hq : |dx_qi - dx_qj| ≤ d_qiqj) :⏎⏎    |(dx_pi - dx_qi) / 2 - (dx_pj - dx_qj) / 2| ≤ (d_pipj + d_qiqj) / 2 := by⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [7683/7945] Replayed GromovFillingArea.Surgery1_KHBCollar
+warning: GromovFillingArea/Surgery1_KHBCollar.lean:8:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7685/7945] Replayed GromovFillingArea.Surgery2_SeparatingMeridian
+warning: GromovFillingArea/Surgery2_SeparatingMeridian.lean:6:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7689/7945] Replayed GromovFillingArea.Surgery4_CurveShortening
+warning: GromovFillingArea/Surgery4_CurveShortening.lean:6:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7701/7945] Replayed GromovFillingArea.SystolicPuCroftonBounds
+warning: GromovFillingArea/SystolicPuCroftonBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7711/7945] Replayed GromovFillingArea.TropicalAmoebaBounds
+warning: GromovFillingArea/TropicalAmoebaBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: GromovFillingArea/TropicalAmoebaBounds.lean:28:5: Variable name `h_betti` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h_betti
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [7966/7970] Building GromovFillingArea.SDPCertificate (50s)
+trace: .> LEAN_PATH=/Users/monodeep77/gromov_filling_area/.lake/packages/Cli/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/batteries/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/Qq/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/aesop/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/importGraph/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/plausible/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/packages/mathlib/.lake/build/lib/lean:/Users/monodeep77/gromov_filling_area/.lake/build/lib/lean /Users/monodeep77/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /Users/monodeep77/gromov_filling_area/GromovFillingArea/SDPCertificate.lean -o /Users/monodeep77/gromov_filling_area/.lake/build/lib/lean/GromovFillingArea/SDPCertificate.olean -i /Users/monodeep77/gromov_filling_area/.lake/build/lib/lean/GromovFillingArea/SDPCertificate.ilean -c /Users/monodeep77/gromov_filling_area/.lake/build/ir/GromovFillingArea/SDPCertificate.c --setup /Users/monodeep77/gromov_filling_area/.lake/build/ir/GromovFillingArea/SDPCertificate.setup.json --json
+warning: GromovFillingArea/SDPCertificate.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: GromovFillingArea/SDPCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: GromovFillingArea/SDPCertificate.lean:28:3: Application type mismatch: The argument
+  ![![963 / 1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![-3 / 10000, 261 / 10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ![0, -8 / 625, 1773 / 5000, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 3549 / 10000, 0, 0, 0, 0, 0, 0, 0, 0],
+    ![0, 0, 0, -9 / 10000, 261 / 10000, 0, 0, 0, 0, 0, 0, 0],
+    ![-4813 / 5000, -129 / 10000, -1 / 2000, -1 / 10000, -129 / 10000, 193 / 10000, 0, 0, 0, 0, 0, 0],
+    ![0, 0, 6821 / 10000, 6741 / 10000, 61 / 2500, 37 / 1000, 19 / 250, 0, 0, 0, 0, 0],
+    ![0, 0, 0, 0, 0, -1 / 10000, -11 / 2500, 129 / 5000, 0, 0, 0, 0],
+    ![-157 / 625, -17 / 5000, -1 / 10000, 281 / 10000, 1 / 1000, -1363 / 10000, -1823 / 10000, -447 / 10000,
+      907 / 10000, 0, 0, 0],
+    ![-621 / 2500, -33 / 10000, -283 / 10000, 0, 0, 1413 / 10000, 1849 / 10000, 321 / 10000, -221 / 2500, 209 / 10000,
+      0, 0],
+    ![0, 0, 0, 0, 0, 1 / 10000, 0, 0, 1 / 10000, -161 / 10000, 103 / 5000, 0],
+    ![0, 0, -1349 / 2000, -426 / 625, -247 / 10000, -37 / 1000, -361 / 5000, -31 / 2500, 19 / 5000, 101 / 10000,
+      -21 / 2500, 19 / 1250]]
+has type
+  Fin (Nat.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ →
+    Fin (Nat.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ → ℚ
+but is expected to have type
+  Bool
+in the application
+  !![![963 / 1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![-3 / 10000, 261 / 10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      ![0, -8 / 625, 1773 / 5000, 0, 0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 3549 / 10000, 0, 0, 0, 0, 0, 0, 0, 0],
+      ![0, 0, 0, -9 / 10000, 261 / 10000, 0, 0, 0, 0, 0, 0, 0],
+      ![-4813 / 5000, -129 / 10000, -1 / 2000, -1 / 10000, -129 / 10000, 193 / 10000, 0, 0, 0, 0, 0, 0],
+      ![0, 0, 6821 / 10000, 6741 / 10000, 61 / 2500, 37 / 1000, 19 / 250, 0, 0, 0, 0, 0],
+      ![0, 0, 0, 0, 0, -1 / 10000, -11 / 2500, 129 / 5000, 0, 0, 0, 0],
+      ![-157 / 625, -17 / 5000, -1 / 10000, 281 / 10000, 1 / 1000, -1363 / 10000, -1823 / 10000, -447 / 10000,
+        907 / 10000, 0, 0, 0],
+      ![-621 / 2500, -33 / 10000, -283 / 10000, 0, 0, 1413 / 10000, 1849 / 10000, 321 / 10000, -221 / 2500, 209 / 10000,
+        0, 0],
+      ![0, 0, 0, 0, 0, 1 / 10000, 0, 0, 1 / 10000, -161 / 10000, 103 / 5000, 0],
+      ![0, 0, -1349 / 2000, -426 / 625, -247 / 10000, -37 / 1000, -361 / 5000, -31 / 2500, 19 / 5000, 101 / 10000,
+        -21 / 2500, 19 / 1250]]
+error: GromovFillingArea/SDPCertificate.lean:43:3: Application type mismatch: The argument
+  ![![927369 / 1000000, -2889 / 10000000, 0, 0, 0, -4634919 / 5000000, 0, 0, -151191 / 625000, -598023 / 2500000, 0, 0],
+    ![-2889 / 10000000, 6813 / 10000000, -261 / 781250, 0, 0, -4791 / 100000000, 0, 0, -669 / 50000000,
+      -1161 / 100000000, 0, 0],
+    ![0, -261 / 781250, 25181 / 200000, 0, 0, -609 / 50000000, 12093633 / 50000000, 0, 403 / 50000000,
+      -499647 / 50000000, 0, -2391777 / 10000000],
+    ![0, 0, 0, 12595401 / 100000000, -31941 / 100000000, -3549 / 100000000, 23923809 / 100000000, 0, 997269 / 100000000,
+      0, 0, -755937 / 3125000],
+    ![0, 0, 0, -31941 / 100000000, 34101 / 50000000, -1683 / 5000000, 603 / 20000000, 0, 81 / 100000000, 0, 0,
+      -3123 / 100000000],
+    ![-4634919 / 5000000, -4791 / 100000000, -609 / 50000000, -3549 / 100000000, -1683 / 5000000, 92730433 / 100000000,
+      -57 / 6250000, -193 / 100000000, 23920273 / 100000000, 4837873 / 20000000, 193 / 100000000, 497 / 50000000],
+    ![0, 0, 12093633 / 50000000, 23923809 / 100000000, 603 / 20000000, -57 / 6250000, 46370579 / 50000000,
+      -3381 / 10000000, 1 / 2000000, -2293 / 100000000, 37 / 10000000, -92700189 / 100000000],
+    ![0, 0, 0, 0, 0, -193 / 100000000, -3381 / 10000000, 68501 / 100000000, -33751 / 100000000, 49 / 100000000,
+      -1 / 100000000, 73 / 50000000],
+    ![-151191 / 625000, -669 / 50000000, 403 / 50000000, 997269 / 100000000, 81 / 100000000, 23920273 / 100000000,
+      1 / 2000000, -33751 / 100000000, 6296959 / 50000000, -177 / 25000000, -57 / 12500000, -611 / 100000000],
+    ![-598023 / 2500000, -1161 / 100000000, -499647 / 50000000, 0, 0, 4837873 / 20000000, -2293 / 100000000,
+      49 / 100000000, -177 / 25000000, 6297491 / 50000000, -207 / 625000, -31 / 2500000],
+    ![0, 0, 0, 0, 0, 193 / 100000000, 37 / 10000000, -1 / 100000000, -57 / 12500000, -207 / 625000, 68359 / 100000000,
+      -33897 / 100000000],
+    ![0, 0, -2391777 / 10000000, -755937 / 3125000, -3123 / 100000000, 497 / 50000000, -92700189 / 100000000,
+      73 / 50000000, -611 / 100000000, -31 / 2500000, -33897 / 100000000, 18545851 / 20000000]]
+has type
+  Fin (Nat.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ →
+    Fin (Nat.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ → ℚ
+but is expected to have type
+  Bool
+in the application
+  !![![927369 / 1000000, -2889 / 10000000, 0, 0, 0, -4634919 / 5000000, 0, 0, -151191 / 625000, -598023 / 2500000, 0,
+        0],
+      ![-2889 / 10000000, 6813 / 10000000, -261 / 781250, 0, 0, -4791 / 100000000, 0, 0, -669 / 50000000,
+        -1161 / 100000000, 0, 0],
+      ![0, -261 / 781250, 25181 / 200000, 0, 0, -609 / 50000000, 12093633 / 50000000, 0, 403 / 50000000,
+        -499647 / 50000000, 0, -2391777 / 10000000],
+      ![0, 0, 0, 12595401 / 100000000, -31941 / 100000000, -3549 / 100000000, 23923809 / 100000000, 0,
+        997269 / 100000000, 0, 0, -755937 / 3125000],
+      ![0, 0, 0, -31941 / 100000000, 34101 / 50000000, -1683 / 5000000, 603 / 20000000, 0, 81 / 100000000, 0, 0,
+        -3123 / 100000000],
+      ![-4634919 / 5000000, -4791 / 100000000, -609 / 50000000, -3549 / 100000000, -1683 / 5000000,
+        92730433 / 100000000, -57 / 6250000, -193 / 100000000, 23920273 / 100000000, 4837873 / 20000000,
+        193 / 100000000, 497 / 50000000],
+      ![0, 0, 12093633 / 50000000, 23923809 / 100000000, 603 / 20000000, -57 / 6250000, 46370579 / 50000000,
+        -3381 / 10000000, 1 / 2000000, -2293 / 100000000, 37 / 10000000, -92700189 / 100000000],
+      ![0, 0, 0, 0, 0, -193 / 100000000, -3381 / 10000000, 68501 / 100000000, -33751 / 100000000, 49 / 100000000,
+        -1 / 100000000, 73 / 50000000],
+      ![-151191 / 625000, -669 / 50000000, 403 / 50000000, 997269 / 100000000, 81 / 100000000, 23920273 / 100000000,
+        1 / 2000000, -33751 / 100000000, 6296959 / 50000000, -177 / 25000000, -57 / 12500000, -611 / 100000000],
+      ![-598023 / 2500000, -1161 / 100000000, -499647 / 50000000, 0, 0, 4837873 / 20000000, -2293 / 100000000,
+        49 / 100000000, -177 / 25000000, 6297491 / 50000000, -207 / 625000, -31 / 2500000],
+      ![0, 0, 0, 0, 0, 193 / 100000000, 37 / 10000000, -1 / 100000000, -57 / 12500000, -207 / 625000, 68359 / 100000000,
+        -33897 / 100000000],
+      ![0, 0, -2391777 / 10000000, -755937 / 3125000, -3123 / 100000000, 497 / 50000000, -92700189 / 100000000,
+        73 / 50000000, -611 / 100000000, -31 / 2500000, -33897 / 100000000, 18545851 / 20000000]]
+error: GromovFillingArea/SDPCertificate.lean:58:58: unsolved goals
+case «0».«0»
+⊢ sorry () 0 0 =
+    sorry () 0 0 * sorry () 0 0 +
+      (sorry () 0 1 * sorry () 0 1 +
+        (sorry () 0 2 * sorry () 0 2 +
+          (sorry () 0 3 * sorry () 0 3 +
+            (sorry () 0 4 * sorry () 0 4 +
+              (sorry () 0 5 * sorry () 0 5 +
+                (sorry () 0 6 * sorry () 0 6 +
+                  (sorry () 0 7 * sorry () 0 7 +
+                    (sorry () 0 8 * sorry () 0 8 +
+                      (sorry () 0 9 * sorry () 0 9 +
+                        (sorry () 0 10 * sorry () 0 10 + sorry () 0 11 * sorry () 0 11))))))))))
+
+case «0».«1»
+⊢ sorry () 0 1 =
+    sorry () 0 0 * sorry () 1 0 +
+      (sorry () 0 1 * sorry () 1 1 +
+        (sorry () 0 2 * sorry () 1 2 +
+          (sorry () 0 3 * sorry () 1 3 +
+            (sorry () 0 4 * sorry () 1 4 +
+              (sorry () 0 5 * sorry () 1 5 +
+                (sorry () 0 6 * sorry () 1 6 +
+                  (sorry () 0 7 * sorry () 1 7 +
+                    (sorry () 0 8 * sorry () 1 8 +
+                      (sorry () 0 9 * sorry () 1 9 +
+                        (sorry () 0 10 * sorry () 1 10 + sorry () 0 11 * sorry () 1 11))))))))))
+
+case «0».«2»
+⊢ sorry () 0 2 =
+    sorry () 0 0 * sorry () 2 0 +
+      (sorry () 0 1 * sorry () 2 1 +
+        (sorry () 0 2 * sorry () 2 2 +
+          (sorry () 0 3 * sorry () 2 3 +
+            (sorry () 0 4 * sorry () 2 4 +
+              (sorry () 0 5 * sorry () 2 5 +
+                (sorry () 0 6 * sorry () 2 6 +
+                  (sorry () 0 7 * sorry () 2 7 +
+                    (sorry () 0 8 * sorry () 2 8 +
+                      (sorry () 0 9 * sorry () 2 9 +
+                        (sorry () 0 10 * sorry () 2 10 + sorry () 0 11 * sorry () 2 11))))))))))
+
+case «0».«3»
+⊢ sorry () 0 3 =
+    sorry () 0 0 * sorry () 3 0 +
+      (sorry () 0 1 * sorry () 3 1 +
+        (sorry () 0 2 * sorry () 3 2 +
+          (sorry () 0 3 * sorry () 3 3 +
+            (sorry () 0 4 * sorry () 3 4 +
+              (sorry () 0 5 * sorry () 3 5 +
+                (sorry () 0 6 * sorry () 3 6 +
+                  (sorry () 0 7 * sorry () 3 7 +
+                    (sorry () 0 8 * sorry () 3 8 +
+                      (sorry () 0 9 * sorry () 3 9 +
+                        (sorry () 0 10 * sorry () 3 10 + sorry () 0 11 * sorry () 3 11))))))))))
+
+case «0».«4»
+⊢ sorry () 0 4 =
+    sorry () 0 0 * sorry () 4 0 +
+      (sorry () 0 1 * sorry () 4 1 +
+        (sorry () 0 2 * sorry () 4 2 +
+          (sorry () 0 3 * sorry () 4 3 +
+            (sorry () 0 4 * sorry () 4 4 +
+              (sorry () 0 5 * sorry () 4 5 +
+                (sorry () 0 6 * sorry () 4 6 +
+                  (sorry () 0 7 * sorry () 4 7 +
+                    (sorry () 0 8 * sorry () 4 8 +
+                      (sorry () 0 9 * sorry () 4 9 +
+                        (sorry () 0 10 * sorry () 4 10 + sorry () 0 11 * sorry () 4 11))))))))))
+
+case «0».«5»
+⊢ sorry () 0 5 =
+    sorry () 0 0 * sorry () 5 0 +
+      (sorry () 0 1 * sorry () 5 1 +
+        (sorry () 0 2 * sorry () 5 2 +
+          (sorry () 0 3 * sorry () 5 3 +
+            (sorry () 0 4 * sorry () 5 4 +
+              (sorry () 0 5 * sorry () 5 5 +
+                (sorry () 0 6 * sorry () 5 6 +
+                  (sorry () 0 7 * sorry () 5 7 +
+                    (sorry () 0 8 * sorry () 5 8 +
+                      (sorry () 0 9 * sorry () 5 9 +
+                        (sorry () 0 10 * sorry () 5 10 + sorry () 0 11 * sorry () 5 11))))))))))
+
+case «0».«6»
+⊢ sorry () 0 6 =
+    sorry () 0 0 * sorry () 6 0 +
+      (sorry () 0 1 * sorry () 6 1 +
+        (sorry () 0 2 * sorry () 6 2 +
+          (sorry () 0 3 * sorry () 6 3 +
+            (sorry () 0 4 * sorry () 6 4 +
+              (sorry () 0 5 * sorry () 6 5 +
+                (sorry () 0 6 * sorry () 6 6 +
+                  (sorry () 0 7 * sorry () 6 7 +
+                    (sorry () 0 8 * sorry () 6 8 +
+                      (sorry () 0 9 * sorry () 6 9 +
+                        (sorry () 0 10 * sorry () 6 10 + sorry () 0 11 * sorry () 6 11))))))))))
+
+case «0».«7»
+⊢ sorry () 0 7 =
+    sorry () 0 0 * sorry () 7 0 +
+      (sorry () 0 1 * sorry () 7 1 +
+        (sorry () 0 2 * sorry () 7 2 +
+          (sorry () 0 3 * sorry () 7 3 +
+            (sorry () 0 4 * sorry () 7 4 +
+              (sorry () 0 5 * sorry () 7 5 +
+                (sorry () 0 6 * sorry () 7 6 +
+                  (sorry () 0 7 * sorry () 7 7 +
+                    (sorry () 0 8 * sorry () 7 8 +
+                      (sorry () 0 9 * sorry () 7 9 +
+                        (sorry () 0 10 * sorry () 7 10 + sorry () 0 11 * sorry () 7 11))))))))))
+
+case «0».«8»
+⊢ sorry () 0 8 =
+    sorry () 0 0 * sorry () 8 0 +
+      (sorry () 0 1 * sorry () 8 1 +
+        (sorry () 0 2 * sorry () 8 2 +
+          (sorry () 0 3 * sorry () 8 3 +
+            (sorry () 0 4 * sorry () 8 4 +
+              (sorry () 0 5 * sorry () 8 5 +
+                (sorry () 0 6 * sorry () 8 6 +
+                  (sorry () 0 7 * sorry () 8 7 +
+                    (sorry () 0 8 * sorry () 8 8 +
+                      (sorry () 0 9 * sorry () 8 9 +
+                        (sorry () 0 10 * sorry () 8 10 + sorry () 0 11 * sorry () 8 11))))))))))
+
+case «0».«9»
+⊢ sorry () 0 9 =
+    sorry () 0 0 * sorry () 9 0 +
+      (sorry () 0 1 * sorry () 9 1 +
+        (sorry () 0 2 * sorry () 9 2 +
+          (sorry () 0 3 * sorry () 9 3 +
+            (sorry () 0 4 * sorry () 9 4 +
+              (sorry () 0 5 * sorry () 9 5 +
+                (sorry () 0 6 * sorry () 9 6 +
+                  (sorry () 0 7 * sorry () 9 7 +
+                    (sorry () 0 8 * sorry () 9 8 +
+                      (sorry () 0 9 * sorry () 9 9 +
+                        (sorry () 0 10 * sorry () 9 10 + sorry () 0 11 * sorry () 9 11))))))))))
+
+case «0».«10»
+⊢ sorry () 0 10 =
+    sorry () 0 0 * sorry () 10 0 +
+      (sorry () 0 1 * sorry () 10 1 +
+        (sorry () 0 2 * sorry () 10 2 +
+          (sorry () 0 3 * sorry () 10 3 +
+            (sorry () 0 4 * sorry () 10 4 +
+              (sorry () 0 5 * sorry () 10 5 +
+                (sorry () 0 6 * sorry () 10 6 +
+                  (sorry () 0 7 * sorry () 10 7 +
+                    (sorry () 0 8 * sorry () 10 8 +
+                      (sorry () 0 9 * sorry () 10 9 +
+                        (sorry () 0 10 * sorry () 10 10 + sorry () 0 11 * sorry () 10 11))))))))))
+
+case «0».«11»
+⊢ sorry () 0 11 =
+    sorry () 0 0 * sorry () 11 0 +
+      (sorry () 0 1 * sorry () 11 1 +
+        (sorry () 0 2 * sorry () 11 2 +
+          (sorry () 0 3 * sorry () 11 3 +
+            (sorry () 0 4 * sorry () 11 4 +
+              (sorry () 0 5 * sorry () 11 5 +
+                (sorry () 0 6 * sorry () 11 6 +
+                  (sorry () 0 7 * sorry () 11 7 +
+                    (sorry () 0 8 * sorry () 11 8 +
+                      (sorry () 0 9 * sorry () 11 9 +
+                        (sorry () 0 10 * sorry () 11 10 + sorry () 0 11 * sorry () 11 11))))))))))
+
+case «1».«0»
+⊢ sorry () 1 0 =
+    sorry () 1 0 * sorry () 0 0 +
+      (sorry () 1 1 * sorry () 0 1 +
+        (sorry () 1 2 * sorry () 0 2 +
+          (sorry () 1 3 * sorry () 0 3 +
+            (sorry () 1 4 * sorry () 0 4 +
+              (sorry () 1 5 * sorry () 0 5 +
+                (sorry () 1 6 * sorry () 0 6 +
+                  (sorry () 1 7 * sorry () 0 7 +
+                    (sorry () 1 8 * sorry () 0 8 +
+                      (sorry () 1 9 * sorry () 0 9 +
+                        (sorry () 1 10 * sorry () 0 10 + sorry () 1 11 * sorry () 0 11))))))))))
+
+case «1».«1»
+⊢ sorry () 1 1 =
+    sorry () 1 0 * sorry () 1 0 +
+      (sorry () 1 1 * sorry () 1 1 +
+        (sorry () 1 2 * sorry () 1 2 +
+          (sorry () 1 3 * sorry () 1 3 +
+            (sorry () 1 4 * sorry () 1 4 +
+              (sorry () 1 5 * sorry () 1 5 +
+                (sorry () 1 6 * sorry () 1 6 +
+                  (sorry () 1 7 * sorry () 1 7 +
+                    (sorry () 1 8 * sorry () 1 8 +
+                      (sorry () 1 9 * sorry () 1 9 +
+                        (sorry () 1 10 * sorry () 1 10 + sorry () 1 11 * sorry () 1 11))))))))))
+
+case «1».«2»
+⊢ sorry () 1 2 =
+    sorry () 1 0 * sorry () 2 0 +
+      (sorry () 1 1 * sorry () 2 1 +
+        (sorry () 1 2 * sorry () 2 2 +
+          (sorry () 1 3 * sorry () 2 3 +
+            (sorry () 1 4 * sorry () 2 4 +
+              (sorry () 1 5 * sorry () 2 5 +
+                (sorry () 1 6 * sorry () 2 6 +
+                  (sorry () 1 7 * sorry () 2 7 +
+                    (sorry () 1 8 * sorry () 2 8 +
+                      (sorry () 1 9 * sorry () 2 9 +
+                        (sorry () 1 10 * sorry () 2 10 + sorry () 1 11 * sorry () 2 11))))))))))
+
+case «1».«3»
+⊢ sorry () 1 3 =
+    sorry () 1 0 * sorry () 3 0 +
+      (sorry () 1 1 * sorry () 3 1 +
+        (sorry () 1 2 * sorry () 3 2 +
+          (sorry () 1 3 * sorry () 3 3 +
+            (sorry () 1 4 * sorry () 3 4 +
+              (sorry () 1 5 * sorry () 3 5 +
+                (sorry () 1 6 * sorry () 3 6 +
+                  (sorry () 1 7 * sorry () 3 7 +
+                    (sorry () 1 8 * sorry () 3 8 +
+                      (sorry () 1 9 * sorry () 3 9 +
+                        (sorry () 1 10 * sorry () 3 10 + sorry () 1 11 * sorry () 3 11))))))))))
+
+case «1».«4»
+⊢ sorry () 1 4 =
+    sorry () 1 0 * sorry () 4 0 +
+      (sorry () 1 1 * sorry () 4 1 +
+        (sorry () 1 2 * sorry () 4 2 +
+          (sorry () 1 3 * sorry () 4 3 +
+            (sorry () 1 4 * sorry () 4 4 +
+              (sorry () 1 5 * sorry () 4 5 +
+                (sorry () 1 6 * sorry () 4 6 +
+                  (sorry () 1 7 * sorry () 4 7 +
+                    (sorry () 1 8 * sorry () 4 8 +
+                      (sorry () 1 9 * sorry () 4 9 +
+                        (sorry () 1 10 * sorry () 4 10 + sorry () 1 11 * sorry () 4 11))))))))))
+
+case «1».«5»
+⊢ sorry () 1 5 =
+    sorry () 1 0 * sorry () 5 0 +
+      (sorry () 1 1 * sorry () 5 1 +
+        (sorry () 1 2 * sorry () 5 2 +
+          (sorry () 1 3 * sorry () 5 3 +
+            (sorry () 1 4 * sorry () 5 4 +
+              (sorry () 1 5 * sorry () 5 5 +
+                (sorry () 1 6 * sorry () 5 6 +
+                  (sorry () 1 7 * sorry () 5 7 +
+                    (sorry () 1 8 * sorry () 5 8 +
+                      (sorry () 1 9 * sorry () 5 9 +
+                        (sorry () 1 10 * sorry () 5 10 + sorry () 1 11 * sorry () 5 11))))))))))
+
+case «1».«6»
+⊢ sorry () 1 6 =
+    sorry () 1 0 * sorry () 6 0 +
+      (sorry () 1 1 * sorry () 6 1 +
+        (sorry () 1 2 * sorry () 6 2 +
+          (sorry () 1 3 * sorry () 6 3 +
+            (sorry () 1 4 * sorry () 6 4 +
+              (sorry () 1 5 * sorry () 6 5 +
+                (sorry () 1 6 * sorry () 6 6 +
+                  (sorry () 1 7 * sorry () 6 7 +
+                    (sorry () 1 8 * sorry () 6 8 +
+                      (sorry () 1 9 * sorry () 6 9 +
+                        (sorry () 1 10 * sorry () 6 10 + sorry () 1 11 * sorry () 6 11))))))))))
+
+case «1».«7»
+⊢ sorry () 1 7 =
+    sorry () 1 0 * sorry () 7 0 +
+      (sorry () 1 1 * sorry () 7 1 +
+        (sorry () 1 2 * sorry () 7 2 +
+          (sorry () 1 3 * sorry () 7 3 +
+            (sorry () 1 4 * sorry () 7 4 +
+              (sorry () 1 5 * sorry () 7 5 +
+                (sorry () 1 6 * sorry () 7 6 +
+                  (sorry () 1 7 * sorry () 7 7 +
+                    (sorry () 1 8 * sorry () 7 8 +
+                      (sorry () 1 9 * sorry () 7 9 +
+                        (sorry () 1 10 * sorry () 7 10 + sorry () 1 11 * sorry () 7 11))))))))))
+
+case «1».«8»
+⊢ sorry () 1 8 =
+    sorry () 1 0 * sorry () 8 0 +
+      (sorry () 1 1 * sorry () 8 1 +
+        (sorry () 1 2 * sorry () 8 2 +
+          (sorry () 1 3 * sorry () 8 3 +
+            (sorry () 1 4 * sorry () 8 4 +
+              (sorry () 1 5 * sorry () 8 5 +
+                (sorry () 1 6 * sorry () 8 6 +
+                  (sorry () 1 7 * sorry () 8 7 +
+                    (sorry () 1 8 * sorry () 8 8 +
+                      (sorry () 1 9 * sorry () 8 9 +
+                        (sorry () 1 10 * sorry () 8 10 + sorry () 1 11 * sorry () 8 11))))))))))
+
+case «1».«9»
+⊢ sorry () 1 9 =
+    sorry () 1 0 * sorry () 9 0 +
+      (sorry () 1 1 * sorry () 9 1 +
+        (sorry () 1 2 * sorry () 9 2 +
+          (sorry () 1 3 * sorry () 9 3 +
+            (sorry () 1 4 * sorry () 9 4 +
+              (sorry () 1 5 * sorry () 9 5 +
+                (sorry () 1 6 * sorry () 9 6 +
+                  (sorry () 1 7 * sorry () 9 7 +
+                    (sorry () 1 8 * sorry () 9 8 +
+                      (sorry () 1 9 * sorry () 9 9 +
+                        (sorry () 1 10 * sorry () 9 10 + sorry () 1 11 * sorry () 9 11))))))))))
+
+case «1».«10»
+⊢ sorry () 1 10 =
+    sorry () 1 0 * sorry () 10 0 +
+      (sorry () 1 1 * sorry () 10 1 +
+        (sorry () 1 2 * sorry () 10 2 +
+          (sorry () 1 3 * sorry () 10 3 +
+            (sorry () 1 4 * sorry () 10 4 +
+              (sorry () 1 5 * sorry () 10 5 +
+                (sorry () 1 6 * sorry () 10 6 +
+                  (sorry () 1 7 * sorry () 10 7 +
+                    (sorry () 1 8 * sorry () 10 8 +
+                      (sorry () 1 9 * sorry () 10 9 +
+                        (sorry () 1 10 * sorry () 10 10 + sorry () 1 11 * sorry () 10 11))))))))))
+
+case «1».«11»
+⊢ sorry () 1 11 =
+    sorry () 1 0 * sorry () 11 0 +
+      (sorry () 1 1 * sorry () 11 1 +
+        (sorry () 1 2 * sorry () 11 2 +
+          (sorry () 1 3 * sorry () 11 3 +
+            (sorry () 1 4 * sorry () 11 4 +
+              (sorry () 1 5 * sorry () 11 5 +
+                (sorry () 1 6 * sorry () 11 6 +
+                  (sorry () 1 7 * sorry () 11 7 +
+                    (sorry () 1 8 * sorry () 11 8 +
+                      (sorry () 1 9 * sorry () 11 9 +
+                        (sorry () 1 10 * sorry () 11 10 + sorry () 1 11 * sorry () 11 11))))))))))
+
+case «2».«0»
+⊢ sorry () 2 0 =
+    sorry () 2 0 * sorry () 0 0 +
+      (sorry () 2 1 * sorry () 0 1 +
+        (sorry () 2 2 * sorry () 0 2 +
+          (sorry () 2 3 * sorry () 0 3 +
+            (sorry () 2 4 * sorry () 0 4 +
+              (sorry () 2 5 * sorry () 0 5 +
+                (sorry () 2 6 * sorry () 0 6 +
+                  (sorry () 2 7 * sorry () 0 7 +
+                    (sorry () 2 8 * sorry () 0 8 +
+                      (sorry () 2 9 * sorry () 0 9 +
+                        (sorry () 2 10 * sorry () 0 10 + sorry () 2 11 * sorry () 0 11))))))))))
+
+case «2».«1»
+⊢ sorry () 2 1 =
+    sorry () 2 0 * sorry () 1 0 +
+      (sorry () 2 1 * sorry () 1 1 +
+        (sorry () 2 2 * sorry () 1 2 +
+          (sorry () 2 3 * sorry () 1 3 +
+            (sorry () 2 4 * sorry () 1 4 +
+              (sorry () 2 5 * sorry () 1 5 +
+                (sorry () 2 6 * sorry () 1 6 +
+                  (sorry () 2 7 * sorry () 1 7 +
+                    (sorry () 2 8 * sorry () 1 8 +
+                      (sorry () 2 9 * sorry () 1 9 +
+                        (sorry () 2 10 * sorry () 1 10 + sorry () 2 11 * sorry () 1 11))))))))))
+
+case «2».«2»
+⊢ sorry () 2 2 =
+    sorry () 2 0 * sorry () 2 0 +
+      (sorry () 2 1 * sorry () 2 1 +
+        (sorry () 2 2 * sorry () 2 2 +
+          (sorry () 2 3 * sorry () 2 3 +
+            (sorry () 2 4 * sorry () 2 4 +
+              (sorry () 2 5 * sorry () 2 5 +
+                (sorry () 2 6 * sorry () 2 6 +
+                  (sorry () 2 7 * sorry () 2 7 +
+                    (sorry () 2 8 * sorry () 2 8 +
+                      (sorry () 2 9 * sorry () 2 9 +
+                        (sorry () 2 10 * sorry () 2 10 + sorry () 2 11 * sorry () 2 11))))))))))
+
+case «2».«3»
+⊢ sorry () 2 3 =
+    sorry () 2 0 * sorry () 3 0 +
+      (sorry () 2 1 * sorry () 3 1 +
+        (sorry () 2 2 * sorry () 3 2 +
+          (sorry () 2 3 * sorry () 3 3 +
+            (sorry () 2 4 * sorry () 3 4 +
+              (sorry () 2 5 * sorry () 3 5 +
+                (sorry () 2 6 * sorry () 3 6 +
+                  (sorry () 2 7 * sorry () 3 7 +
+                    (sorry () 2 8 * sorry () 3 8 +
+                      (sorry () 2 9 * sorry () 3 9 +
+                        (sorry () 2 10 * sorry () 3 10 + sorry () 2 11 * sorry () 3 11))))))))))
+
+case «2».«4»
+⊢ sorry () 2 4 =
+    sorry () 2 0 * sorry () 4 0 +
+      (sorry () 2 1 * sorry () 4 1 +
+        (sorry () 2 2 * sorry () 4 2 +
+          (sorry () 2 3 * sorry () 4 3 +
+            (sorry () 2 4 * sorry () 4 4 +
+              (sorry () 2 5 * sorry () 4 5 +
+                (sorry () 2 6 * sorry () 4 6 +
+                  (sorry () 2 7 * sorry () 4 7 +
+                    (sorry () 2 8 * sorry () 4 8 +
+                      (sorry () 2 9 * sorry () 4 9 +
+                        (sorry () 2 10 * sorry () 4 10 + sorry () 2 11 * sorry () 4 11))))))))))
+
+case «2».«5»
+⊢ sorry () 2 5 =
+    sorry () 2 0 * sorry () 5 0 +
+      (sorry () 2 1 * sorry () 5 1 +
+        (sorry () 2 2 * sorry () 5 2 +
+          (sorry () 2 3 * sorry () 5 3 +
+            (sorry () 2 4 * sorry () 5 4 +
+              (sorry () 2 5 * sorry () 5 5 +
+                (sorry () 2 6 * sorry () 5 6 +
+                  (sorry () 2 7 * sorry () 5 7 +
+                    (sorry () 2 8 * sorry () 5 8 +
+                      (sorry () 2 9 * sorry () 5 9 +
+                        (sorry () 2 10 * sorry () 5 10 + sorry () 2 11 * sorry () 5 11))))))))))
+
+case «2».«6»
+⊢ sorry () 2 6 =
+    sorry () 2 0 * sorry () 6 0 +
+      (sorry () 2 1 * sorry () 6 1 +
+        (sorry () 2 2 * sorry () 6 2 +
+          (sorry () 2 3 * sorry () 6 3 +
+            (sorry () 2 4 * sorry () 6 4 +
+              (sorry () 2 5 * sorry () 6 5 +
+                (sorry () 2 6 * sorry () 6 6 +
+                  (sorry () 2 7 * sorry () 6 7 +
+                    (sorry () 2 8 * sorry () 6 8 +
+                      (sorry () 2 9 * sorry () 6 9 +
+                        (sorry () 2 10 * sorry () 6 10 + sorry () 2 11 * sorry () 6 11))))))))))
+
+case «2».«7»
+⊢ sorry () 2 7 =
+    sorry () 2 0 * sorry () 7 0 +
+      (sorry () 2 1 * sorry () 7 1 +
+        (sorry () 2 2 * sorry () 7 2 +
+          (sorry () 2 3 * sorry () 7 3 +
+            (sorry () 2 4 * sorry () 7 4 +
+              (sorry () 2 5 * sorry () 7 5 +
+                (sorry () 2 6 * sorry () 7 6 +
+                  (sorry () 2 7 * sorry () 7 7 +
+                    (sorry () 2 8 * sorry () 7 8 +
+                      (sorry () 2 9 * sorry () 7 9 +
+                        (sorry () 2 10 * sorry () 7 10 + sorry () 2 11 * sorry () 7 11))))))))))
+
+case «2».«8»
+⊢ sorry () 2 8 =
+    sorry () 2 0 * sorry () 8 0 +
+      (sorry () 2 1 * sorry () 8 1 +
+        (sorry () 2 2 * sorry () 8 2 +
+          (sorry () 2 3 * sorry () 8 3 +
+            (sorry () 2 4 * sorry () 8 4 +
+              (sorry () 2 5 * sorry () 8 5 +
+                (sorry () 2 6 * sorry () 8 6 +
+                  (sorry () 2 7 * sorry () 8 7 +
+                    (sorry () 2 8 * sorry () 8 8 +
+                      (sorry () 2 9 * sorry () 8 9 +
+                        (sorry () 2 10 * sorry () 8 10 + sorry () 2 11 * sorry () 8 11))))))))))
+
+case «2».«9»
+⊢ sorry () 2 9 =
+    sorry () 2 0 * sorry () 9 0 +
+      (sorry () 2 1 * sorry () 9 1 +
+        (sorry () 2 2 * sorry () 9 2 +
+          (sorry () 2 3 * sorry () 9 3 +
+            (sorry () 2 4 * sorry () 9 4 +
+              (sorry () 2 5 * sorry () 9 5 +
+                (sorry () 2 6 * sorry () 9 6 +
+                  (sorry () 2 7 * sorry () 9 7 +
+                    (sorry () 2 8 * sorry () 9 8 +
+                      (sorry () 2 9 * sorry () 9 9 +
+                        (sorry () 2 10 * sorry () 9 10 + sorry () 2 11 * sorry () 9 11))))))))))
+
+case «2».«10»
+⊢ sorry () 2 10 =
+    sorry () 2 0 * sorry () 10 0 +
+      (sorry () 2 1 * sorry () 10 1 +
+        (sorry () 2 2 * sorry () 10 2 +
+          (sorry () 2 3 * sorry () 10 3 +
+            (sorry () 2 4 * sorry () 10 4 +
+              (sorry () 2 5 * sorry () 10 5 +
+                (sorry () 2 6 * sorry () 10 6 +
+                  (sorry () 2 7 * sorry () 10 7 +
+                    (sorry () 2 8 * sorry () 10 8 +
+                      (sorry () 2 9 * sorry () 10 9 +
+                        (sorry () 2 10 * sorry () 10 10 + sorry () 2 11 * sorry () 10 11))))))))))
+
+case «2».«11»
+⊢ sorry () 2 11 =
+    sorry () 2 0 * sorry () 11 0 +
+      (sorry () 2 1 * sorry () 11 1 +
+        (sorry () 2 2 * sorry () 11 2 +
+          (sorry () 2 3 * sorry () 11 3 +
+            (sorry () 2 4 * sorry () 11 4 +
+              (sorry () 2 5 * sorry () 11 5 +
+                (sorry () 2 6 * sorry () 11 6 +
+                  (sorry () 2 7 * sorry () 11 7 +
+                    (sorry () 2 8 * sorry () 11 8 +
+                      (sorry () 2 9 * sorry () 11 9 +
+                        (sorry () 2 10 * sorry () 11 10 + sorry () 2 11 * sorry () 11 11))))))))))
+
+case «3».«0»
+⊢ sorry () 3 0 =
+    sorry () 3 0 * sorry () 0 0 +
+      (sorry () 3 1 * sorry () 0 1 +
+        (sorry () 3 2 * sorry () 0 2 +
+          (sorry () 3 3 * sorry () 0 3 +
+            (sorry () 3 4 * sorry () 0 4 +
+              (sorry () 3 5 * sorry () 0 5 +
+                (sorry () 3 6 * sorry () 0 6 +
+                  (sorry () 3 7 * sorry () 0 7 +
+                    (sorry () 3 8 * sorry () 0 8 +
+                      (sorry () 3 9 * sorry () 0 9 +
+                        (sorry () 3 10 * sorry () 0 10 + sorry () 3 11 * sorry () 0 11))))))))))
+
+case «3».«1»
+⊢ sorry () 3 1 =
+    sorry () 3 0 * sorry () 1 0 +
+      (sorry () 3 1 * sorry () 1 1 +
+        (sorry () 3 2 * sorry () 1 2 +
+          (sorry () 3 3 * sorry () 1 3 +
+            (sorry () 3 4 * sorry () 1 4 +
+              (sorry () 3 5 * sorry () 1 5 +
+                (sorry () 3 6 * sorry () 1 6 +
+                  (sorry () 3 7 * sorry () 1 7 +
+                    (sorry () 3 8 * sorry () 1 8 +
+                      (sorry () 3 9 * sorry () 1 9 +
+                        (sorry () 3 10 * sorry () 1 10 + sorry () 3 11 * sorry () 1 11))))))))))
+
+case «3».«2»
+⊢ sorry () 3 2 =
+    sorry () 3 0 * sorry () 2 0 +
+      (sorry () 3 1 * sorry () 2 1 +
+        (sorry () 3 2 * sorry () 2 2 +
+          (sorry () 3 3 * sorry () 2 3 +
+            (sorry () 3 4 * sorry () 2 4 +
+              (sorry () 3 5 * sorry () 2 5 +
+                (sorry () 3 6 * sorry () 2 6 +
+                  (sorry () 3 7 * sorry () 2 7 +
+                    (sorry () 3 8 * sorry () 2 8 +
+                      (sorry () 3 9 * sorry () 2 9 +
+                        (sorry () 3 10 * sorry () 2 10 + sorry () 3 11 * sorry () 2 11))))))))))
+
+case «3».«3»
+⊢ sorry () 3 3 =
+    sorry () 3 0 * sorry () 3 0 +
+      (sorry () 3 1 * sorry () 3 1 +
+        (sorry () 3 2 * sorry () 3 2 +
+          (sorry () 3 3 * sorry () 3 3 +
+            (sorry () 3 4 * sorry () 3 4 +
+              (sorry () 3 5 * sorry () 3 5 +
+                (sorry () 3 6 * sorry () 3 6 +
+                  (sorry () 3 7 * sorry () 3 7 +
+                    (sorry () 3 8 * sorry () 3 8 +
+                      (sorry () 3 9 * sorry () 3 9 +
+                        (sorry () 3 10 * sorry () 3 10 + sorry () 3 11 * sorry () 3 11))))))))))
+
+case «3».«4»
+⊢ sorry () 3 4 =
+    sorry () 3 0 * sorry () 4 0 +
+      (sorry () 3 1 * sorry () 4 1 +
+        (sorry () 3 2 * sorry () 4 2 +
+          (sorry () 3 3 * sorry () 4 3 +
+            (sorry () 3 4 * sorry () 4 4 +
+              (sorry () 3 5 * sorry () 4 5 +
+                (sorry () 3 6 * sorry () 4 6 +
+                  (sorry () 3 7 * sorry () 4 7 +
+                    (sorry () 3 8 * sorry () 4 8 +
+                      (sorry () 3 9 * sorry () 4 9 +
+                        (sorry () 3 10 * sorry () 4 10 + sorry () 3 11 * sorry () 4 11))))))))))
+
+case «3».«5»
+⊢ sorry () 3 5 =
+    sorry () 3 0 * sorry () 5 0 +
+      (sorry () 3 1 * sorry () 5 1 +
+        (sorry () 3 2 * sorry () 5 2 +
+          (sorry () 3 3 * sorry () 5 3 +
+            (sorry () 3 4 * sorry () 5 4 +
+              (sorry () 3 5 * sorry () 5 5 +
+                (sorry () 3 6 * sorry () 5 6 +
+                  (sorry () 3 7 * sorry () 5 7 +
+                    (sorry () 3 8 * sorry () 5 8 +
+                      (sorry () 3 9 * sorry () 5 9 +
+                        (sorry () 3 10 * sorry () 5 10 + sorry () 3 11 * sorry () 5 11))))))))))
+
+case «3».«6»
+⊢ sorry () 3 6 =
+    sorry () 3 0 * sorry () 6 0 +
+      (sorry () 3 1 * sorry () 6 1 +
+        (sorry () 3 2 * sorry () 6 2 +
+          (sorry () 3 3 * sorry () 6 3 +
+            (sorry () 3 4 * sorry () 6 4 +
+              (sorry () 3 5 * sorry () 6 5 +
+                (sorry () 3 6 * sorry () 6 6 +
+                  (sorry () 3 7 * sorry () 6 7 +
+                    (sorry () 3 8 * sorry () 6 8 +
+                      (sorry () 3 9 * sorry () 6 9 +
+                        (sorry () 3 10 * sorry () 6 10 + sorry () 3 11 * sorry () 6 11))))))))))
+
+case «3».«7»
+⊢ sorry () 3 7 =
+    sorry () 3 0 * sorry () 7 0 +
+      (sorry () 3 1 * sorry () 7 1 +
+        (sorry () 3 2 * sorry () 7 2 +
+          (sorry () 3 3 * sorry () 7 3 +
+            (sorry () 3 4 * sorry () 7 4 +
+              (sorry () 3 5 * sorry () 7 5 +
+                (sorry () 3 6 * sorry () 7 6 +
+                  (sorry () 3 7 * sorry () 7 7 +
+                    (sorry () 3 8 * sorry () 7 8 +
+                      (sorry () 3 9 * sorry () 7 9 +
+                        (sorry () 3 10 * sorry () 7 10 + sorry () 3 11 * sorry () 7 11))))))))))
+
+case «3».«8»
+⊢ sorry () 3 8 =
+    sorry () 3 0 * sorry () 8 0 +
+      (sorry () 3 1 * sorry () 8 1 +
+        (sorry () 3 2 * sorry () 8 2 +
+          (sorry () 3 3 * sorry () 8 3 +
+            (sorry () 3 4 * sorry () 8 4 +
+              (sorry () 3 5 * sorry () 8 5 +
+                (sorry () 3 6 * sorry () 8 6 +
+                  (sorry () 3 7 * sorry () 8 7 +
+                    (sorry () 3 8 * sorry () 8 8 +
+                      (sorry () 3 9 * sorry () 8 9 +
+                        (sorry () 3 10 * sorry () 8 10 + sorry () 3 11 * sorry () 8 11))))))))))
+
+case «3».«9»
+⊢ sorry () 3 9 =
+    sorry () 3 0 * sorry () 9 0 +
+      (sorry () 3 1 * sorry () 9 1 +
+        (sorry () 3 2 * sorry () 9 2 +
+          (sorry () 3 3 * sorry () 9 3 +
+            (sorry () 3 4 * sorry () 9 4 +
+              (sorry () 3 5 * sorry () 9 5 +
+                (sorry () 3 6 * sorry () 9 6 +
+                  (sorry () 3 7 * sorry () 9 7 +
+                    (sorry () 3 8 * sorry () 9 8 +
+                      (sorry () 3 9 * sorry () 9 9 +
+                        (sorry () 3 10 * sorry () 9 10 + sorry () 3 11 * sorry () 9 11))))))))))
+
+case «3».«10»
+⊢ sorry () 3 10 =
+    sorry () 3 0 * sorry () 10 0 +
+      (sorry () 3 1 * sorry () 10 1 +
+        (sorry () 3 2 * sorry () 10 2 +
+          (sorry () 3 3 * sorry () 10 3 +
+            (sorry () 3 4 * sorry () 10 4 +
+              (sorry () 3 5 * sorry () 10 5 +
+                (sorry () 3 6 * sorry () 10 6 +
+                  (sorry () 3 7 * sorry () 10 7 +
+                    (sorry () 3 8 * sorry () 10 8 +
+                      (sorry () 3 9 * sorry () 10 9 +
+                        (sorry () 3 10 * sorry () 10 10 + sorry () 3 11 * sorry () 10 11))))))))))
+
+case «3».«11»
+⊢ sorry () 3 11 =
+    sorry () 3 0 * sorry () 11 0 +
+      (sorry () 3 1 * sorry () 11 1 +
+        (sorry () 3 2 * sorry () 11 2 +
+          (sorry () 3 3 * sorry () 11 3 +
+            (sorry () 3 4 * sorry () 11 4 +
+              (sorry () 3 5 * sorry () 11 5 +
+                (sorry () 3 6 * sorry () 11 6 +
+                  (sorry () 3 7 * sorry () 11 7 +
+                    (sorry () 3 8 * sorry () 11 8 +
+                      (sorry () 3 9 * sorry () 11 9 +
+                        (sorry () 3 10 * sorry () 11 10 + sorry () 3 11 * sorry () 11 11))))))))))
+
+case «4».«0»
+⊢ sorry () 4 0 =
+    sorry () 4 0 * sorry () 0 0 +
+      (sorry () 4 1 * sorry () 0 1 +
+        (sorry () 4 2 * sorry () 0 2 +
+          (sorry () 4 3 * sorry () 0 3 +
+            (sorry () 4 4 * sorry () 0 4 +
+              (sorry () 4 5 * sorry () 0 5 +
+                (sorry () 4 6 * sorry () 0 6 +
+                  (sorry () 4 7 * sorry () 0 7 +
+                    (sorry () 4 8 * sorry () 0 8 +
+                      (sorry () 4 9 * sorry () 0 9 +
+                        (sorry () 4 10 * sorry () 0 10 + sorry () 4 11 * sorry () 0 11))))))))))
+
+case «4».«1»
+⊢ sorry () 4 1 =
+    sorry () 4 0 * sorry () 1 0 +
+      (sorry () 4 1 * sorry () 1 1 +
+        (sorry () 4 2 * sorry () 1 2 +
+          (sorry () 4 3 * sorry () 1 3 +
+            (sorry () 4 4 * sorry () 1 4 +
+              (sorry () 4 5 * sorry () 1 5 +
+                (sorry () 4 6 * sorry () 1 6 +
+                  (sorry () 4 7 * sorry () 1 7 +
+                    (sorry () 4 8 * sorry () 1 8 +
+                      (sorry () 4 9 * sorry () 1 9 +
+                        (sorry () 4 10 * sorry () 1 10 + sorry () 4 11 * sorry () 1 11))))))))))
+
+case «4».«2»
+⊢ sorry () 4 2 =
+    sorry () 4 0 * sorry () 2 0 +
+      (sorry () 4 1 * sorry () 2 1 +
+        (sorry () 4 2 * sorry () 2 2 +
+          (sorry () 4 3 * sorry () 2 3 +
+            (sorry () 4 4 * sorry () 2 4 +
+              (sorry () 4 5 * sorry () 2 5 +
+                (sorry () 4 6 * sorry () 2 6 +
+                  (sorry () 4 7 * sorry () 2 7 +
+                    (sorry () 4 8 * sorry () 2 8 +
+                      (sorry () 4 9 * sorry () 2 9 +
+                        (sorry () 4 10 * sorry () 2 10 + sorry () 4 11 * sorry () 2 11))))))))))
+
+case «4».«3»
+⊢ sorry () 4 3 =
+    sorry () 4 0 * sorry () 3 0 +
+      (sorry () 4 1 * sorry () 3 1 +
+        (sorry () 4 2 * sorry () 3 2 +
+          (sorry () 4 3 * sorry () 3 3 +
+            (sorry () 4 4 * sorry () 3 4 +
+              (sorry () 4 5 * sorry () 3 5 +
+                (sorry () 4 6 * sorry () 3 6 +
+                  (sorry () 4 7 * sorry () 3 7 +
+                    (sorry () 4 8 * sorry () 3 8 +
+                      (sorry () 4 9 * sorry () 3 9 +
+                        (sorry () 4 10 * sorry () 3 10 + sorry () 4 11 * sorry () 3 11))))))))))
+
+case «4».«4»
+⊢ sorry () 4 4 =
+    sorry () 4 0 * sorry () 4 0 +
+      (sorry () 4 1 * sorry () 4 1 +
+        (sorry () 4 2 * sorry () 4 2 +
+          (sorry () 4 3 * sorry () 4 3 +
+            (sorry () 4 4 * sorry () 4 4 +
+              (sorry () 4 5 * sorry () 4 5 +
+                (sorry () 4 6 * sorry () 4 6 +
+                  (sorry () 4 7 * sorry () 4 7 +
+                    (sorry () 4 8 * sorry () 4 8 +
+                      (sorry () 4 9 * sorry () 4 9 +
+                        (sorry () 4 10 * sorry () 4 10 + sorry () 4 11 * sorry () 4 11))))))))))
+
+case «4».«5»
+⊢ sorry () 4 5 =
+    sorry () 4 0 * sorry () 5 0 +
+      (sorry () 4 1 * sorry () 5 1 +
+        (sorry () 4 2 * sorry () 5 2 +
+          (sorry () 4 3 * sorry () 5 3 +
+            (sorry () 4 4 * sorry () 5 4 +
+              (sorry () 4 5 * sorry () 5 5 +
+                (sorry () 4 6 * sorry () 5 6 +
+                  (sorry () 4 7 * sorry () 5 7 +
+                    (sorry () 4 8 * sorry () 5 8 +
+                      (sorry () 4 9 * sorry () 5 9 +
+                        (sorry () 4 10 * sorry () 5 10 + sorry () 4 11 * sorry () 5 11))))))))))
+
+case «4».«6»
+⊢ sorry () 4 6 =
+    sorry () 4 0 * sorry () 6 0 +
+      (sorry () 4 1 * sorry () 6 1 +
+        (sorry () 4 2 * sorry () 6 2 +
+          (sorry () 4 3 * sorry () 6 3 +
+            (sorry () 4 4 * sorry () 6 4 +
+              (sorry () 4 5 * sorry () 6 5 +
+                (sorry () 4 6 * sorry () 6 6 +
+                  (sorry () 4 7 * sorry () 6 7 +
+                    (sorry () 4 8 * sorry () 6 8 +
+                      (sorry () 4 9 * sorry () 6 9 +
+                        (sorry () 4 10 * sorry () 6 10 + sorry () 4 11 * sorry () 6 11))))))))))
+
+case «4».«7»
+⊢ sorry () 4 7 =
+    sorry () 4 0 * sorry () 7 0 +
+      (sorry () 4 1 * sorry () 7 1 +
+        (sorry () 4 2 * sorry () 7 2 +
+          (sorry () 4 3 * sorry () 7 3 +
+            (sorry () 4 4 * sorry () 7 4 +
+              (sorry () 4 5 * sorry () 7 5 +
+                (sorry () 4 6 * sorry () 7 6 +
+                  (sorry () 4 7 * sorry () 7 7 +
+                    (sorry () 4 8 * sorry () 7 8 +
+                      (sorry () 4 9 * sorry () 7 9 +
+                        (sorry () 4 10 * sorry () 7 10 + sorry () 4 11 * sorry () 7 11))))))))))
+
+case «4».«8»
+⊢ sorry () 4 8 =
+    sorry () 4 0 * sorry () 8 0 +
+      (sorry () 4 1 * sorry () 8 1 +
+        (sorry () 4 2 * sorry () 8 2 +
+          (sorry () 4 3 * sorry () 8 3 +
+            (sorry () 4 4 * sorry () 8 4 +
+              (sorry () 4 5 * sorry () 8 5 +
+                (sorry () 4 6 * sorry () 8 6 +
+                  (sorry () 4 7 * sorry () 8 7 +
+                    (sorry () 4 8 * sorry () 8 8 +
+                      (sorry () 4 9 * sorry () 8 9 +
+                        (sorry () 4 10 * sorry () 8 10 + sorry () 4 11 * sorry () 8 11))))))))))
+
+case «4».«9»
+⊢ sorry () 4 9 =
+    sorry () 4 0 * sorry () 9 0 +
+      (sorry () 4 1 * sorry () 9 1 +
+        (sorry () 4 2 * sorry () 9 2 +
+          (sorry () 4 3 * sorry () 9 3 +
+            (sorry () 4 4 * sorry () 9 4 +
+              (sorry () 4 5 * sorry () 9 5 +
+                (sorry () 4 6 * sorry () 9 6 +
+                  (sorry () 4 7 * sorry () 9 7 +
+                    (sorry () 4 8 * sorry () 9 8 +
+                      (sorry () 4 9 * sorry () 9 9 +
+                        (sorry () 4 10 * sorry () 9 10 + sorry () 4 11 * sorry () 9 11))))))))))
+
+case «4».«10»
+⊢ sorry () 4 10 =
+    sorry () 4 0 * sorry () 10 0 +
+      (sorry () 4 1 * sorry () 10 1 +
+        (sorry () 4 2 * sorry () 10 2 +
+          (sorry () 4 3 * sorry () 10 3 +
+            (sorry () 4 4 * sorry () 10 4 +
+              (sorry () 4 5 * sorry () 10 5 +
+                (sorry () 4 6 * sorry () 10 6 +
+                  (sorry () 4 7 * sorry () 10 7 +
+                    (sorry () 4 8 * sorry () 10 8 +
+                      (sorry () 4 9 * sorry () 10 9 +
+                        (sorry () 4 10 * sorry () 10 10 + sorry () 4 11 * sorry () 10 11))))))))))
+
+case «4».«11»
+⊢ sorry () 4 11 =
+    sorry () 4 0 * sorry () 11 0 +
+      (sorry () 4 1 * sorry () 11 1 +
+        (sorry () 4 2 * sorry () 11 2 +
+          (sorry () 4 3 * sorry () 11 3 +
+            (sorry () 4 4 * sorry () 11 4 +
+              (sorry () 4 5 * sorry () 11 5 +
+                (sorry () 4 6 * sorry () 11 6 +
+                  (sorry () 4 7 * sorry () 11 7 +
+                    (sorry () 4 8 * sorry () 11 8 +
+                      (sorry () 4 9 * sorry () 11 9 +
+                        (sorry () 4 10 * sorry () 11 10 + sorry () 4 11 * sorry () 11 11))))))))))
+
+case «5».«0»
+⊢ sorry () 5 0 =
+    sorry () 5 0 * sorry () 0 0 +
+      (sorry () 5 1 * sorry () 0 1 +
+        (sorry () 5 2 * sorry () 0 2 +
+          (sorry () 5 3 * sorry () 0 3 +
+            (sorry () 5 4 * sorry () 0 4 +
+              (sorry () 5 5 * sorry () 0 5 +
+                (sorry () 5 6 * sorry () 0 6 +
+                  (sorry () 5 7 * sorry () 0 7 +
+                    (sorry () 5 8 * sorry () 0 8 +
+                      (sorry () 5 9 * sorry () 0 9 +
+                        (sorry () 5 10 * sorry () 0 10 + sorry () 5 11 * sorry () 0 11))))))))))
+
+case «5».«1»
+⊢ sorry () 5 1 =
+    sorry () 5 0 * sorry () 1 0 +
+      (sorry () 5 1 * sorry () 1 1 +
+        (sorry () 5 2 * sorry () 1 2 +
+          (sorry () 5 3 * sorry () 1 3 +
+            (sorry () 5 4 * sorry () 1 4 +
+              (sorry () 5 5 * sorry () 1 5 +
+                (sorry () 5 6 * sorry () 1 6 +
+                  (sorry () 5 7 * sorry () 1 7 +
+                    (sorry () 5 8 * sorry () 1 8 +
+                      (sorry () 5 9 * sorry () 1 9 +
+                        (sorry () 5 10 * sorry () 1 10 + sorry () 5 11 * sorry () 1 11))))))))))
+
+case «5».«2»
+⊢ sorry () 5 2 =
+    sorry () 5 0 * sorry () 2 0 +
+      (sorry () 5 1 * sorry () 2 1 +
+        (sorry () 5 2 * sorry () 2 2 +
+          (sorry () 5 3 * sorry () 2 3 +
+            (sorry () 5 4 * sorry () 2 4 +
+              (sorry () 5 5 * sorry () 2 5 +
+                (sorry () 5 6 * sorry () 2 6 +
+                  (sorry () 5 7 * sorry () 2 7 +
+                    (sorry () 5 8 * sorry () 2 8 +
+                      (sorry () 5 9 * sorry () 2 9 +
+                        (sorry () 5 10 * sorry () 2 10 + sorry () 5 11 * sorry () 2 11))))))))))
+
+case «5».«3»
+⊢ sorry () 5 3 =
+    sorry () 5 0 * sorry () 3 0 +
+      (sorry () 5 1 * sorry () 3 1 +
+        (sorry () 5 2 * sorry () 3 2 +
+          (sorry () 5 3 * sorry () 3 3 +
+            (sorry () 5 4 * sorry () 3 4 +
+              (sorry () 5 5 * sorry () 3 5 +
+                (sorry () 5 6 * sorry () 3 6 +
+                  (sorry () 5 7 * sorry () 3 7 +
+                    (sorry () 5 8 * sorry () 3 8 +
+                      (sorry () 5 9 * sorry () 3 9 +
+                        (sorry () 5 10 * sorry () 3 10 + sorry () 5 11 * sorry () 3 11))))))))))
+
+case «5».«4»
+⊢ sorry () 5 4 =
+    sorry () 5 0 * sorry () 4 0 +
+      (sorry () 5 1 * sorry () 4 1 +
+        (sorry () 5 2 * sorry () 4 2 +
+          (sorry () 5 3 * sorry () 4 3 +
+            (sorry () 5 4 * sorry () 4 4 +
+              (sorry () 5 5 * sorry () 4 5 +
+                (sorry () 5 6 * sorry () 4 6 +
+                  (sorry () 5 7 * sorry () 4 7 +
+                    (sorry () 5 8 * sorry () 4 8 +
+                      (sorry () 5 9 * sorry () 4 9 +
+                        (sorry () 5 10 * sorry () 4 10 + sorry () 5 11 * sorry () 4 11))))))))))
+
+case «5».«5»
+⊢ sorry () 5 5 =
+    sorry () 5 0 * sorry () 5 0 +
+      (sorry () 5 1 * sorry () 5 1 +
+        (sorry () 5 2 * sorry () 5 2 +
+          (sorry () 5 3 * sorry () 5 3 +
+            (sorry () 5 4 * sorry () 5 4 +
+              (sorry () 5 5 * sorry () 5 5 +
+                (sorry () 5 6 * sorry () 5 6 +
+                  (sorry () 5 7 * sorry () 5 7 +
+                    (sorry () 5 8 * sorry () 5 8 +
+                      (sorry () 5 9 * sorry () 5 9 +
+                        (sorry () 5 10 * sorry () 5 10 + sorry () 5 11 * sorry () 5 11))))))))))
+
+case «5».«6»
+⊢ sorry () 5 6 =
+    sorry () 5 0 * sorry () 6 0 +
+      (sorry () 5 1 * sorry () 6 1 +
+        (sorry () 5 2 * sorry () 6 2 +
+          (sorry () 5 3 * sorry () 6 3 +
+            (sorry () 5 4 * sorry () 6 4 +
+              (sorry () 5 5 * sorry () 6 5 +
+                (sorry () 5 6 * sorry () 6 6 +
+                  (sorry () 5 7 * sorry () 6 7 +
+                    (sorry () 5 8 * sorry () 6 8 +
+                      (sorry () 5 9 * sorry () 6 9 +
+                        (sorry () 5 10 * sorry () 6 10 + sorry () 5 11 * sorry () 6 11))))))))))
+
+case «5».«7»
+⊢ sorry () 5 7 =
+    sorry () 5 0 * sorry () 7 0 +
+      (sorry () 5 1 * sorry () 7 1 +
+        (sorry () 5 2 * sorry () 7 2 +
+          (sorry () 5 3 * sorry () 7 3 +
+            (sorry () 5 4 * sorry () 7 4 +
+              (sorry () 5 5 * sorry () 7 5 +
+                (sorry () 5 6 * sorry () 7 6 +
+                  (sorry () 5 7 * sorry () 7 7 +
+                    (sorry () 5 8 * sorry () 7 8 +
+                      (sorry () 5 9 * sorry () 7 9 +
+                        (sorry () 5 10 * sorry () 7 10 + sorry () 5 11 * sorry () 7 11))))))))))
+
+case «5».«8»
+⊢ sorry () 5 8 =
+    sorry () 5 0 * sorry () 8 0 +
+      (sorry () 5 1 * sorry () 8 1 +
+        (sorry () 5 2 * sorry () 8 2 +
+          (sorry () 5 3 * sorry () 8 3 +
+            (sorry () 5 4 * sorry () 8 4 +
+              (sorry () 5 5 * sorry () 8 5 +
+                (sorry () 5 6 * sorry () 8 6 +
+                  (sorry () 5 7 * sorry () 8 7 +
+                    (sorry () 5 8 * sorry () 8 8 +
+                      (sorry () 5 9 * sorry () 8 9 +
+                        (sorry () 5 10 * sorry () 8 10 + sorry () 5 11 * sorry () 8 11))))))))))
+
+case «5».«9»
+⊢ sorry () 5 9 =
+    sorry () 5 0 * sorry () 9 0 +
+      (sorry () 5 1 * sorry () 9 1 +
+        (sorry () 5 2 * sorry () 9 2 +
+          (sorry () 5 3 * sorry () 9 3 +
+            (sorry () 5 4 * sorry () 9 4 +
+              (sorry () 5 5 * sorry () 9 5 +
+                (sorry () 5 6 * sorry () 9 6 +
+                  (sorry () 5 7 * sorry () 9 7 +
+                    (sorry () 5 8 * sorry () 9 8 +
+                      (sorry () 5 9 * sorry () 9 9 +
+                        (sorry () 5 10 * sorry () 9 10 + sorry () 5 11 * sorry () 9 11))))))))))
+
+case «5».«10»
+⊢ sorry () 5 10 =
+    sorry () 5 0 * sorry () 10 0 +
+      (sorry () 5 1 * sorry () 10 1 +
+        (sorry () 5 2 * sorry () 10 2 +
+          (sorry () 5 3 * sorry () 10 3 +
+            (sorry () 5 4 * sorry () 10 4 +
+              (sorry () 5 5 * sorry () 10 5 +
+                (sorry () 5 6 * sorry () 10 6 +
+                  (sorry () 5 7 * sorry () 10 7 +
+                    (sorry () 5 8 * sorry () 10 8 +
+                      (sorry () 5 9 * sorry () 10 9 +
+                        (sorry () 5 10 * sorry () 10 10 + sorry () 5 11 * sorry () 10 11))))))))))
+
+case «5».«11»
+⊢ sorry () 5 11 =
+    sorry () 5 0 * sorry () 11 0 +
+      (sorry () 5 1 * sorry () 11 1 +
+        (sorry () 5 2 * sorry () 11 2 +
+          (sorry () 5 3 * sorry () 11 3 +
+            (sorry () 5 4 * sorry () 11 4 +
+              (sorry () 5 5 * sorry () 11 5 +
+                (sorry () 5 6 * sorry () 11 6 +
+                  (sorry () 5 7 * sorry () 11 7 +
+                    (sorry () 5 8 * sorry () 11 8 +
+                      (sorry () 5 9 * sorry () 11 9 +
+                        (sorry () 5 10 * sorry () 11 10 + sorry () 5 11 * sorry () 11 11))))))))))
+
+case «6».«0»
+⊢ sorry () 6 0 =
+    sorry () 6 0 * sorry () 0 0 +
+      (sorry () 6 1 * sorry () 0 1 +
+        (sorry () 6 2 * sorry () 0 2 +
+          (sorry () 6 3 * sorry () 0 3 +
+            (sorry () 6 4 * sorry () 0 4 +
+              (sorry () 6 5 * sorry () 0 5 +
+                (sorry () 6 6 * sorry () 0 6 +
+                  (sorry () 6 7 * sorry () 0 7 +
+                    (sorry () 6 8 * sorry () 0 8 +
+                      (sorry () 6 9 * sorry () 0 9 +
+                        (sorry () 6 10 * sorry () 0 10 + sorry () 6 11 * sorry () 0 11))))))))))
+
+case «6».«1»
+⊢ sorry () 6 1 =
+    sorry () 6 0 * sorry () 1 0 +
+      (sorry () 6 1 * sorry () 1 1 +
+        (sorry () 6 2 * sorry () 1 2 +
+          (sorry () 6 3 * sorry () 1 3 +
+            (sorry () 6 4 * sorry () 1 4 +
+              (sorry () 6 5 * sorry () 1 5 +
+                (sorry () 6 6 * sorry () 1 6 +
+                  (sorry () 6 7 * sorry () 1 7 +
+                    (sorry () 6 8 * sorry () 1 8 +
+                      (sorry () 6 9 * sorry () 1 9 +
+                        (sorry () 6 10 * sorry () 1 10 + sorry () 6 11 * sorry () 1 11))))))))))
+
+case «6».«2»
+⊢ sorry () 6 2 =
+    sorry () 6 0 * sorry () 2 0 +
+      (sorry () 6 1 * sorry () 2 1 +
+        (sorry () 6 2 * sorry () 2 2 +
+          (sorry () 6 3 * sorry () 2 3 +
+            (sorry () 6 4 * sorry () 2 4 +
+              (sorry () 6 5 * sorry () 2 5 +
+                (sorry () 6 6 * sorry () 2 6 +
+                  (sorry () 6 7 * sorry () 2 7 +
+                    (sorry () 6 8 * sorry () 2 8 +
+                      (sorry () 6 9 * sorry () 2 9 +
+                        (sorry () 6 10 * sorry () 2 10 + sorry () 6 11 * sorry () 2 11))))))))))
+
+case «6».«3»
+⊢ sorry () 6 3 =
+    sorry () 6 0 * sorry () 3 0 +
+      (sorry () 6 1 * sorry () 3 1 +
+        (sorry () 6 2 * sorry () 3 2 +
+          (sorry () 6 3 * sorry () 3 3 +
+            (sorry () 6 4 * sorry () 3 4 +
+              (sorry () 6 5 * sorry () 3 5 +
+                (sorry () 6 6 * sorry () 3 6 +
+                  (sorry () 6 7 * sorry () 3 7 +
+                    (sorry () 6 8 * sorry () 3 8 +
+                      (sorry () 6 9 * sorry () 3 9 +
+                        (sorry () 6 10 * sorry () 3 10 + sorry () 6 11 * sorry () 3 11))))))))))
+
+case «6».«4»
+⊢ sorry () 6 4 =
+    sorry () 6 0 * sorry () 4 0 +
+      (sorry () 6 1 * sorry () 4 1 +
+        (sorry () 6 2 * sorry () 4 2 +
+          (sorry () 6 3 * sorry () 4 3 +
+            (sorry () 6 4 * sorry () 4 4 +
+              (sorry () 6 5 * sorry () 4 5 +
+                (sorry () 6 6 * sorry () 4 6 +
+                  (sorry () 6 7 * sorry () 4 7 +
+                    (sorry () 6 8 * sorry () 4 8 +
+                      (sorry () 6 9 * sorry () 4 9 +
+                        (sorry () 6 10 * sorry () 4 10 + sorry () 6 11 * sorry () 4 11))))))))))
+
+case «6».«5»
+⊢ sorry () 6 5 =
+    sorry () 6 0 * sorry () 5 0 +
+      (sorry () 6 1 * sorry () 5 1 +
+        (sorry () 6 2 * sorry () 5 2 +
+          (sorry () 6 3 * sorry () 5 3 +
+            (sorry () 6 4 * sorry () 5 4 +
+              (sorry () 6 5 * sorry () 5 5 +
+                (sorry () 6 6 * sorry () 5 6 +
+                  (sorry () 6 7 * sorry () 5 7 +
+                    (sorry () 6 8 * sorry () 5 8 +
+                      (sorry () 6 9 * sorry () 5 9 +
+                        (sorry () 6 10 * sorry () 5 10 + sorry () 6 11 * sorry () 5 11))))))))))
+
+case «6».«6»
+⊢ sorry () 6 6 =
+    sorry () 6 0 * sorry () 6 0 +
+      (sorry () 6 1 * sorry () 6 1 +
+        (sorry () 6 2 * sorry () 6 2 +
+          (sorry () 6 3 * sorry () 6 3 +
+            (sorry () 6 4 * sorry () 6 4 +
+              (sorry () 6 5 * sorry () 6 5 +
+                (sorry () 6 6 * sorry () 6 6 +
+                  (sorry () 6 7 * sorry () 6 7 +
+                    (sorry () 6 8 * sorry () 6 8 +
+                      (sorry () 6 9 * sorry () 6 9 +
+                        (sorry () 6 10 * sorry () 6 10 + sorry () 6 11 * sorry () 6 11))))))))))
+
+case «6».«7»
+⊢ sorry () 6 7 =
+    sorry () 6 0 * sorry () 7 0 +
+      (sorry () 6 1 * sorry () 7 1 +
+        (sorry () 6 2 * sorry () 7 2 +
+          (sorry () 6 3 * sorry () 7 3 +
+            (sorry () 6 4 * sorry () 7 4 +
+              (sorry () 6 5 * sorry () 7 5 +
+                (sorry () 6 6 * sorry () 7 6 +
+                  (sorry () 6 7 * sorry () 7 7 +
+                    (sorry () 6 8 * sorry () 7 8 +
+                      (sorry () 6 9 * sorry () 7 9 +
+                        (sorry () 6 10 * sorry () 7 10 + sorry () 6 11 * sorry () 7 11))))))))))
+
+case «6».«8»
+⊢ sorry () 6 8 =
+    sorry () 6 0 * sorry () 8 0 +
+      (sorry () 6 1 * sorry () 8 1 +
+        (sorry () 6 2 * sorry () 8 2 +
+          (sorry () 6 3 * sorry () 8 3 +
+            (sorry () 6 4 * sorry () 8 4 +
+              (sorry () 6 5 * sorry () 8 5 +
+                (sorry () 6 6 * sorry () 8 6 +
+                  (sorry () 6 7 * sorry () 8 7 +
+                    (sorry () 6 8 * sorry () 8 8 +
+                      (sorry () 6 9 * sorry () 8 9 +
+                        (sorry () 6 10 * sorry () 8 10 + sorry () 6 11 * sorry () 8 11))))))))))
+
+case «6».«9»
+⊢ sorry () 6 9 =
+    sorry () 6 0 * sorry () 9 0 +
+      (sorry () 6 1 * sorry () 9 1 +
+        (sorry () 6 2 * sorry () 9 2 +
+          (sorry () 6 3 * sorry () 9 3 +
+            (sorry () 6 4 * sorry () 9 4 +
+              (sorry () 6 5 * sorry () 9 5 +
+                (sorry () 6 6 * sorry () 9 6 +
+                  (sorry () 6 7 * sorry () 9 7 +
+                    (sorry () 6 8 * sorry () 9 8 +
+                      (sorry () 6 9 * sorry () 9 9 +
+                        (sorry () 6 10 * sorry () 9 10 + sorry () 6 11 * sorry () 9 11))))))))))
+
+case «6».«10»
+⊢ sorry () 6 10 =
+    sorry () 6 0 * sorry () 10 0 +
+      (sorry () 6 1 * sorry () 10 1 +
+        (sorry () 6 2 * sorry () 10 2 +
+          (sorry () 6 3 * sorry () 10 3 +
+            (sorry () 6 4 * sorry () 10 4 +
+              (sorry () 6 5 * sorry () 10 5 +
+                (sorry () 6 6 * sorry () 10 6 +
+                  (sorry () 6 7 * sorry () 10 7 +
+                    (sorry () 6 8 * sorry () 10 8 +
+                      (sorry () 6 9 * sorry () 10 9 +
+                        (sorry () 6 10 * sorry () 10 10 + sorry () 6 11 * sorry () 10 11))))))))))
+
+case «6».«11»
+⊢ sorry () 6 11 =
+    sorry () 6 0 * sorry () 11 0 +
+      (sorry () 6 1 * sorry () 11 1 +
+        (sorry () 6 2 * sorry () 11 2 +
+          (sorry () 6 3 * sorry () 11 3 +
+            (sorry () 6 4 * sorry () 11 4 +
+              (sorry () 6 5 * sorry () 11 5 +
+                (sorry () 6 6 * sorry () 11 6 +
+                  (sorry () 6 7 * sorry () 11 7 +
+                    (sorry () 6 8 * sorry () 11 8 +
+                      (sorry () 6 9 * sorry () 11 9 +
+                        (sorry () 6 10 * sorry () 11 10 + sorry () 6 11 * sorry () 11 11))))))))))
+
+case «7».«0»
+⊢ sorry () 7 0 =
+    sorry () 7 0 * sorry () 0 0 +
+      (sorry () 7 1 * sorry () 0 1 +
+        (sorry () 7 2 * sorry () 0 2 +
+          (sorry () 7 3 * sorry () 0 3 +
+            (sorry () 7 4 * sorry () 0 4 +
+              (sorry () 7 5 * sorry () 0 5 +
+                (sorry () 7 6 * sorry () 0 6 +
+                  (sorry () 7 7 * sorry () 0 7 +
+                    (sorry () 7 8 * sorry () 0 8 +
+                      (sorry () 7 9 * sorry () 0 9 +
+                        (sorry () 7 10 * sorry () 0 10 + sorry () 7 11 * sorry () 0 11))))))))))
+
+case «7».«1»
+⊢ sorry () 7 1 =
+    sorry () 7 0 * sorry () 1 0 +
+      (sorry () 7 1 * sorry () 1 1 +
+        (sorry () 7 2 * sorry () 1 2 +
+          (sorry () 7 3 * sorry () 1 3 +
+            (sorry () 7 4 * sorry () 1 4 +
+              (sorry () 7 5 * sorry () 1 5 +
+                (sorry () 7 6 * sorry () 1 6 +
+                  (sorry () 7 7 * sorry () 1 7 +
+                    (sorry () 7 8 * sorry () 1 8 +
+                      (sorry () 7 9 * sorry () 1 9 +
+                        (sorry () 7 10 * sorry () 1 10 + sorry () 7 11 * sorry () 1 11))))))))))
+
+case «7».«2»
+⊢ sorry () 7 2 =
+    sorry () 7 0 * sorry () 2 0 +
+      (sorry () 7 1 * sorry () 2 1 +
+        (sorry () 7 2 * sorry () 2 2 +
+          (sorry () 7 3 * sorry () 2 3 +
+            (sorry () 7 4 * sorry () 2 4 +
+              (sorry () 7 5 * sorry () 2 5 +
+                (sorry () 7 6 * sorry () 2 6 +
+                  (sorry () 7 7 * sorry () 2 7 +
+                    (sorry () 7 8 * sorry () 2 8 +
+                      (sorry () 7 9 * sorry () 2 9 +
+                        (sorry () 7 10 * sorry () 2 10 + sorry () 7 11 * sorry () 2 11))))))))))
+
+case «7».«3»
+⊢ sorry () 7 3 =
+    sorry () 7 0 * sorry () 3 0 +
+      (sorry () 7 1 * sorry () 3 1 +
+        (sorry () 7 2 * sorry () 3 2 +
+          (sorry () 7 3 * sorry () 3 3 +
+            (sorry () 7 4 * sorry () 3 4 +
+              (sorry () 7 5 * sorry () 3 5 +
+                (sorry () 7 6 * sorry () 3 6 +
+                  (sorry () 7 7 * sorry () 3 7 +
+                    (sorry () 7 8 * sorry () 3 8 +
+                      (sorry () 7 9 * sorry () 3 9 +
+                        (sorry () 7 10 * sorry () 3 10 + sorry () 7 11 * sorry () 3 11))))))))))
+
+case «7».«4»
+⊢ sorry () 7 4 =
+    sorry () 7 0 * sorry () 4 0 +
+      (sorry () 7 1 * sorry () 4 1 +
+        (sorry () 7 2 * sorry () 4 2 +
+          (sorry () 7 3 * sorry () 4 3 +
+            (sorry () 7 4 * sorry () 4 4 +
+              (sorry () 7 5 * sorry () 4 5 +
+                (sorry () 7 6 * sorry () 4 6 +
+                  (sorry () 7 7 * sorry () 4 7 +
+                    (sorry () 7 8 * sorry () 4 8 +
+                      (sorry () 7 9 * sorry () 4 9 +
+                        (sorry () 7 10 * sorry () 4 10 + sorry () 7 11 * sorry () 4 11))))))))))
+
+case «7».«5»
+⊢ sorry () 7 5 =
+    sorry () 7 0 * sorry () 5 0 +
+      (sorry () 7 1 * sorry () 5 1 +
+        (sorry () 7 2 * sorry () 5 2 +
+          (sorry () 7 3 * sorry () 5 3 +
+            (sorry () 7 4 * sorry () 5 4 +
+              (sorry () 7 5 * sorry () 5 5 +
+                (sorry () 7 6 * sorry () 5 6 +
+                  (sorry () 7 7 * sorry () 5 7 +
+                    (sorry () 7 8 * sorry () 5 8 +
+                      (sorry () 7 9 * sorry () 5 9 +
+                        (sorry () 7 10 * sorry () 5 10 + sorry () 7 11 * sorry () 5 11))))))))))
+
+case «7».«6»
+⊢ sorry () 7 6 =
+    sorry () 7 0 * sorry () 6 0 +
+      (sorry () 7 1 * sorry () 6 1 +
+        (sorry () 7 2 * sorry () 6 2 +
+          (sorry () 7 3 * sorry () 6 3 +
+            (sorry () 7 4 * sorry () 6 4 +
+              (sorry () 7 5 * sorry () 6 5 +
+                (sorry () 7 6 * sorry () 6 6 +
+                  (sorry () 7 7 * sorry () 6 7 +
+                    (sorry () 7 8 * sorry () 6 8 +
+                      (sorry () 7 9 * sorry () 6 9 +
+                        (sorry () 7 10 * sorry () 6 10 + sorry () 7 11 * sorry () 6 11))))))))))
+
+case «7».«7»
+⊢ sorry () 7 7 =
+    sorry () 7 0 * sorry () 7 0 +
+      (sorry () 7 1 * sorry () 7 1 +
+        (sorry () 7 2 * sorry () 7 2 +
+          (sorry () 7 3 * sorry () 7 3 +
+            (sorry () 7 4 * sorry () 7 4 +
+              (sorry () 7 5 * sorry () 7 5 +
+                (sorry () 7 6 * sorry () 7 6 +
+                  (sorry () 7 7 * sorry () 7 7 +
+                    (sorry () 7 8 * sorry () 7 8 +
+                      (sorry () 7 9 * sorry () 7 9 +
+                        (sorry () 7 10 * sorry () 7 10 + sorry () 7 11 * sorry () 7 11))))))))))
+
+case «7».«8»
+⊢ sorry () 7 8 =
+    sorry () 7 0 * sorry () 8 0 +
+      (sorry () 7 1 * sorry () 8 1 +
+        (sorry () 7 2 * sorry () 8 2 +
+          (sorry () 7 3 * sorry () 8 3 +
+            (sorry () 7 4 * sorry () 8 4 +
+              (sorry () 7 5 * sorry () 8 5 +
+                (sorry () 7 6 * sorry () 8 6 +
+                  (sorry () 7 7 * sorry () 8 7 +
+                    (sorry () 7 8 * sorry () 8 8 +
+                      (sorry () 7 9 * sorry () 8 9 +
+                        (sorry () 7 10 * sorry () 8 10 + sorry () 7 11 * sorry () 8 11))))))))))
+
+case «7».«9»
+⊢ sorry () 7 9 =
+    sorry () 7 0 * sorry () 9 0 +
+      (sorry () 7 1 * sorry () 9 1 +
+        (sorry () 7 2 * sorry () 9 2 +
+          (sorry () 7 3 * sorry () 9 3 +
+            (sorry () 7 4 * sorry () 9 4 +
+              (sorry () 7 5 * sorry () 9 5 +
+                (sorry () 7 6 * sorry () 9 6 +
+                  (sorry () 7 7 * sorry () 9 7 +
+                    (sorry () 7 8 * sorry () 9 8 +
+                      (sorry () 7 9 * sorry () 9 9 +
+                        (sorry () 7 10 * sorry () 9 10 + sorry () 7 11 * sorry () 9 11))))))))))
+
+case «7».«10»
+⊢ sorry () 7 10 =
+    sorry () 7 0 * sorry () 10 0 +
+      (sorry () 7 1 * sorry () 10 1 +
+        (sorry () 7 2 * sorry () 10 2 +
+          (sorry () 7 3 * sorry () 10 3 +
+            (sorry () 7 4 * sorry () 10 4 +
+              (sorry () 7 5 * sorry () 10 5 +
+                (sorry () 7 6 * sorry () 10 6 +
+                  (sorry () 7 7 * sorry () 10 7 +
+                    (sorry () 7 8 * sorry () 10 8 +
+                      (sorry () 7 9 * sorry () 10 9 +
+                        (sorry () 7 10 * sorry () 10 10 + sorry () 7 11 * sorry () 10 11))))))))))
+
+case «7».«11»
+⊢ sorry () 7 11 =
+    sorry () 7 0 * sorry () 11 0 +
+      (sorry () 7 1 * sorry () 11 1 +
+        (sorry () 7 2 * sorry () 11 2 +
+          (sorry () 7 3 * sorry () 11 3 +
+            (sorry () 7 4 * sorry () 11 4 +
+              (sorry () 7 5 * sorry () 11 5 +
+                (sorry () 7 6 * sorry () 11 6 +
+                  (sorry () 7 7 * sorry () 11 7 +
+                    (sorry () 7 8 * sorry () 11 8 +
+                      (sorry () 7 9 * sorry () 11 9 +
+                        (sorry () 7 10 * sorry () 11 10 + sorry () 7 11 * sorry () 11 11))))))))))
+
+case «8».«0»
+⊢ sorry () 8 0 =
+    sorry () 8 0 * sorry () 0 0 +
+      (sorry () 8 1 * sorry () 0 1 +
+        (sorry () 8 2 * sorry () 0 2 +
+          (sorry () 8 3 * sorry () 0 3 +
+            (sorry () 8 4 * sorry () 0 4 +
+              (sorry () 8 5 * sorry () 0 5 +
+                (sorry () 8 6 * sorry () 0 6 +
+                  (sorry () 8 7 * sorry () 0 7 +
+                    (sorry () 8 8 * sorry () 0 8 +
+                      (sorry () 8 9 * sorry () 0 9 +
+                        (sorry () 8 10 * sorry () 0 10 + sorry () 8 11 * sorry () 0 11))))))))))
+
+case «8».«1»
+⊢ sorry () 8 1 =
+    sorry () 8 0 * sorry () 1 0 +
+      (sorry () 8 1 * sorry () 1 1 +
+        (sorry () 8 2 * sorry () 1 2 +
+          (sorry () 8 3 * sorry () 1 3 +
+            (sorry () 8 4 * sorry () 1 4 +
+              (sorry () 8 5 * sorry () 1 5 +
+                (sorry () 8 6 * sorry () 1 6 +
+                  (sorry () 8 7 * sorry () 1 7 +
+                    (sorry () 8 8 * sorry () 1 8 +
+                      (sorry () 8 9 * sorry () 1 9 +
+                        (sorry () 8 10 * sorry () 1 10 + sorry () 8 11 * sorry () 1 11))))))))))
+
+case «8».«2»
+⊢ sorry () 8 2 =
+    sorry () 8 0 * sorry () 2 0 +
+      (sorry () 8 1 * sorry () 2 1 +
+        (sorry () 8 2 * sorry () 2 2 +
+          (sorry () 8 3 * sorry () 2 3 +
+            (sorry () 8 4 * sorry () 2 4 +
+              (sorry () 8 5 * sorry () 2 5 +
+                (sorry () 8 6 * sorry () 2 6 +
+                  (sorry () 8 7 * sorry () 2 7 +
+                    (sorry () 8 8 * sorry () 2 8 +
+                      (sorry () 8 9 * sorry () 2 9 +
+                        (sorry () 8 10 * sorry () 2 10 + sorry () 8 11 * sorry () 2 11))))))))))
+
+case «8».«3»
+⊢ sorry () 8 3 =
+    sorry () 8 0 * sorry () 3 0 +
+      (sorry () 8 1 * sorry () 3 1 +
+        (sorry () 8 2 * sorry () 3 2 +
+          (sorry () 8 3 * sorry () 3 3 +
+            (sorry () 8 4 * sorry () 3 4 +
+              (sorry () 8 5 * sorry () 3 5 +
+                (sorry () 8 6 * sorry () 3 6 +
+                  (sorry () 8 7 * sorry () 3 7 +
+                    (sorry () 8 8 * sorry () 3 8 +
+                      (sorry () 8 9 * sorry () 3 9 +
+                        (sorry () 8 10 * sorry () 3 10 + sorry () 8 11 * sorry () 3 11))))))))))
+
+case «8».«4»
+⊢ sorry () 8 4 =
+    sorry () 8 0 * sorry () 4 0 +
+      (sorry () 8 1 * sorry () 4 1 +
+        (sorry () 8 2 * sorry () 4 2 +
+          (sorry () 8 3 * sorry () 4 3 +
+            (sorry () 8 4 * sorry () 4 4 +
+              (sorry () 8 5 * sorry () 4 5 +
+                (sorry () 8 6 * sorry () 4 6 +
+                  (sorry () 8 7 * sorry () 4 7 +
+                    (sorry () 8 8 * sorry () 4 8 +
+                      (sorry () 8 9 * sorry () 4 9 +
+                        (sorry () 8 10 * sorry () 4 10 + sorry () 8 11 * sorry () 4 11))))))))))
+
+case «8».«5»
+⊢ sorry () 8 5 =
+    sorry () 8 0 * sorry () 5 0 +
+      (sorry () 8 1 * sorry () 5 1 +
+        (sorry () 8 2 * sorry () 5 2 +
+          (sorry () 8 3 * sorry () 5 3 +
+            (sorry () 8 4 * sorry () 5 4 +
+              (sorry () 8 5 * sorry () 5 5 +
+                (sorry () 8 6 * sorry () 5 6 +
+                  (sorry () 8 7 * sorry () 5 7 +
+                    (sorry () 8 8 * sorry () 5 8 +
+                      (sorry () 8 9 * sorry () 5 9 +
+                        (sorry () 8 10 * sorry () 5 10 + sorry () 8 11 * sorry () 5 11))))))))))
+
+case «8».«6»
+⊢ sorry () 8 6 =
+    sorry () 8 0 * sorry () 6 0 +
+      (sorry () 8 1 * sorry () 6 1 +
+        (sorry () 8 2 * sorry () 6 2 +
+          (sorry () 8 3 * sorry () 6 3 +
+            (sorry () 8 4 * sorry () 6 4 +
+              (sorry () 8 5 * sorry () 6 5 +
+                (sorry () 8 6 * sorry () 6 6 +
+                  (sorry () 8 7 * sorry () 6 7 +
+                    (sorry () 8 8 * sorry () 6 8 +
+                      (sorry () 8 9 * sorry () 6 9 +
+                        (sorry () 8 10 * sorry () 6 10 + sorry () 8 11 * sorry () 6 11))))))))))
+
+case «8».«7»
+⊢ sorry () 8 7 =
+    sorry () 8 0 * sorry () 7 0 +
+      (sorry () 8 1 * sorry () 7 1 +
+        (sorry () 8 2 * sorry () 7 2 +
+          (sorry () 8 3 * sorry () 7 3 +
+            (sorry () 8 4 * sorry () 7 4 +
+              (sorry () 8 5 * sorry () 7 5 +
+                (sorry () 8 6 * sorry () 7 6 +
+                  (sorry () 8 7 * sorry () 7 7 +
+                    (sorry () 8 8 * sorry () 7 8 +
+                      (sorry () 8 9 * sorry () 7 9 +
+                        (sorry () 8 10 * sorry () 7 10 + sorry () 8 11 * sorry () 7 11))))))))))
+
+case «8».«8»
+⊢ sorry () 8 8 =
+    sorry () 8 0 * sorry () 8 0 +
+      (sorry () 8 1 * sorry () 8 1 +
+        (sorry () 8 2 * sorry () 8 2 +
+          (sorry () 8 3 * sorry () 8 3 +
+            (sorry () 8 4 * sorry () 8 4 +
+              (sorry () 8 5 * sorry () 8 5 +
+                (sorry () 8 6 * sorry () 8 6 +
+                  (sorry () 8 7 * sorry () 8 7 +
+                    (sorry () 8 8 * sorry () 8 8 +
+                      (sorry () 8 9 * sorry () 8 9 +
+                        (sorry () 8 10 * sorry () 8 10 + sorry () 8 11 * sorry () 8 11))))))))))
+
+case «8».«9»
+⊢ sorry () 8 9 =
+    sorry () 8 0 * sorry () 9 0 +
+      (sorry () 8 1 * sorry () 9 1 +
+        (sorry () 8 2 * sorry () 9 2 +
+          (sorry () 8 3 * sorry () 9 3 +
+            (sorry () 8 4 * sorry () 9 4 +
+              (sorry () 8 5 * sorry () 9 5 +
+                (sorry () 8 6 * sorry () 9 6 +
+                  (sorry () 8 7 * sorry () 9 7 +
+                    (sorry () 8 8 * sorry () 9 8 +
+                      (sorry () 8 9 * sorry () 9 9 +
+                        (sorry () 8 10 * sorry () 9 10 + sorry () 8 11 * sorry () 9 11))))))))))
+
+case «8».«10»
+⊢ sorry () 8 10 =
+    sorry () 8 0 * sorry () 10 0 +
+      (sorry () 8 1 * sorry () 10 1 +
+        (sorry () 8 2 * sorry () 10 2 +
+          (sorry () 8 3 * sorry () 10 3 +
+            (sorry () 8 4 * sorry () 10 4 +
+              (sorry () 8 5 * sorry () 10 5 +
+                (sorry () 8 6 * sorry () 10 6 +
+                  (sorry () 8 7 * sorry () 10 7 +
+                    (sorry () 8 8 * sorry () 10 8 +
+                      (sorry () 8 9 * sorry () 10 9 +
+                        (sorry () 8 10 * sorry () 10 10 + sorry () 8 11 * sorry () 10 11))))))))))
+
+case «8».«11»
+⊢ sorry () 8 11 =
+    sorry () 8 0 * sorry () 11 0 +
+      (sorry () 8 1 * sorry () 11 1 +
+        (sorry () 8 2 * sorry () 11 2 +
+          (sorry () 8 3 * sorry () 11 3 +
+            (sorry () 8 4 * sorry () 11 4 +
+              (sorry () 8 5 * sorry () 11 5 +
+                (sorry () 8 6 * sorry () 11 6 +
+                  (sorry () 8 7 * sorry () 11 7 +
+                    (sorry () 8 8 * sorry () 11 8 +
+                      (sorry () 8 9 * sorry () 11 9 +
+                        (sorry () 8 10 * sorry () 11 10 + sorry () 8 11 * sorry () 11 11))))))))))
+
+case «9».«0»
+⊢ sorry () 9 0 =
+    sorry () 9 0 * sorry () 0 0 +
+      (sorry () 9 1 * sorry () 0 1 +
+        (sorry () 9 2 * sorry () 0 2 +
+          (sorry () 9 3 * sorry () 0 3 +
+            (sorry () 9 4 * sorry () 0 4 +
+              (sorry () 9 5 * sorry () 0 5 +
+                (sorry () 9 6 * sorry () 0 6 +
+                  (sorry () 9 7 * sorry () 0 7 +
+                    (sorry () 9 8 * sorry () 0 8 +
+                      (sorry () 9 9 * sorry () 0 9 +
+                        (sorry () 9 10 * sorry () 0 10 + sorry () 9 11 * sorry () 0 11))))))))))
+
+case «9».«1»
+⊢ sorry () 9 1 =
+    sorry () 9 0 * sorry () 1 0 +
+      (sorry () 9 1 * sorry () 1 1 +
+        (sorry () 9 2 * sorry () 1 2 +
+          (sorry () 9 3 * sorry () 1 3 +
+            (sorry () 9 4 * sorry () 1 4 +
+              (sorry () 9 5 * sorry () 1 5 +
+                (sorry () 9 6 * sorry () 1 6 +
+                  (sorry () 9 7 * sorry () 1 7 +
+                    (sorry () 9 8 * sorry () 1 8 +
+                      (sorry () 9 9 * sorry () 1 9 +
+                        (sorry () 9 10 * sorry () 1 10 + sorry () 9 11 * sorry () 1 11))))))))))
+
+case «9».«2»
+⊢ sorry () 9 2 =
+    sorry () 9 0 * sorry () 2 0 +
+      (sorry () 9 1 * sorry () 2 1 +
+        (sorry () 9 2 * sorry () 2 2 +
+          (sorry () 9 3 * sorry () 2 3 +
+            (sorry () 9 4 * sorry () 2 4 +
+              (sorry () 9 5 * sorry () 2 5 +
+                (sorry () 9 6 * sorry () 2 6 +
+                  (sorry () 9 7 * sorry () 2 7 +
+                    (sorry () 9 8 * sorry () 2 8 +
+                      (sorry () 9 9 * sorry () 2 9 +
+                        (sorry () 9 10 * sorry () 2 10 + sorry () 9 11 * sorry () 2 11))))))))))
+
+case «9».«3»
+⊢ sorry () 9 3 =
+    sorry () 9 0 * sorry () 3 0 +
+      (sorry () 9 1 * sorry () 3 1 +
+        (sorry () 9 2 * sorry () 3 2 +
+          (sorry () 9 3 * sorry () 3 3 +
+            (sorry () 9 4 * sorry () 3 4 +
+              (sorry () 9 5 * sorry () 3 5 +
+                (sorry () 9 6 * sorry () 3 6 +
+                  (sorry () 9 7 * sorry () 3 7 +
+                    (sorry () 9 8 * sorry () 3 8 +
+                      (sorry () 9 9 * sorry () 3 9 +
+                        (sorry () 9 10 * sorry () 3 10 + sorry () 9 11 * sorry () 3 11))))))))))
+
+case «9».«4»
+⊢ sorry () 9 4 =
+    sorry () 9 0 * sorry () 4 0 +
+      (sorry () 9 1 * sorry () 4 1 +
+        (sorry () 9 2 * sorry () 4 2 +
+          (sorry () 9 3 * sorry () 4 3 +
+            (sorry () 9 4 * sorry () 4 4 +
+              (sorry () 9 5 * sorry () 4 5 +
+                (sorry () 9 6 * sorry () 4 6 +
+                  (sorry () 9 7 * sorry () 4 7 +
+                    (sorry () 9 8 * sorry () 4 8 +
+                      (sorry () 9 9 * sorry () 4 9 +
+                        (sorry () 9 10 * sorry () 4 10 + sorry () 9 11 * sorry () 4 11))))))))))
+
+case «9».«5»
+⊢ sorry () 9 5 =
+    sorry () 9 0 * sorry () 5 0 +
+      (sorry () 9 1 * sorry () 5 1 +
+        (sorry () 9 2 * sorry () 5 2 +
+          (sorry () 9 3 * sorry () 5 3 +
+            (sorry () 9 4 * sorry () 5 4 +
+              (sorry () 9 5 * sorry () 5 5 +
+                (sorry () 9 6 * sorry () 5 6 +
+                  (sorry () 9 7 * sorry () 5 7 +
+                    (sorry () 9 8 * sorry () 5 8 +
+                      (sorry () 9 9 * sorry () 5 9 +
+                        (sorry () 9 10 * sorry () 5 10 + sorry () 9 11 * sorry () 5 11))))))))))
+
+case «9».«6»
+⊢ sorry () 9 6 =
+    sorry () 9 0 * sorry () 6 0 +
+      (sorry () 9 1 * sorry () 6 1 +
+        (sorry () 9 2 * sorry () 6 2 +
+          (sorry () 9 3 * sorry () 6 3 +
+            (sorry () 9 4 * sorry () 6 4 +
+              (sorry () 9 5 * sorry () 6 5 +
+                (sorry () 9 6 * sorry () 6 6 +
+                  (sorry () 9 7 * sorry () 6 7 +
+                    (sorry () 9 8 * sorry () 6 8 +
+                      (sorry () 9 9 * sorry () 6 9 +
+                        (sorry () 9 10 * sorry () 6 10 + sorry () 9 11 * sorry () 6 11))))))))))
+
+case «9».«7»
+⊢ sorry () 9 7 =
+    sorry () 9 0 * sorry () 7 0 +
+      (sorry () 9 1 * sorry () 7 1 +
+        (sorry () 9 2 * sorry () 7 2 +
+          (sorry () 9 3 * sorry () 7 3 +
+            (sorry () 9 4 * sorry () 7 4 +
+              (sorry () 9 5 * sorry () 7 5 +
+                (sorry () 9 6 * sorry () 7 6 +
+                  (sorry () 9 7 * sorry () 7 7 +
+                    (sorry () 9 8 * sorry () 7 8 +
+                      (sorry () 9 9 * sorry () 7 9 +
+                        (sorry () 9 10 * sorry () 7 10 + sorry () 9 11 * sorry () 7 11))))))))))
+
+case «9».«8»
+⊢ sorry () 9 8 =
+    sorry () 9 0 * sorry () 8 0 +
+      (sorry () 9 1 * sorry () 8 1 +
+        (sorry () 9 2 * sorry () 8 2 +
+          (sorry () 9 3 * sorry () 8 3 +
+            (sorry () 9 4 * sorry () 8 4 +
+              (sorry () 9 5 * sorry () 8 5 +
+                (sorry () 9 6 * sorry () 8 6 +
+                  (sorry () 9 7 * sorry () 8 7 +
+                    (sorry () 9 8 * sorry () 8 8 +
+                      (sorry () 9 9 * sorry () 8 9 +
+                        (sorry () 9 10 * sorry () 8 10 + sorry () 9 11 * sorry () 8 11))))))))))
+
+case «9».«9»
+⊢ sorry () 9 9 =
+    sorry () 9 0 * sorry () 9 0 +
+      (sorry () 9 1 * sorry () 9 1 +
+        (sorry () 9 2 * sorry () 9 2 +
+          (sorry () 9 3 * sorry () 9 3 +
+            (sorry () 9 4 * sorry () 9 4 +
+              (sorry () 9 5 * sorry () 9 5 +
+                (sorry () 9 6 * sorry () 9 6 +
+                  (sorry () 9 7 * sorry () 9 7 +
+                    (sorry () 9 8 * sorry () 9 8 +
+                      (sorry () 9 9 * sorry () 9 9 +
+                        (sorry () 9 10 * sorry () 9 10 + sorry () 9 11 * sorry () 9 11))))))))))
+
+case «9».«10»
+⊢ sorry () 9 10 =
+    sorry () 9 0 * sorry () 10 0 +
+      (sorry () 9 1 * sorry () 10 1 +
+        (sorry () 9 2 * sorry () 10 2 +
+          (sorry () 9 3 * sorry () 10 3 +
+            (sorry () 9 4 * sorry () 10 4 +
+              (sorry () 9 5 * sorry () 10 5 +
+                (sorry () 9 6 * sorry () 10 6 +
+                  (sorry () 9 7 * sorry () 10 7 +
+                    (sorry () 9 8 * sorry () 10 8 +
+                      (sorry () 9 9 * sorry () 10 9 +
+                        (sorry () 9 10 * sorry () 10 10 + sorry () 9 11 * sorry () 10 11))))))))))
+
+case «9».«11»
+⊢ sorry () 9 11 =
+    sorry () 9 0 * sorry () 11 0 +
+      (sorry () 9 1 * sorry () 11 1 +
+        (sorry () 9 2 * sorry () 11 2 +
+          (sorry () 9 3 * sorry () 11 3 +
+            (sorry () 9 4 * sorry () 11 4 +
+              (sorry () 9 5 * sorry () 11 5 +
+                (sorry () 9 6 * sorry () 11 6 +
+                  (sorry () 9 7 * sorry () 11 7 +
+                    (sorry () 9 8 * sorry () 11 8 +
+                      (sorry () 9 9 * sorry () 11 9 +
+                        (sorry () 9 10 * sorry () 11 10 + sorry () 9 11 * sorry () 11 11))))))))))
+
+case «10».«0»
+⊢ sorry () 10 0 =
+    sorry () 10 0 * sorry () 0 0 +
+      (sorry () 10 1 * sorry () 0 1 +
+        (sorry () 10 2 * sorry () 0 2 +
+          (sorry () 10 3 * sorry () 0 3 +
+            (sorry () 10 4 * sorry () 0 4 +
+              (sorry () 10 5 * sorry () 0 5 +
+                (sorry () 10 6 * sorry () 0 6 +
+                  (sorry () 10 7 * sorry () 0 7 +
+                    (sorry () 10 8 * sorry () 0 8 +
+                      (sorry () 10 9 * sorry () 0 9 +
+                        (sorry () 10 10 * sorry () 0 10 + sorry () 10 11 * sorry () 0 11))))))))))
+
+case «10».«1»
+⊢ sorry () 10 1 =
+    sorry () 10 0 * sorry () 1 0 +
+      (sorry () 10 1 * sorry () 1 1 +
+        (sorry () 10 2 * sorry () 1 2 +
+          (sorry () 10 3 * sorry () 1 3 +
+            (sorry () 10 4 * sorry () 1 4 +
+              (sorry () 10 5 * sorry () 1 5 +
+                (sorry () 10 6 * sorry () 1 6 +
+                  (sorry () 10 7 * sorry () 1 7 +
+                    (sorry () 10 8 * sorry () 1 8 +
+                      (sorry () 10 9 * sorry () 1 9 +
+                        (sorry () 10 10 * sorry () 1 10 + sorry () 10 11 * sorry () 1 11))))))))))
+
+case «10».«2»
+⊢ sorry () 10 2 =
+    sorry () 10 0 * sorry () 2 0 +
+      (sorry () 10 1 * sorry () 2 1 +
+        (sorry () 10 2 * sorry () 2 2 +
+          (sorry () 10 3 * sorry () 2 3 +
+            (sorry () 10 4 * sorry () 2 4 +
+              (sorry () 10 5 * sorry () 2 5 +
+                (sorry () 10 6 * sorry () 2 6 +
+                  (sorry () 10 7 * sorry () 2 7 +
+                    (sorry () 10 8 * sorry () 2 8 +
+                      (sorry () 10 9 * sorry () 2 9 +
+                        (sorry () 10 10 * sorry () 2 10 + sorry () 10 11 * sorry () 2 11))))))))))
+
+case «10».«3»
+⊢ sorry () 10 3 =
+    sorry () 10 0 * sorry () 3 0 +
+      (sorry () 10 1 * sorry () 3 1 +
+        (sorry () 10 2 * sorry () 3 2 +
+          (sorry () 10 3 * sorry () 3 3 +
+            (sorry () 10 4 * sorry () 3 4 +
+              (sorry () 10 5 * sorry () 3 5 +
+                (sorry () 10 6 * sorry () 3 6 +
+                  (sorry () 10 7 * sorry () 3 7 +
+                    (sorry () 10 8 * sorry () 3 8 +
+                      (sorry () 10 9 * sorry () 3 9 +
+                        (sorry () 10 10 * sorry () 3 10 + sorry () 10 11 * sorry () 3 11))))))))))
+
+case «10».«4»
+⊢ sorry () 10 4 =
+    sorry () 10 0 * sorry () 4 0 +
+      (sorry () 10 1 * sorry () 4 1 +
+        (sorry () 10 2 * sorry () 4 2 +
+          (sorry () 10 3 * sorry () 4 3 +
+            (sorry () 10 4 * sorry () 4 4 +
+              (sorry () 10 5 * sorry () 4 5 +
+                (sorry () 10 6 * sorry () 4 6 +
+                  (sorry () 10 7 * sorry () 4 7 +
+                    (sorry () 10 8 * sorry () 4 8 +
+                      (sorry () 10 9 * sorry () 4 9 +
+                        (sorry () 10 10 * sorry () 4 10 + sorry () 10 11 * sorry () 4 11))))))))))
+
+case «10».«5»
+⊢ sorry () 10 5 =
+    sorry () 10 0 * sorry () 5 0 +
+      (sorry () 10 1 * sorry () 5 1 +
+        (sorry () 10 2 * sorry () 5 2 +
+          (sorry () 10 3 * sorry () 5 3 +
+            (sorry () 10 4 * sorry () 5 4 +
+              (sorry () 10 5 * sorry () 5 5 +
+                (sorry () 10 6 * sorry () 5 6 +
+                  (sorry () 10 7 * sorry () 5 7 +
+                    (sorry () 10 8 * sorry () 5 8 +
+                      (sorry () 10 9 * sorry () 5 9 +
+                        (sorry () 10 10 * sorry () 5 10 + sorry () 10 11 * sorry () 5 11))))))))))
+
+case «10».«6»
+⊢ sorry () 10 6 =
+    sorry () 10 0 * sorry () 6 0 +
+      (sorry () 10 1 * sorry () 6 1 +
+        (sorry () 10 2 * sorry () 6 2 +
+          (sorry () 10 3 * sorry () 6 3 +
+            (sorry () 10 4 * sorry () 6 4 +
+              (sorry () 10 5 * sorry () 6 5 +
+                (sorry () 10 6 * sorry () 6 6 +
+                  (sorry () 10 7 * sorry () 6 7 +
+                    (sorry () 10 8 * sorry () 6 8 +
+                      (sorry () 10 9 * sorry () 6 9 +
+                        (sorry () 10 10 * sorry () 6 10 + sorry () 10 11 * sorry () 6 11))))))))))
+
+case «10».«7»
+⊢ sorry () 10 7 =
+    sorry () 10 0 * sorry () 7 0 +
+      (sorry () 10 1 * sorry () 7 1 +
+        (sorry () 10 2 * sorry () 7 2 +
+          (sorry () 10 3 * sorry () 7 3 +
+            (sorry () 10 4 * sorry () 7 4 +
+              (sorry () 10 5 * sorry () 7 5 +
+                (sorry () 10 6 * sorry () 7 6 +
+                  (sorry () 10 7 * sorry () 7 7 +
+                    (sorry () 10 8 * sorry () 7 8 +
+                      (sorry () 10 9 * sorry () 7 9 +
+                        (sorry () 10 10 * sorry () 7 10 + sorry () 10 11 * sorry () 7 11))))))))))
+
+case «10».«8»
+⊢ sorry () 10 8 =
+    sorry () 10 0 * sorry () 8 0 +
+      (sorry () 10 1 * sorry () 8 1 +
+        (sorry () 10 2 * sorry () 8 2 +
+          (sorry () 10 3 * sorry () 8 3 +
+            (sorry () 10 4 * sorry () 8 4 +
+              (sorry () 10 5 * sorry () 8 5 +
+                (sorry () 10 6 * sorry () 8 6 +
+                  (sorry () 10 7 * sorry () 8 7 +
+                    (sorry () 10 8 * sorry () 8 8 +
+                      (sorry () 10 9 * sorry () 8 9 +
+                        (sorry () 10 10 * sorry () 8 10 + sorry () 10 11 * sorry () 8 11))))))))))
+
+case «10».«9»
+⊢ sorry () 10 9 =
+    sorry () 10 0 * sorry () 9 0 +
+      (sorry () 10 1 * sorry () 9 1 +
+        (sorry () 10 2 * sorry () 9 2 +
+          (sorry () 10 3 * sorry () 9 3 +
+            (sorry () 10 4 * sorry () 9 4 +
+              (sorry () 10 5 * sorry () 9 5 +
+                (sorry () 10 6 * sorry () 9 6 +
+                  (sorry () 10 7 * sorry () 9 7 +
+                    (sorry () 10 8 * sorry () 9 8 +
+                      (sorry () 10 9 * sorry () 9 9 +
+                        (sorry () 10 10 * sorry () 9 10 + sorry () 10 11 * sorry () 9 11))))))))))
+
+case «10».«10»
+⊢ sorry () 10 10 =
+    sorry () 10 0 * sorry () 10 0 +
+      (sorry () 10 1 * sorry () 10 1 +
+        (sorry () 10 2 * sorry () 10 2 +
+          (sorry () 10 3 * sorry () 10 3 +
+            (sorry () 10 4 * sorry () 10 4 +
+              (sorry () 10 5 * sorry () 10 5 +
+                (sorry () 10 6 * sorry () 10 6 +
+                  (sorry () 10 7 * sorry () 10 7 +
+                    (sorry () 10 8 * sorry () 10 8 +
+                      (sorry () 10 9 * sorry () 10 9 +
+                        (sorry () 10 10 * sorry () 10 10 + sorry () 10 11 * sorry () 10 11))))))))))
+
+case «10».«11»
+⊢ sorry () 10 11 =
+    sorry () 10 0 * sorry () 11 0 +
+      (sorry () 10 1 * sorry () 11 1 +
+        (sorry () 10 2 * sorry () 11 2 +
+          (sorry () 10 3 * sorry () 11 3 +
+            (sorry () 10 4 * sorry () 11 4 +
+              (sorry () 10 5 * sorry () 11 5 +
+                (sorry () 10 6 * sorry () 11 6 +
+                  (sorry () 10 7 * sorry () 11 7 +
+                    (sorry () 10 8 * sorry () 11 8 +
+                      (sorry () 10 9 * sorry () 11 9 +
+                        (sorry () 10 10 * sorry () 11 10 + sorry () 10 11 * sorry () 11 11))))))))))
+
+case «11».«0»
+⊢ sorry () 11 0 =
+    sorry () 11 0 * sorry () 0 0 +
+      (sorry () 11 1 * sorry () 0 1 +
+        (sorry () 11 2 * sorry () 0 2 +
+          (sorry () 11 3 * sorry () 0 3 +
+            (sorry () 11 4 * sorry () 0 4 +
+              (sorry () 11 5 * sorry () 0 5 +
+                (sorry () 11 6 * sorry () 0 6 +
+                  (sorry () 11 7 * sorry () 0 7 +
+                    (sorry () 11 8 * sorry () 0 8 +
+                      (sorry () 11 9 * sorry () 0 9 +
+                        (sorry () 11 10 * sorry () 0 10 + sorry () 11 11 * sorry () 0 11))))))))))
+
+case «11».«1»
+⊢ sorry () 11 1 =
+    sorry () 11 0 * sorry () 1 0 +
+      (sorry () 11 1 * sorry () 1 1 +
+        (sorry () 11 2 * sorry () 1 2 +
+          (sorry () 11 3 * sorry () 1 3 +
+            (sorry () 11 4 * sorry () 1 4 +
+              (sorry () 11 5 * sorry () 1 5 +
+                (sorry () 11 6 * sorry () 1 6 +
+                  (sorry () 11 7 * sorry () 1 7 +
+                    (sorry () 11 8 * sorry () 1 8 +
+                      (sorry () 11 9 * sorry () 1 9 +
+                        (sorry () 11 10 * sorry () 1 10 + sorry () 11 11 * sorry () 1 11))))))))))
+
+case «11».«2»
+⊢ sorry () 11 2 =
+    sorry () 11 0 * sorry () 2 0 +
+      (sorry () 11 1 * sorry () 2 1 +
+        (sorry () 11 2 * sorry () 2 2 +
+          (sorry () 11 3 * sorry () 2 3 +
+            (sorry () 11 4 * sorry () 2 4 +
+              (sorry () 11 5 * sorry () 2 5 +
+                (sorry () 11 6 * sorry () 2 6 +
+                  (sorry () 11 7 * sorry () 2 7 +
+                    (sorry () 11 8 * sorry () 2 8 +
+                      (sorry () 11 9 * sorry () 2 9 +
+                        (sorry () 11 10 * sorry () 2 10 + sorry () 11 11 * sorry () 2 11))))))))))
+
+case «11».«3»
+⊢ sorry () 11 3 =
+    sorry () 11 0 * sorry () 3 0 +
+      (sorry () 11 1 * sorry () 3 1 +
+        (sorry () 11 2 * sorry () 3 2 +
+          (sorry () 11 3 * sorry () 3 3 +
+            (sorry () 11 4 * sorry () 3 4 +
+              (sorry () 11 5 * sorry () 3 5 +
+                (sorry () 11 6 * sorry () 3 6 +
+                  (sorry () 11 7 * sorry () 3 7 +
+                    (sorry () 11 8 * sorry () 3 8 +
+                      (sorry () 11 9 * sorry () 3 9 +
+                        (sorry () 11 10 * sorry () 3 10 + sorry () 11 11 * sorry () 3 11))))))))))
+
+case «11».«4»
+⊢ sorry () 11 4 =
+    sorry () 11 0 * sorry () 4 0 +
+      (sorry () 11 1 * sorry () 4 1 +
+        (sorry () 11 2 * sorry () 4 2 +
+          (sorry () 11 3 * sorry () 4 3 +
+            (sorry () 11 4 * sorry () 4 4 +
+              (sorry () 11 5 * sorry () 4 5 +
+                (sorry () 11 6 * sorry () 4 6 +
+                  (sorry () 11 7 * sorry () 4 7 +
+                    (sorry () 11 8 * sorry () 4 8 +
+                      (sorry () 11 9 * sorry () 4 9 +
+                        (sorry () 11 10 * sorry () 4 10 + sorry () 11 11 * sorry () 4 11))))))))))
+
+case «11».«5»
+⊢ sorry () 11 5 =
+    sorry () 11 0 * sorry () 5 0 +
+      (sorry () 11 1 * sorry () 5 1 +
+        (sorry () 11 2 * sorry () 5 2 +
+          (sorry () 11 3 * sorry () 5 3 +
+            (sorry () 11 4 * sorry () 5 4 +
+              (sorry () 11 5 * sorry () 5 5 +
+                (sorry () 11 6 * sorry () 5 6 +
+                  (sorry () 11 7 * sorry () 5 7 +
+                    (sorry () 11 8 * sorry () 5 8 +
+                      (sorry () 11 9 * sorry () 5 9 +
+                        (sorry () 11 10 * sorry () 5 10 + sorry () 11 11 * sorry () 5 11))))))))))
+
+case «11».«6»
+⊢ sorry () 11 6 =
+    sorry () 11 0 * sorry () 6 0 +
+      (sorry () 11 1 * sorry () 6 1 +
+        (sorry () 11 2 * sorry () 6 2 +
+          (sorry () 11 3 * sorry () 6 3 +
+            (sorry () 11 4 * sorry () 6 4 +
+              (sorry () 11 5 * sorry () 6 5 +
+                (sorry () 11 6 * sorry () 6 6 +
+                  (sorry () 11 7 * sorry () 6 7 +
+                    (sorry () 11 8 * sorry () 6 8 +
+                      (sorry () 11 9 * sorry () 6 9 +
+                        (sorry () 11 10 * sorry () 6 10 + sorry () 11 11 * sorry () 6 11))))))))))
+
+case «11».«7»
+⊢ sorry () 11 7 =
+    sorry () 11 0 * sorry () 7 0 +
+      (sorry () 11 1 * sorry () 7 1 +
+        (sorry () 11 2 * sorry () 7 2 +
+          (sorry () 11 3 * sorry () 7 3 +
+            (sorry () 11 4 * sorry () 7 4 +
+              (sorry () 11 5 * sorry () 7 5 +
+                (sorry () 11 6 * sorry () 7 6 +
+                  (sorry () 11 7 * sorry () 7 7 +
+                    (sorry () 11 8 * sorry () 7 8 +
+                      (sorry () 11 9 * sorry () 7 9 +
+                        (sorry () 11 10 * sorry () 7 10 + sorry () 11 11 * sorry () 7 11))))))))))
+
+case «11».«8»
+⊢ sorry () 11 8 =
+    sorry () 11 0 * sorry () 8 0 +
+      (sorry () 11 1 * sorry () 8 1 +
+        (sorry () 11 2 * sorry () 8 2 +
+          (sorry () 11 3 * sorry () 8 3 +
+            (sorry () 11 4 * sorry () 8 4 +
+              (sorry () 11 5 * sorry () 8 5 +
+                (sorry () 11 6 * sorry () 8 6 +
+                  (sorry () 11 7 * sorry () 8 7 +
+                    (sorry () 11 8 * sorry () 8 8 +
+                      (sorry () 11 9 * sorry () 8 9 +
+                        (sorry () 11 10 * sorry () 8 10 + sorry () 11 11 * sorry () 8 11))))))))))
+
+case «11».«9»
+⊢ sorry () 11 9 =
+    sorry () 11 0 * sorry () 9 0 +
+      (sorry () 11 1 * sorry () 9 1 +
+        (sorry () 11 2 * sorry () 9 2 +
+          (sorry () 11 3 * sorry () 9 3 +
+            (sorry () 11 4 * sorry () 9 4 +
+              (sorry () 11 5 * sorry () 9 5 +
+                (sorry () 11 6 * sorry () 9 6 +
+                  (sorry () 11 7 * sorry () 9 7 +
+                    (sorry () 11 8 * sorry () 9 8 +
+                      (sorry () 11 9 * sorry () 9 9 +
+                        (sorry () 11 10 * sorry () 9 10 + sorry () 11 11 * sorry () 9 11))))))))))
+
+case «11».«10»
+⊢ sorry () 11 10 =
+    sorry () 11 0 * sorry () 10 0 +
+      (sorry () 11 1 * sorry () 10 1 +
+        (sorry () 11 2 * sorry () 10 2 +
+          (sorry () 11 3 * sorry () 10 3 +
+            (sorry () 11 4 * sorry () 10 4 +
+              (sorry () 11 5 * sorry () 10 5 +
+                (sorry () 11 6 * sorry () 10 6 +
+                  (sorry () 11 7 * sorry () 10 7 +
+                    (sorry () 11 8 * sorry () 10 8 +
+                      (sorry () 11 9 * sorry () 10 9 +
+                        (sorry () 11 10 * sorry () 10 10 + sorry () 11 11 * sorry () 10 11))))))))))
+
+case «11».«11»
+⊢ sorry () 11 11 =
+    sorry () 11 0 * sorry () 11 0 +
+      (sorry () 11 1 * sorry () 11 1 +
+        (sorry () 11 2 * sorry () 11 2 +
+          (sorry () 11 3 * sorry () 11 3 +
+            (sorry () 11 4 * sorry () 11 4 +
+              (sorry () 11 5 * sorry () 11 5 +
+                (sorry () 11 6 * sorry () 11 6 +
+                  (sorry () 11 7 * sorry () 11 7 +
+                    (sorry () 11 8 * sorry () 11 8 +
+                      (sorry () 11 9 * sorry () 11 9 +
+                        (sorry () 11 10 * sorry () 11 10 + sorry () 11 11 * sorry () 11 11))))))))))
+warning: GromovFillingArea/SDPCertificate.lean:60:44: declaration uses `sorry`
+warning: GromovFillingArea/SDPCertificate.lean:60:52: declaration uses `sorry`
+warning: GromovFillingArea/SDPCertificate.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: GromovFillingArea/SDPCertificate.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: GromovFillingArea/SDPCertificate.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Some required targets logged failures:
+- GromovFillingArea.SDPCertificate
+
+error: build failed
