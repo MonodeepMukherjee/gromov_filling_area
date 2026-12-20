@@ -167,3 +167,19 @@ hemisphere computation (step 9) are NOT needed.
 - Remaining to make it unconditional for Riemannian disks: produce a `CyclicFamily` from
   `fᵢ = d(pᵢ,·)` in a Lipschitz polar chart: unit gradient a.e. (M4a, done pointwise),
   cyclic order of directions (M4b, Jordan), and the chart itself (M5).
+
+## 2026-12-20: M4b topological half DONE (no Jordan curve theorem)
+- `PlanarCrossing.crossing`: left→right and bottom→top paths in `[-1,1]²` meet (from
+  `no_retraction_closedBall_to_sphere` via a slit/Tietze argument); `meet_of_swap`: two
+  left→right paths whose vertical order swaps meet.
+- `PlanarStripOrder.strip_order`: in log coordinates, disjoint curves from `Re = -∞`
+  (heights ψ₁ < ψ₂) to `Re = 0` end in the same order.
+- `PlanarArcOrder.arc_order`: disjoint injective arcs from the centre of the unit disk to its
+  boundary, with continuous logs whose `Im → ψᵢ`, ψ increasing within one turn ⇒ lifted
+  boundary angles increase within one turn. All PASS, 0 sorry.
+- Left for `CyclicFamily`: (i) existence of the continuous log with `Im → ψ` from a unique
+  initial direction; (ii) moving a general interior point x to 0 (Möbius in the chart, or
+  restate around x); (iii) M5 chart; (iv) assemble α and the frame covectors.
+- 2026-12-20: item (i) DONE: `PlanarArcLog.exists_log` (slit-plane log near 0 + path lifting via
+  `isCoveringMap_exp`), `arc_order_of_dir`: arcs with initial directions `γ/‖γ‖ → e^{iψ}`,
+  `γ → 0`, ψ increasing within a turn ⇒ ∃ logs with boundary angles in the same cyclic order.
