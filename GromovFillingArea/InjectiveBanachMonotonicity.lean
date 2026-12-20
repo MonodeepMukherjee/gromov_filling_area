@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
 module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Linarith
@@ -21,7 +26,7 @@ theorem hyperconvex_monotonicity_radius_pi (banachMass ballMass : ℝ)
     (h1 : (2 / Real.pi) * (Real.pi ^ 2) ≤ ballMass) (h2 : ballMass ≤ banachMass) :
     2 * Real.pi ≤ banachMass := by
   have hpi : Real.pi > 0 := Real.pi_pos
-  have heq : (2 / Real.pi) * (Real.pi ^ 2) = 2 * Real.pi := by field_simp; ring
+  have heq : (2 / Real.pi) * (Real.pi ^ 2) = 2 * Real.pi := by field_simp
   linarith
 
 theorem reshetnyak_cat0_majorization_ge_two_pi (surfaceArea hullArea : ℝ)
