@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
 module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.Linarith
@@ -35,7 +40,7 @@ integrand satisfies levelLen <= levelLen / gradNorm (equivalently gradNorm *
 coareaDensity <= levelLen), then the Riemannian coarea integral dominates
 the unweighted level-set integral. -/
 theorem eikonal_subsolution_domination (gradNorm levelLen coareaIntegrand : ℝ)
-    (h_grad_nonneg : 0 ≤ gradNorm)
+    (_h_grad_nonneg : 0 ≤ gradNorm)
     (h_sub : gradNorm ≤ 1)
     (h_coarea : levelLen ≤ gradNorm * coareaIntegrand)
     (h_nonneg : 0 ≤ coareaIntegrand) :
