@@ -5,5 +5,5 @@ authors:
   - family-names: Mukherjee
     given-names: Monodeep
 repository-code: "https://github.com/MonodeepMukherjee/gromov_filling_area"
-license: Apache-2.0
+license: MIT
 keywords: [Lean 4, Mathlib, systolic geometry, filling area conjecture, formal verification]
