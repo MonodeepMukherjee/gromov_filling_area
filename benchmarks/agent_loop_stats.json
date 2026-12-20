@@ -1,0 +1,23 @@
+{
+  "verifications": 1342,
+  "pass": 822,
+  "fail": 520,
+  "modules_attempted": 392,
+  "modules_proved": 385,
+  "first_try_pass_rate": 0.574,
+  "pass_within_3": 0.919,
+  "median_attempts": 1.0,
+  "max_attempts": 7,
+  "failure_categories": {
+    "sorry left in proof": 161,
+    "Log truncated / infra": 113,
+    "Rewrite / goal-shape mismatch": 87,
+    "Hallucinated / renamed API": 66,
+    "Type / elaboration error": 45,
+    "Closing-tactic failure": 31,
+    "Timeout / recursion": 14,
+    "Syntax / parse": 3
+  },
+  "median_compile_s": 39.1,
+  "modules_never_passed_in_log": 7
+}

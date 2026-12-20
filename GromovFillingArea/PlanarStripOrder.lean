@@ -66,9 +66,10 @@ theorem truncate {ψ ε : ℝ} (Γ : ℝ → ℂ) (hc : ContinuousOn Γ (Ioc 0 1
   set T := {t ∈ Icc t₁ 1 | (Γ t).re ≤ -R} with hT
   have ht₁0 : 0 < t₁ := ht₁.2.2
   have hTsub : T ⊆ Ioc 0 1 := fun t ht => ⟨ht₁0.trans_le ht.1.1, ht.1.2⟩
-  have hTcl : IsClosed T :=
-    ((continuous_re.comp_continuousOn hc).mono (fun t ht => ⟨ht₁0.trans_le ht.1, ht.2⟩)
-      |>.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic)
+  have hTcl : IsClosed T := by
+    have hsub : Icc t₁ 1 ⊆ Ioc 0 1 := fun t ht => ⟨ht₁0.trans_le ht.1, ht.2⟩
+    exact ((continuous_re.comp_continuousOn hc).mono hsub).preimage_isClosed_of_isClosed
+      isClosed_Icc isClosed_Iic
   have hT1 : t₁ ∈ T := ⟨⟨le_rfl, (ht₁.2.1.trans hδ1).le⟩, ht₁.1⟩
   have hTbdd : BddAbove T := ⟨1, fun t ht => ht.1.2⟩
   set t₀ := sSup T with ht₀

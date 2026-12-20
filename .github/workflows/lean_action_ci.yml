@@ -9,11 +9,19 @@ permissions:
   contents: read
 
 jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry / admit / custom axiom
+        run: bash scripts/check_no_sorry.sh
+
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       # Installs the toolchain from lean-toolchain, fetches the Mathlib cache
       # (`lake exe cache get`), and runs `lake build` on the default target.
       - uses: leanprover/lean-action@v1
+      - name: Headline theorems use only the standard axioms
+        run: bash scripts/verify_headline.sh

@@ -1,7 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Dirichlet Energy Bridge for Gromov's Filling Area Conjecture
@@ -9,6 +11,8 @@ import Mathlib.Tactic.Linarith
 Formalizes the convex simplex lower bound connecting multi-coordinate `L^∞_n` Dirichlet
 energies to the pointwise gradient envelope `∫_M max_i |∇u_i|^2`.
 -/
+
+@[expose] public section
 
 namespace GromovFillingArea.DirichletEnergyBridge
 

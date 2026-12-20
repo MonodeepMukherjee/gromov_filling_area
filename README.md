@@ -5,11 +5,27 @@
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
 `442 Lean modules` · `106,000+ lines` · `5,500+ theorems` · `0 sorry` · `0 axiom` ·
-`1,340 kernel verifications logged`
+`1,342 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
+
+[![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
 
 ![Bound ladder](docs/readme/bound_ladder.png)
 
 </div>
+
+> **In 60 seconds**
+> - **What:** an LLM prover (Claude) with the Lean 4 kernel as the only judge, run for four
+>   weeks against an open conjecture that has resisted proof for 40 years.
+> - **Result:** machine-checked bounds reaching 62% of the sharp constant for *every* filling,
+>   82–85% for parametrized fillings, and 100% on the conformal class of the hemisphere. The
+>   conjecture itself remains open.
+> - **Trust:** every headline theorem is restated in full in [`verify/Headline.lean`](verify/Headline.lean)
+>   and `#print axioms`-audited in CI. Its dependencies are only `propext`,
+>   `Classical.choice` and `Quot.sound`.
+> - **Agent data:** 1,342 logged kernel checks, with a failure taxonomy and repair curves.
+>   See [§4](#4-how-the-prover-fails-and-recovers).
+> - **Write-up:** [**docs/WRITEUP.md**](docs/WRITEUP.md) covers the engineering, the failure
+>   data, the routes I killed and why, and next steps.
 
 ---
 
@@ -75,8 +91,8 @@ where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riemannian area
 | M2 | Topological disks via Brouwer | $\pi^2/2$ | topological disk; no-retraction proved in Lean | [`BrouwerDiskFilling`](GromovFillingArea/BrouwerDiskFilling.lean) |
 | M3 | Lipschitz anchors | $16\pi^2/27 \approx 5.85$ (73%) | Lipschitz parametrization; no area formula needed | [`LipschitzSixteenPiSq`](GromovFillingArea/LipschitzSixteenPiSq.lean) |
 | M4 | $N$-anchor Brunn–Minkowski | $2\pi^2/3 \approx 6.58$ (82%) | Lipschitz parametrization | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) |
-| M5 | Chen–Li–Zhong route, unconditional | $56\zeta(3)/\pi^2 \approx 6.82$ (85%) | injective Lipschitz param. + isometric Euclidean embedding | [`CLZUnconditional`](GromovFillingArea/CLZUnconditional.lean) `clz_hausdorff_bound` |
-| M6 | **Pu via Crofton: sharp** | $8$ (100%), with stability and rigidity | conformal to the round hemisphere | [`PuCrofton`](GromovFillingArea/PuCrofton.lean) |
+| M5 | Chen–Li–Zhong route, unconditional | $56\zeta(3)/\pi^2 \approx 6.82$ (85%) | injective Lipschitz param. + isometric Euclidean embedding + boundary class a square in π₁ | [`CLZUnconditional`](GromovFillingArea/CLZUnconditional.lean) `clz_hausdorff_bound` |
+| M6 | **Pu via Crofton: sharp** | $8$ (100%), with stability and rigidity | conformal to the round hemisphere | [`PuCrofton`](GromovFillingArea/PuCrofton.lean), [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) `eight_le_muH_of_conformal_hemisphere` |
 | M7 | Planar isodiametric inequality | removes a hypothesis from the $2\pi \to \mu H^2 \ge 8$ bridge | — | [`IsodiametricPlane`](GromovFillingArea/IsodiametricPlane.lean) |
 | M8 | Area-deficit conservation law | exact identity | — | [`CapDeficitIdentity`](GromovFillingArea/CapDeficitIdentity.lean) |
 | M9 | Ivanov route F: sharp $2\pi$ for disks | $2\pi$, assembled | polar disk + cyclic distance families for all $n \ge 2$ | [`IvanovPolarDisk`](GromovFillingArea/IvanovPolarDisk.lean) `two_pi_le_area` |
@@ -105,7 +121,34 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
   hypothesis never holds for collar tubes. Each of these closed off a route that would otherwise
   have taken weeks.
 
-## 4. The work behind it
+### Statement fidelity
+
+A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
+restates the headline theorems with every hypothesis visible, and closes each restatement with
+the library theorem. It also `#check`s and `#print axioms` every milestone.
+[`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails the build unless each
+milestone depends only on Lean's three standard axioms. Gaps are stated openly. For example,
+M9 still assumes the `CyclicFamily` input, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a square in π₁.
+
+## 4. How the prover fails and recovers
+
+![Agent loop analysis](docs/readme/agent_loop.png)
+
+These numbers come from classifying all 520 failed kernel checks
+([`scripts/analyze_agent_loop.py`](scripts/analyze_agent_loop.py), output in
+[`benchmarks/agent_loop_stats.json`](benchmarks/agent_loop_stats.json)):
+
+- **Goal-shape mismatch is the main reasoning failure (17%).** The model's picture of the goal
+  after a tactic is wrong. Goal-state feedback would target this.
+- **Hallucinated or renamed Mathlib API (13%).** A persistent memory file of API quirks reduced
+  this over time.
+- **31% are `sorry` skeletons.** The prover writes statements first and fills them in later.
+  The gate correctly refuses all of them.
+- **22% have truncated logs.** Lesson: log the first error, not the tail.
+
+The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actually-fails).
+
+## 5. The work behind it
 
 ![Verification campaign](docs/readme/verification_campaign.png)
 ![Library growth](docs/readme/library_growth.png)
@@ -113,7 +156,7 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 | | |
 | :--- | :--- |
 | Lean 4 modules | **442** (106,726 lines, ~5,590 `theorem`/`lemma` declarations) |
-| Kernel verifications logged | **1,340**: 820 PASS and 520 FAIL, every failure repaired from compiler output |
+| Kernel verifications logged | **1,342**: 822 PASS and 520 FAIL; 385 of 392 attempted modules reached PASS |
 | Distinct modules proved | **385** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
 | Proof frameworks tried | 20+: systolic, conformal, optimal transport, Ricci flow, spectral, Teichmüller, combinatorial, probabilistic, Fourier, Crofton, Urysohn width, Jenkins–Strebel |
@@ -123,7 +166,7 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not established*) and
 [`docs/FULL_REPORT.md`](docs/FULL_REPORT.md).
 
-## 5. Gallery
+## 6. Gallery
 
 <table>
 <tr>
@@ -150,7 +193,7 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 
 More: [`visuals/`](visuals), [`docs/figures/`](docs/figures), [`visualizations/`](visualizations).
 
-## 6. Reproduce
+## 7. Reproduce
 
 ```bash
 lake exe cache get && lake build              # Lean 4 v4.36 + Mathlib
@@ -161,8 +204,24 @@ python3 scripts/verify_and_log.py GromovFillingArea.PuCrofton GromovFillingArea/
 ```
 
 ```bash
-.venv/bin/python3 scripts/render_readme_figures.py   # regenerate the README figures
+bash scripts/verify_headline.sh          # statement fidelity + axiom audit of the milestones
 ```
+
+```bash
+.venv/bin/python3 scripts/render_readme_figures.py && .venv/bin/python3 scripts/analyze_agent_loop.py
+```
+
+## Repository layout
+
+| Path | Contents |
+| :--- | :--- |
+| `GromovFillingArea/` | the Lean 4 library (442 modules) |
+| `verify/` | the statement-fidelity file for the headline theorems |
+| `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
+| `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |
+| `benchmarks/` | the kernel-verification log and numerical results (JSON) |
+| `docs/` | the [write-up](docs/WRITEUP.md), [reports](docs/reports), and figures |
+| `REPORT.md` | the full mathematical report, section by section |
 
 ## Honest status
 

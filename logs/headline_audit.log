@@ -1,0 +1,51 @@
+'gromov_universal_pi_sq_div_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NAnchor.gromov_lipschitz_two_pi_sq_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@gromov_lipschitz_sixteen_pi_sq_div_27 : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
+  [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] (F : LipschitzParamFilling M),
+  ENNReal.ofReal (16 * Real.pi ^ 2 / 27) ≤ μH[2] univ
+@disk_filling_area_ge_pi_sq_div_two : ∀ {N : Type u_2} [inst : MetricSpace N] [CompactSpace N]
+  [inst_2 : MeasurableSpace N] [inst_3 : BorelSpace N] (ι : Circle2Pi → N),
+  Isometry ι →
+    ∀ (h : N ≃ₜ ↑(closedBall 0 1)),
+      (∀ (θ : Circle2Pi), ↑(h (ι θ)) ∈ sphere 0 1) →
+        (∀ z ∈ sphere 0 1, ∃ θ, ↑(h (ι θ)) = z) → ENNReal.ofReal (Real.pi ^ 2 / 2) ≤ μH[2] univ
+IsodiametricPlane.planarIsodiametricInequality : PlanarIsodiametricInequality
+PuCrofton.conformal_hemisphere_area_ge_two_pi : ∀ (ρ : ℂ → ℝ≥0∞),
+  Measurable ρ →
+    (∀ (p φ : ℝ), ENNReal.ofReal Real.pi ≤ PuCrofton.lineLength ρ p φ) →
+      ENNReal.ofReal (2 * Real.pi) ≤ PuCrofton.conformalArea ρ
+PuCrofton.conformal_hemisphere_rigidity : ∀ (ρ : ℂ → ℝ≥0∞),
+  Measurable ρ →
+    (∀ (p φ : ℝ), ENNReal.ofReal Real.pi ≤ PuCrofton.lineLength ρ p φ) →
+      PuCrofton.conformalArea ρ ≤ ENNReal.ofReal (2 * Real.pi) → ∀ᵐ (z : ℂ), ρ z = 1
+@FourierJordan.clz_hausdorff_bound : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
+  [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] {N : ℕ} (Φ : IsometricFilling M) {param : FourierJordan.E2 → M}
+  {lip : NNReal},
+  LipschitzWith lip param →
+    ∀ {dom : Set FourierJordan.E2},
+      MeasurableSet dom →
+        volume dom ≠ ∞ →
+          param '' dom = univ →
+            InjOn param dom →
+              ∀ {emb : M → EuclideanSpace ℝ (Fin N)},
+                LipschitzWith 1 emb →
+                  (∀ᵐ (x : FourierJordan.E2),
+                      ∀ ε > 0,
+                        ∀ᶠ (y : FourierJordan.E2) in nhds x,
+                          dist (param y) (param x) ≤ (1 + ε) * ‖emb (param y) - emb (param x)‖) →
+                    TopologicalSurfaceFilling.boundaryClass Φ.ι ⋯ ∈
+                        TopologicalSurfaceFilling.squares (FundamentalGroup M (Φ.ι 0)) →
+                      ENNReal.ofReal (56 * (riemannZeta 3).re / Real.pi ^ 2) ≤ μH[2] univ
+@IvanovPolarDisk.two_pi_le_area : ∀ {ρ : ℝ × ℝ → ℝ},
+  IntegrableOn ρ IvanovPolar.box volume →
+    ∀ (D : (n : ℕ) → 2 ≤ n → IvanovPolarDisk.CyclicFamily n ρ), 2 * Real.pi ≤ ∫ (x : ℝ × ℝ) in IvanovPolar.box, ρ x
+'gromov_lipschitz_sixteen_pi_sq_div_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disk_filling_area_ge_pi_sq_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsodiametricPlane.planarIsodiametricInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuCrofton.conformal_hemisphere_area_ge_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuCrofton.conformal_hemisphere_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierJordan.clz_hausdorff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IvanovPolarDisk.two_pi_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]

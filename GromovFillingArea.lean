@@ -1,7 +1,6 @@
 module
 
 public import GromovFillingArea.AdversarialMetric.DiscreteTriangleAreaFloor
-public import GromovFillingArea.SpectralTeichmuller.WeilPeterssonHeatFloor
 public import GromovFillingArea.AngularCapExcess
 public import GromovFillingArea.AntipodalBallPartition
 public import GromovFillingArea.AntipodalQuotientRP2
@@ -91,7 +90,12 @@ public import GromovFillingArea.CertifiedZustSplitN4M05S1
 public import GromovFillingArea.CertifiedZustSplitN4M05S2
 public import GromovFillingArea.CertifiedZustSplitN4M05S3
 public import GromovFillingArea.ChernSimonsGaugeBounds
+public import GromovFillingArea.ChiralWeylTensor
 public import GromovFillingArea.CircleDistCoeff
+public import GromovFillingArea.Combinatorics.ChernoffGeodesicConcentration
+public import GromovFillingArea.Combinatorics.LovaszLocalTubePacking
+public import GromovFillingArea.Combinatorics.MengerCutCapacityFloor
+public import GromovFillingArea.Combinatorics.RibbonGraphQuadrangulationFloor
 public import GromovFillingArea.ComplexManifoldGeometry
 public import GromovFillingArea.ComplexParallelTransportBounds
 public import GromovFillingArea.ConformalAreaFormula
@@ -109,6 +113,7 @@ public import GromovFillingArea.ContactLegendrianTangency
 public import GromovFillingArea.CossariniWallSystemBounds
 public import GromovFillingArea.CoverageLink
 public import GromovFillingArea.CubeSectionProjection
+public import GromovFillingArea.CurvatureDecomposition
 public import GromovFillingArea.CyclicMonotonicityBallBound
 public import GromovFillingArea.CyclicSymmetricFilling
 public import GromovFillingArea.DegreeThreeDiskCovering
@@ -156,7 +161,9 @@ public import GromovFillingArea.FourierProjection
 public import GromovFillingArea.FourierShift
 public import GromovFillingArea.FourierWindFubini
 public import GromovFillingArea.FourierWinding
+public import GromovFillingArea.FrobeniusIntegrability
 public import GromovFillingArea.FundamentalDiskBound
+public import GromovFillingArea.GenusCollarExtension
 public import GromovFillingArea.GramFrame
 public import GromovFillingArea.GramLimit
 public import GromovFillingArea.GreenBox
@@ -172,6 +179,7 @@ public import GromovFillingArea.HarmonicTorusBoundary
 public import GromovFillingArea.HausdorffNormalization
 public import GromovFillingArea.HausdorffSFinite
 public import GromovFillingArea.HemisphereCalibration
+public import GromovFillingArea.HemisphereConformalInstantiation
 public import GromovFillingArea.HemisphereLocalStability
 public import GromovFillingArea.HemisphereRigidity
 public import GromovFillingArea.HemisphereWitness
@@ -198,10 +206,12 @@ public import GromovFillingArea.IvanovPolygonBound
 public import GromovFillingArea.IvanovPushforward
 public import GromovFillingArea.IvanovSplice
 public import GromovFillingArea.JacobiFieldComparisonBounds
+public import GromovFillingArea.JacobiRauchBound
 public import GromovFillingArea.JenkinsStrebelFilling
 public import GromovFillingArea.JenkinsStrebelUniform
 public import GromovFillingArea.JordanCurveFillingBound
 public import GromovFillingArea.KahlerBergmanTeichmuller
+public import GromovFillingArea.KahlerRicciPotential
 public import GromovFillingArea.KawasakiRiemannRochBounds
 public import GromovFillingArea.KeenHalpernBuserRiemannian
 public import GromovFillingArea.Kuratowski
@@ -237,6 +247,8 @@ public import GromovFillingArea.NagataSmirnovMetric
 public import GromovFillingArea.NearlyLinearN
 public import GromovFillingArea.NearlyLinearPieceBound
 public import GromovFillingArea.NeumannBoundaryCalibrationBounds
+public import GromovFillingArea.NewlanderNirenberg
+public import GromovFillingArea.NijenhuisTorsion
 public import GromovFillingArea.NonPlanarCalibrationBound
 public import GromovFillingArea.OddCalibrationCeiling
 public import GromovFillingArea.OddDecaySeries
@@ -272,6 +284,7 @@ public import GromovFillingArea.PuFullDiskBound
 public import GromovFillingArea.PuHausdorffAffine
 public import GromovFillingArea.PuHausdorffBound
 public import GromovFillingArea.PuSymmetrization
+public import GromovFillingArea.PullbackMetricBound
 public import GromovFillingArea.QuarterCircleSquare
 public import GromovFillingArea.RadialGeodesicBound
 public import GromovFillingArea.RadialIsodiametric
@@ -293,6 +306,7 @@ public import GromovFillingArea.SharpFirstMode
 public import GromovFillingArea.SignedCoareaKernel
 public import GromovFillingArea.SliceCoareaBound
 public import GromovFillingArea.SpectralBound
+public import GromovFillingArea.SpectralTeichmuller.WeilPeterssonHeatFloor
 public import GromovFillingArea.SquareToDiskChart
 public import GromovFillingArea.StereographicPu
 public import GromovFillingArea.StereographicPuBridge
@@ -344,9 +358,11 @@ public import GromovFillingArea.UrysohnTreePod
 public import GromovFillingArea.UrysohnTreeSet
 public import GromovFillingArea.UrysohnTreeWedge
 public import GromovFillingArea.UrysohnWidth
+public import GromovFillingArea.WassersteinConvexity
 public import GromovFillingArea.WeightedProjectionBound
 public import GromovFillingArea.WeightedRadialBound
 public import GromovFillingArea.WeightedZetaBound
+public import GromovFillingArea.WeitzenbockBochner
 public import GromovFillingArea.WindNumberCircle
 public import GromovFillingArea.WindNumberDegree
 public import GromovFillingArea.WindNumberHomotopy
@@ -359,22 +375,5 @@ public import GromovFillingArea.ZustBridge
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
-
 Imports all 352 verified Lean 4 modules in `GromovFillingArea/`.
 -/
-import GromovFillingArea.PullbackMetricBound
-import GromovFillingArea.HemisphereConformalInstantiation
-import GromovFillingArea.WassersteinConvexity
-import GromovFillingArea.GenusCollarExtension
-import GromovFillingArea.JacobiRauchBound
-import GromovFillingArea.KahlerRicciPotential
-import GromovFillingArea.CurvatureDecomposition
-import GromovFillingArea.ChiralWeylTensor
-import GromovFillingArea.NijenhuisTorsion
-import GromovFillingArea.WeitzenbockBochner
-import GromovFillingArea.FrobeniusIntegrability
-import GromovFillingArea.NewlanderNirenberg
-import GromovFillingArea.Combinatorics.MengerCutCapacityFloor
-import GromovFillingArea.Combinatorics.RibbonGraphQuadrangulationFloor
-import GromovFillingArea.Combinatorics.ChernoffGeodesicConcentration
-import GromovFillingArea.Combinatorics.LovaszLocalTubePacking

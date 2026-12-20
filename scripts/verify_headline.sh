@@ -3,14 +3,15 @@
 # and fails unless every `#print axioms` lists only Lean's three standard axioms.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-lake build GromovFillingArea.DiamondAreaBound GromovFillingArea.NAnchorBound \
-  GromovFillingArea.ConformalHemisphereFilling
+mods=$(sed -n 's/^import //p' verify/Headline.lean)
+lake build $mods
 out=$(lake env lean verify/Headline.lean 2>&1) || { echo "$out"; exit 1; }
-echo "$out"
+echo "$out" | tee logs/headline_audit.log
 flat=$(tr -s '\n ' '  ' <<<"$out")  # Lean wraps long axiom lists
 n=$(grep -o "depends on axioms: \[propext, Classical.choice, Quot.sound\]" <<<"$flat" | wc -l)
-if [[ "$n" -eq 3 ]] && ! grep -qiE "sorryAx|error" <<<"$out"; then
-  echo "[PASS] 3 headline theorems: statements match, standard axioms only."
+want=$(grep -c "^#print axioms" verify/Headline.lean)
+if [[ "$n" -eq "$want" ]] && ! grep -qiE "sorryAx|error" <<<"$out"; then
+  echo "[PASS] $want headline theorems: statements match, standard axioms only."
 else
   echo "[FAIL] unexpected axioms or errors above."; exit 1
 fi

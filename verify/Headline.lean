@@ -8,6 +8,12 @@ Run: `scripts/verify_headline.sh`
 import GromovFillingArea.DiamondAreaBound
 import GromovFillingArea.NAnchorBound
 import GromovFillingArea.ConformalHemisphereFilling
+import GromovFillingArea.LipschitzSixteenPiSq
+import GromovFillingArea.BrouwerDiskFilling
+import GromovFillingArea.IsodiametricPlane
+import GromovFillingArea.PuCrofton
+import GromovFillingArea.CLZUnconditional
+import GromovFillingArea.IvanovPolarDisk
 
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -45,3 +51,21 @@ example (F : IsometricFilling M) (Φ : ℂ → M) (lam : ℂ → ℝ)
 #print axioms gromov_universal_pi_sq_div_two_bound
 #print axioms NAnchor.gromov_lipschitz_two_pi_sq_div_three
 #print axioms ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere
+
+/-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
+
+#check @gromov_lipschitz_sixteen_pi_sq_div_27
+#check @disk_filling_area_ge_pi_sq_div_two
+#check @IsodiametricPlane.planarIsodiametricInequality
+#check @PuCrofton.conformal_hemisphere_area_ge_two_pi
+#check @PuCrofton.conformal_hemisphere_rigidity
+#check @FourierJordan.clz_hausdorff_bound
+#check @IvanovPolarDisk.two_pi_le_area
+
+#print axioms gromov_lipschitz_sixteen_pi_sq_div_27
+#print axioms disk_filling_area_ge_pi_sq_div_two
+#print axioms IsodiametricPlane.planarIsodiametricInequality
+#print axioms PuCrofton.conformal_hemisphere_area_ge_two_pi
+#print axioms PuCrofton.conformal_hemisphere_rigidity
+#print axioms FourierJordan.clz_hausdorff_bound
+#print axioms IvanovPolarDisk.two_pi_le_area
