@@ -58,3 +58,15 @@
 13. **Spectral / Teichmüller 100-Hour Search:** [`visuals/spectral_teichmuller_100hr_attack.png`](visuals/spectral_teichmuller_100hr_attack.png)
 15. **Combinatorial Menger / Min-Cut:** [`visuals/combinatorial_menger_cut_attack.png`](visuals/combinatorial_menger_cut_attack.png)
 17. **Ribbon-Graph Quadrangulation:** [`visuals/ribbon_graph_quadrangulation_attack.png`](visuals/ribbon_graph_quadrangulation_attack.png)
+
+### Manifold & Topology Gallery
+
+Rendered by [`render_manifold_topology_gallery.py`](render_manifold_topology_gallery.py)
+(illustrations only; no new bounds).
+
+| | |
+| :---: | :---: |
+| ![Hemisphere filling](visuals/gallery/hemisphere_filling_curvature.png) | ![Genus 0–3 Gauss–Bonnet](visuals/gallery/genus_surfaces_gauss_curvature.png) |
+| Round hemisphere: area-2π filling of S¹ with antipodal geodesics | Gauss–Bonnet on genus 0–3, coloured by Gauss curvature |
+| ![Menger flow](visuals/gallery/menger_flow_triangulation.png) | ![Torus geodesics](visuals/gallery/torus_geodesic_flow.png) |
+| Menger edge-disjoint paths between antipodal arcs (max-flow = min-cut) | Clairaut geodesic flow on a torus |
