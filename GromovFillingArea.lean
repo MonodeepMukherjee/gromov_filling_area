@@ -276,8 +276,10 @@ public import GromovFillingArea.PieceAreaLowerBound
 public import GromovFillingArea.PlanarArcLog
 public import GromovFillingArea.PlanarArcOrder
 public import GromovFillingArea.PlanarCrossing
+public import GromovFillingArea.PlanarDirOrder
 public import GromovFillingArea.PlanarHausdorffUpper
 public import GromovFillingArea.PlanarIsodiametric
+public import GromovFillingArea.PlanarMobius
 public import GromovFillingArea.PlanarPolarBody
 public import GromovFillingArea.PlanarProjectionBound
 public import GromovFillingArea.PlanarStripOrder

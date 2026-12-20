@@ -183,3 +183,8 @@ hemisphere computation (step 9) are NOT needed.
 - 2026-12-20: item (i) DONE: `PlanarArcLog.exists_log` (slit-plane log near 0 + path lifting via
   `isCoveringMap_exp`), `arc_order_of_dir`: arcs with initial directions `γ/‖γ‖ → e^{iψ}`,
   `γ → 0`, ψ increasing within a turn ⇒ ∃ logs with boundary angles in the same cyclic order.
+- 2026-12-20: item (ii) DONE. `PlanarDirOrder.dir_order`: boundary order ⇒ direction order
+  (representatives ψ'₀ ≤ … ≤ ψ'ₙ₋₁ ≤ ψ'₀ + 2π, the α data of `CyclicFamily`) at the centre.
+  `PlanarMobius.dir_order_at`: same for arcs from any interior point x (Möbius `mob x`,
+  boundary lift `bdry x` strictly increasing with `bdry (θ+2π) = bdry θ + 2π`).
+  Left: M5 chart; assemble `CyclicFamily` (α = ψ' - ψ'₀, frame covectors from M4a).
