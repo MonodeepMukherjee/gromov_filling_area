@@ -1,16 +1,22 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
 module
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Postnikov Strands & Homological Crossing Bounds for Gromov's Filling Area Conjecture
 
 Formalizes:
-1. `totalCrossings_ge_choose_two`: Genus-independent lower bound `n * (n - 1) ≤ 2 * totalCrossings S`
+1. `totalCrossings_ge_choose_two`: Genus-independent lower bound
+   `n * (n - 1) ≤ 2 * totalCrossings S`
    from mod-2 homological linking of alternating antipodal chords on `(M, ∂M)`.
 2. `trip_eq_antipode` (Step 2): Menger min-cut rigidity proving that in any discrete isometric
    filling of `C_{2n}`, every boundary strand connects antipodes: `π(i) = (i + n) mod 2n`.
@@ -30,7 +36,11 @@ structure AntipodalStrandSystem (n : ℕ) where
 
 /-- Total wall crossings summed over all unordered pairs `i < j` in `Fin n`. -/
 def totalCrossings {n : ℕ} (S : AntipodalStrandSystem n) : ℕ :=
-  ∑ i : Fin n, ∑ j ∈ Finset.univ.filter (fun j : Fin n => i  i < j)).card) * 2 = n * (n - 1) := by
+  ∑ i : Fin n, ∑ j ∈ Finset.univ.filter (fun j : Fin n => i < j), S.crossings i j
+
+/-- Twice the number of strictly-upper pairs `i < j` in `Fin n` is `n * (n - 1)`. -/
+theorem sum_strict_upper_card (n : ℕ) :
+    (∑ i : Fin n, (Finset.univ.filter (fun j : Fin n => i < j)).card) * 2 = n * (n - 1) := by
   induction n with
   | zero => simp
   | succ m ih =>
@@ -57,9 +67,9 @@ def totalCrossings {n : ℕ} (S : AntipodalStrandSystem n) : ℕ :=
             (lt_trans (Fin.succ_pos i) (Finset.mem_filter.mp hj).2))) ?_ ?_ ?_
       · intro j hj
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
-        have hlt : i.succ.val < j.val := Fin.lt_iff_val_lt_val.mp hj
+        have hlt : i.succ.val < j.val := Fin.lt_def.mp hj
         simp only [Fin.val_succ] at hlt
-        exact Fin.lt_iff_val_lt_val.mpr (by simp only [Fin.coe_pred]; omega)
+        exact Fin.lt_def.mpr (by simp only [Fin.val_pred]; omega)
       · intro j₁ hj₁ j₂ hj₂ heq
         have h1 : j₁ ≠ 0 :=
           Fin.pos_iff_ne_zero.mp (lt_trans (Fin.succ_pos i) (Finset.mem_filter.mp hj₁).2)
@@ -113,7 +123,7 @@ def antipode {n : ℕ} (hn : 0 < n) (i : Fin (2 * n)) : Fin (2 * n) :=
 theorem cyclicDist_antipode {n : ℕ} (hn : 0 < n) (i : Fin (2 * n)) :
     cyclicDist n i (antipode hn i) = n := by
   unfold cyclicDist antipode
-  simp only [Fin.val_mk]
+  simp only
   by_cases h : i.val < n
   · have hmod : (i.val + n) % (2 * n) = i.val + n := Nat.mod_eq_of_lt (by omega)
     rw [hmod]
@@ -160,7 +170,7 @@ theorem trip_eq_antipode {n : ℕ} (hn : 0 < n) (W : IsometricWallFilling n hn)
   dsimp only at hdist
   ext
   unfold antipode
-  simp only [Fin.val_mk]
+  simp only
   have hi : i.val < 2 * n := i.isLt
   have hj : (W.trip i).val < 2 * n := (W.trip i).isLt
   split_ifs at hdist with hle
