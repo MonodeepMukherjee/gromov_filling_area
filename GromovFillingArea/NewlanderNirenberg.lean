@@ -1,4 +1,8 @@
-import GromovFillingArea.NijenhuisTorsion
+module
+
+public import GromovFillingArea.NijenhuisTorsion
+
+@[expose] public section
 
 noncomputable section
 namespace GromovFillingArea.NewlanderNirenberg

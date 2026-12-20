@@ -273,10 +273,14 @@ public import GromovFillingArea.ParamAeDifferentiable
 public import GromovFillingArea.ParsevalEnergy
 public import GromovFillingArea.PenroseIncompletenessBounds
 public import GromovFillingArea.PieceAreaLowerBound
+public import GromovFillingArea.PlanarArcLog
+public import GromovFillingArea.PlanarArcOrder
+public import GromovFillingArea.PlanarCrossing
 public import GromovFillingArea.PlanarHausdorffUpper
 public import GromovFillingArea.PlanarIsodiametric
 public import GromovFillingArea.PlanarPolarBody
 public import GromovFillingArea.PlanarProjectionBound
+public import GromovFillingArea.PlanarStripOrder
 public import GromovFillingArea.PostnikovStrands
 public import GromovFillingArea.PuConformalEight
 public import GromovFillingArea.PuCrofton

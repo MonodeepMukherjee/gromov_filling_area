@@ -1,4 +1,8 @@
-import GromovFillingArea.WassersteinConvexity
+module
+
+public import GromovFillingArea.WassersteinConvexity
+
+@[expose] public section
 
 /-!
 # Genus-Indexed Additive Collar Extension (`2π ≤ radialWassersteinArea ρ₀ ρ₁ t + collarExcess g`)

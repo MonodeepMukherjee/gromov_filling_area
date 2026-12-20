@@ -1,4 +1,8 @@
-import GromovFillingArea.KahlerRicciPotential
+module
+
+public import GromovFillingArea.KahlerRicciPotential
+
+@[expose] public section
 
 /-!
 # Bochner–Weitzenböck Formula & Reilly Filling Area Bound

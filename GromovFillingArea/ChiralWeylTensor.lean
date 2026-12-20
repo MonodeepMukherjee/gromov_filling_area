@@ -1,4 +1,8 @@
-import GromovFillingArea.CurvatureDecomposition
+module
+
+public import GromovFillingArea.CurvatureDecomposition
+
+@[expose] public section
 
 noncomputable section
 namespace GromovFillingArea.ChiralWeyl

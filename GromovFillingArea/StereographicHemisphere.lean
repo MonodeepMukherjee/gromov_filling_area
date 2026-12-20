@@ -1,4 +1,8 @@
-import GromovFillingArea.HemisphereConformalInstantiation
+module
+
+public import GromovFillingArea.HemisphereConformalInstantiation
+
+@[expose] public section
 
 noncomputable section
 namespace GromovFillingArea.PullbackMetric
@@ -30,7 +34,7 @@ lemma hasDerivAt_stereo_antideriv (r : ℝ) :
   have hne : 1 + r ^ 2 ≠ 0 := ne_of_gt (one_add_sq_pos r)
   have h2 := h1.inv hne
   convert h2.const_mul (-2 : ℝ) using 1
-  · ext x; ring
+  · ext x; simp only [Pi.inv_apply]; ring
   · unfold stereoRadialDensity
     field_simp
     ring
@@ -56,11 +60,11 @@ theorem stereographic_hemisphere_area_eq_two_pi :
         2 * Real.pi * stereoRadialDensity r := by
     intro r hr
     rw [Set.uIcc_of_le zero_le_one] at hr
-    have h_eq : ∀ θ ∈ Set.uIoc (0 : ℝ) (2 * Real.pi),
+    have h_eq : ∀ θ ∈ Set.uIcc (0 : ℝ) (2 * Real.pi),
         areaDensity (conformalDiskForm stereoLam) r θ = stereoRadialDensity r :=
-      fun θ _ => stereo_areaDensity_eq (le_of_lt hr.1) θ
+      fun θ _ => stereo_areaDensity_eq hr.1 θ
     rw [integral_congr h_eq, intervalIntegral.integral_const, sub_zero, smul_eq_mul]
-  rw [integral_congr h_inner, integral_const_mul, stereo_radial_integral_eq_one, mul_one]
+  rw [integral_congr h_inner, intervalIntegral.integral_const_mul, stereo_radial_integral_eq_one, mul_one]
 
 lemma stereo_boundary_speed_eq_one (θ : ℝ) :
     Real.sqrt ((conformalDiskForm stereoLam).G 1 θ) = 1 := by

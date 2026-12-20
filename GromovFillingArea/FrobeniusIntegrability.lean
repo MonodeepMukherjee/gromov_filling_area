@@ -1,4 +1,8 @@
-import GromovFillingArea.KahlerRicciPotential
+module
+
+public import GromovFillingArea.KahlerRicciPotential
+
+@[expose] public section
 
 /-!
 # Frobenius Integrability Theorem & Pfaffian Filling Area Bound

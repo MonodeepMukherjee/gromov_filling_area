@@ -1,6 +1,10 @@
-import GromovFillingArea.PullbackMetricBound
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import GromovFillingArea.PullbackMetricBound
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace GromovFillingArea.Jacobi
@@ -13,11 +17,11 @@ def jacobiPolarForm (y : ℝ → ℝ → ℝ) : FirstFundamentalForm where
   G s θ := (y s θ) ^ 2
   E_nonneg _ _ := zero_le_one
   G_nonneg _ _ := sq_nonneg _
-  gram_nonneg _ _ := by rw [one_mul, sq, zero_mul, sub_zero]; exact sq_nonneg _
+  gram_nonneg s θ := by have := sq_nonneg (y s θ); norm_num; nlinarith
 
 lemma jacobi_areaDensity_eq {y : ℝ → ℝ → ℝ} {s θ : ℝ} (hy : 0 ≤ y s θ) :
     areaDensity (jacobiPolarForm y) s θ = y s θ := by
-  unfold areaDensity jacobiPolarForm; rw [one_mul, sq, zero_mul, sub_zero, Real.sqrt_sq hy]
+  unfold areaDensity jacobiPolarForm; norm_num; first | exact Real.sqrt_sq hy | (rw [← sq]; exact Real.sqrt_sq hy) | simp [abs_of_nonneg hy]
 
 theorem integral_sin_zero_to_pi_div_two :
     ∫ s in (0 : ℝ)..(Real.pi / 2), Real.sin s = 1 := by
@@ -39,7 +43,7 @@ theorem jacobi_rauch_area_ge_two_pi (y : ℝ → ℝ → ℝ)
   refine intervalIntegral.integral_mono_on (by positivity)
     (continuous_sin.intervalIntegrable 0 (Real.pi / 2) |>.const_mul (2 * Real.pi)) h_outer_int ?_
   intro s hs
-  have hsin : 0 ≤ Real.sin s := Real.sin_nonneg_of_nonneg_of_le_pi hs.1 (by linarith [hs.2])
+  have hsin : 0 ≤ Real.sin s := Real.sin_nonneg_of_nonneg_of_le_pi hs.1 (by linarith [hs.2, Real.pi_pos])
   have hconst : ∫ _ in (0 : ℝ)..(2 * Real.pi), Real.sin s = 2 * Real.pi * Real.sin s := by
     rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
   conv_lhs => rw [← hconst]

@@ -1,5 +1,9 @@
-import GromovFillingArea.PullbackMetricBound
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import GromovFillingArea.PullbackMetricBound
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace GromovFillingArea.PullbackMetric

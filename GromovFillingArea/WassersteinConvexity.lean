@@ -1,4 +1,8 @@
-import GromovFillingArea.HemisphereConformalInstantiation
+module
+
+public import GromovFillingArea.HemisphereConformalInstantiation
+
+@[expose] public section
 
 /-!
 # Radial McCann Wasserstein Displacement Convexity (`Area(((1 - t)√ρ₀ + t√ρ₁)²) ≥ 2π`)
@@ -89,17 +93,12 @@ theorem radialWassersteinArea_ge_two_pi (ρ₀ ρ₁ : ℝ → ℝ)
     2 * Real.pi ≤ radialWassersteinArea ρ₀ ρ₁ t := by
   unfold radialWassersteinArea
   have h_one : (1 : ℝ) ≤ ∫ r in (0 : ℝ)..1, mccannDensity ρ₀ ρ₁ t r * r := by
-    rw [← radialCalibration_mass_eq_one]
+    refine le_trans radialCalibration_mass_eq_one.symm.le ?_
     refine intervalIntegral.integral_mono_on zero_le_one radialCalibration_intervalIntegrable hint ?_
     intro r hr
     unfold radialCalibration
     have hm := mccannDensity_ge_two ρ₀ ρ₁ hρ₀ hρ₁ ht0 ht1 hr.1 hr.2
-    have hr0 : 0 ≤ r := hr.1
-    calc
-      2 * r ≤ mccannDensity ρ₀ ρ₁ t r * r := by gcongr
-  calc
-    2 * Real.pi = 2 * Real.pi * 1 := by ring
-    _ ≤ 2 * Real.pi * ∫ r in (0 : ℝ)..1, mccannDensity ρ₀ ρ₁ t r * r := by
-      gcongr
+    nlinarith [hr.1]
+  nlinarith [Real.pi_pos, h_one]
 
 end GromovFillingArea.Wasserstein
