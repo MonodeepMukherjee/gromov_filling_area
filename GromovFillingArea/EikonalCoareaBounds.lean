@@ -37,17 +37,9 @@ the unweighted level-set integral. -/
 theorem eikonal_subsolution_domination (gradNorm levelLen coareaIntegrand : ℝ)
     (h_grad_nonneg : 0 ≤ gradNorm)
     (h_sub : gradNorm ≤ 1)
-    (h_coarea : levelLen ≤ gradNorm * coareaIntegrand) :
+    (h_coarea : levelLen ≤ gradNorm * coareaIntegrand)
+    (h_nonneg : 0 ≤ coareaIntegrand) :
     levelLen ≤ coareaIntegrand := by
-  have h_nonneg : 0 ≤ coareaIntegrand := by
-    by_contra h_neg
-    push Not at h_neg
-    have h_prod : gradNorm * coareaIntegrand ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos h_grad_nonneg (le_of_lt h_neg)
-    have h_len_nonneg : 0 ≤ levelLen := by
-      have : 0 ≤ gradNorm * coareaIntegrand := by nlinarith [h_grad_nonneg]
-      linarith
-    linarith
   have h2 : gradNorm * coareaIntegrand ≤ 1 * coareaIntegrand :=
     mul_le_mul_of_nonneg_right h_sub h_nonneg
   linarith

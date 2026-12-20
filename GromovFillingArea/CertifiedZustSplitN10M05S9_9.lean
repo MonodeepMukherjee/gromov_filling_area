@@ -5,7 +5,10 @@ Authors: Monodeep
 -/
 module
 
-public import GromovFillingArea.CertifiedZustSplitN10M05S7
+public import GromovFillingArea.CertifiedZustSplitN10M05S9_9P0
+public import GromovFillingArea.CertifiedZustSplitN10M05S9_9P1
+public import GromovFillingArea.CertifiedZustSplitN10M05S9_9P2
+public import GromovFillingArea.CertifiedZustSplitN10M05S9_9P3
 public import Mathlib.Tactic.IntervalCases
 
 /-! Slice `(a0, a1) = (9, 9)` of the kernel box enumeration of
@@ -19,66 +22,6 @@ open CertifiedBoxLP CertifiedLP CertifiedBoxWalk
 
 set_option Elab.async false
 
-theorem u9_9_0 :
-    (!st2 9 9 0 || L3 9 9 0) = true := by
-  decide +kernel
-theorem u9_9_1 :
-    (!st2 9 9 1 || L3 9 9 1) = true := by
-  decide +kernel
-theorem u9_9_2 :
-    (!st2 9 9 2 || L3 9 9 2) = true := by
-  decide +kernel
-theorem u9_9_3 :
-    (!st2 9 9 3 || L3 9 9 3) = true := by
-  decide +kernel
-theorem u9_9_4 :
-    (!st2 9 9 4 || L3 9 9 4) = true := by
-  decide +kernel
-theorem u9_9_5 :
-    (!st2 9 9 5 || L3 9 9 5) = true := by
-  decide +kernel
-theorem u9_9_6 :
-    (!st2 9 9 6 || L3 9 9 6) = true := by
-  decide +kernel
-theorem u9_9_7 :
-    (!st2 9 9 7 || L3 9 9 7) = true := by
-  decide +kernel
-theorem u9_9_8 :
-    (!st2 9 9 8 || L3 9 9 8) = true := by
-  decide +kernel
-theorem u9_9_9 :
-    (!st2 9 9 9 || L3 9 9 9) = true := by
-  decide +kernel
-theorem u9_9_10 :
-    (!st2 9 9 10 || L3 9 9 10) = true := by
-  decide +kernel
-theorem u9_9_11 :
-    (!st2 9 9 11 || L3 9 9 11) = true := by
-  decide +kernel
-theorem u9_9_12 :
-    (!st2 9 9 12 || L3 9 9 12) = true := by
-  decide +kernel
-theorem u9_9_13 :
-    (!st2 9 9 13 || L3 9 9 13) = true := by
-  decide +kernel
-theorem u9_9_14 :
-    (!st2 9 9 14 || L3 9 9 14) = true := by
-  decide +kernel
-theorem u9_9_15 :
-    (!st2 9 9 15 || L3 9 9 15) = true := by
-  decide +kernel
-theorem u9_9_16 :
-    (!st2 9 9 16 || L3 9 9 16) = true := by
-  decide +kernel
-theorem u9_9_17 :
-    (!st2 9 9 17 || L3 9 9 17) = true := by
-  decide +kernel
-theorem u9_9_18 :
-    (!st2 9 9 18 || L3 9 9 18) = true := by
-  decide +kernel
-theorem u9_9_19 :
-    (!st2 9 9 19 || L3 9 9 19) = true := by
-  decide +kernel
 theorem v9_9 : L2 9 9 = true :=
   allBelow_of_forall fun m hm => by
     interval_cases m

@@ -25,7 +25,7 @@ theorem quarter_arc_duality_area_ge_quarter_pi_sq (surfaceArea modAC modBD : ℝ
   have hpi : Real.pi > 0 := Real.pi_pos
   have h_pos : 0 ≤ surfaceArea := by
     by_contra hn; push Not at hn
-    have hp : surfaceArea * modAC ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (le_of_lt hn) (le_of_lt hAC)
+    have hp : surfaceArea * modAC ≤ 0 := by nlinarith
     have hq : 0 < (Real.pi / 2) ^ 2 := sq_pos_of_pos (by linarith)
     linarith
   have h_mul : ((Real.pi / 2) ^ 2) ^ 2 ≤ (surfaceArea * modAC) * (surfaceArea * modBD) :=

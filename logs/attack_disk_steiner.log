@@ -1,0 +1,18 @@
+[   1.2 min] #disk seed=0 V=600 g=0 cc=0 A/2pi=2.0671 r_ref=0.9451 norm=2.3141 
+[   2.3 min] #disk seed=1 V=450 g=0 cc=0 A/2pi=1.3773 r_ref=0.9236 norm=1.6147 
+[   3.8 min] #disk seed=2 V=600 g=0 cc=0 A/2pi=2.0756 r_ref=0.9740 norm=2.1880 
+[   5.5 min] #disk seed=3 V=600 g=0 cc=0 A/2pi=3.6597 r_ref=0.9551 norm=4.0118 
+[   7.3 min] #disk seed=4 V=600 g=0 cc=0 A/2pi=4.8948 r_ref=0.9993 norm=4.9018 
+[   9.0 min] #disk seed=5 V=600 g=0 cc=0 A/2pi=2.9425 r_ref=0.9659 norm=3.1542 
+[  10.1 min] #disk seed=6 V=450 g=0 cc=0 A/2pi=1.6799 r_ref=0.9548 norm=1.8427 
+[  11.6 min] #disk seed=7 V=600 g=0 cc=0 A/2pi=3.2719 r_ref=0.9533 norm=3.6005 
+[  13.6 min] #disk seed=8 V=600 g=0 cc=0 A/2pi=1.4119 r_ref=0.9174 norm=1.6775 
+[  15.1 min] #disk seed=9 V=450 g=0 cc=0 A/2pi=1.4782 r_ref=0.9141 norm=1.7692 
+[  17.1 min] #disk seed=10 V=600 g=0 cc=0 A/2pi=2.8386 r_ref=0.9592 norm=3.0853 
+[  18.1 min] #disk seed=11 V=300 g=0 cc=0 A/2pi=2.2288 r_ref=0.9653 norm=2.3920 
+[  19.5 min] #disk seed=12 V=450 g=0 cc=0 A/2pi=2.3782 r_ref=0.9622 norm=2.5689 
+[  21.4 min] #disk seed=13 V=600 g=0 cc=0 A/2pi=2.6832 r_ref=0.9533 norm=2.9528 
+[  22.3 min] #disk seed=14 V=300 g=0 cc=0 A/2pi=3.1847 r_ref=0.9387 norm=3.6142 
+[  24.5 min] #disk seed=15 V=600 g=0 cc=0 A/2pi=1.5187 r_ref=0.9208 norm=1.7913 
+[  26.2 min] #disk seed=16 V=450 g=0 cc=0 A/2pi=1.9553 r_ref=0.9327 norm=2.2474 
+BEST {"kind": "disk", "seed": 1, "V": 450, "genus": 0, "crosscaps": 0, "d": 4, "area_over_2pi": 1.3773274350737434, "r_graph": 0.9992862058229004, "r_refined": 0.9235871349346434, "normalized": 1.6146613461881036, "candidate": false}

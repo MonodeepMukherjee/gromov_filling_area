@@ -21,7 +21,7 @@ theorem holmes_thompson_area_ge_two_pi (areaHT sympCodiscVol : ℝ)
   have hpi : Real.pi > 0 := Real.pi_pos
   have h1 : (2 * Real.pi ^ 2) / Real.pi ≤ sympCodiscVol / Real.pi :=
     div_le_div_of_nonneg_right h_vol (le_of_lt hpi)
-  have h2 : (2 * Real.pi ^ 2) / Real.pi = 2 * Real.pi := by field_simp; ring
+  have h2 : (2 * Real.pi ^ 2) / Real.pi = 2 * Real.pi := by field_simp
   linarith
 
 theorem busemann_hausdorff_john_ellipsoid_ge_two_pi (areaBH areaRiem cBH : ℝ)

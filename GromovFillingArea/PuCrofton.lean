@@ -151,8 +151,10 @@ theorem speed_eq (p τ : ℝ) :
   have hc := sqrt_one_add_sq_pos p
   have hc2 : √(1 + p ^ 2) ^ 2 = 1 + p ^ 2 := Real.sq_sqrt (by positivity)
   unfold speed
+  rw [mul_pow, inv_pow, hc2]
+  have : (0:ℝ) < 1 + p ^ 2 := by positivity
   field_simp
-  rw [hc2]
+  rw [← hc2]; ring
 
 /-- Every line has round length `π`: `∫ √(1+p²) / (1+p²+τ²) dτ = π`. -/
 theorem integral_speed (p : ℝ) : ∫ τ, speed p τ = π := by

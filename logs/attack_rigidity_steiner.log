@@ -1,0 +1,24 @@
+[   2.1 min] #rigidity seed=0 V=600 g=0 cc=0 A/2pi=2.1299 r_ref=0.9600 norm=2.3110 
+[   3.4 min] #rigidity seed=1 V=450 g=0 cc=0 A/2pi=2.2190 r_ref=0.9989 norm=2.2241 
+[   4.9 min] #rigidity seed=2 V=600 g=0 cc=0 A/2pi=2.1616 r_ref=0.9596 norm=2.3473 
+[   6.0 min] #rigidity seed=3 V=600 g=0 cc=0 A/2pi=3.3161 r_ref=0.9982 norm=3.3282 
+[   7.5 min] #rigidity seed=4 V=600 g=0 cc=0 A/2pi=2.2165 r_ref=0.9461 norm=2.4760 
+[   8.5 min] #rigidity seed=5 V=600 g=0 cc=0 A/2pi=2.2709 r_ref=0.9696 norm=2.4153 
+[   9.3 min] #rigidity seed=6 V=450 g=0 cc=0 A/2pi=3.1733 r_ref=0.9971 norm=3.1919 
+[  10.4 min] #rigidity seed=7 V=600 g=0 cc=0 A/2pi=1.7511 r_ref=0.9418 norm=1.9743 
+[  11.4 min] #rigidity seed=8 V=600 g=0 cc=0 A/2pi=2.7244 r_ref=0.9682 norm=2.9064 
+[  12.2 min] #rigidity seed=9 V=450 g=0 cc=0 A/2pi=2.2004 r_ref=0.9464 norm=2.4566 
+[  13.9 min] #rigidity seed=10 V=600 g=0 cc=0 A/2pi=1.5789 r_ref=0.8934 norm=1.9782 
+[  14.7 min] #rigidity seed=11 V=300 g=0 cc=0 A/2pi=1.0888 r_ref=0.9134 norm=1.3050 
+[  15.8 min] #rigidity seed=12 V=450 g=0 cc=0 A/2pi=1.3583 r_ref=0.9345 norm=1.5554 
+[  17.1 min] #rigidity seed=13 V=600 g=0 cc=0 A/2pi=2.8861 r_ref=0.9977 norm=2.8996 
+[  17.9 min] #rigidity seed=14 V=300 g=0 cc=0 A/2pi=1.2456 r_ref=0.9207 norm=1.4694 
+[  19.0 min] #rigidity seed=15 V=600 g=0 cc=0 A/2pi=2.3232 r_ref=0.9569 norm=2.5372 
+[  20.0 min] #rigidity seed=16 V=450 g=0 cc=0 A/2pi=1.9823 r_ref=0.9481 norm=2.2051 
+[  21.1 min] #rigidity seed=17 V=600 g=0 cc=0 A/2pi=6.6198 r_ref=0.9068 norm=8.0497 
+[  22.1 min] #rigidity seed=18 V=600 g=0 cc=0 A/2pi=2.2615 r_ref=0.9180 norm=2.6838 
+[  22.9 min] #rigidity seed=19 V=450 g=0 cc=0 A/2pi=2.4747 r_ref=0.9450 norm=2.7710 
+[  24.0 min] #rigidity seed=20 V=600 g=0 cc=0 A/2pi=1.9021 r_ref=0.9239 norm=2.2283 
+[  24.5 min] #rigidity seed=21 V=300 g=0 cc=0 A/2pi=1.3657 r_ref=0.9418 norm=1.5397 
+[  25.6 min] #rigidity seed=22 V=600 g=0 cc=0 A/2pi=6.6014 r_ref=0.9993 norm=6.6109 
+BEST {"kind": "rigidity", "seed": 11, "V": 300, "genus": 0, "crosscaps": 0, "d": 4, "area_over_2pi": 1.088829992518394, "r_graph": 0.9992862058229004, "r_refined": 0.9134141022311412, "normalized": 1.30504248595307, "candidate": false}

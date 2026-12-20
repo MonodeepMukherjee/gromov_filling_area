@@ -1,0 +1,20 @@
+[   2.2 min] #handles seed=0 V=626 g=2 cc=0 A/2pi=3.0385 r_ref=0.9945 norm=3.0721 
+[   3.6 min] #handles seed=1 V=478 g=2 cc=0 A/2pi=6.3907 r_ref=0.9958 norm=6.4448 
+[   5.0 min] #handles seed=2 V=626 g=2 cc=0 A/2pi=3.7394 r_ref=0.9780 norm=3.9093 
+[   6.4 min] #handles seed=3 V=628 g=2 cc=0 A/2pi=2.4694 r_ref=0.9512 norm=2.7293 
+[   7.5 min] #handles seed=4 V=640 g=3 cc=0 A/2pi=2.8071 r_ref=0.9308 norm=3.2399 
+[   8.7 min] #handles seed=5 V=632 g=3 cc=0 A/2pi=3.3486 r_ref=0.9654 norm=3.5926 
+[   9.6 min] #handles seed=6 V=460 g=1 cc=0 A/2pi=7.4070 r_ref=0.9456 norm=8.2836 
+[  10.8 min] #handles seed=7 V=634 g=3 cc=0 A/2pi=2.1138 r_ref=0.9311 norm=2.4384 
+[  12.2 min] #handles seed=8 V=646 g=3 cc=0 A/2pi=4.8327 r_ref=0.9993 norm=4.8396 
+[  13.2 min] #handles seed=9 V=492 g=3 cc=0 A/2pi=2.4630 r_ref=0.9931 norm=2.4974 
+[  14.6 min] #handles seed=10 V=638 g=3 cc=0 A/2pi=2.9882 r_ref=0.9644 norm=3.2128 
+[  15.3 min] #handles seed=11 V=332 g=3 cc=0 A/2pi=1.4714 r_ref=0.9271 norm=1.7119 
+[  16.4 min] #handles seed=12 V=482 g=2 cc=0 A/2pi=1.6641 r_ref=0.9403 norm=1.8821 
+[  17.6 min] #handles seed=13 V=620 g=1 cc=0 A/2pi=5.9928 r_ref=0.9993 norm=6.0013 
+[  18.3 min] #handles seed=14 V=350 g=3 cc=0 A/2pi=2.2411 r_ref=0.9180 norm=2.6593 
+[  19.4 min] #handles seed=15 V=632 g=3 cc=0 A/2pi=3.2439 r_ref=0.9458 norm=3.6267 
+[  21.0 min] #handles seed=16 V=492 g=3 cc=0 A/2pi=3.9273 r_ref=0.9809 norm=4.0821 
+[  22.8 min] #handles seed=17 V=616 g=1 cc=0 A/2pi=2.5166 r_ref=0.8952 norm=3.1404 
+[  25.4 min] #handles seed=18 V=620 g=2 cc=0 A/2pi=3.6181 r_ref=0.9405 norm=4.0902 
+BEST {"kind": "handles", "seed": 11, "V": 332, "genus": 3, "crosscaps": 0, "d": 5, "area_over_2pi": 1.4713835967820719, "r_graph": 0.9992862058229004, "r_refined": 0.9271073655792436, "normalized": 1.7118505523440901, "candidate": false}

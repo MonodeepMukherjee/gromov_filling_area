@@ -1,0 +1,58 @@
+[WAIT] another lake build holds the build lock; waiting for it
+[FAIL] GromovFillingArea (635536.4 ms, 0 warnings, 0 constants axiom-audited)
+⚠ [6683/6869] Replayed GromovFillingArea.AtiyahSingerDiracBounds
+warning: GromovFillingArea/AtiyahSingerDiracBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6687/6869] Replayed GromovFillingArea.Attack2_SymplecticSantalo
+warning: GromovFillingArea/Attack2_SymplecticSantalo.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6689/6869] Replayed GromovFillingArea.BakryEmeryOptimalTransport
+warning: GromovFillingArea/BakryEmeryOptimalTransport.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6997/7475] Replayed GromovFillingArea.ComplexManifoldGeometry
+warning: GromovFillingArea/ComplexManifoldGeometry.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6998/7475] Replayed GromovFillingArea.ComplexParallelTransportBounds
+warning: GromovFillingArea/ComplexParallelTransportBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7000/7475] Replayed GromovFillingArea.ContactLegendrianTangency
+warning: GromovFillingArea/ContactLegendrianTangency.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: GromovFillingArea/ContactLegendrianTangency.lean:21:54: Variable name `dy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _dy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7007/7475] Replayed GromovFillingArea.DirichletEnergyBridge
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7014/7475] Replayed GromovFillingArea.CossariniWallSystemBounds
+warning: GromovFillingArea/CossariniWallSystemBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7016/7475] Ran GromovFillingArea.DirichletEnergyBridge:irArts
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GromovFillingArea/DirichletEnergyBridge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file

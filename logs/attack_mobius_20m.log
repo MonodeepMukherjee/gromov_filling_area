@@ -1,0 +1,45 @@
+[   0.5 min] #mobius seed=0 V=603 g=0 cc=1 A/2pi=3.0600 r_ref=0.9993 norm=3.0644 
+[   1.1 min] #mobius seed=1 V=456 g=0 cc=2 A/2pi=4.9416 r_ref=0.9993 norm=4.9486 
+[   1.6 min] #mobius seed=2 V=603 g=0 cc=1 A/2pi=2.0982 r_ref=0.9993 norm=2.1012 
+[   2.0 min] #mobius seed=3 V=604 g=0 cc=1 A/2pi=2.5464 r_ref=0.9993 norm=2.5501 
+[   2.4 min] #mobius seed=4 V=606 g=0 cc=2 A/2pi=2.6077 r_ref=0.9993 norm=2.6114 
+[   2.9 min] #mobius seed=5 V=606 g=0 cc=2 A/2pi=4.1831 r_ref=0.9988 norm=4.1934 
+[   3.3 min] #mobius seed=6 V=453 g=0 cc=1 A/2pi=2.2881 r_ref=0.9993 norm=2.2914 
+[   3.8 min] #mobius seed=7 V=606 g=0 cc=2 A/2pi=4.5492 r_ref=0.9993 norm=4.5557 
+[   4.3 min] #mobius seed=8 V=606 g=0 cc=2 A/2pi=2.2729 r_ref=0.9993 norm=2.2762 
+[   4.7 min] #mobius seed=9 V=456 g=0 cc=2 A/2pi=1.9901 r_ref=0.9946 norm=2.0119 
+[   5.2 min] #mobius seed=10 V=606 g=0 cc=2 A/2pi=2.7433 r_ref=0.9993 norm=2.7472 
+[   5.6 min] #mobius seed=11 V=306 g=0 cc=2 A/2pi=1.8288 r_ref=0.9993 norm=1.8314 
+[   6.2 min] #mobius seed=12 V=454 g=0 cc=1 A/2pi=4.5251 r_ref=0.9993 norm=4.5315 
+[   6.8 min] #mobius seed=13 V=605 g=0 cc=1 A/2pi=3.9649 r_ref=0.9993 norm=3.9705 
+[   7.2 min] #mobius seed=14 V=307 g=0 cc=2 A/2pi=0.7476 r_ref=0.9993 norm=0.7487 CANDIDATE
+[   7.8 min] #mobius seed=15 V=606 g=0 cc=2 A/2pi=1.3058 r_ref=0.9993 norm=1.3077 
+[   8.2 min] #mobius seed=16 V=457 g=0 cc=2 A/2pi=2.3923 r_ref=0.9993 norm=2.3957 
+[   8.7 min] #mobius seed=17 V=604 g=0 cc=1 A/2pi=4.9185 r_ref=0.9993 norm=4.9256 
+[   9.1 min] #mobius seed=18 V=603 g=0 cc=1 A/2pi=3.5953 r_ref=0.9993 norm=3.6005 
+[   9.5 min] #mobius seed=19 V=453 g=0 cc=1 A/2pi=3.3562 r_ref=0.9699 norm=3.5674 
+[  10.0 min] #mobius seed=20 V=603 g=0 cc=1 A/2pi=3.5559 r_ref=0.9993 norm=3.5610 
+[  10.4 min] #mobius seed=21 V=306 g=0 cc=2 A/2pi=4.1492 r_ref=0.9991 norm=4.1564 
+[  10.8 min] #mobius seed=22 V=603 g=0 cc=1 A/2pi=1.3774 r_ref=0.9993 norm=1.3794 
+[  11.1 min] #mobius seed=23 V=306 g=0 cc=2 A/2pi=1.5850 r_ref=0.9993 norm=1.5873 
+[  11.6 min] #mobius seed=24 V=456 g=0 cc=2 A/2pi=1.8811 r_ref=0.9993 norm=1.8838 
+[  12.0 min] #mobius seed=25 V=456 g=0 cc=2 A/2pi=2.6449 r_ref=0.9993 norm=2.6487 
+[  12.4 min] #mobius seed=26 V=604 g=0 cc=1 A/2pi=0.8902 r_ref=0.9993 norm=0.8914 CANDIDATE
+[  12.8 min] #mobius seed=27 V=303 g=0 cc=1 A/2pi=1.7434 r_ref=0.9993 norm=1.7459 
+[  13.2 min] #mobius seed=28 V=456 g=0 cc=2 A/2pi=2.2348 r_ref=0.9993 norm=2.2380 
+[  13.7 min] #mobius seed=29 V=607 g=0 cc=2 A/2pi=7.0381 r_ref=0.9993 norm=7.0481 
+[  14.0 min] #mobius seed=30 V=306 g=0 cc=2 A/2pi=1.8455 r_ref=0.9993 norm=1.8481 
+[  14.4 min] #mobius seed=31 V=456 g=0 cc=2 A/2pi=1.9314 r_ref=0.9993 norm=1.9342 
+[  15.0 min] #mobius seed=32 V=603 g=0 cc=1 A/2pi=3.3998 r_ref=0.9993 norm=3.4047 
+[  15.6 min] #mobius seed=33 V=603 g=0 cc=1 A/2pi=2.4108 r_ref=0.9993 norm=2.4143 
+[  16.1 min] #mobius seed=34 V=303 g=0 cc=1 A/2pi=1.8229 r_ref=0.9993 norm=1.8256 
+[  16.5 min] #mobius seed=35 V=306 g=0 cc=2 A/2pi=1.8003 r_ref=0.9993 norm=1.8028 
+[  17.0 min] #mobius seed=36 V=454 g=0 cc=1 A/2pi=3.4652 r_ref=0.9993 norm=3.4701 
+[  17.4 min] #mobius seed=37 V=307 g=0 cc=2 A/2pi=1.1001 r_ref=0.9888 norm=1.1251 
+[  17.8 min] #mobius seed=38 V=307 g=0 cc=2 A/2pi=1.8051 r_ref=0.9765 norm=1.8929 
+[  18.4 min] #mobius seed=39 V=606 g=0 cc=2 A/2pi=2.0713 r_ref=0.9993 norm=2.0743 
+[  18.8 min] #mobius seed=40 V=456 g=0 cc=2 A/2pi=2.6036 r_ref=0.9993 norm=2.6073 
+[  19.3 min] #mobius seed=41 V=454 g=0 cc=1 A/2pi=4.2303 r_ref=0.9993 norm=4.2364 
+[  19.6 min] #mobius seed=42 V=306 g=0 cc=2 A/2pi=1.3269 r_ref=0.9993 norm=1.3288 
+[  20.1 min] #mobius seed=43 V=456 g=0 cc=2 A/2pi=2.5882 r_ref=0.9993 norm=2.5919 
+BEST {"kind": "mobius", "seed": 14, "V": 307, "genus": 0, "crosscaps": 2, "d": 5, "area_over_2pi": 0.7476430123941895, "r_graph": 0.9992862058229004, "r_refined": 0.9992862058229004, "normalized": 0.748711482717479, "candidate": true}

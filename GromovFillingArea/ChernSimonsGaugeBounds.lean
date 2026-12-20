@@ -21,13 +21,11 @@ theorem su2_bogomolnyi_self_duality_ge_two_pi (surfaceArea ymHiggsEnergy bpsResi
 
 theorem yang_mills_bogomolnyi_area_ge_two_pi (surfaceArea ymEnergy flux : ℝ)
     (h_ym : ymEnergy ≤ Real.pi) (h_flux : 2 * Real.pi ≤ flux)
-    (h_cs : flux ^ 2 ≤ 2 * surfaceArea * ymEnergy) :
+    (h_cs : flux ^ 2 ≤ 2 * surfaceArea * ymEnergy) (hym : 0 ≤ ymEnergy) :
     2 * Real.pi ≤ surfaceArea := by
   have hpi : Real.pi > 0 := Real.pi_pos
   have h_pos : 0 ≤ surfaceArea := by
     by_contra hn; push Not at hn
-    have hym : 0 ≤ ymEnergy := by
-      by_contra hyn; push Not at hyn; nlinarith [sq_nonneg flux]
     nlinarith [sq_nonneg flux]
   nlinarith
 

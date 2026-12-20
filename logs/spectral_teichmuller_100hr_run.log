@@ -1,0 +1,91 @@
+[0.49 h] g=0 fn=(0.75,1.50) area=6.2666 defect=0.001 lam1=2.004 sig1=1.000
+[0.52 h] g=1 fn=(0.75,1.50) area=7.2968 defect=0.000 lam1=1.757 sig1=1.000
+[0.97 h] g=2 fn=(0.75,1.50) area=8.3265 defect=0.003 lam1=1.316 sig1=1.043
+[0.98 h] g=3 fn=(0.75,1.50) area=9.3631 defect=0.004 lam1=1.301 sig1=1.054
+[1.41 h] g=4 fn=(0.75,1.50) area=10.3718 defect=0.003 lam1=1.160 sig1=1.086
+[1.65 h] g=5 fn=(0.75,1.50) area=12.2469 defect=0.004 lam1=1.021 sig1=1.087
+[1.99 h] g=6 fn=(0.75,1.50) area=13.0456 defect=0.001 lam1=1.050 sig1=1.100
+[2.13 h] g=7 fn=(0.75,1.50) area=13.8845 defect=0.007 lam1=1.000 sig1=1.100
+[main 6688a61] Attack #13 (100h spectral/Teichmuller): interim checkpoint
+ 3 files changed, 29 insertions(+)
+ create mode 100644 SPECTRAL_TEICHMULLER_100HR_RESULTS.md
+ create mode 100644 results/intense_100hr/state.json
+ create mode 100644 results/intense_100hr/tasks.jsonl
+From https://github.com/MonodeepMukherjee/gromov_filling_area
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   8ef6872..6688a61  main -> main
+[2.53 h] g=8 fn=(0.75,1.50) area=15.2563 defect=0.000 lam1=0.993 sig1=1.156
+[2.64 h] g=0 fn=(0.85,0.89) area=6.2666 defect=0.001 lam1=2.004 sig1=1.000
+[2.97 h] g=1 fn=(0.73,2.46) area=7.9677 defect=0.002 lam1=1.254 sig1=1.000
+[3.09 h] g=2 fn=(0.81,1.35) area=8.2172 defect=0.002 lam1=1.390 sig1=1.049
+[3.43 h] g=3 fn=(0.69,2.31) area=10.8075 defect=0.001 lam1=0.834 sig1=1.031
+[3.61 h] g=4 fn=(0.66,1.79) area=12.5479 defect=0.003 lam1=0.916 sig1=1.037
+[4.13 h] g=6 fn=(0.75,1.50) area=12.9591 defect=0.002 lam1=1.052 sig1=1.100
+[4.14 h] g=5 fn=(1.09,1.63) area=14.1729 defect=0.001 lam1=0.876 sig1=1.102
+[main 8765ee9] Attack #13 (100h spectral/Teichmuller): interim checkpoint
+ 3 files changed, 18 insertions(+), 9 deletions(-)
+ rewrite results/intense_100hr/state.json (98%)
+From https://github.com/MonodeepMukherjee/gromov_filling_area
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   6688a61..8765ee9  main -> main
+[4.58 h] g=8 fn=(0.75,1.50) area=14.8787 defect=0.000 lam1=0.982 sig1=1.156
+[4.69 h] g=7 fn=(0.61,1.39) area=17.9328 defect=0.000 lam1=0.719 sig1=1.129
+[5.07 h] g=0 fn=(0.85,0.89) area=6.2646 defect=0.000 lam1=2.006 sig1=1.000
+[5.15 h] g=1 fn=(0.61,1.96) area=7.3941 defect=0.001 lam1=1.554 sig1=1.000
+[5.61 h] g=2 fn=(0.81,1.35) area=8.2245 defect=0.002 lam1=1.392 sig1=1.049
+[5.68 h] g=3 fn=(0.70,1.72) area=9.6059 defect=0.004 lam1=1.105 sig1=1.039
+[6.05 h] g=4 fn=(0.57,1.01) area=17.4272 defect=0.027 lam1=0.676 sig1=1.051
+[6.23 h] g=5 fn=(0.71,1.14) area=34.7746 defect=0.019 lam1=0.328 sig1=1.091
+[main 2ccbd0b] Attack #13 (100h spectral/Teichmuller): interim checkpoint
+ 3 files changed, 18 insertions(+), 10 deletions(-)
+ rewrite results/intense_100hr/state.json (99%)
+From https://github.com/MonodeepMukherjee/gromov_filling_area
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   8765ee9..2ccbd0b  main -> main
+[6.63 h] g=6 fn=(0.72,1.33) area=15.9602 defect=0.005 lam1=0.838 sig1=1.106
+[6.76 h] g=7 fn=(0.99,1.70) area=16.8944 defect=0.001 lam1=0.841 sig1=1.112
+[7.20 h] g=8 fn=(0.75,1.50) area=14.5556 defect=0.009 lam1=1.004 sig1=1.156
+[7.25 h] g=0 fn=(0.85,0.89) area=6.2587 defect=0.001 lam1=2.008 sig1=1.000
+[7.65 h] g=1 fn=(0.75,1.50) area=7.2834 defect=0.002 lam1=1.762 sig1=1.000
+[7.74 h] g=2 fn=(0.68,1.09) area=10.0077 defect=0.005 lam1=1.135 sig1=1.051
+[8.10 h] g=3 fn=(0.75,1.50) area=9.3596 defect=0.000 lam1=1.304 sig1=1.054
+[8.50 h] g=4 fn=(0.74,1.14) area=10.6608 defect=0.007 lam1=1.306 sig1=1.103
+[main de37afa] Attack #13 (100h spectral/Teichmuller): interim checkpoint
+ 3 files changed, 18 insertions(+), 10 deletions(-)
+ rewrite results/intense_100hr/state.json (98%)
+From https://github.com/MonodeepMukherjee/gromov_filling_area
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   2ccbd0b..de37afa  main -> main
+[8.55 h] g=5 fn=(0.75,1.26) area=15.4124 defect=0.000 lam1=0.847 sig1=1.098
+[9.19 h] g=6 fn=(0.97,1.90) area=16.4207 defect=0.007 lam1=0.781 sig1=1.097
+[9.27 h] g=7 fn=(0.75,1.50) area=13.6891 defect=0.012 lam1=1.016 sig1=1.100
+[9.90 h] g=0 fn=(0.85,0.89) area=6.2513 defect=0.002 lam1=2.010 sig1=1.000
+[10.22 h] g=8 fn=(0.79,1.21) area=19.0486 defect=0.004 lam1=0.747 sig1=1.144
+[10.58 h] g=1 fn=(0.77,1.44) area=7.2785 defect=0.002 lam1=1.776 sig1=1.000
+[main af67c2f] Attack #13 (100h spectral/Teichmuller): interim checkpoint
+ 3 files changed, 14 insertions(+), 8 deletions(-)
+ rewrite results/intense_100hr/state.json (99%)
+From https://github.com/MonodeepMukherjee/gromov_filling_area
+ * branch            main       -> FETCH_HEAD
+Created autostash: 9b31fea
+Current branch main is up to date.
+Applied autostash.
+To https://github.com/MonodeepMukherjee/gromov_filling_area.git
+   3ae8907..af67c2f  main -> main
+[10.69 h] g=2 fn=(0.81,1.35) area=8.2111 defect=0.003 lam1=1.391 sig1=1.049
+[11.08 h] g=3 fn=(0.76,1.38) area=9.0897 defect=0.006 lam1=1.384 sig1=1.058
+[11.28 h] g=4 fn=(0.66,2.43) area=12.4186 defect=0.007 lam1=0.717 sig1=1.029
+[11.75 h] g=5 fn=(0.65,1.71) area=18.2042 defect=0.000 lam1=0.372 sig1=1.063
+[12.33 h] g=1 fn=(0.77,1.44) area=7.2738 defect=0.002 lam1=1.778 sig1=1.000
+[12.83 h] g=0 fn=(0.85,0.89) area=6.2513 defect=0.002 lam1=2.010 sig1=1.000
+[memguard] killing nice: system free memory below 8%
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-0vwt8vea', '/mp-fk10tjx5', '/mp-mj60yxy3', '/mp-xccmjlwg', '/mp-dtavjqnh'}
+  warnings.warn(

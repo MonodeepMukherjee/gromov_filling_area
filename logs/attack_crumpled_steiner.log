@@ -1,0 +1,21 @@
+[   1.5 min] #crumpled seed=0 V=600 g=0 cc=0 A/2pi=3.3461 r_ref=0.9725 norm=3.5382 
+[   2.8 min] #crumpled seed=1 V=468 g=1 cc=0 A/2pi=3.2973 r_ref=0.9898 norm=3.3657 
+[   4.3 min] #crumpled seed=2 V=600 g=0 cc=0 A/2pi=3.8203 r_ref=0.9960 norm=3.8510 
+[   5.6 min] #crumpled seed=3 V=600 g=0 cc=0 A/2pi=3.7965 r_ref=0.9906 norm=3.8688 
+[   7.2 min] #crumpled seed=4 V=614 g=1 cc=0 A/2pi=4.7887 r_ref=0.9573 norm=5.2259 
+[   8.6 min] #crumpled seed=5 V=610 g=1 cc=0 A/2pi=1.9083 r_ref=0.9393 norm=2.1630 
+[   9.5 min] #crumpled seed=6 V=450 g=0 cc=0 A/2pi=4.5742 r_ref=0.9860 norm=4.7048 
+[  11.0 min] #crumpled seed=7 V=610 g=1 cc=0 A/2pi=6.8371 r_ref=0.9423 norm=7.6995 
+[  12.3 min] #crumpled seed=8 V=616 g=1 cc=0 A/2pi=1.8565 r_ref=0.9148 norm=2.2184 
+[  13.3 min] #crumpled seed=9 V=462 g=1 cc=0 A/2pi=4.5432 r_ref=0.9980 norm=4.5615 
+[  14.7 min] #crumpled seed=10 V=614 g=1 cc=0 A/2pi=7.3918 r_ref=0.9993 norm=7.4023 
+[  15.6 min] #crumpled seed=11 V=310 g=1 cc=0 A/2pi=2.1127 r_ref=0.9429 norm=2.3761 
+[  16.6 min] #crumpled seed=12 V=450 g=0 cc=0 A/2pi=2.8620 r_ref=0.9557 norm=3.1333 
+[  17.8 min] #crumpled seed=13 V=600 g=0 cc=0 A/2pi=2.5202 r_ref=0.9602 norm=2.7336 
+[  18.5 min] #crumpled seed=14 V=318 g=1 cc=0 A/2pi=2.0926 r_ref=0.9545 norm=2.2969 
+[  19.7 min] #crumpled seed=15 V=612 g=1 cc=0 A/2pi=4.0574 r_ref=0.9802 norm=4.2233 
+[  21.4 min] #crumpled seed=16 V=466 g=1 cc=0 A/2pi=3.3008 r_ref=0.9525 norm=3.6380 
+[  23.0 min] #crumpled seed=17 V=600 g=0 cc=0 A/2pi=2.1136 r_ref=0.9401 norm=2.3915 
+[  24.3 min] #crumpled seed=18 V=600 g=0 cc=0 A/2pi=3.8120 r_ref=0.9460 norm=4.2596 
+[  25.3 min] #crumpled seed=19 V=450 g=0 cc=0 A/2pi=3.0620 r_ref=0.9865 norm=3.1465 
+BEST {"kind": "crumpled", "seed": 5, "V": 610, "genus": 1, "crosscaps": 0, "d": 7, "area_over_2pi": 1.908265409668976, "r_graph": 0.9992862058229004, "r_refined": 0.9392746541618313, "normalized": 2.1629853179876997, "candidate": false}
