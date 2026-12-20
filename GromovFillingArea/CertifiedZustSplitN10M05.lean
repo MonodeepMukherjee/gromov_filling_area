@@ -248,7 +248,30 @@ theorem rowN_refl (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : ℕ)
     (h9 : a9 < 20) :
     rowN (19 - a0) (19 - a1) (19 - a2) (19 - a3) (19 - a4)
       (19 - a5) (19 - a6) (19 - a7) (19 - a8) (19 - a9) = rowN a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 := by
-  simp (disch := omega) only [rowN, G_refl]
+  delta rowN
+  rw [G_refl 1 a0 a1 (by decide) h0 h1, G_refl 2 a0 a2 (by decide) h0 h2,
+    G_refl 1 a1 a2 (by decide) h1 h2, G_refl 3 a0 a3 (by decide) h0 h3,
+    G_refl 2 a1 a3 (by decide) h1 h3, G_refl 1 a2 a3 (by decide) h2 h3,
+    G_refl 4 a0 a4 (by decide) h0 h4, G_refl 3 a1 a4 (by decide) h1 h4,
+    G_refl 2 a2 a4 (by decide) h2 h4, G_refl 1 a3 a4 (by decide) h3 h4,
+    G_refl 5 a0 a5 (by decide) h0 h5, G_refl 4 a1 a5 (by decide) h1 h5,
+    G_refl 3 a2 a5 (by decide) h2 h5, G_refl 2 a3 a5 (by decide) h3 h5,
+    G_refl 1 a4 a5 (by decide) h4 h5, G_refl 6 a0 a6 (by decide) h0 h6,
+    G_refl 5 a1 a6 (by decide) h1 h6, G_refl 4 a2 a6 (by decide) h2 h6,
+    G_refl 3 a3 a6 (by decide) h3 h6, G_refl 2 a4 a6 (by decide) h4 h6,
+    G_refl 1 a5 a6 (by decide) h5 h6, G_refl 7 a0 a7 (by decide) h0 h7,
+    G_refl 6 a1 a7 (by decide) h1 h7, G_refl 5 a2 a7 (by decide) h2 h7,
+    G_refl 4 a3 a7 (by decide) h3 h7, G_refl 3 a4 a7 (by decide) h4 h7,
+    G_refl 2 a5 a7 (by decide) h5 h7, G_refl 1 a6 a7 (by decide) h6 h7,
+    G_refl 8 a0 a8 (by decide) h0 h8, G_refl 7 a1 a8 (by decide) h1 h8,
+    G_refl 6 a2 a8 (by decide) h2 h8, G_refl 5 a3 a8 (by decide) h3 h8,
+    G_refl 4 a4 a8 (by decide) h4 h8, G_refl 3 a5 a8 (by decide) h5 h8,
+    G_refl 2 a6 a8 (by decide) h6 h8, G_refl 1 a7 a8 (by decide) h7 h8,
+    G_refl 9 a0 a9 (by decide) h0 h9, G_refl 8 a1 a9 (by decide) h1 h9,
+    G_refl 7 a2 a9 (by decide) h2 h9, G_refl 6 a3 a9 (by decide) h3 h9,
+    G_refl 5 a4 a9 (by decide) h4 h9, G_refl 4 a5 a9 (by decide) h5 h9,
+    G_refl 3 a6 a9 (by decide) h6 h9, G_refl 2 a7 a9 (by decide) h7 h9,
+    G_refl 1 a8 a9 (by decide) h8 h9]
 
 /-- **Primal feasibility on `E_10`**: for `x ∈ E_10` with `x_i` in the open cell `a_i`,
 the step functions satisfy Züst's constraint `∑_(i<j) F_(j-i)(x_i, x_j) ≤ 1`.  Cell tuples

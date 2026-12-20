@@ -19,9 +19,75 @@ open CertifiedBoxLP CertifiedLP CertifiedBoxWalk
 
 set_option Elab.async false
 
+theorem w9_8_10_0 :
+    (!st3 9 8 10 0 || L4 9 8 10 0) = true := by
+  decide +kernel
+theorem w9_8_10_1 :
+    (!st3 9 8 10 1 || L4 9 8 10 1) = true := by
+  decide +kernel
+theorem w9_8_10_2 :
+    (!st3 9 8 10 2 || L4 9 8 10 2) = true := by
+  decide +kernel
+theorem w9_8_10_3 :
+    (!st3 9 8 10 3 || L4 9 8 10 3) = true := by
+  decide +kernel
+theorem w9_8_10_4 :
+    (!st3 9 8 10 4 || L4 9 8 10 4) = true := by
+  decide +kernel
+theorem w9_8_10_5 :
+    (!st3 9 8 10 5 || L4 9 8 10 5) = true := by
+  decide +kernel
+theorem w9_8_10_6 :
+    (!st3 9 8 10 6 || L4 9 8 10 6) = true := by
+  decide +kernel
+theorem w9_8_10_7 :
+    (!st3 9 8 10 7 || L4 9 8 10 7) = true := by
+  decide +kernel
+theorem w9_8_10_8 :
+    (!st3 9 8 10 8 || L4 9 8 10 8) = true := by
+  decide +kernel
+theorem w9_8_10_9 :
+    (!st3 9 8 10 9 || L4 9 8 10 9) = true := by
+  decide +kernel
+theorem w9_8_10_10 :
+    (!st3 9 8 10 10 || L4 9 8 10 10) = true := by
+  decide +kernel
+theorem w9_8_10_11 :
+    (!st3 9 8 10 11 || L4 9 8 10 11) = true := by
+  decide +kernel
+theorem w9_8_10_12 :
+    (!st3 9 8 10 12 || L4 9 8 10 12) = true := by
+  decide +kernel
+theorem w9_8_10_13 :
+    (!st3 9 8 10 13 || L4 9 8 10 13) = true := by
+  decide +kernel
+theorem w9_8_10_14 :
+    (!st3 9 8 10 14 || L4 9 8 10 14) = true := by
+  decide +kernel
+theorem w9_8_10_15 :
+    (!st3 9 8 10 15 || L4 9 8 10 15) = true := by
+  decide +kernel
+theorem w9_8_10_16 :
+    (!st3 9 8 10 16 || L4 9 8 10 16) = true := by
+  decide +kernel
+theorem w9_8_10_17 :
+    (!st3 9 8 10 17 || L4 9 8 10 17) = true := by
+  decide +kernel
+theorem w9_8_10_18 :
+    (!st3 9 8 10 18 || L4 9 8 10 18) = true := by
+  decide +kernel
+theorem w9_8_10_19 :
+    (!st3 9 8 10 19 || L4 9 8 10 19) = true := by
+  decide +kernel
+theorem l9_8_10 : L3 9 8 10 = true :=
+  allBelow_of_forall fun m hm => by
+    interval_cases m
+    exacts [w9_8_10_0, w9_8_10_1, w9_8_10_2, w9_8_10_3, w9_8_10_4, w9_8_10_5, w9_8_10_6,
+      w9_8_10_7, w9_8_10_8, w9_8_10_9, w9_8_10_10, w9_8_10_11, w9_8_10_12, w9_8_10_13,
+      w9_8_10_14, w9_8_10_15, w9_8_10_16, w9_8_10_17, w9_8_10_18, w9_8_10_19]
 theorem u9_8_10 :
     (!st2 9 8 10 || L3 9 8 10) = true := by
-  decide +kernel
+  rw [l9_8_10, Bool.or_true]
 theorem u9_8_11 :
     (!st2 9 8 11 || L3 9 8 11) = true := by
   decide +kernel

@@ -25,14 +25,212 @@ theorem u9_9_5 :
 theorem u9_9_6 :
     (!st2 9 9 6 || L3 9 9 6) = true := by
   decide +kernel
+theorem w9_9_7_0 :
+    (!st3 9 9 7 0 || L4 9 9 7 0) = true := by
+  decide +kernel
+theorem w9_9_7_1 :
+    (!st3 9 9 7 1 || L4 9 9 7 1) = true := by
+  decide +kernel
+theorem w9_9_7_2 :
+    (!st3 9 9 7 2 || L4 9 9 7 2) = true := by
+  decide +kernel
+theorem w9_9_7_3 :
+    (!st3 9 9 7 3 || L4 9 9 7 3) = true := by
+  decide +kernel
+theorem w9_9_7_4 :
+    (!st3 9 9 7 4 || L4 9 9 7 4) = true := by
+  decide +kernel
+theorem w9_9_7_5 :
+    (!st3 9 9 7 5 || L4 9 9 7 5) = true := by
+  decide +kernel
+theorem w9_9_7_6 :
+    (!st3 9 9 7 6 || L4 9 9 7 6) = true := by
+  decide +kernel
+theorem w9_9_7_7 :
+    (!st3 9 9 7 7 || L4 9 9 7 7) = true := by
+  decide +kernel
+theorem w9_9_7_8 :
+    (!st3 9 9 7 8 || L4 9 9 7 8) = true := by
+  decide +kernel
+theorem w9_9_7_9 :
+    (!st3 9 9 7 9 || L4 9 9 7 9) = true := by
+  decide +kernel
+theorem w9_9_7_10 :
+    (!st3 9 9 7 10 || L4 9 9 7 10) = true := by
+  decide +kernel
+theorem w9_9_7_11 :
+    (!st3 9 9 7 11 || L4 9 9 7 11) = true := by
+  decide +kernel
+theorem w9_9_7_12 :
+    (!st3 9 9 7 12 || L4 9 9 7 12) = true := by
+  decide +kernel
+theorem w9_9_7_13 :
+    (!st3 9 9 7 13 || L4 9 9 7 13) = true := by
+  decide +kernel
+theorem w9_9_7_14 :
+    (!st3 9 9 7 14 || L4 9 9 7 14) = true := by
+  decide +kernel
+theorem w9_9_7_15 :
+    (!st3 9 9 7 15 || L4 9 9 7 15) = true := by
+  decide +kernel
+theorem w9_9_7_16 :
+    (!st3 9 9 7 16 || L4 9 9 7 16) = true := by
+  decide +kernel
+theorem w9_9_7_17 :
+    (!st3 9 9 7 17 || L4 9 9 7 17) = true := by
+  decide +kernel
+theorem w9_9_7_18 :
+    (!st3 9 9 7 18 || L4 9 9 7 18) = true := by
+  decide +kernel
+theorem w9_9_7_19 :
+    (!st3 9 9 7 19 || L4 9 9 7 19) = true := by
+  decide +kernel
+theorem l9_9_7 : L3 9 9 7 = true :=
+  allBelow_of_forall fun m hm => by
+    interval_cases m
+    exacts [w9_9_7_0, w9_9_7_1, w9_9_7_2, w9_9_7_3, w9_9_7_4, w9_9_7_5, w9_9_7_6, w9_9_7_7,
+      w9_9_7_8, w9_9_7_9, w9_9_7_10, w9_9_7_11, w9_9_7_12, w9_9_7_13, w9_9_7_14, w9_9_7_15,
+      w9_9_7_16, w9_9_7_17, w9_9_7_18, w9_9_7_19]
 theorem u9_9_7 :
     (!st2 9 9 7 || L3 9 9 7) = true := by
+  rw [l9_9_7, Bool.or_true]
+theorem w9_9_8_0 :
+    (!st3 9 9 8 0 || L4 9 9 8 0) = true := by
   decide +kernel
+theorem w9_9_8_1 :
+    (!st3 9 9 8 1 || L4 9 9 8 1) = true := by
+  decide +kernel
+theorem w9_9_8_2 :
+    (!st3 9 9 8 2 || L4 9 9 8 2) = true := by
+  decide +kernel
+theorem w9_9_8_3 :
+    (!st3 9 9 8 3 || L4 9 9 8 3) = true := by
+  decide +kernel
+theorem w9_9_8_4 :
+    (!st3 9 9 8 4 || L4 9 9 8 4) = true := by
+  decide +kernel
+theorem w9_9_8_5 :
+    (!st3 9 9 8 5 || L4 9 9 8 5) = true := by
+  decide +kernel
+theorem w9_9_8_6 :
+    (!st3 9 9 8 6 || L4 9 9 8 6) = true := by
+  decide +kernel
+theorem w9_9_8_7 :
+    (!st3 9 9 8 7 || L4 9 9 8 7) = true := by
+  decide +kernel
+theorem w9_9_8_8 :
+    (!st3 9 9 8 8 || L4 9 9 8 8) = true := by
+  decide +kernel
+theorem w9_9_8_9 :
+    (!st3 9 9 8 9 || L4 9 9 8 9) = true := by
+  decide +kernel
+theorem w9_9_8_10 :
+    (!st3 9 9 8 10 || L4 9 9 8 10) = true := by
+  decide +kernel
+theorem w9_9_8_11 :
+    (!st3 9 9 8 11 || L4 9 9 8 11) = true := by
+  decide +kernel
+theorem w9_9_8_12 :
+    (!st3 9 9 8 12 || L4 9 9 8 12) = true := by
+  decide +kernel
+theorem w9_9_8_13 :
+    (!st3 9 9 8 13 || L4 9 9 8 13) = true := by
+  decide +kernel
+theorem w9_9_8_14 :
+    (!st3 9 9 8 14 || L4 9 9 8 14) = true := by
+  decide +kernel
+theorem w9_9_8_15 :
+    (!st3 9 9 8 15 || L4 9 9 8 15) = true := by
+  decide +kernel
+theorem w9_9_8_16 :
+    (!st3 9 9 8 16 || L4 9 9 8 16) = true := by
+  decide +kernel
+theorem w9_9_8_17 :
+    (!st3 9 9 8 17 || L4 9 9 8 17) = true := by
+  decide +kernel
+theorem w9_9_8_18 :
+    (!st3 9 9 8 18 || L4 9 9 8 18) = true := by
+  decide +kernel
+theorem w9_9_8_19 :
+    (!st3 9 9 8 19 || L4 9 9 8 19) = true := by
+  decide +kernel
+theorem l9_9_8 : L3 9 9 8 = true :=
+  allBelow_of_forall fun m hm => by
+    interval_cases m
+    exacts [w9_9_8_0, w9_9_8_1, w9_9_8_2, w9_9_8_3, w9_9_8_4, w9_9_8_5, w9_9_8_6, w9_9_8_7,
+      w9_9_8_8, w9_9_8_9, w9_9_8_10, w9_9_8_11, w9_9_8_12, w9_9_8_13, w9_9_8_14, w9_9_8_15,
+      w9_9_8_16, w9_9_8_17, w9_9_8_18, w9_9_8_19]
 theorem u9_9_8 :
     (!st2 9 9 8 || L3 9 9 8) = true := by
+  rw [l9_9_8, Bool.or_true]
+theorem w9_9_9_0 :
+    (!st3 9 9 9 0 || L4 9 9 9 0) = true := by
   decide +kernel
+theorem w9_9_9_1 :
+    (!st3 9 9 9 1 || L4 9 9 9 1) = true := by
+  decide +kernel
+theorem w9_9_9_2 :
+    (!st3 9 9 9 2 || L4 9 9 9 2) = true := by
+  decide +kernel
+theorem w9_9_9_3 :
+    (!st3 9 9 9 3 || L4 9 9 9 3) = true := by
+  decide +kernel
+theorem w9_9_9_4 :
+    (!st3 9 9 9 4 || L4 9 9 9 4) = true := by
+  decide +kernel
+theorem w9_9_9_5 :
+    (!st3 9 9 9 5 || L4 9 9 9 5) = true := by
+  decide +kernel
+theorem w9_9_9_6 :
+    (!st3 9 9 9 6 || L4 9 9 9 6) = true := by
+  decide +kernel
+theorem w9_9_9_7 :
+    (!st3 9 9 9 7 || L4 9 9 9 7) = true := by
+  decide +kernel
+theorem w9_9_9_8 :
+    (!st3 9 9 9 8 || L4 9 9 9 8) = true := by
+  decide +kernel
+theorem w9_9_9_9 :
+    (!st3 9 9 9 9 || L4 9 9 9 9) = true := by
+  decide +kernel
+theorem w9_9_9_10 :
+    (!st3 9 9 9 10 || L4 9 9 9 10) = true := by
+  decide +kernel
+theorem w9_9_9_11 :
+    (!st3 9 9 9 11 || L4 9 9 9 11) = true := by
+  decide +kernel
+theorem w9_9_9_12 :
+    (!st3 9 9 9 12 || L4 9 9 9 12) = true := by
+  decide +kernel
+theorem w9_9_9_13 :
+    (!st3 9 9 9 13 || L4 9 9 9 13) = true := by
+  decide +kernel
+theorem w9_9_9_14 :
+    (!st3 9 9 9 14 || L4 9 9 9 14) = true := by
+  decide +kernel
+theorem w9_9_9_15 :
+    (!st3 9 9 9 15 || L4 9 9 9 15) = true := by
+  decide +kernel
+theorem w9_9_9_16 :
+    (!st3 9 9 9 16 || L4 9 9 9 16) = true := by
+  decide +kernel
+theorem w9_9_9_17 :
+    (!st3 9 9 9 17 || L4 9 9 9 17) = true := by
+  decide +kernel
+theorem w9_9_9_18 :
+    (!st3 9 9 9 18 || L4 9 9 9 18) = true := by
+  decide +kernel
+theorem w9_9_9_19 :
+    (!st3 9 9 9 19 || L4 9 9 9 19) = true := by
+  decide +kernel
+theorem l9_9_9 : L3 9 9 9 = true :=
+  allBelow_of_forall fun m hm => by
+    interval_cases m
+    exacts [w9_9_9_0, w9_9_9_1, w9_9_9_2, w9_9_9_3, w9_9_9_4, w9_9_9_5, w9_9_9_6, w9_9_9_7,
+      w9_9_9_8, w9_9_9_9, w9_9_9_10, w9_9_9_11, w9_9_9_12, w9_9_9_13, w9_9_9_14, w9_9_9_15,
+      w9_9_9_16, w9_9_9_17, w9_9_9_18, w9_9_9_19]
 theorem u9_9_9 :
     (!st2 9 9 9 || L3 9 9 9) = true := by
-  decide +kernel
+  rw [l9_9_9, Bool.or_true]
 
 end CertifiedZustSplitN10M05
