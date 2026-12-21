@@ -27,8 +27,12 @@ lengths (Nelder–Mead, 6 starts each, k = 10 samples per edge).
   points at graph distance 0 that are far apart on S¹. When the area goes to 0 (width
   ε → 0), d_G + O(ε) cannot recover these distances.
 - This matches Gromov's lower bound: isometric fillings have area bounded away from 0.
-- **Open (conjecture):** δ ≥ 2π/3 for every metric one-face ribbon graph. The tripod
-  attains it.
+- **Proved in Lean** (`GromovFillingArea/RibbonGraphDeficit.lean`,
+  `ribbon_deficit_ge`, with no sorry or axioms): if a boundary walk with mesh η pairs each
+  step with its reverse (one orientable face), then 2π ≤ 3δ + 2η. As η → 0 this gives
+  **δ ≥ 2π/3**, which is sharp because the tripod attains it. The proof is a winding
+  argument: the paired steps cancel, so the winding is 0, but if 3δ + 2η < 2π the same
+  sum telescopes to 2π.
 
 **Note on the prompt's premise:** this repo does not support the claim that the
 L∞/Kuratowski filling area is "≈4". See the γ₃ projection-dual work (≈5.97 bound), which
