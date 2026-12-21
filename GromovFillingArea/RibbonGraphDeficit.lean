@@ -218,8 +218,8 @@ def IsRibbonWalk {V : Type*} (M : ℕ) (s : ℕ → ℝ) (p : ℕ → V) (dG : V
 /-- **Mesh → 0 limit.**  If a ribbon-graph boundary has isometry deficit `δ` and admits
 sampled boundary walks of arbitrarily small mesh, then `δ ≥ 2π/3`. -/
 theorem two_pi_div_three_le_deficit (δ : ℝ)
-    (h : ∀ η > 0, ∃ (V : Type) (M : ℕ) (s : ℕ → ℝ) (p : ℕ → V) (dG : V → V → ℝ)
-      (τ : Equiv.Perm (Fin M)), IsRibbonWalk M s p dG δ η τ) :
+    (h : ∀ η > 0, ∃ (V : Type) (M : ℕ) (s : ℕ → ℝ) (p : ℕ → V)
+      (dG : V → V → ℝ) (τ : Equiv.Perm (Fin M)), IsRibbonWalk M s p dG δ η τ) :
     2 * π / 3 ≤ δ := by
   have key : 2 * π ≤ 3 * δ := by
     refine le_of_forall_pos_lt_add fun ε hε => ?_
