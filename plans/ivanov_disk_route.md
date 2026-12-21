@@ -188,3 +188,30 @@ hemisphere computation (step 9) are NOT needed.
   `PlanarMobius.dir_order_at`: same for arcs from any interior point x (Möbius `mob x`,
   boundary lift `bdry x` strictly increasing with `bdry (θ+2π) = bdry θ + 2π`).
   Left: M5 chart; assemble `CyclicFamily` (α = ψ' - ψ'₀, frame covectors from M4a).
+- 2026-12-20: M5 part 1 DONE: `IvanovPolarChart` — `chart (θ,r) = (1-r)e^{iθ}` is 2-Lipschitz,
+  box → unit disk; `CyclicFamily.ofChart` builds the 4 structural fields from K-Lipschitz
+  `fᵢ : ℂ → ℝ` with circle-distance boundary values. Left for an unconditional result:
+  (a) the a.e. `cyclic` field (needs Rademacher a.e. differentiability + M4a gradients +
+  `dir_order_at`); (b) for general metric fillings, a Lipschitz disk parametrization
+  (Lytchak–Wenger-type, research-level); for a Riemannian metric on the disk it is the identity.
+- 2026-12-20: cyclic field, step 1 DONE: `IvanovFrameGradient.fderiv_eq_frame` — for metric
+  `g_z = ‖A·‖²`, dual g-norm ≤ 1 and unit-speed decrease along g-unit v ⇒ `d_z f u = -⟪Av, Au⟫`.
+  Next: (2) frame A with det > 0 keeps the cyclic order of directions (lift of arg (A e^{iψ})
+  strictly increasing; e.g. QR: rotation × upper-triangular); (3) pull back through
+  `IvanovPolarChart.chart` (box frame = A ∘ D chart, ρ = det) and assemble the `cyclic` field
+  with Rademacher a.e. differentiability.
+- 2026-12-20: cyclic field step 2 DONE: `IvanovFrameOrder.frame_order` — positive frame A (⟪Au,u⟫>0) keeps cyclic order; angle map Φ strictly increasing, Φ(ψ+2π)=Φψ+2π.
+- 2026-12-21: cyclic assembly steps 1–3 DONE (`IvanovCyclicAssembly`): chart partials
+  `(1-r)ie^{iθ}`, `-e^{iθ}`, Jacobian `1-r`; `frame_pullback`; `det_pos_of_isPositive`;
+  `frame_unit` (A v = e^{iΦψ}); `cyclic_at`: per-point existential of `CyclicFamily.cyclic` with
+  ρ = det A·(1-r). Left (step 4): the a.e. statement — Rademacher for fᵢ, and as hypotheses on
+  the Riemannian model: measurable positive frame A(z), shortest paths from a.e. z to pᵢ with
+  initial directions (feeding `fderiv_eq_frame` + `dir_order_at`).
+- 2026-12-21: step 4 DONE (`IvanovCyclicAE`): chart pulls null sets back to null sets
+  (inverse `z ↦ (arg(-z)+π, 1-‖z‖)` + `addHaar_image_eq_zero_of_differentiableOn...`);
+  Rademacher through the chart; `two_pi_le_area_of_frames`: 2π ≤ ∫_box det A(chart x)(1-r)
+  for disk models, given (a) Lipschitz fᵢ with circle-distance boundary values, (b) positive
+  frame a.e., (c) a.e. ordered frame-gradient form (`hgrad`), (d) integrability.
+  Remaining: derive `hgrad` from shortest-path data via `fderiv_eq_frame` + `frame_unit` +
+  `dir_order_at` (bridging unit-speed geodesic param to the (0,1]-arc param), and model fᵢ as
+  Riemannian distance functions.

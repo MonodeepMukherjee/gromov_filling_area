@@ -31,14 +31,15 @@ def load(tag):
 fig, ax = plt.subplots(figsize=(11, 5.5))
 g3s = sorted(g3, key=lambda r: r["area"])
 x = np.arange(len(g3s))
-cols = ["#c2410c" if r["symmetries"] > 1 else "#1d4ed8" for r in g3s]
+VCOL = {1: "#1d4ed8", 2: "#059669", 3: "#7c3aed"}
+cols = ["#c2410c" if (r["symmetries"] or 0) > 1 else VCOL[r.get("V", 1)] for r in g3s]
 ax.bar(x, [r["area"] / disk for r in g3s], color=cols)
 ax.axhline(1, color="k", lw=1.2, ls="--")
 ax.text(len(g3s) - 0.5, 1.01, "disk (hemisphere) on same mesh", ha="right", va="bottom")
 ax.set_xticks(x, [r["tag"].replace("g3_", "") for r in g3s], rotation=60, ha="right")
 ax.set_ylabel("Area(genus 3) / Area(disk)")
 ax.set_title("Genus-3 one-boundary fillings: optimal conformal area vs. disk\n"
-             "orange = ribbon graph with nontrivial symmetry, blue = fully asymmetric")
+             "orange = symmetric; blue/green/purple = random, 1/2/3 vertices")
 fig.tight_layout()
 fig.savefig(f"{D}/fig1_area_ratios.png", dpi=DPI)
 
@@ -46,7 +47,8 @@ fig.savefig(f"{D}/fig1_area_ratios.png", dpi=DPI)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5))
 for r in runs:
     h = r["hist"]
-    c = "k" if r["tag"] == "disk" else ("#c2410c" if r["symmetries"] > 1 else "#1d4ed8")
+    c = "k" if r["tag"] == "disk" else (
+        "#c2410c" if (r["symmetries"] or 0) > 1 else VCOL[r.get("V", 1)])
     a1.plot([q["area"] / TWO_PI for q in h], color=c, lw=1.6 if c == "k" else 0.8)
     a2.semilogy([max(q["worst_rel_violation"], 1e-5) for q in h], color=c, lw=0.8)
 a1.set_xlabel("cutting-plane iteration")
@@ -60,8 +62,9 @@ fig.savefig(f"{D}/fig2_convergence.png", dpi=DPI)
 
 
 # 3. chord diagram + conformal factor maps for the best run -------------------
-def chord(ax, sigma, lengths, title):
+def chord(ax, sigma, lengths, title, verts=None):
     m = len(sigma)
+    vof = {h: v for v, cyc in enumerate(verts or [range(m)]) for h in cyc}
     th = [math.pi / 2 - 2 * math.pi * (h + 0.5) / m for h in range(m)]
     ax.add_patch(plt.Circle((0, 0), 1, fill=False, lw=1.5))
     es = sorted(h for h in range(m) if h < sigma[h])
@@ -77,7 +80,7 @@ def chord(ax, sigma, lengths, title):
         ax.text(*mid, f"L={lengths[e]}", fontsize=8, ha="center")
     for h in range(m):
         ax.text(1.12 * math.cos(th[h]), 1.12 * math.sin(th[h]), str(h), ha="center",
-                va="center", fontsize=9)
+                va="center", fontsize=9, color=["k", "#059669", "#7c3aed"][vof[h] % 3])
     ax.set_xlim(-1.3, 1.3)
     ax.set_ylim(-1.3, 1.3)
     ax.set_aspect("equal")
@@ -94,7 +97,7 @@ def panels(tag, fname):
     gs = fig.add_gridspec(2, 4)
     # vertex disk, polar
     axd = fig.add_subplot(gs[0, 0], projection="polar")
-    pts = [(m[1], m[2], dens[i]) for i, m in enumerate(meta) if m and m[0] == "disk"]
+    pts = [(m[1], m[2], dens[i]) for i, m in enumerate(meta) if m and m[0] == "disk" and m[3:4] in ([], [0])]
     K = max(p[0] for p in pts) + 1
     Nt = max(p[1] for p in pts) + 1
     grid = np.zeros((K, Nt))
@@ -105,16 +108,17 @@ def panels(tag, fname):
     pc = axd.pcolormesh(tt, rr, grid, cmap="magma", shading="flat")
     axd.set_yticks([])
     axd.set_xticks([])
-    axd.set_title("vertex disk: e^{2u}")
+    axd.set_title("vertex disk 0: e^{2u}")
     fig.colorbar(pc, ax=axd, shrink=0.7)
     if r["sigma"]:
         chord(fig.add_subplot(gs[0, 1]), r["sigma"], r["lengths"],
-              f"ribbon graph ({r['symmetries']} symmetries)")
+              f"ribbon graph, V={r.get('V', 1)} (labels coloured by vertex)",
+              r.get("verts"))
         # strips
         axs = fig.add_subplot(gs[1, :2])
         off = 0
         vmax = dens.max()
-        for e in range(6):
+        for e in range(len(r["lengths"])):
             pts = [(m[2], m[3], dens[i]) for i, m in enumerate(meta)
                    if m and m[0] == "strip" and m[1] == e]
             if not pts:
@@ -166,5 +170,9 @@ def panels(tag, fname):
 
 panels(S["best"], "fig3_best_genus3.png")
 panels("g3_symmetric_eq", "fig4_symmetric_genus3.png")
+for V in (2, 3):
+    vs = [q for q in g3 if q.get("V") == V]
+    if vs:
+        panels(min(vs, key=lambda q: q["area"])["tag"], f"fig6_best_V{V}.png")
 panels("disk", "fig5_disk_calibration.png")
 print("figures written")

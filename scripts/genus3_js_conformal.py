@@ -36,11 +36,22 @@ TWO_PI = 2 * math.pi
 
 
 # ---------------------------------------------------------------- chord diagrams
-def one_face(sigma):
+def prev_map(m, verts):
+    """Cyclic predecessor of each half-edge in its vertex (one vertex if verts None)."""
+    verts = verts or [list(range(m))]
+    pr = [0] * m
+    for cyc in verts:
+        for k, h in enumerate(cyc):
+            pr[h] = cyc[k - 1]
+    return pr
+
+
+def one_face(sigma, verts=None):
     m = len(sigma)
+    pr = prev_map(m, verts)
     h, seen = 0, 0
     while True:
-        h = (sigma[h] - 1) % m
+        h = pr[sigma[h]]
         seen += 1
         if h == 0:
             return seen == m
@@ -54,6 +65,28 @@ def random_one_face(n, rng):
             sigma[a], sigma[b] = int(b), int(a)
         if one_face(sigma):
             return sigma
+
+
+def random_multi_vertex(V, genus, rng, min_deg=3):
+    """Random V-vertex one-face ribbon graph of the given genus (E = V + 2g - 1)."""
+    E = V + 2 * genus - 1
+    while True:
+        cuts = np.sort(rng.choice(np.arange(1, 2 * E), V - 1, replace=False))
+        degs = np.diff(np.r_[0, cuts, 2 * E])
+        if degs.min() < min_deg:
+            continue
+        verts, o = [], 0
+        for d in degs:
+            verts.append(list(range(o, o + d)))
+            o += d
+        perm = rng.permutation(2 * E)
+        sigma = [0] * (2 * E)
+        for a, b in zip(perm[::2], perm[1::2]):
+            sigma[a], sigma[b] = int(b), int(a)
+        if any(sigma[h] in cyc for cyc in verts for h in cyc) and V > 1:
+            pass  # loops at a vertex are allowed
+        if one_face(sigma, verts):
+            return sigma, verts
 
 
 def diagram_symmetries(sigma, lengths):
@@ -85,12 +118,7 @@ class Mesh:
             self.edges[(min(u, v), max(u, v))] = h
 
 
-def build(sigma, lengths, W, rings, ring_nodes=None):
-    """Return mesh, ordered boundary node cycle, node coordinates for plotting."""
-    n = len(sigma) // 2
-    N = ring_nodes or 2 * n * W
-    M = Mesh()
-    meta = {}
+def vertex_disk(M, meta, N, rings, vid):
     R = N / TWO_PI
     dth = TWO_PI / N
     radii = [R * math.exp(-dth * (rings - k)) for k in range(rings + 1)]
@@ -100,10 +128,10 @@ def build(sigma, lengths, W, rings, ring_nodes=None):
         a = r * dth * (dr if k < rings else dr / 2)
         ids = [M.node(a) for _ in range(N)]
         for t, v in enumerate(ids):
-            meta[v] = ("disk", k, t)
+            meta[v] = ("disk", k, t, vid)
         ring.append(ids)
     c = M.node(math.pi * (radii[0] / 2) ** 2)
-    meta[c] = ("center",)
+    meta[c] = ("center", vid)
     for k in range(rings + 1):
         for t in range(N):
             M.edge(ring[k][t], ring[k][(t + 1) % N], radii[k] * dth)
@@ -116,20 +144,35 @@ def build(sigma, lengths, W, rings, ring_nodes=None):
         if k == 0:
             for t in range(N):
                 M.edge(c, ring[0][t], radii[0])
-    outer = ring[-1]
+    return ring[-1]
+
+
+def build(sigma, lengths, W, rings, ring_nodes=None, verts=None):
+    """Return mesh, ordered boundary node cycle, node metadata for plotting."""
+    n = len(sigma) // 2
+    M = Mesh()
+    meta = {}
     if n == 0:
-        return M, list(outer), meta
+        return M, list(vertex_disk(M, meta, ring_nodes, rings, 0)), meta
+    verts = verts or [list(range(2 * n))]
+    slot = {}
+    for vid, cyc in enumerate(verts):
+        outer = vertex_disk(M, meta, len(cyc) * W, rings, vid)
+        for pos, h in enumerate(cyc):
+            slot[h] = outer[pos * W:(pos + 1) * W]
+    pr = prev_map(2 * n, verts)
     # strips: edge e between half-edges a < b, nodes (i, j), i = 0..L, j = 0..W-1
     strips = {}
     for e, a in enumerate(sorted(h for h in range(2 * n) if h < sigma[h])):
+        a_ = a
         b, L = sigma[a], lengths[e]
         g = {}
         for i in range(L + 1):
             for j in range(W):
                 if i == 0:
-                    g[i, j] = outer[a * W + j]
+                    g[i, j] = slot[a_][j]
                 elif i == L:
-                    g[i, j] = outer[b * W + (W - 1 - j)]
+                    g[i, j] = slot[b][W - 1 - j]
                 else:
                     g[i, j] = M.node(1.0)
                     meta[g[i, j]] = ("strip", e, i, j)
@@ -153,7 +196,7 @@ def build(sigma, lengths, W, rings, ring_nodes=None):
             bd += [g[i, W - 1] for i in range(L + 1)]
         else:
             bd += [g[i, 0] for i in range(L, -1, -1)]
-        h = (sigma[h] - 1) % (2 * n)
+        h = pr[sigma[h]]
     return M, bd, meta
 
 
@@ -244,6 +287,7 @@ def main():
     ap.add_argument("--rings", type=int, default=12)
     ap.add_argument("--trials", type=int, default=24)
     ap.add_argument("--Lbar", type=int, default=4)
+    ap.add_argument("--vertices", type=int, nargs="+", default=[1])
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="results/genus3_js_conformal")
     a = ap.parse_args()
@@ -253,13 +297,13 @@ def main():
     say = lambda s: print(s, flush=True)
     runs = []
 
-    def run(tag, sigma, lengths, N=None):
+    def run(tag, sigma, lengths, N=None, verts=None):
         t0 = time.time()
-        M, bd, meta = build(sigma, lengths, a.W, a.rings, ring_nodes=N)
+        M, bd, meta = build(sigma, lengths, a.W, a.rings, ring_nodes=N, verts=verts)
         say(f"[{tag}] nodes {len(M.area)} boundary {len(bd)} lengths {lengths}")
         r = solve(M, bd, log=say)
-        sym = diagram_symmetries(sigma, lengths) if sigma else None
-        rec = {"tag": tag, "sigma": sigma, "lengths": lengths, "area": r["area"],
+        sym = diagram_symmetries(sigma, lengths) if sigma and not verts else None
+        rec = {"tag": tag, "sigma": sigma, "verts": verts, "V": len(verts or [0]), "lengths": lengths, "area": r["area"],
                "symmetries": sym, "nb": r["nb"], "nodes": len(M.area),
                "converged": r["converged"], "hist": r["hist"],
                "secs": round(time.time() - t0, 1)}
@@ -284,10 +328,15 @@ def main():
     assert one_face(sym_sigma), "commutator diagram should be one-face"
     Lbar = a.Lbar
     run("g3_symmetric_eq", sym_sigma, [Lbar] * 6)
-    for t in range(a.trials):
-        sigma = random_one_face(6, rng)
-        lengths = [int(x) for x in rng.integers(2, 2 * Lbar, size=6)]
-        run(f"g3_rand{t:02d}", sigma, lengths)
+    for V in a.vertices:
+        for t in range(a.trials):
+            if V == 1:
+                sigma, verts = random_one_face(6, rng), None
+            else:
+                sigma, verts = random_multi_vertex(V, 3, rng)
+            ne = len(sigma) // 2
+            lengths = [int(x) for x in rng.integers(2, 2 * Lbar, size=ne)]
+            run(f"g3_V{V}_rand{t:02d}", sigma, lengths, verts=verts)
     best = min((r for r in runs if r["tag"] != "disk"), key=lambda r: r["area"])
     summary = {"W": a.W, "rings": a.rings, "disk_area": disk["area"],
                "disk_over_2pi": disk["area"] / TWO_PI, "best": best["tag"],

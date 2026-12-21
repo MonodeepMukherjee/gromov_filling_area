@@ -1,0 +1,206 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
+module
+
+public import GromovFillingArea.IvanovCyclicAE
+public import GromovFillingArea.IvanovFrameGradient
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+
+/-!
+# The gradient hypothesis `hgrad` from shortest paths
+
+`IvanovCyclicAE.two_pi_le_area_of_frames` assumes, at a.e. point, the ordered frame-gradient
+form of the distance functions (`hgrad`). Here it is derived from a *fan of shortest paths*.
+
+At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of curves `γᵢ` from
+`z` to the boundary points `pᵢ = e^{2πi·i/n}`, `i < n`, with:
+* `fᵢ (γᵢ t) = fᵢ z - t` on `[0, Tᵢ]`, i.e. `γᵢ` is a unit-speed shortest path towards `pᵢ`
+  for `fᵢ = d(pᵢ, ·)`;
+* a right derivative `vᵢ` at `0` of `g`-length one, `‖A vᵢ‖ = 1`;
+* `γᵢ` stays in the open disk until it reaches `pᵢ` at time `Tᵢ`;
+* the `γᵢ` are pairwise disjoint after the start (`IvanovSplice.meet_only_at_start` is the
+  metric argument for this);
+* `fᵢ` has dual `g`-norm at most one at `z` (it is `1`-Lipschitz for the metric).
+
+* `tendsto_dir`: a curve with right derivative `v ≠ 0` leaves its start in direction
+  `e^{i arg v}`.
+* `hgrad_of_fan`: a fan gives the `hgrad` conclusion at `z`. The arcs `t ↦ γᵢ (Tᵢ t)` feed
+  `PlanarMobius.dir_order_at`, which orders the directions. `IvanovCyclicAssembly.frame_unit`
+  gives `A vᵢ = e^{iΦ(ψᵢ)}`, and `IvanovFrameGradient.fderiv_eq_frame` gives the gradient.
+* `two_pi_le_area_of_geodesics`: **Ivanov's sharp bound for disk models from shortest
+  paths.**
+-/
+
+open Set Filter Topology Complex Real MeasureTheory IvanovPolarDisk IvanovPolarChart
+  IvanovFrameOrder IvanovCyclicAssembly IvanovCyclicAE
+
+@[expose] public section
+
+noncomputable section
+
+namespace IvanovGeodesicFan
+
+/-- A fan of shortest paths from `z` to the boundary points `e^{2πi·i/n}`. -/
+structure GeodesicFan (n : ℕ) (A : ℂ ≃L[ℝ] ℂ) (f : ℕ → ℂ → ℝ) (z : ℂ) where
+  /-- Lengths of the shortest paths. -/
+  T : ℕ → ℝ
+  /-- The shortest paths. -/
+  γ : ℕ → ℝ → ℂ
+  /-- Their initial velocities. -/
+  v : ℕ → ℂ
+  T_pos : ∀ i < n, 0 < T i
+  start : ∀ i < n, γ i 0 = z
+  hasDeriv : ∀ i < n, HasDerivWithinAt (γ i) (v i) (Ici 0) 0
+  unit : ∀ i < n, ‖A (v i)‖ = 1
+  dec : ∀ i < n, ∀ t ∈ Icc 0 (T i), f i (γ i t) = f i z - t
+  cont : ∀ i < n, ContinuousOn (γ i) (Icc 0 (T i))
+  inside : ∀ i < n, ∀ t ∈ Ico 0 (T i), ‖γ i t‖ < 1
+  finish : ∀ i < n, γ i (T i) = exp ((((i : ℝ) * (2 * π / n) : ℝ) : ℂ) * I)
+  disjoint : ∀ i < n, ∀ j < n, i ≠ j → ∀ s ∈ Ioc 0 (T i), ∀ t ∈ Ioc 0 (T j), γ i s ≠ γ j t
+  dual : ∀ i < n, ‖(fderiv ℝ (f i) z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1
+
+theorem Ici_diff_zero : Ici (0 : ℝ) \ {0} = Ioi 0 := by
+  ext t
+  simp only [Set.mem_sdiff, mem_Ici, mem_singleton_iff, mem_Ioi]
+  exact ⟨fun h => lt_of_le_of_ne h.1 (Ne.symm h.2), fun h => ⟨h.le, h.ne'⟩⟩
+
+/-- **Initial direction.** A curve with right derivative `v ≠ 0` at its start `z` leaves `z`
+in the direction `e^{i arg v}`. -/
+theorem tendsto_dir {γ : ℝ → ℂ} {v z : ℂ} (hv : v ≠ 0) (hγ0 : γ 0 = z)
+    (hγ : HasDerivWithinAt γ v (Ici 0) 0) :
+    Tendsto (fun t => (γ t - z) / (‖γ t - z‖ : ℂ)) (𝓝[>] 0) (𝓝 (exp (arg v * I))) := by
+  have hs := hasDerivWithinAt_iff_tendsto_slope.1 hγ
+  rw [Ici_diff_zero] at hs
+  have hnv : (‖v‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 hv
+  have hcont : ContinuousAt (fun w : ℂ => w / (‖w‖ : ℂ)) v :=
+    continuousAt_id.div (continuous_ofReal.comp continuous_norm).continuousAt hnv
+  have h1 := hcont.tendsto.comp hs
+  have hval : v / (‖v‖ : ℂ) = exp (arg v * I) := by
+    rw [div_eq_iff hnv, mul_comm]; exact (norm_mul_exp_arg_mul_I v).symm
+  rw [hval] at h1
+  refine h1.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+  have hti : (t⁻¹ : ℝ) ≠ 0 := inv_ne_zero ht.ne'
+  simp only [Function.comp_apply, slope_def_module, sub_zero, hγ0]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 ht), Complex.real_smul]
+  push_cast
+  rw [mul_div_mul_left _ _ (by exact_mod_cast hti)]
+
+theorem tendsto_mul_nhdsGT {T : ℝ} (hT : 0 < T) :
+    Tendsto (fun t : ℝ => T * t) (𝓝[>] 0) (𝓝[>] 0) := by
+  refine tendsto_nhdsWithin_iff.2 ⟨?_, eventually_nhdsWithin_of_forall fun t ht => mul_pos hT ht⟩
+  have : Tendsto (fun t : ℝ => T * t) (𝓝 0) (𝓝 (T * 0)) :=
+    (continuous_const.mul continuous_id).tendsto 0
+  rw [mul_zero] at this
+  exact this.mono_left nhdsWithin_le_nhds
+
+/-- **`hgrad` at one point.** A fan of shortest paths gives the ordered frame-gradient form
+of the distance functions at `z`. -/
+theorem hgrad_of_fan {n : ℕ} (hn : 0 < n) {A : ℂ ≃L[ℝ] ℂ} {f : ℕ → ℂ → ℝ} {z : ℂ}
+    (F : GeodesicFan n A f z) (hf : ∀ i < n, DifferentiableAt ℝ (f i) z) :
+    ∃ ψ : ℕ → ℝ, (∀ i j, i < j → j < n → ψ i ≤ ψ j) ∧ (∀ i < n, ψ i ≤ ψ 0 + 2 * π) ∧
+      ∀ i < n, ∀ u, fderiv ℝ (f i) z u =
+        -((exp (frameAngle (A : ℂ →L[ℝ] ℂ) (ψ i) * I)).re * ((A : ℂ →L[ℝ] ℂ) u).re +
+          (exp (frameAngle (A : ℂ →L[ℝ] ℂ) (ψ i) * I)).im * ((A : ℂ →L[ℝ] ℂ) u).im) := by
+  set α : ℕ → ℝ → ℂ := fun i t => F.γ i (F.T i * t) with hα
+  set θ : ℕ → ℝ := fun i => (i : ℝ) * (2 * π / n) with hθdef
+  have hv0 : ∀ i < n, F.v i ≠ 0 := fun i hi h => by
+    have := F.unit i hi
+    rw [h, map_zero, norm_zero] at this
+    exact zero_ne_one this
+  have hz : ‖z‖ < 1 := by
+    have := F.inside 0 hn 0 ⟨le_rfl, F.T_pos 0 hn⟩
+    rwa [F.start 0 hn] at this
+  -- the reparametrized times stay in `(0, Tᵢ]`
+  have hmem : ∀ i < n, ∀ t ∈ Ioc (0 : ℝ) 1, F.T i * t ∈ Ioc 0 (F.T i) := by
+    intro i hi t ht
+    have hT := F.T_pos i hi
+    exact ⟨mul_pos hT ht.1, by nlinarith [ht.2]⟩
+  have hmemo : ∀ i < n, ∀ t ∈ Ioo (0 : ℝ) 1, F.T i * t ∈ Ico 0 (F.T i) := by
+    intro i hi t ht
+    have hT := F.T_pos i hi
+    exact ⟨(mul_pos hT ht.1).le, by nlinarith [ht.2]⟩
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hstep : 0 < 2 * π / n := div_pos Real.two_pi_pos hn'
+  obtain ⟨ψ, hψeq, hmono, hwrap⟩ := PlanarMobius.dir_order_at hz α θ (fun i => arg (F.v i))
+    (fun i hi => (F.cont i hi).comp (continuous_const.mul continuous_id).continuousOn
+      fun t ht => Ioc_subset_Icc_self (hmem i hi t ht))
+    (fun i hi t ht => by
+      rcases lt_or_eq_of_le ht.2 with h | h
+      · exact (F.inside i hi _ (hmemo i hi t ⟨ht.1, h⟩)).le
+      · simp only [α, h, mul_one, F.finish i hi, norm_exp_ofReal_mul_I, le_refl])
+    (fun i hi t ht h => by
+      have hd := F.dec i hi _ (Ioc_subset_Icc_self (hmem i hi t ht))
+      simp only [α] at h
+      rw [h] at hd
+      have := (hmem i hi t ht).1
+      linarith)
+    (fun i hi => (tendsto_dir (hv0 i hi) (F.start i hi) (F.hasDeriv i hi)).comp
+      (tendsto_mul_nhdsGT (F.T_pos i hi)))
+    (fun i hi => by
+      have hc := (F.hasDeriv i hi).continuousWithinAt
+      rw [ContinuousWithinAt, F.start i hi] at hc
+      exact hc.comp ((tendsto_mul_nhdsGT (F.T_pos i hi)).mono_right
+        (nhdsWithin_mono _ Ioi_subset_Ici_self)))
+    (fun i hi t ht => F.inside i hi _ (hmemo i hi t ht))
+    (fun i hi => by simp only [α, mul_one, θ]; exact F.finish i hi)
+    (fun i hi j hj s hs t ht h => by
+      by_cases hij : i = j
+      · subst hij
+        refine ⟨rfl, ?_⟩
+        have h1 := F.dec i hi _ (Ioc_subset_Icc_self (hmem i hi s hs))
+        have h2 := F.dec i hi _ (Ioc_subset_Icc_self (hmem i hi t ht))
+        simp only [α] at h
+        rw [h] at h1
+        have hT := F.T_pos i hi
+        have : F.T i * s = F.T i * t := by linarith
+        exact mul_left_cancel₀ hT.ne' this
+      · exact absurd h (F.disjoint i hi j hj hij _ (hmem i hi s hs) _ (hmem j hj t ht)))
+    (fun i j hij _ => by
+      simp only [θ]
+      exact mul_lt_mul_of_pos_right (by exact_mod_cast hij) hstep)
+    (fun i hi => by
+      simp only [θ, Nat.cast_zero, zero_mul, zero_add]
+      have : (i : ℝ) < n := by exact_mod_cast hi
+      calc (i : ℝ) * (2 * π / n) < n * (2 * π / n) := mul_lt_mul_of_pos_right this hstep
+        _ = 2 * π := by field_simp)
+  refine ⟨ψ, hmono, hwrap, fun i hi u => ?_⟩
+  have hAv : (A : ℂ →L[ℝ] ℂ) (F.v i) = exp (frameAngle (A : ℂ →L[ℝ] ℂ) (ψ i) * I) := by
+    refine frame_unit (s := ‖F.v i‖) (norm_pos_iff.2 (hv0 i hi)) ?_ ?_
+    · rw [hψeq i hi]; exact (norm_mul_exp_arg_mul_I (F.v i)).symm
+    · simpa using F.unit i hi
+  have hlin : ∀ᶠ t in 𝓝[Ici 0] (0 : ℝ), f i (F.γ i t) = f i z - t := by
+    filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
+      (eventually_lt_nhds (F.T_pos i hi))] with t ht0 htT
+    exact F.dec i hi t ⟨ht0, htT.le⟩
+  have key := IvanovFrameGradient.fderiv_eq_frame A (hf i hi) (F.dual i hi) (F.unit i hi)
+    (F.start i hi) (F.hasDeriv i hi) hlin u
+  have hAv' : A (F.v i) = exp (frameAngle (A : ℂ →L[ℝ] ℂ) (ψ i) * I) := by simpa using hAv
+  rw [key, hAv', Complex.inner]
+  simp only [ContinuousLinearEquiv.coe_coe, mul_re, conj_re, conj_im]
+  ring
+
+/-- **Ivanov's sharp filling bound for disk models, from shortest paths.** If at a.e. point of
+the disk there are fans of shortest paths to the boundary points (for every `n ≥ 2`), the
+Riemannian area `∫_box det A(chart x)·(1 - r)` is at least `2π`. -/
+theorem two_pi_le_area_of_geodesics (A : ℂ → (ℂ ≃L[ℝ] ℂ))
+    (hA : ∀ᵐ x ∂(volume.restrict IvanovPolar.box),
+      IsPositive ((A (chart x) : ℂ →L[ℝ] ℂ)))
+    {K : NNReal} (f : ℕ → ℕ → ℂ → ℝ)
+    (hL : ∀ n, 2 ≤ n → ∀ i ≤ n, LipschitzWith K (f n i))
+    (hb : ∀ n, 2 ≤ n → ∀ i ≤ n, ∀ θ ∈ Icc 0 (2 * π),
+      f n i (exp (θ * I)) = IvanovPeriodic.cdist (θ - i * (2 * π / n)))
+    (hfn : ∀ n, 2 ≤ n → f n n = f n 0)
+    (hfan : ∀ n, 2 ≤ n → ∀ᵐ x ∂(volume.restrict IvanovPolar.box), x.2 ∈ Ioo (0 : ℝ) 1 →
+      Nonempty (GeodesicFan n (A (chart x)) (f n) (chart x)))
+    (hρ : IntegrableOn (fun x : ℝ × ℝ => detC ((A (chart x) : ℂ →L[ℝ] ℂ)) * (1 - x.2))
+      IvanovPolar.box) :
+    2 * π ≤ ∫ x in IvanovPolar.box, detC ((A (chart x) : ℂ →L[ℝ] ℂ)) * (1 - x.2) :=
+  two_pi_le_area_of_frames (fun z => (A z : ℂ →L[ℝ] ℂ)) hA f hL hb hfn
+    (fun n hn => (hfan n hn).mono fun x hx hr hd =>
+      (hx hr).elim fun F => hgrad_of_fan (by omega) F hd) hρ
+
+end IvanovGeodesicFan
