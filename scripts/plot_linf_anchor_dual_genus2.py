@@ -38,7 +38,7 @@ a.plot(Ns, [r["genus0"]["mu"] for r in S], "o-", c=C0, lw=2, label="optimal disk
 a.plot(Ns, [r["genus2"]["mu"] for r in S], "D-", c=C2, lw=2, ms=5,
        label="optimal genus-2 surface")
 a.axhline(8, c="k", lw=1.2)
-a.text(Ns[0], 8.04, "8 = hemisphere ($2\\pi$)", va="bottom")
+a.text(Ns[0], 7.96, "8 = hemisphere ($2\\pi$)", va="top")
 a.set(xlabel="anchors $N$", ylabel="$\\mu_{H^2}$ in $\\ell^\\infty_N$ (units $4/\\pi$)",
       title="Step 1-3: $\\mu_{H^2}<8$ is automatic for every finite $N$")
 a.legend(loc="lower right")
