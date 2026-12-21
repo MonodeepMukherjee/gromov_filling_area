@@ -198,6 +198,7 @@ public import GromovFillingArea.IsodiametricPlane
 public import GromovFillingArea.IsothermalRadius
 public import GromovFillingArea.IvanovBoundaryTerm
 public import GromovFillingArea.IvanovBoxBoundary
+public import GromovFillingArea.IvanovCyclicFromDistance
 public import GromovFillingArea.IvanovDistanceGradient
 public import GromovFillingArea.IvanovPeriodicBoundary
 public import GromovFillingArea.IvanovPolarAssembly
