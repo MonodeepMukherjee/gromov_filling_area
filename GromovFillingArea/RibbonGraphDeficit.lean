@@ -203,4 +203,30 @@ theorem ribbon_deficit_ge {V : Type*} (M : ℕ) (s : ℕ → ℝ) (p : ℕ → V
   exact ribbon_deficit_false M s p dG δ hs hp hmono hdiag hdef hstep τ hτ0 hτ1
     (fun i => by linarith [hmesh i])
 
+/-- The hypotheses of `ribbon_deficit_ge`, bundled: a sampled boundary walk of a
+one-face orientable ribbon graph with isometry deficit `δ` and mesh `η`. -/
+def IsRibbonWalk {V : Type*} (M : ℕ) (s : ℕ → ℝ) (p : ℕ → V) (dG : V → V → ℝ)
+    (δ η : ℝ) (τ : Equiv.Perm (Fin M)) : Prop :=
+  (∀ i, s (i + M) = s i + 2 * π) ∧ (∀ i, p (i + M) = p i) ∧
+  (∀ i, s i ≤ s (i + 1)) ∧ (∀ v, dG v v = 0) ∧
+  (∀ i j, cd (s i) (s j) ≤ dG (p i) (p j) + δ) ∧
+  (∀ i, dG (p i) (p (i + 1)) ≤ s (i + 1) - s i) ∧
+  (∀ i : Fin M, p (τ i : ℕ) = p ((i : ℕ) + 1)) ∧
+  (∀ i : Fin M, p ((τ i : ℕ) + 1) = p (i : ℕ)) ∧
+  (∀ i, s (i + 1) - s i ≤ η)
+
+/-- **Mesh → 0 limit.**  If a ribbon-graph boundary has isometry deficit `δ` and admits
+sampled boundary walks of arbitrarily small mesh, then `δ ≥ 2π/3`. -/
+theorem two_pi_div_three_le_deficit (δ : ℝ)
+    (h : ∀ η > 0, ∃ (V : Type) (M : ℕ) (s : ℕ → ℝ) (p : ℕ → V) (dG : V → V → ℝ)
+      (τ : Equiv.Perm (Fin M)), IsRibbonWalk M s p dG δ η τ) :
+    2 * π / 3 ≤ δ := by
+  have key : 2 * π ≤ 3 * δ := by
+    refine le_of_forall_pos_lt_add fun ε hε => ?_
+    obtain ⟨V, M, s, p, dG, τ, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ :=
+      h (ε / 4) (by linarith)
+    have := ribbon_deficit_ge M s p dG δ (ε / 4) h1 h2 h3 h4 h5 h6 τ h7 h8 h9
+    linarith
+  linarith
+
 end RibbonGraphDeficit
