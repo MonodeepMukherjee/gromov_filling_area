@@ -1305,3 +1305,16 @@ and `ρ = K(1−λ)/K(λ)`, where `λ` is the cross-ratio of the branch points' 
   the conjecture.
 - Not done: genus ≥ 1 Albanese/Jacobian bounds and cyclic ℤ/k covers. The ℤ/k covers
   have genus > 1, where Loewner's inequality does not apply.
+
+## Ivanov disk route: sharp `2π` for disk models from shortest-path fans (2026-12-22)
+
+`IvanovAreaFromPaths.two_pi_le_area_of_paths` (headline (4), standard axioms only): for a
+metric `‖A(z)·‖` on the unit disk with positive invertible frame a.e., Lipschitz functions
+`f n i` with circle-distance boundary values, and a.e. a `ShortestFan` (disjoint unit-speed
+shortest arcs from the point to `n` boundary points in cyclic order, along which `f n i`
+drops at unit speed, with dual norm `≤ 1`), the area `∫ det A · (1 - r) ≥ 2π`. The former
+analytic hypothesis `hgrad` is now derived (`IvanovGradFromPaths.hgrad_at`). This is
+conditional: constructing the fan for an actual Riemannian disk (shortest paths, their
+non-crossing, boundary values from the isometric boundary) is not formalized. The statement
+for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure, not a new
+result.

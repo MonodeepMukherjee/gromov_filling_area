@@ -215,3 +215,16 @@ hemisphere computation (step 9) are NOT needed.
   Remaining: derive `hgrad` from shortest-path data via `fderiv_eq_frame` + `frame_unit` +
   `dir_order_at` (bridging unit-speed geodesic param to the (0,1]-arc param), and model fᵢ as
   Riemannian distance functions.
+- 2026-12-22: `hgrad` DERIVED from shortest-path data. `IvanovGradFromPaths`:
+  `tendsto_dir_of_hasDerivWithinAt` (one-sided velocity v ≠ 0 ⇒ directions → v/‖v‖),
+  `tendsto_comp_mul` (rescaling t ↦ L t bridges unit-speed [0,L] to the (0,1] arc parameter),
+  `frame_grad_at` (`fderiv_eq_frame` + `frame_unit`), `hgrad_at` (+ `dir_order_at`, ψ = arg v).
+  `IvanovAreaFromPaths`: `ShortestFan n A f z` bundles the fan data; `two_pi_le_area_of_paths`
+  replaces `hgrad` by a.e. fans; `norm_fderiv_comp_symm_le` gives the fan's dual-norm field
+  from a local 1-Lipschitz bound of f ∘ A⁻¹. Headline (4) in `verify/Headline.lean`. PASS.
+  Remaining (genuinely open in the formalization): construct `ShortestFan` for a Riemannian
+  disk — existence of shortest paths (Hopf–Rinow on the compact disk), their disjointness
+  away from z (non-crossing of minimizers) and hitting the boundary only at the endpoint,
+  unit-speed decrease of d(pᵢ,·) along them, the local frame-Lipschitz bound, and choosing
+  pᵢ = e^{iθᵢ} so `f n i = d(pᵢ,·)` has the circle-distance boundary values (needs the
+  isometric-boundary hypothesis of the filling).
