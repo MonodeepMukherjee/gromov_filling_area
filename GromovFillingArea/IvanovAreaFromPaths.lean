@@ -54,6 +54,18 @@ theorem norm_chart_lt {x : ℝ × ℝ} (hr : x.2 ∈ Ioo (0 : ℝ) 1) : ‖chart
     norm_real, Real.norm_eq_abs, abs_of_pos (by linarith [hr.2])]
   linarith [hr.1]
 
+/-- The dual-norm field of `ShortestFan`: if `f`, read in the frame (`f ∘ A⁻¹`), is
+1-Lipschitz near `A z` (as `d(p, ·)` is for the metric frozen at `z`), then its derivative
+has dual `g`-norm at most one. -/
+theorem norm_fderiv_comp_symm_le {A : ℂ ≃L[ℝ] ℂ} {f : ℂ → ℝ} {z : ℂ} {s : Set ℂ}
+    (hf : DifferentiableAt ℝ f z) (hs : s ∈ 𝓝 (A z)) (hL : LipschitzOnWith 1 (f ∘ A.symm) s) :
+    ‖(fderiv ℝ f z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1 := by
+  have hf' : HasFDerivAt f (fderiv ℝ f z) (A.symm (A z)) := by
+    rw [A.symm_apply_apply]; exact hf.hasFDerivAt
+  have hh := (hf'.comp (A z) A.symm.hasFDerivAt).fderiv
+  rw [← hh]
+  exact_mod_cast norm_fderiv_le_of_lipschitzOn ℝ hs hL
+
 /-- A shortest fan gives the ordered frame-gradient form (`hgrad` at one point). -/
 theorem hgrad_of_fan {n : ℕ} {A : ℂ ≃L[ℝ] ℂ} {f : ℕ → ℂ → ℝ} {z : ℂ} (hz : ‖z‖ < 1)
     (hf : ∀ i < n, DifferentiableAt ℝ (f i) z) (h : ShortestFan n A f z) :
