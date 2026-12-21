@@ -36,7 +36,9 @@ theorem tendsto_dir_of_hasDerivWithinAt {γ : ℝ → ℂ} {v z : ℂ} (hv : v �
     (hγ : HasDerivWithinAt γ v (Ici 0) 0) :
     Tendsto (fun t => (γ t - z) / (‖γ t - z‖ : ℂ)) (𝓝[>] 0) (𝓝 (v / (‖v‖ : ℂ))) := by
   have h1 := hasDerivWithinAt_iff_tendsto_slope.1 hγ
-  replace h1 := h1.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ⟨ht.le, ht.ne'⟩)
+  have hsub : Ioi (0 : ℝ) ⊆ Ici 0 \ {0} := fun t (ht : 0 < t) =>
+    ⟨mem_Ici.2 ht.le, fun h => ht.ne' h⟩
+  replace h1 := h1.mono_left (nhdsWithin_mono _ hsub)
   have hN : ContinuousAt (fun q : ℂ => q / (‖q‖ : ℂ)) v :=
     continuousAt_id.div (continuous_ofReal.comp continuous_norm).continuousAt
       (by simpa using hv)

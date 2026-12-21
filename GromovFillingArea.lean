@@ -203,6 +203,7 @@ public import GromovFillingArea.IvanovCyclicAssembly
 public import GromovFillingArea.IvanovCyclicFromDistance
 public import GromovFillingArea.IvanovDistanceGradient
 public import GromovFillingArea.IvanovFrameGradient
+public import GromovFillingArea.IvanovGradFromPaths
 public import GromovFillingArea.IvanovGeodesicFan
 public import GromovFillingArea.IvanovFrameOrder
 public import GromovFillingArea.IvanovPeriodicBoundary
