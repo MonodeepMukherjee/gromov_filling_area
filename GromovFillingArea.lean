@@ -205,6 +205,7 @@ public import GromovFillingArea.IvanovPolarAssembly
 public import GromovFillingArea.IvanovPolarDisk
 public import GromovFillingArea.IvanovPolygonBound
 public import GromovFillingArea.IvanovPushforward
+public import GromovFillingArea.IvanovRademacher
 public import GromovFillingArea.IvanovSplice
 public import GromovFillingArea.JacobiFieldComparisonBounds
 public import GromovFillingArea.JacobiRauchBound
