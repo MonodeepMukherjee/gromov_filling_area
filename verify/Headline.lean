@@ -14,6 +14,7 @@ import GromovFillingArea.IsodiametricPlane
 import GromovFillingArea.PuCrofton
 import GromovFillingArea.CLZUnconditional
 import GromovFillingArea.IvanovPolarDisk
+import GromovFillingArea.IvanovAreaFromPaths
 
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -51,6 +52,31 @@ example (F : IsometricFilling M) (Φ : ℂ → M) (lam : ℂ → ℝ)
 #print axioms gromov_universal_pi_sq_div_two_bound
 #print axioms NAnchor.gromov_lipschitz_two_pi_sq_div_three
 #print axioms ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere
+
+/-- **(4) Ivanov's sharp bound for disk models, conditional on shortest-path fans.** A metric
+`‖A(z) ·‖` on the unit disk in polar box coordinates `chart (θ, r) = (1 - r) e^{iθ}`: if the
+Lipschitz functions `f n i` take circle-distance boundary values and at a.e. point admit a
+`ShortestFan` (disjoint unit-speed shortest arcs to `n` boundary points in cyclic order), then
+the area `∫ det A · (1 - r)` is at least `2π`. The fan is a hypothesis, not proved. -/
+example (A : ℂ → (ℂ →L[ℝ] ℂ))
+    (hA : ∀ᵐ x ∂(volume.restrict IvanovPolar.box),
+      IvanovFrameOrder.IsPositive (A (IvanovPolarChart.chart x)))
+    {K : NNReal} (f : ℕ → ℕ → ℂ → ℝ)
+    (hL : ∀ n, 2 ≤ n → ∀ i ≤ n, LipschitzWith K (f n i))
+    (hb : ∀ n, 2 ≤ n → ∀ i ≤ n, ∀ θ ∈ Icc 0 (2 * Real.pi),
+      f n i (Complex.exp (θ * Complex.I)) =
+        IvanovPeriodic.cdist (θ - i * (2 * Real.pi / n)))
+    (hfn : ∀ n, 2 ≤ n → f n n = f n 0)
+    (hfan : ∀ n, 2 ≤ n → ∀ᵐ x ∂(volume.restrict IvanovPolar.box), x.2 ∈ Ioo (0 : ℝ) 1 →
+      ∃ Ae : ℂ ≃L[ℝ] ℂ, (Ae : ℂ →L[ℝ] ℂ) = A (IvanovPolarChart.chart x) ∧
+        IvanovAreaFromPaths.ShortestFan n Ae (f n) (IvanovPolarChart.chart x))
+    (hρ : IntegrableOn (fun x : ℝ × ℝ =>
+      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x)) * (1 - x.2)) IvanovPolar.box) :
+    2 * Real.pi ≤ ∫ x in IvanovPolar.box,
+      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x)) * (1 - x.2) :=
+  IvanovAreaFromPaths.two_pi_le_area_of_paths A hA f hL hb hfn hfan hρ
+
+#print axioms IvanovAreaFromPaths.two_pi_le_area_of_paths
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 
