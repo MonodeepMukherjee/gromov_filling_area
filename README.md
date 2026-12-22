@@ -137,6 +137,10 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
   hypothesis never holds for collar tubes. Each of these closed off a route that would otherwise
   have taken weeks.
 
+- **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
+  regular maps and others all stay above the hemisphere. See
+  [visualizations/geomodels](visualizations/geomodels/README.md).
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)
