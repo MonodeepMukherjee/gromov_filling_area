@@ -204,7 +204,8 @@ def main():
     ax.set_xlabel("smallest allowed slit distance / ℓ"); ax.set_ylabel("(π − sys_rev) / ℓ")
     ax.minorticks_off(); ax.set_xticks([.03, .06, .125, .25, .5, 1],
                                        [".03", ".06", ".125", ".25", ".5", "1"])
-    ax.plot([.03, 1], [.03, 1], color=INK2, lw=1.2, ls=":", label="loss = slit distance")
+    x = np.geomspace(.03, 1, 60)
+    ax.plot(x, x, color=INK2, lw=1.2, ls=":", label="loss = slit distance")
     ax.legend(loc="upper left")
     ax.set_title("Least loss of one handle, ℓ = 0.2")
     ax = fig.add_subplot(133)
