@@ -226,7 +226,7 @@ def energy(sig, a, b):
     return a * irr + np.log(acc / cnt) / b
 
 
-def steiner_sys(sig, k=5):
+def steiner_graph(sig, k=5):
     T = len(sig) // 6
     F = np.arange(6 * T).reshape(T, 3, 2)
     c = np.array([[0, 0], [1, 0], [.5, math.sqrt(3) / 2]])
@@ -250,7 +250,12 @@ def steiner_sys(sig, k=5):
             W.append(np.full(len(x), 1e-9))
     G = graph(2 * n, np.concatenate(I), np.concatenate(J), np.concatenate(W))
     tau = np.r_[np.arange(n) + n, np.arange(n)]
-    return displacement(G, tau, np.arange(n), net=10 ** 9)[0]
+    return G, tau
+
+
+def steiner_sys(sig, k=5):
+    G, tau = steiner_graph(sig, k)
+    return displacement(G, tau, np.arange(len(tau) // 2), net=10 ** 9)[0]
 
 
 WORDS = {0: "aa", 1: "aabbcc", 2: "aabbccddee"}

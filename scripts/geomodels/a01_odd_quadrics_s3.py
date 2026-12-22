@@ -108,7 +108,8 @@ def main():
     fig = plt.figure(figsize=(12, 4.2))
     ax = fig.add_subplot(131, projection="3d")
     V, F, G, tau, arg, E = keep[1]
-    R = np.linalg.qr(np.array([[1, .2, .1, .3], [0, 1, .2, .1], [.1, 0, 1, .4], [.3, .5, .2, 1]]))[0]
+    R = np.linalg.qr(np.array([[1, .2, .1, .3], [0, 1, .2, .1], [.1, 0, 1, .4],
+                               [.3, .5, .2, 1]]))[0]
     Q = V @ R
     S = Q[:, :3] / (1.25 - Q[:, 3:])
     surf3d(ax, S, F, c=Q[F].mean(1)[:, 3], lim=1.15)
