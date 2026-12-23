@@ -7,4 +7,4 @@
 | Genus-2 Thin-Handle Bottleneck ($w = 0.25$) | 15.82125 | 8.95051 | 1.42452 | 42.5% above $2\pi$ |
 | Hyperbolic Negative-Curvature Saddle ($K < 0$) | 10.39883 | 6.09300 | 0.96973 | 3.0% below $2\pi$ |
 
-The width and speed profiles are hand-picked models, not computed from metrics, so an area below $2\pi$ is not a counterexample to the conjecture. It shows that the distance constraint $\int_0^1 v\,dt \geq \pi$ alone does not force area $2\pi$. The Lean theorem `gromov_filling_area_wasserstein_bound` needs more: the flux $\Sigma(t)\,v(t)$ must be at least the hemisphere's at every $t$, and any profile with area below $2\pi$ breaks that hypothesis.
+The width and speed profiles are hand-picked models, not computed from metrics, so an area below $2\pi$ is not a counterexample to the conjecture. It shows that the distance constraint $\int_0^1 v(t) dt \geq \pi$ alone does not force area $2\pi$. The Lean theorem `gromov_filling_area_wasserstein_bound` needs more: the flux $\Sigma(t) v(t)$ must be at least the hemisphere's at every $t$, and any profile with area below $2\pi$ breaks that hypothesis.

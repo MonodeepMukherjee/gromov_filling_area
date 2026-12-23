@@ -86,8 +86,8 @@ with open("analysis/wasserstein_antipodal_transport/wasserstein_report.md", "w")
     out.write(
         "\nThe width and speed profiles are hand-picked models, not computed from metrics, so an area below "
         "$2\\pi$ is not a counterexample to the conjecture. It shows that the distance constraint "
-        "$\\int_0^1 v\\,dt \\geq \\pi$ alone does not force area $2\\pi$. The Lean theorem "
-        "`gromov_filling_area_wasserstein_bound` needs more: the flux $\\Sigma(t)\\,v(t)$ must be at least the "
+        "$\\int_0^1 v(t) dt \\geq \\pi$ alone does not force area $2\\pi$. The Lean theorem "
+        "`gromov_filling_area_wasserstein_bound` needs more: the flux $\\Sigma(t) v(t)$ must be at least the "
         "hemisphere's at every $t$, and any profile with area below $2\\pi$ breaks that hypothesis.\n"
     )
 
