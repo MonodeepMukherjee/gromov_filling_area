@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from fractions import Fraction
+from math import ceil, floor
 
 import numpy as np
 
@@ -25,6 +26,16 @@ def line(ax, x, y, color, zorder=4, size=8.5, **kw):
             clip_on=False, **kw)
 
 
+def down(x, d=1):
+    """Percentage rounded down: a lower bound stays true when printed."""
+    return f"{floor(100 * x * 10**d) / 10**d:.{d}f}%"
+
+
+def up(x, d=1):
+    """Percentage rounded up, for upper bounds."""
+    return f"{ceil(100 * x * 10**d) / 10**d:.{d}f}%"
+
+
 def window():
     const = {r["n"]: float(2 * Fraction(r["certified"]) / r["n"]**2)
              for r in json.loads((RES / "constant_calibrations.json").read_text())}
@@ -32,16 +43,16 @@ def window():
     for r in json.loads((RES / "whitney_verified.json").read_text()):
         whit[r["n"]] = max(whit.get(r["n"], 0), r["fraction_of_2pi"])
     fq = fillings()
-    top = {n: float(2 * (u / n**2 + Fraction(1, 2 * n))) for n, (u, _) in fq.items() if u}
+    top = {n: float(u / Fraction(n * (n - 1), 2)) for n, (u, _) in fq.items() if u}
     N = max(max(top), 10)
     best, cap = max(whit.values()), min(top.values())
     nb, nc = max(whit, key=whit.get), min(top, key=top.get)
     fig = plt.figure(figsize=(14, 8.8))
-    heading(fig, f"Any filling, any genus: at least {100*best:.1f}% of 2π, and flux methods stop at "
-                 f"{100*cap:.1f}%",
+    heading(fig, f"Any filling, any genus: at least {down(best)} of 2π, and flux methods stop at "
+                 f"{up(cap)}",
             "Holmes–Thompson filling area of the circle as a share of the hemisphere's 2π, against "
             "the number n of antipodal pairs used.\nLower bounds hold for every oriented Finsler "
-            "filling. The ceiling is what rational chains achieve, so no calibration can pass it.")
+            "filling. The ceiling is what surfaces with a multiple rim achieve, so no calibration can pass it.")
     ax = fig.add_axes([0.075, 0.135, 0.70, 0.675])
     ax.axhspan(best, cap, color="#f5f5f5", lw=0, zorder=0)
     for y in np.arange(0.5, 1.001, 0.1):
@@ -59,7 +70,7 @@ def window():
     ax.set_yticks(np.arange(0.5, 1.001, 0.1), [f"{y:.0%}" for y in np.arange(0.5, 1.001, 0.1)])
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.set_xlabel("n, antipodal pairs of boundary points", fontsize=12, labelpad=8)
-    ax.text(3.1, (best + cap) / 2, "open: the filling constant for\nrational Finsler chains lies here",
+    ax.text(3.1, (best + cap) / 2, "open: the filling constant for surfaces\nwith a multiple rim lies here",
             fontsize=12, color=INK2, va="center", linespacing=1.4)
     # names at the right edge
     right = 0.788
@@ -74,8 +85,8 @@ def window():
                                       color=color, lw=3.5, solid_capstyle="round"))
 
     tag(1.0, None, "2π, the round hemisphere", "Gromov's conjecture", dy=0.018)
-    tag(cap, ORANGE, f"Ceiling {100*cap:.2f}%", f"exact rational chain, n = {nc}")
-    tag(best, BLUE, f"Whitney calibrations {100*best:.2f}%", f"exact certificate, n = {nb}",
+    tag(cap, ORANGE, f"Ceiling {up(cap, 2)}", f"exact rational chain, n = {nc}")
+    tag(best, BLUE, f"Whitney calibrations {down(best, 2)}", f"exact certificate, n = {nb}",
         dy=0.022)
     tag(0.75, AQUA, "Constant calibrations 75%", "equality at n = 4; the bound\n3π/2 is proved in "
         "Lean", dy=-0.032)

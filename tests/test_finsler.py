@@ -20,6 +20,7 @@ import export_hull_certificate as ex  # noqa: E402
 import hemisphere as hs  # noqa: E402
 import integer_filling as intf  # noqa: E402
 import rational_filling as rf  # noqa: E402
+import verify_composition as vcomp  # noqa: E402
 import verify_double_filling as vd  # noqa: E402
 import verify_rational_filling as vr  # noqa: E402
 import verify_whitney as vw  # noqa: E402
@@ -121,3 +122,12 @@ def test_stokes_on_the_round_hemisphere(name):
     L = cert.flux() / (cert.k**2 * cert.top)
     assert np.nanmax(np.abs(e)) <= 1
     assert abs(np.nanmean(e) - 2 * L / cert.n**2) < 1e-3
+
+
+@pytest.mark.parametrize("pick", [0, -1])
+def test_recursive_surface_has_no_shortcuts(pick):
+    """Slits anywhere along the walls, also where they touch the rim."""
+    rec = json.loads((RES / "double_filling_n7.json").read_text())
+    out = vcomp.check(rec, choose=lambda path: path[pick])
+    assert (out["n"], out["turns"], out["squares"]) == (49, 4, 4592)
+    assert out["smallest_distance_minus_cycle_distance"] == 0

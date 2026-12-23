@@ -7,7 +7,7 @@ Holmes–Thompson (HT) area gives three results that we did not find in the lite
    at least 3π/2, which is 75% of 2π. The piecewise-linear case is proved in Lean. An exact
    computer certificate raises the bound to **77.297%**.
 2. **A ceiling for the method.** Surfaces whose rim runs several times round the circle need only
-   **94.058%** of 2π per turn. No calibration can prove more than that. A proof of the conjecture for
+   **93.397%** of 2π per turn. No calibration can prove more than that. A proof of the conjecture for
    Finsler metrics therefore has to use that the rim runs round once.
 3. **Exact values for the discrete problem.** With such multiple turns allowed, the number of
    squares needed to fill a cycle of length 2n first drops below the hemisphere's n(n−1)/2 at n = 7,
@@ -34,10 +34,10 @@ most Gromov's mass\*, so the lower bounds here hold for those areas too.
 | A | The HT comass of a constant 2-form K on ℓ∞ₙ is (π/4)·‖K‖, where ‖K‖ = max pᵀKr over sign vectors p, r (a cut norm) | proof below; the inequality in Lean, [`FinslerCutNorm`](../../GromovFillingArea/FinslerCutNorm.lean) `zonotope_comass` |
 | B | HT(M) ≥ 3π/2 for every oriented filling M | proof below; piecewise-linear surfaces in Lean, [`FinslerPLFilling`](../../GromovFillingArea/FinslerPLFilling.lean) `htArea_ge` |
 | C | HT(M) ≥ 4.85672 = 0.77297 · 2π for every oriented filling M | proof below plus an exact certificate, [`whitney_n8_k1.txt.gz`](../../results/finsler/whitney_n8_k1.txt.gz) |
-| D | An oriented square-celled surface that fills the cycle C₈ₘ without shortcuts has at least 6m² squares, in any genus | Lean, [`OrientedSquareFilling`](../../GromovFillingArea/OrientedSquareFilling.lean) `six_mul_sq_le_card` |
+| D | An oriented square-celled surface that fills the cycle C₂ₙ without shortcuts has at least 0.77297 · n(n−1)/2 squares, for every n, in any genus | proof below from C; the bound 6m² for C₈ₘ in Lean, [`OrientedSquareFilling`](../../GromovFillingArea/OrientedSquareFilling.lean) `six_mul_sq_le_card` |
 | E | The rational filling number f_Q(n) of C₂ₙ is 1, 3, 6, 10, 15, 41/2, 373/14, 1359/40 for n = 2, …, 9 | exact primal and dual certificates |
 | F | The least number of squares in an even oriented filling of C₂ₙ is n(n−1)/2 for n ≤ 8, over surfaces of every genus. For n = 9 it is 35 or 36 | n ≤ 7 in Lean, [`SquareHemisphere`](../../GromovFillingArea/SquareHemisphere.lean) `isLeast_card`; n = 8, 9 by exact computation |
-| G | No calibration proves more than 0.94058 · 2π | proof below plus an exact chain for n = 10; the discrete case n = 7 in Lean, [`CalibrationGapN7`](../../GromovFillingArea/CalibrationGapN7.lean) `calibration_le` |
+| G | No calibration proves more than 0.93397 · 2π | proof below plus an exact chain for n = 10; the discrete case n = 7 in Lean, [`CalibrationGapN7`](../../GromovFillingArea/CalibrationGapN7.lean) `calibration_le` |
 
 "Exact" means rational numbers, checked in integer arithmetic by a script that shares no code with
 the solver. The Lean modules use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
@@ -108,7 +108,8 @@ point by point. The mean agrees with 2L/n² to within 10⁻⁴, as Stokes demand
 
 A unit square with the ℓ¹ metric has HT area 4/π. The argument of C then shows that every oriented
 square-celled filling of C₂ₙ has at least L squares, for the L of the table with k = 1. For n = 5 this
-gives 10 = n(n−1)/2, which is sharp. The surface need not be even.
+gives 10 = n(n−1)/2, which is sharp. The surface need not be even. For larger n the bound at the end
+of G is better.
 
 ### E, F. Rational and integral fillings
 
@@ -146,22 +147,38 @@ The same method excludes 34 squares at n = 9.
 
 ### G. The ceiling
 
+Let S be an oriented surface whose rim runs N ≥ 1 times round the circle, without shortcuts: rim
+points are at least as far apart in S as their images on the circle. Let c be the infimum of
+HT(S)/(2πN) over all such S. Distance functions to points of the circle still extend to 1-Lipschitz
+functions on S. So a calibration that proves HT(M) ≥ c₀ · 2π for all fillings M also proves c ≥ c₀.
+
+> **c ≤ f_Q(n) / (n(n−1)/2) for every n.**
+
 Take an optimal rational chain for C₂ₙ and clear denominators. Gluing cancelling sides gives a
-square-celled surface S whose rim runs N times round the cycle, with N·f_Q(n) squares and no
-shortcuts. Give the squares the ℓ¹ metric. As in Cossarini's Theorem 8.1, cut a slit across each of
-the nN walls that end on the rim and glue in a hemisphere of HT area 2/π. Then every strip from rim to
-rim is blocked, so a shortest path between rim points can be pushed through a vertex, and rim
-distances are at least those of the circle. The total HT area is (4N·f_Q(n) + 2nN)/π for a rim of
-length 2nN. Rescaled to circle length 2π, the area per turn is
+square-celled surface with N·f_Q(n) squares whose rim runs N times round the cycle, without shortcuts
+between vertices. Give the squares the ℓ¹ metric, so each has HT area 4/π. There are nN walls that
+end on the rim. For each of them, cut a slit along one edge that the wall crosses. The slit is a
+circle of length 2. Fill it with a surface that is optimal for c up to ε. If the rim of that surface
+runs N′ times round the slit, take N′ copies of everything else and glue sheet by sheet. Now every
+strip of squares from rim to rim is blocked. A shortest path between rim points can therefore be
+pushed through a vertex, and there are no shortcuts at all. Per turn the HT area is
+(4f_Q(n) + 2nc)/π for a circle of length 2n. As a share of the hemisphere this is
 
-> 4π ( f_Q(n)/n² + 1/(2n) ),
+> c ≤ 2f_Q(n)/n² + c/n,
 
-which is 0.94058 · 2π at n = 10. Distance functions to points of the circle still extend to
-1-Lipschitz functions on S, so a calibration that proves HT(M) ≥ c for all M also proves
-HT(S) ≥ N·c. Hence c is at most this number.
+which is the claim. [`verify_composition.py`](../../scripts/finsler/verify_composition.py) builds one
+step of this from the 41-square disk of n = 7: a surface with 4592 squares whose rim runs 4 times round
+C₉₈. It checks all rim distances. That is 1148 squares per turn, against 1176 for the hemisphere.
+
+With hemispheres in the slits the construction is Cossarini's Theorem 8.1. The value at n = 10 is
+c ≤ 0.93397.
 
 Burago and Ivanov (2002) showed that calibrations must fail for the HT area. Cossarini estimated the
-saving in their example at about 0.05%. Here it is 5.9%.
+saving in their example at about 0.05%. Here it is 6.6%.
+
+The same construction turns lower bounds for c into lower bounds for squares. An oriented
+square-celled filling of C₂ₙ with m squares satisfies (4m + 2nc)/π ≥ 2cn²/π, so
+m ≥ c · n(n−1)/2. With C this gives D for every n.
 
 ## Limits
 

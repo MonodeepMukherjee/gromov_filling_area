@@ -141,7 +141,7 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
-  77.3%. Surfaces whose rim runs several times round the circle need only 94.1% of $2\pi$ per turn,
+  77.3%. Surfaces whose rim runs several times round the circle need only 93.4% of $2\pi$ per turn,
   so no calibration can prove the sharp bound for Finsler metrics. For square-celled surfaces the
   sharp count holds in every genus up to boundary length 14 (M11). See
   [visualizations/finsler](visualizations/finsler/README.md).
