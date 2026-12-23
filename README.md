@@ -184,8 +184,8 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 | | |
 | :--- | :--- |
 | Lean 4 modules | **451** (110,419 lines, ~5,700 `theorem`/`lemma` declarations) |
-| Kernel verifications logged | **1,342**: 822 PASS and 520 FAIL; 385 of 392 attempted modules reached PASS |
-| Distinct modules proved | **385** in the log |
+| Kernel verifications logged | **1,445**: 894 PASS and 551 FAIL; 417 of 428 attempted modules reached PASS |
+| Distinct modules proved | **417** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
 | Proof frameworks tried | 20+: systolic, conformal, optimal transport, Ricci flow, spectral, Teichmüller, combinatorial, probabilistic, Fourier, Crofton, Urysohn width, Jenkins–Strebel |
 | Numerics | 120 benchmark artifacts, multi-hour adversarial campaigns (7 h, 100 h), certified `decide +kernel` slices |
