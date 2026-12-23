@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`442 Lean modules` · `106,000+ lines` · `5,500+ theorems` · `0 sorry` · `0 axiom` ·
+`447 Lean modules` · `106,000+ lines` · `5,500+ theorems` · `0 sorry` · `0 axiom` ·
 `1,342 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 442 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 447 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -98,8 +98,8 @@ flowchart LR
 
 ## 3. Milestones
 
-All bounds are stated in Mathlib's normalization: 2-dimensional Hausdorff measure $\mu H^2$,
-where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riemannian area $2\pi$).
+Bounds are stated in Mathlib's normalization unless noted: 2-dimensional Hausdorff measure
+$\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riemannian area $2\pi$).
 
 | # | Kernel-checked theorem | Bound | Hypotheses | Lean |
 | :-: | :--- | :-: | :--- | :--- |
@@ -112,6 +112,7 @@ where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riemannian area
 | M7 | Planar isodiametric inequality | removes a hypothesis from the $2\pi \to \mu H^2 \ge 8$ bridge | — | [`IsodiametricPlane`](GromovFillingArea/IsodiametricPlane.lean) |
 | M8 | Area-deficit conservation law | exact identity | — | [`CapDeficitIdentity`](GromovFillingArea/CapDeficitIdentity.lean) |
 | M9 | Ivanov route F: sharp $2\pi$ for disks | $2\pi$, assembled | polar disk + cyclic distance families for all $n \ge 2$ | [`IvanovPolarDisk`](GromovFillingArea/IvanovPolarDisk.lean) `two_pi_le_area` |
+| M10 | Four-anchor bound for Finsler metrics | $3\pi/2$ of Holmes–Thompson area, conjectured value $2\pi$ (75%) | oriented PL surface of any genus, any reversible Finsler metric; the four distance functions are affine on faces | [`FinslerPLFilling`](GromovFillingArea/FinslerPLFilling.lean) `htArea_ge` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -137,6 +138,11 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
   hypothesis never holds for collar tubes. Each of these closed off a route that would otherwise
   have taken weeks.
 
+- **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
+  Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
+  77.3%. Surfaces whose rim runs several times round the circle need only 94.1% of $2\pi$ per turn,
+  so no calibration can prove the sharp bound for Finsler metrics. See
+  [visualizations/finsler](visualizations/finsler/README.md).
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
@@ -175,7 +181,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **442** (106,726 lines, ~5,590 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **447** (108,771 lines, ~5,660 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,342**: 822 PASS and 520 FAIL; 385 of 392 attempted modules reached PASS |
 | Distinct modules proved | **385** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -209,6 +215,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <td><img src="visuals/wasserstein_antipodal_attack.png"><br><sub><b>Wasserstein W₂</b>: antipodal transport and the Benamou–Brenier floor</sub></td>
 <td><img src="visuals/besse_zoll_berger_attack.png"><br><sub><b>Zoll hemispheres</b>: the 2π extremal is not unique</sub></td>
 </tr>
+<tr>
+<td><img src="visualizations/finsler/03_fortyone_squares.png"><br><sub><b>41 squares</b>: one disk that fills the 14-cycle twice, where two hemispheres need 42</sub></td>
+<td><img src="visualizations/finsler/02_calibrations_on_hemisphere.png"><br><sub><b>Finsler calibrations</b>: how efficient each one is at every point of the hemisphere</sub></td>
+</tr>
 </table>
 
 More: [`visuals/`](visuals), [`docs/figures/`](docs/figures), [`visualizations/`](visualizations).
@@ -235,7 +245,7 @@ bash scripts/verify_headline.sh          # statement fidelity + axiom audit of t
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (442 modules) |
+| `GromovFillingArea/` | the Lean 4 library (447 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |
