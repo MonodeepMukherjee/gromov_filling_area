@@ -99,7 +99,8 @@ def test_four_anchor_inequality():
 
 
 @pytest.mark.parametrize("name, least", [("n4_k1", 5.999999), ("n5_k1", 9.3333), ("n5_k2", 9.391),
-                                         ("n6_k1", 13.5166), ("n7_k1", 18.7839)])
+                                         ("n6_k1", 13.5166), ("n7_k1", 18.7839),
+                                         ("n8_k1", 24.735)])
 def test_whitney_certificates(name, least):
     path = RES / f"whitney_{name}.txt.gz"
     rec = vw.check(path, verbose=False)

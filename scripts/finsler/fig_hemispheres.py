@@ -30,14 +30,14 @@ def disk(cert, m):
     return out
 
 
-def main(cases=((4, 1), (7, 1), (8, 1)), m=1500):
+def main(cases=((4, 1), (7, 1), (9, 1)), m=1500):
     fig = plt.figure(figsize=(15, 7.75))
     n_last = cases[-1][0]
     certs = [Certificate(RES / f"whitney_n{n}_k{k}.txt.gz") for n, k in cases]
     vals = [(c, disk(c, m)) for c in certs]
     share = [2 * c.flux() / (c.k**2 * c.top * c.n**2) for c in certs]
     heading(fig, f"More distance functions see more of the hemisphere: 75.0% with 4 pairs of points, "
-                 f"{100*share[-1]:.1f}% with {n_last}",
+                 f"{np.floor(1000*share[-1])/10:.1f}% with {n_last}",
             "Share of area that a genus-free calibration detects at each point of the round "
             "hemisphere, seen from above. The average over the disk is a proven lower bound\nfor "
             "every filling of any genus, as a fraction of 2π. Dots on the rim are the points whose "
@@ -53,7 +53,7 @@ def main(cases=((4, 1), (7, 1), (8, 1)), m=1500):
         a = np.pi * np.arange(2 * c.n) / c.n
         ax.plot(np.cos(a), np.sin(a), "o", ms=7.5, color=INK, mec="white", mew=1.6, clip_on=False)
         ax.set_xlim(-1.04, 1.04), ax.set_ylim(-1.04, 1.04), ax.axis("off")
-        fig.text(x + 0.008, 0.155, f"{100*s:.1f}%", fontsize=30, fontweight="semibold", va="center")
+        fig.text(x + 0.008, 0.155, f"{np.floor(1000*s+1e-6)/10:.1f}%", fontsize=30, fontweight="semibold", va="center")
         fig.text(x + 0.108, 0.155, f"{c.n} antipodal pairs\n"
                  + ("proved in Lean" if c.n == 4 else "exact computer certificate"),
                  fontsize=11.5, color=INK2, va="center", linespacing=1.4)

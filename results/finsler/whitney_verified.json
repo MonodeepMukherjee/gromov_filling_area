@@ -64,5 +64,16 @@
   "simplices": 526848,
   "all_simplices": false,
   "lattice_points": 3281
+ },
+ {
+  "n": 9,
+  "k": 1,
+  "L": "43967520/1398103",
+  "L_float": 31.44798344614095,
+  "fraction_of_2pi": 0.7764934184232333,
+  "holmes_thompson_lower_bound": 4.87885203775851,
+  "simplices": 11856128,
+  "all_simplices": false,
+  "lattice_points": 9842
  }
 ]

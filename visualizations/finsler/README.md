@@ -5,7 +5,7 @@ Holmes–Thompson (HT) area gives three results that we did not find in the lite
 
 1. **A lower bound for every genus.** Every oriented filling of the circle of length 2π has HT area
    at least 3π/2, which is 75% of 2π. The piecewise-linear case is proved in Lean. An exact
-   computer certificate raises the bound to **77.297%**.
+   computer certificate raises the bound to **77.649%**.
 2. **A ceiling for the method.** Surfaces whose rim runs several times round the circle need only
    **93.397%** of 2π per turn. No calibration can prove more than that. A proof of the conjecture for
    Finsler metrics therefore has to use that the rim runs round once.
@@ -21,8 +21,8 @@ Holmes–Thompson (HT) area gives three results that we did not find in the lite
 
 | Fillings | Area | Known for every genus | Here |
 | :--- | :--- | :--- | :--- |
-| Riemannian, orientable | Riemannian | 11π²/20 ≈ 5.428, 86.4% (Züst 2026) | 77.3%, which is **weaker** |
-| Reversible Finsler, orientable | HT | no published bound found; this repository's 2π²/3 for μH² and Mahler's inequality give 4π/3, 66.7% | **75%** in Lean, **77.3%** certified |
+| Riemannian, orientable | Riemannian | 11π²/20 ≈ 5.428, 86.4% (Züst 2026) | 77.6%, which is **weaker** |
+| Reversible Finsler, orientable | HT | no published bound found; this repository's 2π²/3 for μH² and Mahler's inequality give 4π/3, 66.7% | **75%** in Lean, **77.6%** certified |
 
 For disks the sharp HT bound 2π is known (Ivanov). HT area is at most Busemann–Hausdorff area and at
 most Gromov's mass\*, so the lower bounds here hold for those areas too.
@@ -33,8 +33,8 @@ most Gromov's mass\*, so the lower bounds here hold for those areas too.
 | :-: | :--- | :--- |
 | A | The HT comass of a constant 2-form K on ℓ∞ₙ is (π/4)·‖K‖, where ‖K‖ = max pᵀKr over sign vectors p, r (a cut norm) | proof below; the inequality in Lean, [`FinslerCutNorm`](../../GromovFillingArea/FinslerCutNorm.lean) `zonotope_comass` |
 | B | HT(M) ≥ 3π/2 for every oriented filling M | proof below; piecewise-linear surfaces in Lean, [`FinslerPLFilling`](../../GromovFillingArea/FinslerPLFilling.lean) `htArea_ge` |
-| C | HT(M) ≥ 4.85672 = 0.77297 · 2π for every oriented filling M | proof below plus an exact certificate, [`whitney_n8_k1.txt.gz`](../../results/finsler/whitney_n8_k1.txt.gz) |
-| D | An oriented square-celled surface that fills the cycle C₂ₙ without shortcuts has at least 0.77297 · n(n−1)/2 squares, for every n, in any genus | proof below from C; the bound 6m² for C₈ₘ in Lean, [`OrientedSquareFilling`](../../GromovFillingArea/OrientedSquareFilling.lean) `six_mul_sq_le_card` |
+| C | HT(M) ≥ 4.87885 = 0.77649 · 2π for every oriented filling M | proof below plus an exact certificate, [`whitney_n9_k1.txt.gz`](../../results/finsler/whitney_n9_k1.txt.gz) |
+| D | An oriented square-celled surface that fills the cycle C₂ₙ without shortcuts has at least 0.77649 · n(n−1)/2 squares, for every n, in any genus | proof below from C; the bound 6m² for C₈ₘ in Lean, [`OrientedSquareFilling`](../../GromovFillingArea/OrientedSquareFilling.lean) `six_mul_sq_le_card` |
 | E | The rational filling number f_Q(n) of C₂ₙ is 1, 3, 6, 10, 15, 41/2, 373/14, 1359/40 for n = 2, …, 9 | exact primal and dual certificates |
 | F | The least number of squares in an even oriented filling of C₂ₙ is n(n−1)/2 for n ≤ 8, over surfaces of every genus. For n = 9 it is 35 or 36 | n ≤ 7 in Lean, [`SquareHemisphere`](../../GromovFillingArea/SquareHemisphere.lean) `isLeast_card`; n = 8, 9 by exact computation |
 | G | No calibration proves more than 0.93397 · 2π | proof below plus an exact chain for n = 10; the discrete case n = 7 in Lean, [`CalibrationGapN7`](../../GromovFillingArea/CalibrationGapN7.lean) `calibration_le` |
@@ -67,7 +67,7 @@ gᵢ = ½(d(·, xᵢ) − d(·, xᵢ′) + π). Each gᵢ is 1-Lipschitz and equ
 
 ![Proof in pictures](05_four_anchor_proof.png)
 
-### C. Whitney forms give 77.3%
+### C. Whitney forms give 77.6%
 
 Take n antipodal pairs and scale the circle to length 2nk. The functions gₚ map M into the polytope
 E = {F ∈ ℝⁿ : |Fₚ₊₁ − Fₚ| ≤ k, Fₙ = nk − F₀}, whatever the genus and metric of M.
@@ -97,7 +97,8 @@ down:
 | 5 | 2 | 9.39111 | 4.72048 | 75.128% |
 | 6 | 1 | 13.51660 | 4.71818 | 75.092% |
 | 7 | 1 | 18.78391 | 4.81725 | 76.669% |
-| 8 | 1 | 24.73510 | **4.85672** | **77.297%** |
+| 8 | 1 | 24.73510 | 4.85672 | 77.297% |
+| 9 | 1 | 31.44798 | **4.87885** | **77.649%** |
 
 As an independent test, `hemisphere.py` integrates the pulled-back form over the round hemisphere,
 point by point. The mean agrees with 2L/n² to within 10⁻⁴, as Stokes demands.
@@ -183,7 +184,8 @@ m ≥ c · n(n−1)/2. With C this gives D for every n.
 ## Limits
 
 - The conjecture itself is untouched. For Riemannian metrics stronger bounds are known.
-- Bound C rests on the proof above, which is not formalised, and on a computer certificate.
+- C, the general form of D, and G rest on the proofs above, which are not formalised or refereed, and
+  on exact computer certificates.
 - The Lean theorem for B covers piecewise-linear surfaces. It assumes that the four functions are
   affine and 1-Lipschitz on each face, and that the rim has a vertex at each multiple of π/4.
 - Everything needs an orientation. Non-orientable fillings are not covered.
@@ -207,6 +209,10 @@ Check all stored certificates:
 
 ```bash
 .venv/bin/python3 scripts/finsler/verify_whitney.py results/finsler/whitney_n*.txt.gz
+```
+
+```bash
+.venv/bin/python3 scripts/finsler/verify_composition.py
 ```
 
 Recompute them:
