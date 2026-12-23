@@ -15,6 +15,9 @@ import GromovFillingArea.PuCrofton
 import GromovFillingArea.CLZUnconditional
 import GromovFillingArea.IvanovPolarDisk
 import GromovFillingArea.IvanovAreaFromPaths
+import GromovFillingArea.FinslerPLFilling
+import GromovFillingArea.SquareHemisphere
+import GromovFillingArea.CalibrationGapN7
 
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -77,6 +80,46 @@ example (A : ℂ → (ℂ →L[ℝ] ℂ))
   IvanovAreaFromPaths.two_pi_le_area_of_paths A hA f hL hb hfn hfan hρ
 
 #print axioms IvanovAreaFromPaths.two_pi_le_area_of_paths
+
+/-! ### Finsler metrics and square-celled surfaces, in every genus
+
+`FinslerPL.PLFinsler F` puts a norm on every triangle of an oriented PL filling `F`, and `htArea`
+is its Holmes–Thompson area. `OrientedSquareFilling n` is an oriented square-celled filling of the
+cycle of length `2n` without shortcuts. Neither definition mentions the genus. -/
+
+/-- **(5) Reversible Finsler metrics, every genus:** Holmes–Thompson area at least `3π/2`, which is
+75% of the conjectured `2π`. `hlip` says that the distances to the boundary points at `0`, `π/4`,
+`π/2` and `3π/4` are `1`-Lipschitz for the face norms after affine extension from the vertices.
+The other hypotheses say that the boundary polygon runs once round the circle, with a vertex at
+each multiple of `π/4`. -/
+example (F : OrientedPLFilling M) (m : FinslerPL.PLFinsler F)
+    (hlip : ∀ k, m.OneLipschitz (FinslerPL.anchor F k)) (t : ℕ → ℝ)
+    (hbdry : ∀ k < F.N, F.bdry (k : ZMod F.N) = (t k : Circle2Pi))
+    (hmono : ∀ k < F.N, t k ≤ t (k + 1)) (hper : t F.N = t 0 + 2 * Real.pi)
+    (hkink : ∀ k < F.N, BoundaryCirculation.NoMultiple 4 (t k) (t (k + 1))) :
+    3 * Real.pi / 2 ≤ m.htArea :=
+  FinslerPL.htArea_ge F m hlip t hbdry hmono hper hkink
+
+/-- **(6) The discrete filling area of short cycles is sharp in every genus:** for `n ≤ 7` the
+least number of squares in an even oriented filling of the cycle of length `2n` is
+`n (n - 1) / 2`. -/
+example {n : ℕ} (h1 : 1 ≤ n) (h7 : n ≤ 7) :
+    IsLeast {c | ∃ F : OrientedSquareFilling n, F.graph.Colorable 2 ∧ Fintype.card F.Cell = c}
+      (n * (n - 1) / 2) :=
+  SquareHemisphere.isLeast_card h1 h7
+
+/-- **(7) Calibrations stop short of the discrete conjecture at `n = 7`:** an edge function on the
+hull of the cycle of length `14` with flux at most `1` around every square has flux at most
+`41 / 2 < 21` along the cycle. -/
+example (α : (Fin 7 → ℤ) → (Fin 7 → ℤ) → ℝ) (hα : ∀ f g, α g f = -α f g)
+    (hflux : ∀ q : Fin 4 → Fin 7 → ℤ, (∀ i, CalibrationGapN7.IsHull (q i)) →
+      (∀ i, CalibrationGapN7.HullAdj (q i) (q (i + 1))) → ∑ i, α (q i) (q (i + 1)) ≤ 1) :
+    ∑ k, α (CalibrationGapN7.cyc k) (CalibrationGapN7.cyc (k + 1)) ≤ 41 / 2 :=
+  CalibrationGapN7.calibration_le α hα hflux
+
+#print axioms FinslerPL.htArea_ge
+#print axioms SquareHemisphere.isLeast_card
+#print axioms CalibrationGapN7.calibration_le
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 
