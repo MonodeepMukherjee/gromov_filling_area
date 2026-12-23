@@ -3,6 +3,7 @@ import numpy as np, matplotlib.pyplot as plt
 p, s3 = np.pi, np.sqrt(3)
 
 # All 8 Computational Attacks (Genus 0 Classical + Genus >= 1 Open Frontier)
+# An optional last field qualifies the area floor when it needs more than the filling condition.
 A = [
     ("1. Bishop–Gromov & Bonnet–Myers", "Bishop–\nMyers", "Ricci Curvature Comparison (Ric >= K0)", "Bishop–Gromov Monotone Volume Ratio", 2*p, .45, 1., .90, "Proved under Ric >= 1; prevents long tentacles via Myers diam <= pi", "bishop_myers/bishop_myers_report.md", "bishop_myers_gromov_attack.png"),
     ("2. Pu–Besicovitch & Uniformization", "Pu–\nBesicovitch", "Conformal Geometry & RP^2 Systole", "Pu Ratio Area / ((2/pi) sys^2) >= 1", 2*p, .95, 1., .95, "Proved for all Riemannian disks (genus 0) via antipodal RP^2 identification", "systolic_besicovitch/systolic_report.md", "systolic_uniformization_attack.png"),
@@ -12,7 +13,7 @@ A = [
     ("6. Busemann–Finsler & L^inf Kuratowski", "Busemann–\nKuratowski", "Banach Isometric Embedding & Slicing", "Busemann–Hausdorff FillVol_{L^inf}(S^1) = 2*pi", 2*p, 1., 1., .96, "Gromov's universal 1-Lipschitz Banach proof for genus-0 fillings", "busemann_finsler_kuratowski/kuratowski_busemann_report.md", "busemann_finsler_kuratowski_attack.png"),
     ("7. Higher-Genus Almgren–Pitts Min-Max", "Higher-Genus\nMin-Max", "Genus g >= 1 Sweepouts & Handle Surgery", "Collar Cost >= Shortcut Gain (inf A_g = 2*pi)", 2*p, .92, .94, .91, "Quantifies hyperbolic handle collar penalty preventing g >= 1 shortcuts", "higher_genus_minmax/higher_genus_report.md", "higher_genus_minmax_attack.png"),
     ("8. Ricci Flow with Surgery & Perelman W", "Ricci Flow\nSurgery (W)", "Hamilton–Chow Flow & Perelman Entropy", "dW/dt >= 0 & Upward Surgical Jumps (+Delta W)", 2*p, .94, .98, .95, "Pinches thin genus-g handles via surgery; flows M_g -> S^2_+ (Area 2*pi)", "ricci_flow_surgery/ricci_surgery_report.md", "ricci_flow_surgery_attack.png"),
-    ("9. Wasserstein-W2 Antipodal Transport", "Wasserstein\nW2 Duality", "Kantorovich Duality & Benamou–Brenier", "E_BB >= W_2^2 >= pi^2 & Coarea Area >= 2*pi", 2*p, 1., 1., .99, "Topology-blind boundary measure transport; handles incur bottleneck penalty", "wasserstein_antipodal_transport/wasserstein_report.md", "wasserstein_antipodal_attack.png")
+    ("9. Wasserstein-W2 Antipodal Transport", "Wasserstein\nW2 Duality", "Kantorovich Duality & Benamou–Brenier", "E_BB >= W_2^2 >= pi^2; Area >= 2*pi if flux >= hemisphere's", 2*p, 1., 1., .99, "Topology-blind boundary measure transport; handles incur bottleneck penalty", "wasserstein_antipodal_transport/wasserstein_report.md", "wasserstein_antipodal_attack.png", ", only if the flux condition is assumed")
 ]
 
 lean_modules = [
@@ -31,7 +32,7 @@ md = [
     "\n## 2. Comparative Synthesis Matrix Across All Nine Geometric Frameworks\n\n",
     "| Attack Framework | Mathematical Domain | Core Geometric Invariant | Guaranteed Area Floor | Extremal Uniqueness / Rigidity | Report & Visual |\n",
     "| :--- | :--- | :--- | :---: | :--- | :--- |\n",
-    *[f"| **{x[0]}** | {x[2]} | `{x[3]}` | {'$2\\pi \\approx ' + f'{x[4]:.4f}$' if np.isclose(x[4], 2*p) else '$\\frac{\\sqrt{3}}{2}\\pi^2 \\approx ' + f'{x[4]:.4f}$ (Flat $T^2$)'} | {x[8]} | [Report](analysis/{x[9]}) · [Visual](visuals/{x[10]}) |\n" for x in A],
+    *[f"| **{x[0]}** | {x[2]} | `{x[3]}` | {'$2\\pi \\approx ' + f'{x[4]:.4f}$' + ''.join(x[11:]) if np.isclose(x[4], 2*p) else '$\\frac{\\sqrt{3}}{2}\\pi^2 \\approx ' + f'{x[4]:.4f}$ (Flat $T^2$)'} | {x[8]} | [Report](analysis/{x[9]}) · [Visual](visuals/{x[10]}) |\n" for x in A],
     "\n## 3. High-Resolution (300 DPI) Visual Gallery\n\n",
     *[f"{i+1}. **{x[0].split('. ')[1]}:** [`visuals/{x[10]}`](visuals/{x[10]})\n" for i, x in enumerate(A)]
 ]
