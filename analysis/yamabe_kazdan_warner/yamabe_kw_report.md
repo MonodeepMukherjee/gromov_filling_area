@@ -1,3 +1,3 @@
 # Yamabe Conformal Flow & Kazdan–Warner Obstruction Attack
 
-Yamabe flow monotonically drives $A(g(t)) \downarrow 2\pi$ while Kazdan–Warner orthogonality prevents area-reducing dipole concentration.
+The plotted areas, $2\pi(1 + 0.34 e^{-2.8t})$ along the flow and $2\pi(1 + 0.42 \delta_1^2)$ for a dipole, are assumed formulas that stay above $2\pi$ by construction. They do not show that Yamabe flow decreases area to $2\pi$, or that Kazdan–Warner orthogonality rules out smaller areas.

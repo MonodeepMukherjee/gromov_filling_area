@@ -1,5 +1,7 @@
 # Kuranishi Map & Teichmüller Moduli Space Attack ($g = 0$ to $9$)
 
+The areas come from an assumed formula, $2\pi + c_g\|\xi\|^2 + d_g\|\xi\|^4$ with positive coefficients chosen by hand, so they stay above $2\pi$ by construction. They are not lower bounds for fillings: for genus $\geq 2$ the bound $2\pi$ is open.
+
 | Genus $g$ | Kuranishi $\dim_{\mathbb{R}} H^1$ ($6g-3$) | Pants Curves ($3g-1$) | Nodal Limit ($\|\xi\|\to 0$) | Area at $\|\xi\|=0.5$ | Area at $\|\xi\|=1.0$ | Ratio ($A_{1.0}/2\pi$) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 0 | 0 | 0 | $2\pi \approx 6.2832$ | 6.2832 | 6.2832 | 1.0000 |

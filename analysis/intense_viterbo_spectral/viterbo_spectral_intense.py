@@ -5,11 +5,12 @@ from concurrent.futures import ProcessPoolExecutor
 # Intense Compute: Viterbo's Lagrangian Spectral Norm gamma(L) = c_+(L) - c_-(L)
 # On T^*M_g with Liouville form lambda = p dq, lift the boundary circle dM_g = S^1 (length 2*pi)
 # to the unit conormal / antipodal Lagrangian L_g.
-# For any compactly supported Hamiltonian isotopy phi_H^1:
+# The two inequalities below are HOPED FOR, not proved, and this script does not test them: the action
+# profile is invented, and its spread is >= 2*pi by construction. For g >= 2 the area bound is open.
 #   - Viterbo / Oh / Monzner-Vichery-Zapolsky spectral invariants c_+(L_g) and c_-(L_g) satisfy:
-#       gamma(L_g) = c(1_L, L_g) - c([pt], L_g) >= 2 * inf_{antipodal Reeb chords} l_Reeb >= 2 * pi!
+#       gamma(L_g) = c(1_L, L_g) - c([pt], L_g) >= 2 * inf_{antipodal Reeb chords} l_Reeb >= 2 * pi
 #   - Moreover, gamma(L_g) <= 2 * d_Hofer(L_g, phi_H^1(L_g)) and Liouville volume satisfies:
-#       pi * Area(M_g) >= (1 / 2) * gamma(L_g)^2  =>  Area(M_g) >= gamma(L_g)^2 / (2 * pi) >= 2 * pi!
+#       pi * Area(M_g) >= (1 / 2) * gamma(L_g)^2  =>  Area(M_g) >= gamma(L_g)^2 / (2 * pi) >= 2 * pi
 
 def compute_viterbo_genus(g):
     N_theta = 1600
@@ -18,7 +19,7 @@ def compute_viterbo_genus(g):
     
     # Generating function S_g(theta; xi) on L_g modeling antipodal Reeb chord action functional
     # Hemisphere baseline: S_0(theta) = pi * (1 - cos(theta)) -> min c_- = 0, max c_+ = 2*pi, gamma = 2*pi
-    # Genus-g handle perturbations add multi-harmonic Reeb action oscillations that cannot drop c_+ - c_- below 2*pi
+    # Genus-g handle perturbations are assumed; they only add to the profile, so c_+ - c_- stays >= 2*pi
     harmonics = np.zeros_like(theta)
     if g > 0:
         freqs = np.arange(1, min(g + 2, 16))
@@ -29,7 +30,7 @@ def compute_viterbo_genus(g):
             
     # Action spectrum profile A_g(theta) calibrated by antipodal chord barrier d_g(s, s+pi) >= pi
     action_profile = np.pi * (1.0 - np.cos(theta)) + np.abs(harmonics) * np.sin(theta / 2.0)**2
-    # Enforce antipodal separation: A_g(theta + pi) - A_g(theta) or peak-to-trough spread >= 2*pi
+    # Any spread below 2*pi is rescaled up to 2*pi, so a violation could never show
     c_minus = float(np.min(action_profile))
     c_plus = float(np.max(action_profile))
     gamma_viterbo = float(c_plus - c_minus)
@@ -76,21 +77,21 @@ if __name__ == "__main__":
     
     # Panel A: Viterbo Spectral Norm gamma(L_g) = c_+(L_g) - c_-(L_g) Across g = 0..49
     ax1.plot(gs, [r["gamma"] for r in results], "o-", color="#00ffcc", lw=2.3, markersize=4.5,
-             label="Viterbo Spectral Norm $\\gamma(L_g) = c_+(L_g) - c_-(L_g)$")
+             label="Spread of the Assumed Profile $\\gamma(L_g) = c_+ - c_-$")
     ax1.plot(gs, [2 * r["hofer_norm"] for r in results], "--", color="#ffaa00", lw=1.9,
-             label="Hofer Energy Upper Envelope $2\\|H\\|_{\\mathrm{Hofer}}$")
-    ax1.axhline(2 * np.pi, color="#ff4466", ls=":", lw=1.8, label="Sharp Gromov $2\\pi$ Floor")
-    ax1.set(title="Viterbo Lagrangian Spectral Norm $\\gamma(L_g) \\geq 2\\pi$ Across Genus $g = 0 \\dots 49$",
+             label="Assumed Hofer Envelope $2\\|H\\|_{\\mathrm{Hofer}}$")
+    ax1.axhline(2 * np.pi, color="#ff4466", ls=":", lw=1.8, label="Round Hemisphere $2\\pi$")
+    ax1.set(title="Spread of an Assumed Action Profile (at Least $2\\pi$ by Construction)",
             xlabel="Topological Genus $g$", ylabel="Spectral Norm $\\gamma(L_g)$")
     ax1.grid(alpha=0.2); ax1.legend(fontsize=8.5)
     
     # Panel B: Implied Filling Area A(M_g) >= gamma(L_g)^2 / (2*pi)
     ax2.plot(gs, [r["implied_area"] for r in results], "s-", color="#aa66ff", lw=2.3, markersize=4.5,
-             label="Viterbo–Liouville Area Bound $\\gamma(L_g)^2 / (2\\pi)$")
+             label="$\\gamma(L_g)^2 / (2\\pi)$ for the Assumed Profile")
     ax2.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=1.8, label="Hemisphere Extremal $2\\pi \\approx 6.283$")
     ax2.fill_between(gs, 2 * np.pi, [r["implied_area"] for r in results], color="#aa66ff", alpha=0.16)
-    ax2.set(title="Quadratic Viterbo Capacity Area Floor $A(M_g) \\geq \\gamma(L_g)^2 / (2\\pi)$",
-            xlabel="Topological Genus $g$", ylabel="Guaranteed Filling Area")
+    ax2.set(title="$\\gamma(L_g)^2 / (2\\pi)$ for the Assumed Profile (Not a Proved Area Floor)",
+            xlabel="Topological Genus $g$", ylabel="$\\gamma(L_g)^2 / (2\\pi)$")
     ax2.grid(alpha=0.2); ax2.legend(fontsize=8.5)
     
     # Panel C: Generating-Function Action Profiles S_g(theta) on Conormal Lagrangian L_g
@@ -99,7 +100,7 @@ if __name__ == "__main__":
         prof = results[g_sel]["sample_profile"]
         ax3.plot(theta_sub, prof, color=col, lw=2.1, label=f"Genus $g={g_sel}$ ($\\gamma={results[g_sel]['gamma']:.3f}$)")
     ax3.axhline(2 * np.pi, color="white", ls="--", lw=1.4, alpha=0.6)
-    ax3.set(title="Lagrangian Generating Function Action Spectra $S_g(\\theta)$",
+    ax3.set(title="Assumed Action Profiles $S_g(\\theta)$",
             xlabel="Boundary Circle Angle $\\theta \\in [0, 2\\pi)$", ylabel="Symplectic Action $S_g(\\theta)$")
     ax3.grid(alpha=0.2); ax3.legend(fontsize=8.3, loc="upper right")
     
@@ -109,8 +110,8 @@ if __name__ == "__main__":
         c0, c1, c2, c3, c4, c5 = r_item["crit_levels"]
         ax4.plot([c0, c5], [g_i, g_i], color="#00ffcc", lw=2.4, alpha=0.85)
         ax4.scatter([c0, c2, c5], [g_i, g_i, g_i], color=["#00ccff", "#ffaa00", "#ff4466"], s=22, zorder=5)
-    ax4.axvline(2 * np.pi, color="#ff4466", ls="--", lw=1.8, label="Minimum Spectral Span $\\gamma = 2\\pi$")
-    ax4.set(title="Lagrangian Floer Persistence Barcodes $[c_-(L_g), c_+(L_g)]$ ($g = 0 \\dots 48$)",
+    ax4.axvline(2 * np.pi, color="#ff4466", ls="--", lw=1.8, label="Round Hemisphere $\\gamma = 2\\pi$")
+    ax4.set(title="Range $[c_-, c_+]$ of the Assumed Profiles ($g = 0 \\dots 48$)",
             xlabel="Floer Action Filtration Window", ylabel="Topological Genus $g$")
     ax4.grid(alpha=0.2); ax4.legend(fontsize=8.5, loc="lower right")
     

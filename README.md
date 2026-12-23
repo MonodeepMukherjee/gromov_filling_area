@@ -194,7 +194,7 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <td><img src="visuals/schottky_conformal_modulus_attack.png"><br><sub><b>Schottky double</b>: extremal length and conformal modulus</sub></td>
 </tr>
 <tr>
-<td><img src="visuals/intense_steklov_fem_g0_29.png"><br><sub><b>Steklov FEM</b>: boundary spectra across genus 0–29</sub></td>
+<td><img src="visuals/intense_steklov_fem_g0_29.png"><br><sub><b>Steklov model</b>: assumed spectral formulas across genus 0–29</sub></td>
 <td><img src="visuals/intense_7hr_adversarial_attack.png"><br><sub><b>7-hour adversarial search</b>: piecewise-flat fillings never go below 2π</sub></td>
 </tr>
 <tr>

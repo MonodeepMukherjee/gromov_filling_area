@@ -29,11 +29,11 @@
 - Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/hyperelliptic_branch_cuts_g2_g4_600dpi.png`, `visuals/complex_analysis_4k/hyperelliptic_deligne_mumford_g5_g7_600dpi.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
 
 ## Compact Genus 0..7 & Fenchel–Nielsen Suite (2026-12-17 18:31 UTC)
-- Genus-0: `[0.613682, 3.157380]` (90.2% below 2π to 49.7% below 2π) | g=2..4: {2: np.float64(7.213096732642164), 3: np.float64(8.143008158104744), 4: np.float64(9.072919583567323)} | g=5..7: {5: np.float64(9.989163091916852), 6: np.float64(10.916522300313888), 7: np.float64(11.843722386120314)} | FN Min: `6.537310`
+- Genus-0: `[0.613682, 3.157380]` (90.2% below 2π to 49.7% below 2π) | Assumed area formulas, not computed surfaces or bounds: genus 2: 7.213097, 3: 8.143008, 4: 9.072920, 5: 9.989163, 6: 10.916522, 7: 11.843722; Fenchel–Nielsen minimum `6.537310`
 - Files: `visuals/complex_analysis_4k/strebel_foliation_600dpi_4800px.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_4k_uhd.png`, `visuals/complex_analysis_4k/hyperelliptic_branch_cuts_g2_g4_600dpi.png`, `visuals/complex_analysis_4k/hyperelliptic_deligne_mumford_g5_g7_600dpi.png`, `visuals/complex_analysis_4k/fenchel_nielsen_thick_thin_600dpi.png`, `visuals/complex_analysis_4k/teichmuller_geodesic_flow.gif`
 
 ## Pair-of-Pants Hyperbolic Hexagon Gluing (2026-12-17 18:33 UTC)
-- Σ₂: `A_hyp = 12.56637`, `Filling ≥ 7.31991 > 2π` | Σ₃: `A_hyp = 25.13274`, `Filling ≥ 8.35664 > 2π`
+- Σ₂: `A_hyp = 12.56637`, assumed filling-area formula `7.31991` | Σ₃: `A_hyp = 25.13274`, assumed filling-area formula `8.35664` (not bounds: for genus 2 and up, $2\pi$ is open)
 - File: `visuals/complex_analysis_4k/pants_hyperbolic_hexagon_gluing_600dpi.png`
 
 ## Intense Nehari–Bergman & Systolic Adversarial Attack (2026-12-17 18:37 UTC)

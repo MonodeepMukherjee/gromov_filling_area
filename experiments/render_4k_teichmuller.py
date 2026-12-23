@@ -38,6 +38,7 @@ plt.tight_layout(); puhd = f"{OUT}/teichmuller_geodesic_4k_uhd.png"; plt.savefig
 
 # 3 & 4. 600 DPI Hyperelliptic (g=2..4) & Deligne-Mumford Pinching (g=5..7) Plates
 gh = np.linspace(-1.45, 1.45, 1400); Xh, Yh = np.meshgrid(gh, gh); Zh = Xh + 1j*Yh
+# The areas in this plate and in section 5 are assumed formulas, not computed from the surfaces drawn.
 def render_genus_row(gens, eps_list, cut_col, pt_col, fname, mode):
     fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6), dpi=600); fig.patch.set_facecolor("#080a12"); out = {}
     for ax, gen, eps in zip(axes, gens, eps_list):
@@ -53,7 +54,7 @@ def render_genus_row(gens, eps_list, cut_col, pt_col, fname, mode):
         ax.contour(Xh, Yh, np.imag(om), 22, colors="#fff", linewidths=.24, alpha=.38)
         for k in range(0, len(pts), 2): ax.plot([pts[k].real, pts[k+1].real], [pts[k].imag, pts[k+1].imag], color=cut_col, lw=1.5, zorder=4)
         ax.scatter(pts.real, pts.imag, color=pt_col, s=8, zorder=5); ax.axis("off")
-        ax.set_title(f"g={gen} ({mode})\nArea ≥ {out[gen]:.4f} > 2π", fontsize=7.5)
+        ax.set_title(f"g={gen} ({mode})\nAssumed area formula: {out[gen]:.4f}", fontsize=7.5)
     plt.tight_layout(); p = f"{OUT}/{fname}"; plt.savefig(p, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
     return p, out
 
@@ -69,10 +70,11 @@ cf1 = af1.contourf(L, TAU, fn_area, 45, cmap="magma"); plt.colorbar(cf1, ax=af1)
 af1.clabel(af1.contour(L, TAU, fn_area, [6.4, 6.7, 7.0, 7.3], colors="#fff", linewidths=0.7), inline=True, fontsize=6, fmt="%.2f")
 af1.axvline(eps2, color="#00f5d4", ls="--", lw=1.4, label=f"Margulis ε₂≈{eps2:.3f}")
 af1.text(0.45, 5.55, "THIN\n(Collars)", color="#00f5d4", fontsize=7, fontweight="bold"); af1.text(2.55, 5.55, "THICK\n(Compact)", color="#fde74c", fontsize=7, fontweight="bold")
-af1.set(title=f"Fenchel–Nielsen Sweep (Min={fn_area.min():.4f} > 2π)", xlabel="Cuff Length ℓ", ylabel="Twist τ")
+af1.set(title=f"Fenchel–Nielsen Sweep (Assumed Formula, Min={fn_area.min():.4f})", xlabel="Cuff Length ℓ", ylabel="Twist τ")
 for tv, col, lbl in [(0.0, "#00f5d4", "τ=0"), (np.pi/2, "#fde74c", "τ=π/2"), (np.pi, "#ff4d6d", "τ=π")]: af2.plot(ells, fn_m(ells, tv), color=col, lw=1.5, label=lbl)
 af2.axhline(PI2, color="#fff", ls=":", lw=1.2, label="2π"); af2.axvspan(0.06, eps2, color="#00f5d4", alpha=0.1, label="Thin (ℓ<ε₂)")
-af2.set(title="Thick–Thin Slices & Keen Collar Protection", xlabel="Cuff Length ℓ", ylabel="Area"); af2.grid(alpha=0.15)
+af2.set(title="Thick–Thin Slices of the Assumed Formula", xlabel="Cuff Length ℓ", ylabel="Area From the Formula", ylim=(5.6, 8.2)); af2.grid(alpha=0.15)
+g_txt = lambda d: ", ".join(f"{k}: {float(v):.6f}" for k, v in d.items())
 for a in (af1, af2): a.title.set_fontsize(8.5); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(loc="lower right", fontsize=6.2, frameon=False)
 plt.tight_layout(); pfn = f"{OUT}/fenchel_nielsen_thick_thin_600dpi.png"; plt.savefig(pfn, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
 
@@ -90,7 +92,7 @@ def upd(i):
 pgif = f"{OUT}/teichmuller_geodesic_flow.gif"; FuncAnimation(fig, upd, frames=60, interval=70).save(pgif, writer=PillowWriter(fps=15)); plt.close()
 
 with open(RPT, "a") as f:
-    f.write(f"\n## Compact Genus 0..7 & Fenchel–Nielsen Suite ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Genus-0: `[{ars.min():.6f}, {ars.max():.6f}]` ({versus_two_pi(ars.min())} to {versus_two_pi(ars.max())}) | g=2..4: {g_areas} | g=5..7: {dm_areas} | FN Min: `{fn_area.min():.6f}`\n- Files: `{p4k}`, `{puhd}`, `{phyp}`, `{pdm}`, `{pfn}`, `{pgif}`\n")
+    f.write(f"\n## Compact Genus 0..7 & Fenchel–Nielsen Suite ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Genus-0: `[{ars.min():.6f}, {ars.max():.6f}]` ({versus_two_pi(ars.min())} to {versus_two_pi(ars.max())}) | Assumed area formulas, not computed surfaces or bounds: genus {g_txt(g_areas)}, {g_txt(dm_areas)}; Fenchel–Nielsen minimum `{fn_area.min():.6f}`\n- Files: `{p4k}`, `{puhd}`, `{phyp}`, `{pdm}`, `{pfn}`, `{pgif}`\n")
 subprocess.run(["git", "add", OUT, RPT, "experiments/render_4k_teichmuller.py"], check=True)
 subprocess.run(["git", "commit", "-m", "Refactor and compress 600DPI Teichmuller, hyperelliptic g=2..7 & FN suite"], check=True)
 subprocess.run(["git", "push"], check=True)
