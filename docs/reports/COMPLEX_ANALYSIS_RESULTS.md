@@ -1,6 +1,6 @@
 # Complex Analytic & Teichmüller Attack on Gromov's Filling Area Conjecture
 
-> **Corrected 2026-12-23.** The scripts behind this log used to print "≥ 2π" as fixed text, whatever area they had computed. Each entry now says how its area compares with $2\pi$; the recorded areas are unchanged. The figures have not been redrawn, so many still show the old text.
+> **Corrected 2026-12-23.** The scripts behind this log used to print "≥ 2π" as fixed text, whatever area they had computed. Each entry now says how its area compares with $2\pi$; the recorded areas are unchanged. The figures from those scripts that showed the old text have been redrawn.
 >
 > **Reading the areas.** Every disk below has boundary length $2\pi$, except two in the Jacobi section. No run checks the rest of the filling condition: that the surface offers no shortcut between boundary points. For disks, $2\pi$ is a proven lower bound once that condition holds (Pu 1952, Gromov 1983), so a disk clearly below $2\pi$ has a shortcut. It is not a counterexample to the conjecture, and a disk above $2\pi$ is not evidence for it.
 >
