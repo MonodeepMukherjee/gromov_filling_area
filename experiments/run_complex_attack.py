@@ -7,6 +7,7 @@ import scipy.integrate as integrate
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 from matplotlib.colors import LinearSegmentedColormap
+from two_pi import versus_two_pi
 
 OUTPUT_DIR = "visuals/complex_analysis"
 REPORT_FILE = "docs/reports/COMPLEX_ANALYSIS_RESULTS.md"
@@ -131,7 +132,7 @@ def generate_visualizations(alpha_opt, beta_opt, min_area):
     ax.set_ylabel("Re(β) — Second Beltrami Harmonic", fontsize=11)
     ax.set_title(
         "Gromov Filling Area Landscape over Holomorphic Beltrami Slice\n"
-        f"Global Infimum Verified ≥ 2π (Gap: +{min_area - TARGET_AREA:.2e})",
+        f"Smallest Area Found = {min_area:.6f} ({versus_two_pi(min_area)})",
         fontsize=13,
         pad=12,
     )
@@ -153,7 +154,7 @@ def write_report_and_push(alpha_opt, beta_opt, min_area, scale, fig1, fig2):
 - **Boundary Normalization Scale:** `{scale:.6f}` (enforcing $\\ell(\\partial D) = 2\\pi$)
 - **Computed Minimal Filling Area:** `{min_area:.8f}`
 - **Gromov Conjectured Lower Bound ($2\\pi$):** `{TARGET_AREA:.8f}`
-- **Excess Above $2\\pi$:** `+{gap:.8e}`
+- **Difference from $2\\pi$:** `{gap:+.8e}` ({versus_two_pi(min_area)})
 
 ## High-Resolution Visualizations
 1. `{fig1}` — 300 DPI Domain coloring of $\\Phi(z) = (1 - \\alpha z - \\beta z^2)^{{-2}}$ with Strebel horizontal trajectories.
@@ -168,7 +169,7 @@ def write_report_and_push(alpha_opt, beta_opt, min_area, scale, fig1, fig2):
             "git",
             "commit",
             "-m",
-            f"Add complex Beltrami-Strebel analysis and 300DPI visuals (Area={min_area:.6f} >= 2pi)",
+            f"Add complex Beltrami-Strebel analysis and 300DPI visuals (Area={min_area:.6f}, {versus_two_pi(min_area)})",
         ],
         check=True,
     )
@@ -179,4 +180,4 @@ if __name__ == "__main__":
     alpha_opt, beta_opt, min_area, scale = optimize_complex_filling()
     f1, f2 = generate_visualizations(alpha_opt, beta_opt, min_area)
     write_report_and_push(alpha_opt, beta_opt, min_area, scale, f1, f2)
-    print(f"Done. Minimal Area = {min_area:.8f} >= 2pi. Pushed to Git.")
+    print(f"Done. Minimal Area = {min_area:.8f} ({versus_two_pi(min_area)}). Pushed to Git.")

@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -46,13 +47,13 @@ axes[1, 0].plot(eps_g, aEW, "#fde74c", lw=1.9, label="Combined (S ⊕ E ⊕ W)")
 axes[1, 0].plot(eps_g, aE, "#ff4d6d", lw=1.5, ls="--", label="Traceless Ricci (S ⊕ E)")
 axes[1, 0].plot(eps_g, aW, "#9b5de5", lw=1.5, ls="-.", label="Weyl Tidal (S ⊕ W)")
 axes[1, 0].axhline(PI2, color="#00f5d4", ls=":", lw=1.4, label="Gromov Infimum 2π"); axes[1, 0].fill_between(eps_g, PI2, aEW, color="#fde74c", alpha=0.13)
-axes[1, 0].set(title=f"Filling Area Rigidity (Min={aEW.min():.6f} ≥ 2π)", xlabel="Amplitude ε", ylabel="Normalized Area")
+axes[1, 0].set(title=f"Filling Area (Min={aEW.min():.6f}, {versus_two_pi(aEW.min())})", xlabel="Amplitude ε", ylabel="Normalized Area")
 
 ratio = (nE + nW) / nS
 axes[1, 1].plot(ratio, aEW - PI2, "#00f5d4", lw=1.9, label="Area Excess ΔA = Area(g) - 2π")
 axes[1, 1].axhline(0.0, color="#fde74c", ls="--", lw=1.2, label="Isotropic Scalar Equality (E=W=0)")
 axes[1, 1].fill_between(ratio, 0.0, aEW - PI2, color="#00f5d4", alpha=0.14)
-axes[1, 1].set(title="Area Excess vs. Non-Scalar Ratio (||E||²+||W||²)/||S||²", xlabel="Non-Scalar Ratio", ylabel="ΔA ≥ 0")
+axes[1, 1].set(title="Area Excess vs. Non-Scalar Ratio (||E||²+||W||²)/||S||²", xlabel="Non-Scalar Ratio", ylabel="ΔA")
 
 for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="upper left"); a.grid(alpha=0.16)
 plt.tight_layout(); p_dec = f"{OUT}/orthogonal_curvature_decomposition_600dpi.png"; plt.savefig(p_dec, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
@@ -121,8 +122,8 @@ if os.path.exists("GromovFillingArea.lean"):
     files.append("GromovFillingArea.lean")
 
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Orthogonal Curvature Decomposition Attack: R = S ⊕ E ⊕ W ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{aEW.min():.8f} >= 2π`, Peak: `{aEW.max():.6f}`\n- Files: `{p_dec}`, `{lean_file}`\n")
+    f.write(f"\n## Orthogonal Curvature Decomposition Attack: R = S ⊕ E ⊕ W ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{aEW.min():.8f}` ({versus_two_pi(aEW.min())}), Peak: `{aEW.max():.6f}`\n- Files: `{p_dec}`, `{lean_file}`\n")
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add compressed Orthogonal Curvature Decomposition attack, 600DPI plate & Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Orthogonal curvature min area = {aEW.min():.8f} >= 2pi. Compiled & pushed.")
+print(f"Done. Orthogonal curvature min area = {aEW.min():.8f} ({versus_two_pi(aEW.min())}). Compiled & pushed.")

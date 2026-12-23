@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -58,14 +59,14 @@ ax = axes[1, 0]
 ax.plot(eps_v, ars_wb, "#00f5d4", lw=1.9, label="Weitzenböck Filling Area A(g_ε)")
 ax.axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Parallel-Hessian Infimum 2π (∇²f = 0)")
 ax.fill_between(eps_v, PI2, ars_wb, color="#00f5d4", alpha=0.14)
-ax.set(title=f"Weitzenböck Filling Area Bound (Min = {ars_wb.min():.6f} ≥ 2π)", xlabel="Harmonic Mode Amplitude ε", ylabel="Normalized Area (ℓ(∂D) = 2π)")
+ax.set(title=f"Weitzenböck Filling Area (Min = {ars_wb.min():.6f}, {versus_two_pi(ars_wb.min())})", xlabel="Harmonic Mode Amplitude ε", ylabel="Normalized Area (ℓ(∂D) = 2π)")
 
 # Panel D: Area Excess Delta A vs Integrated Rough Hessian Energy ||nabla^2 f||^2
 ax = axes[1, 1]
 ax.plot(hessian_e, ars_wb - PI2, "#ff4d6d", lw=1.9, label="Area Excess ΔA vs. Rough Hessian ∫|∇²f|² dV")
 ax.axhline(0.0, color="#fde74c", ls=":", lw=1.2, label="Obata–Reilly Hemisphere Equality (∇²f = 0)")
 ax.fill_between(hessian_e, 0.0, ars_wb - PI2, color="#ff4d6d", alpha=0.12)
-ax.set(title="Area Excess Driven by Rough Hessian Defect ||∇²f||²", xlabel="Integrated Rough Hessian ∫|∇²f|² dV", ylabel="Filling Area Excess ΔA ≥ 0")
+ax.set(title="Area Excess Driven by Rough Hessian Defect ||∇²f||²", xlabel="Integrated Rough Hessian ∫|∇²f|² dV", ylabel="Filling Area Excess ΔA")
 
 for a in (axes[0, 1], axes[1, 0], axes[1, 1]):
     a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5)
@@ -158,7 +159,7 @@ with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## Bochner–Weitzenböck Formula & Reilly Identity Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n"
         f"- **Identity Applied:** $\\Delta_H = \\nabla^*\\nabla + \\mathcal{{R}} \\implies \\frac{{1}}{{2}}\\Delta_g|\\nabla f|^2 = |\\nabla^2 f|^2 + \\langle\\nabla\\Delta_g f, \\nabla f\\rangle + K|\\nabla f|^2$.\n"
-        f"- **Area Rigidity ($\\ell(\\partial D) = 2\\pi$):** Global Min = `{ars_wb.min():.8f} >= 2π` (attained uniquely at $\\nabla^2 f = 0$), Peak Rough-Hessian Area = `{ars_wb.max():.6f}`.\n"
+        f"- **Area Sweep ($\\ell(\\partial D) = 2\\pi$):** Global Min = `{ars_wb.min():.8f}` ({versus_two_pi(ars_wb.min())}) at deformation $\\varepsilon = {eps_v[ars_wb.argmin()]:g}$, Peak Rough-Hessian Area = `{ars_wb.max():.6f}` at $\\varepsilon = {eps_v[ars_wb.argmax()]:g}$. Only $\\varepsilon = 0$ has $\\nabla^2 f = 0$.\n"
         f"- **Lean 4 Module:** `{lean_file}` (zero `sorry`s, proving `hodgeEnergy_eq_ricci_iff` and `weitzenbock_area_ge_two_pi`).\n"
         f"- **600 DPI Plate:** `{p_wb}`\n"
     )
@@ -166,4 +167,4 @@ with open(RPT, "a", encoding="utf-8") as f:
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add Bochner-Weitzenbock & Reilly formula attack, 600DPI plate & zero-sorry Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Weitzenbock min area = {ars_wb.min():.8f} >= 2pi. Built & pushed.")
+print(f"Done. Weitzenbock min area = {ars_wb.min():.8f} ({versus_two_pi(ars_wb.min())}). Built & pushed.")

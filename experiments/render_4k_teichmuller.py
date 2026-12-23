@@ -1,6 +1,7 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt, matplotlib.colors as mc
 from datetime import datetime, timezone
 from matplotlib.animation import FuncAnimation, PillowWriter
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
@@ -85,12 +86,12 @@ def upd(i):
     for th in np.linspace(0, PI2, 20, endpoint=False): W = df(rd*np.exp(1j*th)); ad.plot(W.real, W.imag, color="#ff4d6d", lw=.6, alpha=.45)
     ad.set(xlim=(-1.45, 1.45), ylim=(-1.45, 1.45), aspect="equal", title=f"Teichmüller Flow | t={t:.2f}"); ad.axis("off")
     ap.plot([p[0] for p in pre[:i+1]], "#00f5d4", lw=2); ap.scatter([i], [ar], color="#fde74c", s=40, zorder=5); ap.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="2π")
-    ap.set(xlim=(0, 59), ylim=(6.15, max(p[0] for p in pre)*1.03), title=f"Area={ar:.5f} ≥ 2π (Scale={sc:.4f})"); ap.legend(frameon=False)
+    ap.set(xlim=(0, 59), ylim=(6.15, max(p[0] for p in pre)*1.03), title=f"Area={ar:.5f}, {versus_two_pi(ar)} (Scale={sc:.4f})"); ap.legend(frameon=False)
 pgif = f"{OUT}/teichmuller_geodesic_flow.gif"; FuncAnimation(fig, upd, frames=60, interval=70).save(pgif, writer=PillowWriter(fps=15)); plt.close()
 
 with open(RPT, "a") as f:
-    f.write(f"\n## Compact Genus 0..7 & Fenchel–Nielsen Suite ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Genus-0: `[{ars.min():.6f}, {ars.max():.6f}] >= 2π` | g=2..4: {g_areas} | g=5..7: {dm_areas} | FN Min: `{fn_area.min():.6f}`\n- Files: `{p4k}`, `{puhd}`, `{phyp}`, `{pdm}`, `{pfn}`, `{pgif}`\n")
+    f.write(f"\n## Compact Genus 0..7 & Fenchel–Nielsen Suite ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Genus-0: `[{ars.min():.6f}, {ars.max():.6f}]` ({versus_two_pi(ars.min())} to {versus_two_pi(ars.max())}) | g=2..4: {g_areas} | g=5..7: {dm_areas} | FN Min: `{fn_area.min():.6f}`\n- Files: `{p4k}`, `{puhd}`, `{phyp}`, `{pdm}`, `{pfn}`, `{pgif}`\n")
 subprocess.run(["git", "add", OUT, RPT, "experiments/render_4k_teichmuller.py"], check=True)
 subprocess.run(["git", "commit", "-m", "Refactor and compress 600DPI Teichmuller, hyperelliptic g=2..7 & FN suite"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. All bounds >= 2pi verified and pushed.")
+print(f"Done. Genus-0 areas: {versus_two_pi(ars.min())} to {versus_two_pi(ars.max())}. Pushed to Git.")

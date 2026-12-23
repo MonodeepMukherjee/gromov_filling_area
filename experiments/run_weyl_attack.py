@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt, matplotlib.colors as mc
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -48,12 +49,12 @@ axes[0, 1].set(title="Chiral Weyl & Bel–Robinson Superenergy", xlabel="Couplin
 
 axes[1, 0].plot(eps_v, ars, "#00f5d4", lw=1.9, label="Chiral Weyl Area A(W⁺ ⊕ W⁻)")
 axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Conformally Flat Infimum 2π"); axes[1, 0].fill_between(eps_v, PI2, ars, color="#00f5d4", alpha=0.14)
-axes[1, 0].set(title=f"Ultra-Complex Weyl Area Bound (Min={ars.min():.6f} ≥ 2π)", xlabel="Coupling ε", ylabel="Normalized Area")
+axes[1, 0].set(title=f"Ultra-Complex Weyl Area (Min={ars.min():.6f}, {versus_two_pi(ars.min())})", xlabel="Coupling ε", ylabel="Normalized Area")
 
 axes[1, 1].plot(br_f, ars - PI2, "#ff4d6d", lw=1.9, label="Area Excess ΔA vs. Bel–Robinson")
 axes[1, 1].plot(br_f, sig_h * 25.0, "#9b5de5", lw=1.5, ls="--", label="Scaled Signature 25·τ(W⁺, W⁻)")
 axes[1, 1].axhline(0.0, color="#fde74c", ls=":", lw=1.2, label="Flat Equality (ΔA=0)"); axes[1, 1].fill_between(br_f, 0.0, ars - PI2, color="#ff4d6d", alpha=0.12)
-axes[1, 1].set(title="Area Excess Driven by Bel–Robinson Flux", xlabel="Bel–Robinson Superenergy", ylabel="ΔA ≥ 0")
+axes[1, 1].set(title="Area Excess Driven by Bel–Robinson Flux", xlabel="Bel–Robinson Superenergy", ylabel="ΔA")
 
 for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="upper left"); a.grid(alpha=0.16)
 plt.tight_layout(); p_weyl = f"{OUT}/ultra_complex_weyl_tensor_600dpi.png"; plt.savefig(p_weyl, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
@@ -131,8 +132,8 @@ if os.path.exists("GromovFillingArea.lean"):
     files.append("GromovFillingArea.lean")
 
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Ultra-Complex Chiral Weyl Attack: W = W⁺ ⊕ W⁻ ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{ars.min():.8f} >= 2π`, Peak: `{ars.max():.6f}`\n- Files: `{p_weyl}`, `{lean_file}`\n")
+    f.write(f"\n## Ultra-Complex Chiral Weyl Attack: W = W⁺ ⊕ W⁻ ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{ars.min():.8f}` ({versus_two_pi(ars.min())}), Peak: `{ars.max():.6f}`\n- Files: `{p_weyl}`, `{lean_file}`\n")
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add compressed Ultra-Complex Chiral Weyl attack, 600DPI plate & Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Ultra-complex Weyl min area = {ars.min():.8f} >= 2pi. Compiled & pushed.")
+print(f"Done. Ultra-complex Weyl min area = {ars.min():.8f} ({versus_two_pi(ars.min())}). Compiled & pushed.")

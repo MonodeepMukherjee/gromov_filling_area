@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import breakdown_note, versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -42,13 +43,13 @@ for ax, st, cmap, title in [(axes[0, 0], 0, "magma", "Initial Adversarial R_C(z,
     ax.contour(Xc, Yc, Rc, [2.0], colors="#00f5d4" if st==0 else "#fde74c", linewidths=1.0)
     ax.add_patch(plt.Circle((0, 0), 1, color="#fde74c" if st==0 else "#00f5d4", fill=False, lw=1.4))
     ax.set(xlim=(-1.05, 1.05), ylim=(-1.05, 1.05), aspect="equal"); ax.axis("off")
-    ax.set_title(f"{title}\nArea={ar_s:.5f} ≥ 2π | ||Ric-ω||={rd_s:.3f}", fontsize=8.2)
+    ax.set_title(f"{title}\nArea={ar_s:.5f} ({versus_two_pi(ar_s)})\n||Ric-ω||={rd_s:.3f}", fontsize=8.2)
 
 iters = np.arange(len(areas))
 axes[1, 0].plot(iters, areas, "#00f5d4", lw=1.8, label="Kähler–Ricci Area A(ω_φ)")
 axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Kähler–Einstein Infimum 2π")
 axes[1, 0].fill_between(iters, PI2, areas, color="#00f5d4", alpha=0.14)
-axes[1, 0].set(title=f"Kähler–Ricci Area Rigidity (Min={areas.min():.6f} ≥ 2π)", xlabel="Iteration", ylabel="Area")
+axes[1, 0].set(title=f"Kähler–Ricci Area (Min={areas.min():.6f}, {versus_two_pi(areas.min())})", xlabel="Iteration", ylabel="Area")
 
 axes[1, 1].plot(iters, mab_k/np.max(np.abs(mab_k)), "#ff4d6d", lw=1.8, label="Mabuchi K-Energy M(φ_t)")
 axes[1, 1].plot(iters, per_w/np.max(np.abs(per_w)), "#00f5d4", lw=1.8, label="Perelman W-Entropy W(g_t)")
@@ -124,8 +125,8 @@ if os.path.exists("GromovFillingArea.lean"):
     files.append("GromovFillingArea.lean")
 
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Complex Ricci Geometry: Kähler–Ricci Flow ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Area: `{areas[0]:.6f} -> {areas[-1]:.6f}` (Min = `{areas.min():.6f} >= 2π`)\n- Files: `{p_kr}`, `{lean_file}`\n")
+    f.write(f"\n## Complex Ricci Geometry: Kähler–Ricci Flow ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Area: Initial = `{areas[0]:.6f}` ({versus_two_pi(areas[0])}), Final = `{areas[-1]:.6f}` (Min = `{areas.min():.6f}`, {versus_two_pi(areas.min())}).{breakdown_note(areas)}\n- Files: `{p_kr}`, `{lean_file}`\n")
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add compressed Complex Ricci Geometry Kahler-Ricci attack, 600DPI plate & Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Kahler-Ricci min area = {areas.min():.6f} >= 2pi. Compiled & pushed.")
+print(f"Done. Kahler-Ricci min area = {areas.min():.6f} ({versus_two_pi(areas.min())}). Compiled & pushed.")

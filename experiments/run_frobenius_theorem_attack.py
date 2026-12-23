@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -56,14 +57,14 @@ ax = axes[1, 0]
 ax.plot(eps_v, ars_frob, "#00f5d4", lw=1.9, label="Sub-Riemannian Filling Area A(D_ε)")
 ax.axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Frobenius-Integrable Infimum 2π (α ∧ dα = 0)")
 ax.fill_between(eps_v, PI2, ars_frob, color="#00f5d4", alpha=0.14)
-ax.set(title=f"Frobenius Filling Area Bound (Min = {ars_frob.min():.6f} ≥ 2π)", xlabel="Pfaffian Twist Coupling ε", ylabel="Normalized Area (ℓ(∂D) = 2π)")
+ax.set(title=f"Frobenius Filling Area (Min = {ars_frob.min():.6f}, {versus_two_pi(ars_frob.min())})", xlabel="Pfaffian Twist Coupling ε", ylabel="Normalized Area (ℓ(∂D) = 2π)")
 
 # Panel D: Area Excess Delta A vs Integrated Frobenius Torsion ||alpha ^ d(alpha)||^2
 ax = axes[1, 1]
 ax.plot(frob_l2, ars_frob - PI2, "#fde74c", lw=1.9, label="Area Excess ΔA vs. ||α ∧ dα||²")
 ax.axhline(0.0, color="#00f5d4", ls=":", lw=1.2, label="Frobenius Leaf Equality (α ∧ dα = 0 ⇒ ΔA = 0)")
 ax.fill_between(frob_l2, 0.0, ars_frob - PI2, color="#fde74c", alpha=0.13)
-ax.set(title="Area Excess Driven by Frobenius Lie Bracket Defect", xlabel="Integrated Frobenius Torsion ∫|α ∧ dα|² dV", ylabel="Filling Area Excess ΔA ≥ 0")
+ax.set(title="Area Excess Driven by Frobenius Lie Bracket Defect", xlabel="Integrated Frobenius Torsion ∫|α ∧ dα|² dV", ylabel="Filling Area Excess ΔA")
 
 for a in (axes[0, 1], axes[1, 0], axes[1, 1]):
     a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5)
@@ -144,7 +145,7 @@ with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## Frobenius Integrability Theorem & Pfaffian Obstruction Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n"
         f"- **Frobenius Condition Evaluated:** $\\alpha \\wedge \\mathrm{{d}}\\alpha = 0 \\iff [\\mathcal{{D}}, \\mathcal{{D}}] \\subset \\mathcal{{D}}$ across non-integrable contact/connection 1-forms.\n"
-        f"- **Area Rigidity ($\\ell(\\partial D) = 2\\pi$):** Global Min = `{ars_frob.min():.8f} >= 2π` (attained uniquely on integrable Frobenius leaves $\\alpha \\wedge \\mathrm{{d}}\\alpha = 0$), Peak Area = `{ars_frob.max():.6f}`.\n"
+        f"- **Area Sweep ($\\ell(\\partial D) = 2\\pi$):** Global Min = `{ars_frob.min():.8f}` ({versus_two_pi(ars_frob.min())}) at deformation $\\varepsilon = {eps_v[ars_frob.argmin()]:g}$, Peak Area = `{ars_frob.max():.6f}` at $\\varepsilon = {eps_v[ars_frob.argmax()]:g}$. Only $\\varepsilon = 0$ has $\\alpha \\wedge \\mathrm{{d}}\\alpha = 0$.\n"
         f"- **Lean 4 Module:** `{lean_file}` (zero `sorry`s, proving `frobenius_integrable_iff_eq_ke` and `frobenius_distribution_area_ge_two_pi`).\n"
         f"- **600 DPI Plate:** `{p_frob}`\n"
     )
@@ -152,4 +153,4 @@ with open(RPT, "a", encoding="utf-8") as f:
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add Frobenius Integrability Theorem attack, 600DPI plate & zero-sorry Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Frobenius theorem min area = {ars_frob.min():.8f} >= 2pi. Built & pushed.")
+print(f"Done. Frobenius theorem min area = {ars_frob.min():.8f} ({versus_two_pi(ars_frob.min())}). Built & pushed.")

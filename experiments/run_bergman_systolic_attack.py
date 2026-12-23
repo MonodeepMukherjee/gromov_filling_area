@@ -1,9 +1,11 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, scipy.optimize as opt
 import matplotlib.pyplot as plt, matplotlib.colors as mc
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
+REJECTED = 99.0  # returned in place of an area when |f'| gets too close to 0
 
 # --- Attack 1: Nehari-Univalent Holomorphic Derivative Metrics |f'(z)|^2 ---
 def univalent_metric_area(coeffs, nr=120, nt=320):
@@ -26,7 +28,7 @@ def univalent_metric_area(coeffs, nr=120, nt=320):
 
     # Enforce local univalence |f'(z)| > 0
     if np.min(np.abs(fp)) < 0.08:
-        return 99.0, 1.0, fp
+        return REJECTED, 1.0, fp
 
     b_len = itg.simpson(np.abs(fp_b), x=th)
     scale = PI2 / b_len
@@ -69,6 +71,13 @@ def bergman_sweep():
 
 best_c, min_area, min_scale, _ = run_adversarial_hunt()
 alphas, b_areas, b_curvs = bergman_sweep()
+if min_area == REJECTED:
+    hunt = "No Valid Minimum"
+    hunt_report = f"none found. `{min_area:.10f}` is the code for a rejected point, not an area: the best candidate fails the check $|f'| \\ge 0.08$ on the final grid."
+else:
+    hunt = f"Min Area = {min_area:.8f}, {versus_two_pi(min_area)}"
+    hunt_report = f"`{min_area:.10f}` ({versus_two_pi(min_area)}, Scale: `{min_scale:.6f}`)"
+flat_max = b_areas[alphas >= 0].max()
 
 # --- 600 DPI 4-Panel Publication Attack Plate ---
 fig, axes = plt.subplots(2, 2, figsize=(11, 8.8), dpi=600)
@@ -94,14 +103,14 @@ ax = axes[0, 0]
 ax.imshow(rgb, extent=[-1.03, 1.03, -1.03, 1.03], origin="lower")
 ax.contour(X, Y, np.where(mask, np.abs(FP), np.nan), levels=26, colors="#ffffff", linewidths=0.3, alpha=0.45)
 ax.add_patch(plt.Circle((0, 0), 1.0, color="#fde74c", fill=False, lw=1.4))
-ax.set_title(f"Adversarial Nehari Extremal f'(z) Phase\nGlobal Min Area = {min_area:.8f} (Gap: +{min_area - PI2:.2e})", fontsize=8.5, color="#f8f9fa")
+ax.set_title(f"Adversarial Nehari Extremal f'(z) Phase\n{hunt}", fontsize=8.5, color="#f8f9fa")
 ax.axis("off")
 
 # Panel B: Weighted Bergman Kernel Area vs Curvature K(0)
 ax = axes[0, 1]
 ax.plot(alphas, b_areas, color="#00f5d4", lw=1.8, label="Bergman Filling Area A(α)")
 ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Gromov Bound 2π ≈ 6.283185")
-ax.axvline(0.0, color="#ff4d6d", ls=":", lw=1.1, label="Euclidean Disk (α = 0, Area = π → Rescaled 2π)")
+ax.axvline(0.0, color="#ff4d6d", ls=":", lw=1.1, label="Euclidean Disk (α = 0, Area = π)")
 ax.fill_between(alphas, PI2, b_areas, where=(b_areas >= PI2), color="#00f5d4", alpha=0.14)
 ax.set_ylim(5.8, min(14.0, float(np.max(b_areas))))
 ax.set_title("Weighted Bergman Kernel Area Across Curvature Regimes", fontsize=8.5, color="#f8f9fa")
@@ -163,13 +172,13 @@ ts_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## Intense Nehari–Bergman & Systolic Adversarial Attack ({ts_utc})\n"
-        f"- **Adversarial Differential-Evolution Minimum (Nehari Univalent Class):** `{min_area:.10f}` (Excess above $2\\pi$: `+{min_area - PI2:.10e}`, Scale: `{min_scale:.6f}`)\n"
+        f"- **Adversarial Differential-Evolution Minimum (Nehari Univalent Class):** {hunt_report}\n"
         f"- **Optimal Adversarial Harmonics $(c_2..c_5)$:** `{[complex(round(c.real, 5), round(c.imag, 5)) for c in best_c]}`\n"
-        f"- **Bergman Kernel Weight Sweep ($\\alpha \\in [-0.85, 2.5]$):** Verified $A(\\alpha) \\ge 2\\pi$ across all non-positively curved regimes ($\\alpha \\ge 0$).\n"
+        f"- **Bergman Kernel Weight Sweep ($\\alpha \\in [-0.85, 2.5]$):** $A(\\alpha) \\ge 2\\pi$ only at the tested weights $\\alpha \\le {alphas[b_areas >= PI2].max():.3f}$. In the non-positively curved regimes ($\\alpha \\ge 0$) the largest area is `{flat_max:.6f}` ({versus_two_pi(flat_max)}).\n"
         f"- **600 DPI Plate:** `{p_intense}`\n"
     )
 
 subprocess.run(["git", "add", p_intense, RPT, "experiments/run_bergman_systolic_attack.py"], check=True)
-subprocess.run(["git", "commit", "-m", f"Add intense Nehari-Bergman & systolic adversarial attack (MinArea={min_area:.8f} >= 2pi)"], check=True)
+subprocess.run(["git", "commit", "-m", f"Add intense Nehari-Bergman & systolic adversarial attack ({hunt})"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Adversarial DE Min Area = {min_area:.10f} >= 2pi. Pushed to Git.")
+print(f"Done. Adversarial DE: {hunt}. Pushed to Git.")
