@@ -5,7 +5,7 @@
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
 `451 Lean modules` · `106,000+ lines` · `5,500+ theorems` · `0 sorry` · `0 axiom` ·
-`1,342 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
+`1,445 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -23,7 +23,7 @@
 > - **Trust:** every headline theorem is restated in full in [`verify/Headline.lean`](verify/Headline.lean)
 >   and `#print axioms`-audited in CI. Its dependencies are only `propext`,
 >   `Classical.choice` and `Quot.sound`.
-> - **Agent data:** 1,342 logged kernel checks, with a failure taxonomy and repair curves.
+> - **Agent data:** 1,445 logged kernel checks, with a failure taxonomy and repair curves.
 >   See [§4](#4-how-the-prover-fails-and-recovers).
 > - **Write-up:** [**docs/WRITEUP.md**](docs/WRITEUP.md) covers the engineering, the failure
 >   data, the routes I killed and why, and next steps.
