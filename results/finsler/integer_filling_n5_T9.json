@@ -1,0 +1,11 @@
+{
+ "n": 5,
+ "max_squares": 9,
+ "conjectured": 10,
+ "oriented_squares": 1700,
+ "after_one_dual": 0,
+ "after_all_duals": 0,
+ "duals": 300,
+ "cp_sat": "INFEASIBLE",
+ "highs": "INFEASIBLE"
+}

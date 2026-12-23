@@ -1,0 +1,12 @@
+{
+ "n": 9,
+ "max_squares": 34,
+ "conjectured": 36,
+ "oriented_squares": 3908436,
+ "after_one_dual": 14346,
+ "after_all_duals": 2412,
+ "duals": 65,
+ "cp_sat": "INFEASIBLE",
+ "highs": "INFEASIBLE",
+ "exact_tree_leaves": 2
+}
