@@ -32,7 +32,6 @@ IMPORT_RE = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)
 UNVERIFIED = {
     f"{ROOT}.CertifiedZustBoxesN6M025": "superseded by CertifiedZustFastN6M025",
     f"{ROOT}.CertifiedZustBoxesN8M05": "superseded by CertifiedZustFastN8M05",
-    f"{ROOT}.CertifiedZustN8Grid18": "generated from Python, never verified",
 }
 
 AUDIT = """import Lean.Util.CollectAxioms

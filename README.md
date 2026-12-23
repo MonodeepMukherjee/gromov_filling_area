@@ -249,7 +249,7 @@ CI checks the files in `GromovFillingArea/` either way.
 | Job | What it checks |
 | :--- | :--- |
 | `hygiene` | `scripts/check_no_sorry.sh`: no `sorry`, `admit` or custom `axiom` |
-| `build` | builds **every** `.lean` file in the library, imported or not, except the three heavy certificates listed as `UNVERIFIED` in the script; `scripts/check_all_modules.py --audit`: each of those modules uses only the standard axioms; `scripts/verify_headline.sh`: headline statements match |
+| `build` | builds **every** `.lean` file in the library, imported or not, except the two superseded certificates listed as `UNVERIFIED` in the script; `scripts/check_all_modules.py --audit`: each of those modules uses only the standard axioms; `scripts/verify_headline.sh`: headline statements match |
 
 If a job fails, paste the first Lean error from its log into Claude, then push the fix.
 
