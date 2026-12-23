@@ -26,7 +26,10 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build-args: $(python3 scripts/check_all_modules.py --list)
+      # Runs even if one module fails to build, so that failure hides nothing else.
       - name: Every module uses only the standard axioms
+        if: ${{ !cancelled() }}
         run: python3 scripts/check_all_modules.py --audit
       - name: Headline theorems use only the standard axioms
+        if: ${{ !cancelled() }}
         run: bash scripts/verify_headline.sh
