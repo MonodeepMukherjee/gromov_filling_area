@@ -239,9 +239,9 @@ kernel. Claude's own opinion of a proof never counts as verification.
 **1. Edit with Claude.** Open your fork or branch in Claude Code (web, desktop or terminal).
 It reads [`CLAUDE.md`](CLAUDE.md) automatically. That file requires `verify_and_log.py` after
 every `.lean` edit, which needs `lake`. Without it, ask Claude to report the proof as
-**unverified** until step 2 or 3 passes. Add any new module to
-[`GromovFillingArea.lean`](GromovFillingArea.lean); CI does not build a module that nothing
-imports.
+**unverified** until step 2 or 3 passes. Import new modules in
+[`GromovFillingArea.lean`](GromovFillingArea.lean) so that a plain `lake build` includes them;
+CI checks every file in `GromovFillingArea/` either way.
 
 **2. Verify with GitHub Actions.** Every push and pull request runs
 [`lean_action_ci.yml`](.github/workflows/lean_action_ci.yml) (on a fork, enable Actions first):
@@ -249,22 +249,16 @@ imports.
 | Job | What it checks |
 | :--- | :--- |
 | `hygiene` | `scripts/check_no_sorry.sh`: no `sorry`, `admit` or custom `axiom` |
-| `build` | `lake build` with the Mathlib cache, then `scripts/verify_headline.sh`: headline statements match and use only the standard axioms |
+| `build` | builds **every** `.lean` file in the library, imported or not; `scripts/check_all_modules.py --audit`: every module uses only the standard axioms; `scripts/verify_headline.sh`: headline statements match |
 
 If a job fails, paste the first Lean error from its log into Claude, then push the fix.
 
 **3. Or verify interactively in GitHub Codespaces.** This gives faster feedback and is the way
-to run `verify_and_log.py`, whose per-module axiom audit and source-style checks (`module`
-header, line length) are not part of CI. Choose **Code → Codespaces → Create codespace**,
-preferably with 16 GB of RAM. The repository has no dev container, so install Lean once:
-
-```bash
-curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
-```
-
-```bash
-source "$HOME/.elan/env" && lake exe cache get
-```
+to run `verify_and_log.py`, whose source-style checks (`module` header, line length) are not
+part of CI. Choose **Code → Codespaces → Create codespace**. The
+[dev container](.devcontainer/devcontainer.json) installs the Lean version pinned in
+`lean-toolchain`, the Python packages (in `.venv`) and the Mathlib cache automatically. Wait
+for the setup log to print `Ready.`; there is nothing to install by hand.
 
 Then run the per-module check from [§7](#7-reproduce) on each file you changed, and the
 headline audit:

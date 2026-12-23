@@ -1,0 +1,16 @@
+{
+  "name": "Gromov filling area (Lean 4 + Python)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "remoteEnv": { "PATH": "/home/vscode/.elan/bin:${containerEnv:PATH}" },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": ["leanprover.lean4", "ms-python.python"],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python3"
+      }
+    }
+  }
+}
