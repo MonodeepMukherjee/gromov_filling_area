@@ -38,8 +38,9 @@ md = [
     *[f"{i+1}. **{x[0].split('. ')[1]}:** [`visuals/{x[10]}`](visuals/{x[10]})\n" for i, x in enumerate(A)]
 ]
 
-for path in ("README.md", "analysis/master_synthesis/master_synthesis_summary.md"):
-    open(path, "w").writelines(md)
+# Links are written relative to the repository root; the second page sits two folders down.
+for path, up in (("README.md", ""), ("analysis/master_synthesis/master_synthesis_summary.md", "../../")):
+    open(path, "w").writelines(line.replace("](", "](" + up) for line in md)
 
 plt.style.use("dark_background")
 fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(21, 13), dpi=300)
