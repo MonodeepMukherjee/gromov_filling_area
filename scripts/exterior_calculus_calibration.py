@@ -1,6 +1,12 @@
 import os
+import sys
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+from two_pi import versus_two_pi  # noqa: E402
 
 os.makedirs("docs/figures", exist_ok=True)
 
@@ -56,7 +62,7 @@ def main():
     for idx, g in enumerate([0, 3]):
         R, TH, _, comass_field, area, _ = build_dec_surface_mesh(g)
         pcm = axes[idx].pcolormesh(TH, R, comass_field, shading="auto", cmap="viridis", vmin=0.0, vmax=1.05)
-        axes[idx].set_title(f"Genus g = {g} | ||dα||* Comass\nArea = {area:.3f} >= 2π", fontsize=10.5, fontweight="bold")
+        axes[idx].set_title(f"Genus g = {g} | ||dα||* Comass\nArea = {area:.3f} ({versus_two_pi(area)})", fontsize=10.5, fontweight="bold")
     cbar = fig.colorbar(pcm, ax=axes.ravel().tolist(), shrink=0.82, pad=0.08)
     cbar.set_label(r"Pointwise Comass Norm $\|d\alpha\|_g^*$", fontsize=10)
     fig.savefig("docs/figures/dec_comass_density_polar.png", dpi=300)

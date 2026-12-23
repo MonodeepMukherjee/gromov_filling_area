@@ -108,22 +108,22 @@ ax.set_title("Wirtinger Comass Calibration cos(θ_K) on Disk (ε = 0.65)", fonts
 ax = axes[0, 1]
 ax.plot(eps_v, w_areas, color="#00f5d4", lw=1.8, label="Riemannian Filling Area(ε)")
 ax.plot(eps_v, w_areas - l_defects, color="#9b5de5", lw=1.5, ls="-.", label="Wirtinger Calibrated Integral ∫ω")
-ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Gromov Bound 2π ≈ 6.28319")
+ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Round hemisphere 2π ≈ 6.28319")
 ax.fill_between(eps_v, PI2, w_areas, color="#00f5d4", alpha=0.14)
 ax.set_title(f"Wirtinger Calibration Inequality (Min Area = {w_min:.6f}, {versus_two_pi(w_min)})", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Non-Holomorphic Shear Parameter ε", fontsize=7.5)
 ax.set_ylabel("Normalized Area (ℓ(∂D) = 2π)", fontsize=7.5)
-ax.legend(fontsize=6.3, frameon=False, loc="upper left"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
+ax.legend(fontsize=6.3, frameon=False, loc="best"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 # Panel C: McCann Wasserstein Optimal Transport Geodesic Area
 ax = axes[1, 0]
 ax.plot(t_v, ot_areas, color="#ff4d6d", lw=1.8, label="Wasserstein Geodesic Area A(ρ_t)")
-ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Gromov Infimum 2π")
+ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Round hemisphere 2π")
 ax.fill_between(t_v, PI2, ot_areas, color="#ff4d6d", alpha=0.14)
 ax.set_title(f"Wasserstein Displacement Interpolation (Min = {ot_min:.6f}, {versus_two_pi(ot_min)})", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Optimal Transport Geodesic Time t ∈ [0, 1]", fontsize=7.5)
 ax.set_ylabel("Boundary-Normalized Area", fontsize=7.5)
-ax.legend(fontsize=6.5, frameon=False, loc="upper left"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
+ax.legend(fontsize=6.5, frameon=False, loc="best"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 # Panel D: Area Excess vs. W_2 Wasserstein Transport Cost
 ax = axes[1, 1]
@@ -133,7 +133,7 @@ ax.fill_between(w2_costs, 0.0, ot_areas - PI2, color="#fde74c", alpha=0.14)
 ax.set_title("Strict Convexity of Filling Excess vs. W₂² Cost", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Squared Wasserstein Distance W₂²(ρ₀, ρ_t)", fontsize=7.5)
 ax.set_ylabel("Filling Area Excess ΔA = A(ρ_t) - 2π", fontsize=7.5)
-ax.legend(fontsize=6.5, frameon=False, loc="upper left"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
+ax.legend(fontsize=6.5, frameon=False, loc="best"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 plt.tight_layout()
 p_ot = f"{OUT}/wirtinger_calibration_wasserstein_600dpi.png"

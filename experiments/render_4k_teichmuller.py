@@ -29,7 +29,7 @@ p4k = f"{OUT}/strebel_foliation_600dpi_4800px.png"; plt.savefig(p4k, dpi=600, bb
 ts = np.linspace(0, 1.15, 80); ars = np.array([area_t(t, 90, 200)[0] for t in ts])
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.4, 3.6), dpi=600); fig.patch.set_facecolor("#080a12")
 a1.plot(ts, ars, "#00f5d4", lw=1.5, label="A(t)"); a1.axhline(PI2, color="#fde74c", ls="--", lw=1, label="2π"); a1.fill_between(ts, PI2, ars, color="#00f5d4", alpha=.15)
-a1.set(title="Geodesic Area Growth", xlabel="t", ylabel="Area"); a1.legend(fontsize=5.5, frameon=False)
+a1.set(title="Area Along the Geodesic", xlabel="t", ylabel="Area"); a1.legend(fontsize=5.5, frameon=False)
 R, T = np.meshgrid(np.linspace(0, 1, 250), ts)
 plt.colorbar(a2.contourf(R, T, (1 - np.tanh(T)**2)*np.abs(phi(R*np.exp(1j*np.pi/4))), 40, cmap="viridis"), ax=a2).ax.tick_params(labelsize=5)
 a2.set(title="Jacobian Density", xlabel="r", ylabel="t")
@@ -86,7 +86,7 @@ def upd(i):
     for th in np.linspace(0, PI2, 20, endpoint=False): W = df(rd*np.exp(1j*th)); ad.plot(W.real, W.imag, color="#ff4d6d", lw=.6, alpha=.45)
     ad.set(xlim=(-1.45, 1.45), ylim=(-1.45, 1.45), aspect="equal", title=f"Teichmüller Flow | t={t:.2f}"); ad.axis("off")
     ap.plot([p[0] for p in pre[:i+1]], "#00f5d4", lw=2); ap.scatter([i], [ar], color="#fde74c", s=40, zorder=5); ap.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="2π")
-    ap.set(xlim=(0, 59), ylim=(6.15, max(p[0] for p in pre)*1.03), title=f"Area={ar:.5f}, {versus_two_pi(ar)} (Scale={sc:.4f})"); ap.legend(frameon=False)
+    ap.set(xlim=(0, 59), ylim=(0, max(PI2, max(p[0] for p in pre))*1.05), title=f"Area={ar:.5f}, {versus_two_pi(ar)} (Scale={sc:.4f})"); ap.legend(frameon=False, loc="center")
 pgif = f"{OUT}/teichmuller_geodesic_flow.gif"; FuncAnimation(fig, upd, frames=60, interval=70).save(pgif, writer=PillowWriter(fps=15)); plt.close()
 
 with open(RPT, "a") as f:

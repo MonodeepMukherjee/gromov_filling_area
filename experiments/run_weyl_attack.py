@@ -48,7 +48,7 @@ axes[0, 1].plot(eps_v, n_wm, "#9b5de5", lw=1.5, ls="-.", label="Anti-Self-Dual �
 axes[0, 1].set(title="Chiral Weyl & Bel–Robinson Superenergy", xlabel="Coupling ε", ylabel="Spinor Energy")
 
 axes[1, 0].plot(eps_v, ars, "#00f5d4", lw=1.9, label="Chiral Weyl Area A(W⁺ ⊕ W⁻)")
-axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Conformally Flat Infimum 2π"); axes[1, 0].fill_between(eps_v, PI2, ars, color="#00f5d4", alpha=0.14)
+axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Round hemisphere 2π"); axes[1, 0].fill_between(eps_v, PI2, ars, color="#00f5d4", alpha=0.14)
 axes[1, 0].set(title=f"Ultra-Complex Weyl Area (Min={ars.min():.6f}, {versus_two_pi(ars.min())})", xlabel="Coupling ε", ylabel="Normalized Area")
 
 axes[1, 1].plot(br_f, ars - PI2, "#ff4d6d", lw=1.9, label="Area Excess ΔA vs. Bel–Robinson")
@@ -56,7 +56,7 @@ axes[1, 1].plot(br_f, sig_h * 25.0, "#9b5de5", lw=1.5, ls="--", label="Scaled Si
 axes[1, 1].axhline(0.0, color="#fde74c", ls=":", lw=1.2, label="Flat Equality (ΔA=0)"); axes[1, 1].fill_between(br_f, 0.0, ars - PI2, color="#ff4d6d", alpha=0.12)
 axes[1, 1].set(title="Area Excess Driven by Bel–Robinson Flux", xlabel="Bel–Robinson Superenergy", ylabel="ΔA")
 
-for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="upper left"); a.grid(alpha=0.16)
+for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="best"); a.grid(alpha=0.16)
 plt.tight_layout(); p_weyl = f"{OUT}/ultra_complex_weyl_tensor_600dpi.png"; plt.savefig(p_weyl, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
 
 # 3. Zero-Sorry Lean 4 Formalization: GromovFillingArea/ChiralWeylTensor.lean

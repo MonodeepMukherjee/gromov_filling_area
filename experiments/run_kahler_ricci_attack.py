@@ -36,7 +36,7 @@ areas, mab_k, per_w, ric_n = map(np.array, (areas, mab_k, per_w, ric_n))
 fig, axes = plt.subplots(2, 2, figsize=(11.4, 8.6), dpi=600); fig.patch.set_facecolor("#080a12")
 X, Y = R * np.cos(TH), R * np.sin(TH); Xc, Yc = np.column_stack([X, X[:, 0]]), np.column_stack([Y, Y[:, 0]])
 
-for ax, st, cmap, title in [(axes[0, 0], 0, "magma", "Initial Adversarial R_C(z,0)"), (axes[0, 1], 279, "viridis", "Kähler–Einstein R_C(z,T) → 2")]:
+for ax, st, cmap, title in [(axes[0, 0], 0, "magma", "Initial Adversarial R_C(z,0)"), (axes[0, 1], 279, "viridis", "Final R_C(z,T)")]:
     Rh_s, ar_s, rd_s = snaps[st]; Rc = np.column_stack([Rh_s, Rh_s[:, 0]])
     lo, hi = (np.percentile(Rc, 3), np.percentile(Rc, 97)) if st == 0 else (1.5, 2.5)
     plt.colorbar(ax.contourf(Xc, Yc, np.clip(Rc, lo, hi), 45, cmap=cmap), ax=ax, fraction=0.046, pad=0.03).ax.tick_params(labelsize=6)
@@ -47,14 +47,14 @@ for ax, st, cmap, title in [(axes[0, 0], 0, "magma", "Initial Adversarial R_C(z,
 
 iters = np.arange(len(areas))
 axes[1, 0].plot(iters, areas, "#00f5d4", lw=1.8, label="Kähler–Ricci Area A(ω_φ)")
-axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Kähler–Einstein Infimum 2π")
+axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Round hemisphere 2π")
 axes[1, 0].fill_between(iters, PI2, areas, color="#00f5d4", alpha=0.14)
 axes[1, 0].set(title=f"Kähler–Ricci Area (Min={areas.min():.6f}, {versus_two_pi(areas.min())})", xlabel="Iteration", ylabel="Area")
 
 axes[1, 1].plot(iters, mab_k/np.max(np.abs(mab_k)), "#ff4d6d", lw=1.8, label="Mabuchi K-Energy M(φ_t)")
 axes[1, 1].plot(iters, per_w/np.max(np.abs(per_w)), "#00f5d4", lw=1.8, label="Perelman W-Entropy W(g_t)")
 axes[1, 1].plot(iters, ric_n/np.max(ric_n), "#9b5de5", ls="--", lw=1.5, label="Ricci Deviation ||Ric-ω||")
-axes[1, 1].set(title="Mabuchi K-Energy & Perelman W-Entropy Monotonicity", xlabel="Iteration", ylabel="Normalized Functional")
+axes[1, 1].set(title="Mabuchi K-Energy & Perelman W-Entropy" + (" (no curves: the run broke down)" if breakdown_note(areas) else ""), xlabel="Iteration", ylabel="Normalized Functional")
 
 for a in (axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.3); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=6.0, frameon=False); a.grid(alpha=0.16)
 plt.tight_layout(); p_kr = f"{OUT}/kahler_ricci_perelman_mabuchi_600dpi.png"; plt.savefig(p_kr, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()

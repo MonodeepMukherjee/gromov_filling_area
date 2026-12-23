@@ -86,10 +86,10 @@ def update(i):
 
     ax2d.plot(range(i + 1), areas_all[:i + 1], color="#00f5d4", lw=2.0, label="Intrinsic Area(g_t)")
     ax2d.scatter([i], [ar], color="#fde74c", s=42, zorder=5)
-    ax2d.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="Gromov Bound 2π ≈ 6.2832")
+    ax2d.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="Round hemisphere 2π ≈ 6.2832")
     ax2d.set(xlim=(0, len(frames) - 1), ylim=(min(areas_all)*0.992, max(areas_all)*1.015), xlabel="Convex Integration Frame", ylabel="Normalized Area (ℓ(∂D) = 2π)")
     ax2d.set_title(f"Intrinsic Area = {ar:.5f} ({versus_two_pi(ar)})", fontsize=9.8, color="#fde74c")
-    ax2d.legend(loc="upper right", fontsize=8, frameon=False); ax2d.grid(alpha=0.16)
+    ax2d.legend(loc="center", bbox_to_anchor=(0.54, 0.5), fontsize=8, frameon=False); ax2d.grid(alpha=0.16)
 
 p_gif = f"{OUT}/nash_kuiper_3d_rotation.gif"
 FuncAnimation(fig, update, frames=len(frames), interval=75).save(p_gif, writer=PillowWriter(fps=14))

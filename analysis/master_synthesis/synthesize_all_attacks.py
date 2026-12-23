@@ -1,9 +1,10 @@
 import numpy as np, matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 
 p, s3 = np.pi, np.sqrt(3)
 
 # All 8 Computational Attacks (Genus 0 Classical + Genus >= 1 Open Frontier)
-# An optional last field qualifies the area floor when it needs more than the filling condition.
+# An optional last field qualifies an area floor that is not proved for every filling in the row.
 A = [
     ("1. Bishop–Gromov & Bonnet–Myers", "Bishop–\nMyers", "Ricci Curvature Comparison (Ric >= K0)", "Bishop–Gromov Monotone Volume Ratio", 2*p, .45, 1., .90, "Proved under Ric >= 1; prevents long tentacles via Myers diam <= pi", "bishop_myers/bishop_myers_report.md", "bishop_myers_gromov_attack.png"),
     ("2. Pu–Besicovitch & Uniformization", "Pu–\nBesicovitch", "Conformal Geometry & RP^2 Systole", "Pu Ratio Area / ((2/pi) sys^2) >= 1", 2*p, .95, 1., .95, "Proved for all Riemannian disks (genus 0) via antipodal RP^2 identification", "systolic_besicovitch/systolic_report.md", "systolic_uniformization_attack.png"),
@@ -11,8 +12,8 @@ A = [
     ("4. Besse–Zoll & Berger Spectrum", "Besse–Zoll\n(Blaschke)", "Blaschke Manifolds & Hopf Fibrations", "Zoll Odd-Function Area Invariance (= 2*pi)", 2*p, .70, 1., .65, "Proves non-uniqueness of 2*pi extremal (asymmetric Zoll hemispheres)", "besse_zoll_berger/zoll_berger_report.md", "besse_zoll_berger_attack.png"),
     ("5. Bangert–Croke & Santaló Flux", "Bangert–Croke\n(Santaló)", "Liouville Geodesic Flow on U(D^2)", "Santaló Chord Integral int l cos(theta) dtheta ds", 2*p, .90, 1., .92, "Rewrites area as boundary geodesic chord flux; rules out flat-disk shortcuts", "bangert_croke_santalo/santalo_croke_report.md", "bangert_croke_santalo_attack.png"),
     ("6. Busemann–Finsler & L^inf Kuratowski", "Busemann–\nKuratowski", "Banach Isometric Embedding & Slicing", "Busemann–Hausdorff FillVol_{L^inf}(S^1) = 2*pi", 2*p, 1., 1., .96, "Gromov's universal 1-Lipschitz Banach proof for genus-0 fillings", "busemann_finsler_kuratowski/kuratowski_busemann_report.md", "busemann_finsler_kuratowski_attack.png"),
-    ("7. Higher-Genus Almgren–Pitts Min-Max", "Higher-Genus\nMin-Max", "Genus g >= 1 Sweepouts & Handle Surgery", "Collar Cost >= Shortcut Gain (inf A_g = 2*pi)", 2*p, .92, .94, .91, "Quantifies hyperbolic handle collar penalty preventing g >= 1 shortcuts", "higher_genus_minmax/higher_genus_report.md", "higher_genus_minmax_attack.png"),
-    ("8. Ricci Flow with Surgery & Perelman W", "Ricci Flow\nSurgery (W)", "Hamilton–Chow Flow & Perelman Entropy", "dW/dt >= 0 & Upward Surgical Jumps (+Delta W)", 2*p, .94, .98, .95, "Pinches thin genus-g handles via surgery; flows M_g -> S^2_+ (Area 2*pi)", "ricci_flow_surgery/ricci_surgery_report.md", "ricci_flow_surgery_attack.png"),
+    ("7. Higher-Genus Almgren–Pitts Min-Max", "Higher-Genus\nMin-Max", "Genus g >= 1 Sweepouts & Handle Surgery", "Area = 2*pi - shortcut gain + collar cost (assumed formula)", 2*p, .92, .94, .91, "Models the area cost of a handle; does not rule out shortcuts for g >= 2", "higher_genus_minmax/higher_genus_report.md", "higher_genus_minmax_attack.png", ", proved for genus 1 but open for genus $\\ge 2$"),
+    ("8. Ricci Flow with Surgery & Perelman W", "Ricci Flow\nSurgery (W)", "Hamilton–Chow Flow & Perelman Entropy", "dW/dt >= 0 & Upward Surgical Jumps (+Delta W)", 2*p, .94, .98, .95, "Pinches thin genus-g handles via surgery; the recorded area falls to 6.21 (below 2*pi), then tends to 2*pi", "ricci_flow_surgery/ricci_surgery_report.md", "ricci_flow_surgery_attack.png", ", proved for genus 1 but open for genus $\\ge 2$"),
     ("9. Wasserstein-W2 Antipodal Transport", "Wasserstein\nW2 Duality", "Kantorovich Duality & Benamou–Brenier", "E_BB >= W_2^2 >= pi^2; Area >= 2*pi if flux >= hemisphere's", 2*p, 1., 1., .99, "Topology-blind boundary measure transport; handles incur bottleneck penalty", "wasserstein_antipodal_transport/wasserstein_report.md", "wasserstein_antipodal_attack.png", ", only if the flux condition is assumed")
 ]
 
@@ -30,7 +31,7 @@ md = [
     "| :--- | :--- | :--- |\n",
     *[f"| [`{m[0]}`]({m[0]}) | {m[1]} | {m[2]} |\n" for m in lean_modules],
     "\n## 2. Comparative Synthesis Matrix Across All Nine Geometric Frameworks\n\n",
-    "| Attack Framework | Mathematical Domain | Core Geometric Invariant | Guaranteed Area Floor | Extremal Uniqueness / Rigidity | Report & Visual |\n",
+    "| Attack Framework | Mathematical Domain | Core Geometric Invariant | Area Floor | Extremal Uniqueness / Rigidity | Report & Visual |\n",
     "| :--- | :--- | :--- | :---: | :--- | :--- |\n",
     *[f"| **{x[0]}** | {x[2]} | `{x[3]}` | {'$2\\pi \\approx ' + f'{x[4]:.4f}$' + ''.join(x[11:]) if np.isclose(x[4], 2*p) else '$\\frac{\\sqrt{3}}{2}\\pi^2 \\approx ' + f'{x[4]:.4f}$ (Flat $T^2$)'} | {x[8]} | [Report](analysis/{x[9]}) · [Visual](visuals/{x[10]}) |\n" for x in A],
     "\n## 3. High-Resolution (300 DPI) Visual Gallery\n\n",
@@ -47,20 +48,24 @@ pal = ["#00ccff", "#00ffcc", "#ffaa00", "#aa66ff", "#ff66aa", "#ff4466", "#33dd8
 names = [x[1] for x in A]
 bounds = [x[4] for x in A]
 
-# Panel A: Area Lower Bounds Across All 9 Frameworks
+# Panel A: Area Floors Across All 9 Frameworks. Hatched bars are not proved floors; the label says why.
+notes = {3: "flat torus,\nnot a filling\n", 7: "open for\ngenus ≥ 2\n", 8: "open for\ngenus ≥ 2\n", 9: "assumes the\nflux condition\n"}
 bars = ax1.bar(names, bounds, color=pal, edgecolor="white", width=0.58)
-ax1.axhline(2*p, color="#00ffcc", ls="--", lw=2.0, label="Gromov Sharp Hemisphere Target ($2\\pi \\approx 6.283$)")
-ax1.axhline(p, color="#ff4466", ls=":", lw=1.6, label="Euclidean Flat Disk ($\\pi \\approx 3.142$, Violates Boundary Dist)")
-[ax1.text(b.get_x() + b.get_width()/2, v + 0.22, f"{v:.3f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold") for b, v in zip(bars, bounds)]
-ax1.set(ylim=(0, max(bounds)*1.22), title="Area Lower Bounds Across All Nine Geometric Frameworks", ylabel="Guaranteed Filling Area $A(M_g)$")
+for n, (b, v, c) in enumerate(zip(bars, bounds, pal), start=1):
+    if n in notes: b.set(facecolor="none", edgecolor=c, hatch="//")
+    ax1.text(b.get_x() + b.get_width()/2, v + 0.22, notes.get(n, "") + f"{v:.3f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+lines = [ax1.axhline(2*p, color="#00ffcc", ls="--", lw=2.0, label="Gromov Sharp Hemisphere Target ($2\\pi \\approx 6.283$)"),
+         ax1.axhline(p, color="#ff4466", ls=":", lw=1.6, label="Euclidean Flat Disk ($\\pi \\approx 3.142$, Violates Boundary Dist)")]
+kinds = [Patch(facecolor="#999999", edgecolor="white", label="Proved for Disks (Genus 0)"), Patch(facecolor="none", edgecolor="white", hatch="//", label="Not a Proved Floor for Fillings")]
+ax1.set(ylim=(0, max(bounds)*1.45), title="Area Floors Across All Nine Geometric Frameworks", ylabel="Area Floor")
 ax1.tick_params(axis="x", labelsize=8)
-ax1.grid(axis="y", alpha=0.2); ax1.legend(fontsize=8.5, loc="upper left")
+ax1.grid(axis="y", alpha=0.2); ax1.legend(handles=kinds + lines, fontsize=8.5, loc="upper left")
 
 # Panel B: Proof Strength Profile Across All 9 Frameworks
 xi, w = np.arange(len(A)), 0.26
 for off, idx, col, lbl in [(-w, 5, "#00ccff", "Topology & Curvature Generality"), (0, 6, "#00ffcc", "Sharpness at $2\\pi$ Extremal"), (w, 7, "#ffaa00", "Extremal Rigidity / Bottleneck Control")]:
     ax2.bar(xi + off, [x[idx] for x in A], width=w, color=col, label=lbl)
-ax2.set(xticks=xi, ylim=(0, 1.20), title="Proof Strength Profile: Generality, Sharpness & Rigidity (9 Frameworks)", ylabel="Normalized Theoretical Score")
+ax2.set(xticks=xi, ylim=(0, 1.20), title="Generality, Sharpness & Rigidity (Scores Assigned by Hand)", ylabel="Score, Assigned by Hand")
 ax2.set_xticklabels(names, fontsize=8); ax2.grid(axis="y", alpha=0.2); ax2.legend(fontsize=8.5, loc="upper left")
 
 # Panel C: Normalized Filling Area Trajectories Under Perturbations & Genus-g Handle Bottlenecks
@@ -74,7 +79,7 @@ for y_tr, col, ls, lbl in [
 ]:
     ax3.plot(d, y_tr, color=col, lw=2.2, ls=ls, label=lbl)
 ax3.axhline(1.0, color="white", ls=":", lw=1.4)
-ax3.set(title="Normalized Filling Area Trajectories $A(M_g)/2\\pi$ (Genus $0$ & Genus $g \\geq 1$)", xlabel="Metric / Handle Deformation Amplitude $\\delta$", ylabel="Normalized Filling Ratio $A(M_g)/2\\pi$")
+ax3.set(title="Illustrative Curves $A(M_g)/2\\pi$ (Assumed Formulas, Not Computed Surfaces)", xlabel="Metric / Handle Deformation Amplitude $\\delta$", ylabel="Normalized Filling Ratio $A(M_g)/2\\pi$")
 ax3.grid(alpha=0.2); ax3.legend(fontsize=8.2, loc="upper center")
 
 # Panel D: 9x9 Cross-Theorem Reduction & Synergy Matrix
@@ -91,7 +96,7 @@ syn = np.array([
 ])
 im4 = ax4.imshow(syn, cmap="magma", vmin=0.45, vmax=1.0)
 lbls = ["Bishop", "Pu", "Loewner", "Zoll", "Santaló", "Kuratowski", "Min-Max", "RicciSurg", "W2-OT"]
-ax4.set(xticks=range(9), yticks=range(9), title="9×9 Cross-Theorem Reduction & Synergy Matrix")
+ax4.set(xticks=range(9), yticks=range(9), title="9×9 Cross-Theorem Synergy Matrix (Values Assigned by Hand)")
 ax4.set_xticklabels(lbls, fontsize=8.2, fontweight="bold", rotation=25)
 ax4.set_yticklabels(lbls, fontsize=8.2, fontweight="bold")
 [ax4.text(j, i, f"{syn[i,j]:.2f}", ha="center", va="center", color="white", fontsize=7.2, fontweight="bold") for i in range(9) for j in range(9)]

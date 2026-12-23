@@ -79,7 +79,7 @@ cf = ax.contourf(T_M, G_M, np.log10(A_grid), levels=45, cmap="magma")
 cbar = plt.colorbar(cf, ax=ax, fraction=0.046, pad=0.03)
 cbar.set_label("log₁₀(Filling Area A_g(ρ_t))", fontsize=6.5)
 cbar.ax.tick_params(labelsize=6)
-ax.set_title("Wasserstein Geodesic Area Landscape (Genus g = 0 → 1000)", fontsize=8.5, color="#f8f9fa")
+ax.set_title("Wasserstein Geodesic Area (Genus g ≥ 1 Adds an Assumed Handle Term)", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("McCann W₂ Geodesic Time t ∈ [0, 1]", fontsize=7.5)
 ax.set_ylabel("Surface Genus g ∈ [0, 1000]", fontsize=7.5)
 ax.tick_params(labelsize=6.5)
@@ -90,10 +90,11 @@ sample_gens = [0, 1, 10, 100, 500, 1000]
 cols = ["#00f5d4", "#00bbf9", "#9b5de5", "#f15bb5", "#ff9e00", "#fde74c"]
 for g_s, col in zip(sample_gens, cols):
     ax.semilogy(t_vals, A_grid[g_s, :], color=col, lw=1.6, label=f"g = {g_s} (Min = {min_A[g_s]:.2f})")
-ax.axhline(PI2, color="#ff4d6d", ls="--", lw=1.3, label="Gromov Infimum 2π ≈ 6.2832")
-ax.set_title("Convex Geodesic Trajectories Across Genera vs. 2π Bound", fontsize=8.5, color="#f8f9fa")
+ax.axhline(PI2, color="#ff4d6d", ls="--", lw=1.3, label="Round hemisphere 2π ≈ 6.2832")
+ax.set_title("Convex Geodesic Trajectories Across Genera vs. 2π", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("McCann W₂ Geodesic Time t ∈ [0, 1]", fontsize=7.5)
 ax.set_ylabel("Filling Area A_g(ρ_t) (log scale)", fontsize=7.5)
+ax.set_ylim(top=600)  # room for the legend
 ax.legend(fontsize=6.0, frameon=False, loc="upper left", ncol=2)
 ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
@@ -108,15 +109,16 @@ ax.set_ylabel("Displacement Convexity d²A_g / dt²", fontsize=7.5)
 ax.legend(fontsize=6.3, frameon=False, loc="upper left")
 ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
-# Panel D: Global Infimum Gap (min_t A_g(t) - 2*pi) & W_2 Geodesic Diameter Scaling
+# Panel D: gap to 2*pi (min_t A_g(t) - 2*pi) & W_2 Geodesic Diameter Scaling
 ax = axes[1, 1]
 gap_g = min_A - PI2
-ax.semilogy(genera[1:], gap_g[1:], color="#fde74c", lw=1.7, label="Excess Gap min_t A_g(t) - 2π (g ≥ 1)")
+below = ", ".join(map(str, genera[1:][gap_g[1:] < 0]))  # a log axis cannot show these
+ax.semilogy(genera[1:], gap_g[1:], color="#fde74c", lw=1.7, label=f"Excess Gap min_t A_g(t) - 2π (negative, so not shown, for g = {below})")
 ax.semilogy(genera[1:], w2_diam[1:], color="#9b5de5", lw=1.5, ls="-.", label="W₂² Geodesic Diameter Diam_W₂²(Σ_g)")
 ax.set_title(f"Asymptotic Excess Scaling (g=0 Min = {min_A[0]:.6f}, {versus_two_pi(min_A[0])})", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Surface Genus g ∈ [1, 1000]", fontsize=7.5)
 ax.set_ylabel("Excess Area / W₂² Cost (log scale)", fontsize=7.5)
-ax.legend(fontsize=6.3, frameon=False, loc="upper left")
+ax.legend(fontsize=6.3, frameon=False, loc="center right")
 ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 plt.tight_layout()

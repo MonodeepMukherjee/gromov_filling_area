@@ -1,4 +1,4 @@
-"""The wording that experiments/ uses to compare an area with 2π must follow the number."""
+"""The wording that the scripts use to compare an area with 2π must follow the number."""
 
 import sys
 from math import inf, nan, pi

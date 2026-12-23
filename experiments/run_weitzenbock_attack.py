@@ -57,7 +57,7 @@ ax.set(title="Bochner–Weitzenböck & Reilly Energy Balance", xlabel="Harmonic 
 # Panel C: Filling Area Lower Bound Across Weitzenbock Perturbations
 ax = axes[1, 0]
 ax.plot(eps_v, ars_wb, "#00f5d4", lw=1.9, label="Weitzenböck Filling Area A(g_ε)")
-ax.axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Parallel-Hessian Infimum 2π (∇²f = 0)")
+ax.axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Round hemisphere 2π (∇²f = 0)")
 ax.fill_between(eps_v, PI2, ars_wb, color="#00f5d4", alpha=0.14)
 ax.set(title=f"Weitzenböck Filling Area (Min = {ars_wb.min():.6f}, {versus_two_pi(ars_wb.min())})", xlabel="Harmonic Mode Amplitude ε", ylabel="Normalized Area (ℓ(∂D) = 2π)")
 
@@ -70,7 +70,7 @@ ax.set(title="Area Excess Driven by Rough Hessian Defect ||∇²f||²", xlabel="
 
 for a in (axes[0, 1], axes[1, 0], axes[1, 1]):
     a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5)
-    a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="upper left"); a.grid(alpha=0.16)
+    a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="best"); a.grid(alpha=0.16)
 
 plt.tight_layout(); p_wb = f"{OUT}/weitzenbock_reilly_attack_600dpi.png"; plt.savefig(p_wb, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
 
