@@ -129,9 +129,9 @@ def numbers():
         fig.add_artist(plt.Line2D([0.801] * 2, [yax(v) - 0.013, yax(v) + 0.013], color=c, lw=3.5,
                                   solid_capstyle="round"))
     footer(fig, "Even, oriented, square-celled surfaces. Rational values: exact primal and dual "
-                "certificates (equal for n ≤ 9, within 10⁻⁶ from n = 10). Surfaces at n = 8, 9: "
-                "exact pruning and branch and bound.\nThis answers the task in section 14.1 of "
-                "Cossarini, arXiv:2009.02415: find the first nontrivial rational values.")
+                "certificates (equal for n ≤ 9, within 10⁻⁶ from n = 10). Surfaces: proved in\n"
+                "Lean for n ≤ 7, exact branch and bound for n = 8, 9. This answers the task in "
+                "section 14.1 of Cossarini, arXiv:2009.02415: find the first nontrivial rational values.")
     save(fig, "04_rational_filling_numbers")
 
 

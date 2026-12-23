@@ -16,6 +16,7 @@ RES = ROOT / "results" / "finsler"
 sys.path.insert(0, str(ROOT / "scripts" / "finsler"))
 
 import constant_calibration as cc  # noqa: E402
+import export_hull_certificate as ex  # noqa: E402
 import hemisphere as hs  # noqa: E402
 import integer_filling as intf  # noqa: E402
 import rational_filling as rf  # noqa: E402
@@ -56,6 +57,19 @@ def test_double_filling_is_a_disk_with_41_squares():
     rec = json.loads((RES / "double_filling_n7.json").read_text())
     assert vd.check(rec["n"], rec["wraps"], rec["squares"]) == {
         "squares": 41, "wraps": 2, "euler_characteristic": 1, "rims": [28], "components": 1}
+
+
+@pytest.mark.parametrize("n", range(2, 8))
+def test_lean_certificates_force_the_hemisphere_count(n):
+    """The tables exported to Lean: flux <= D on every square, > D (n(n-1)/2 - 1) on the cycle."""
+    D = ex.SCALE[n]
+    s, w, m, flux = ex.tables(n, D)
+    lp = rf.FillingLP(n)
+    val = w[lp.src, lp.adj] - s
+    best, _ = rf.separate(lp.R, lp.ptr, lp.adj, val, 10**9, 1 << n)
+    assert best <= D and flux > D * (n * (n - 1) // 2 - 1)
+    source = (ROOT / "GromovFillingArea" / "SharpSquareCount.lean").read_text()
+    assert f"theorem card_ge_{n} " in source and f"= {flux} := by" in source
 
 
 @pytest.mark.parametrize("n", range(2, 9))

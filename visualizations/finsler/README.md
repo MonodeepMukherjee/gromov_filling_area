@@ -11,8 +11,9 @@ Holmes–Thompson (HT) area gives three results that we did not find in the lite
    Finsler metrics therefore has to use that the rim runs round once.
 3. **Exact values for the discrete problem.** With such multiple turns allowed, the number of
    squares needed to fill a cycle of length 2n first drops below the hemisphere's n(n−1)/2 at n = 7,
-   where it is 41/2. This answers the task in section 14.1 of Cossarini's paper. Surfaces with a
-   simple rim still need n(n−1)/2 squares for all n ≤ 8, in every genus.
+   where it is 41/2. This answers the task in section 14.1 of Cossarini's paper. For surfaces whose
+   rim runs once round, the minimum is still n(n−1)/2 for all n ≤ 8, in every genus. Lean proves
+   this for n ≤ 7.
 
 ![Bounds and ceiling](01_bounds_window.png)
 
@@ -35,7 +36,7 @@ most Gromov's mass\*, so the lower bounds here hold for those areas too.
 | C | HT(M) ≥ 4.85672 = 0.77297 · 2π for every oriented filling M | proof below plus an exact certificate, [`whitney_n8_k1.txt.gz`](../../results/finsler/whitney_n8_k1.txt.gz) |
 | D | An oriented square-celled surface that fills the cycle C₈ₘ without shortcuts has at least 6m² squares, in any genus | Lean, [`OrientedSquareFilling`](../../GromovFillingArea/OrientedSquareFilling.lean) `six_mul_sq_le_card` |
 | E | The rational filling number f_Q(n) of C₂ₙ is 1, 3, 6, 10, 15, 41/2, 373/14, 1359/40 for n = 2, …, 9 | exact primal and dual certificates |
-| F | An even oriented square-celled filling of C₂ₙ has at least n(n−1)/2 squares for n ≤ 8, and at least 35 for n = 9, in any genus | exact computation |
+| F | The least number of squares in an even oriented filling of C₂ₙ is n(n−1)/2 for n ≤ 8, over surfaces of every genus. For n = 9 it is 35 or 36 | n ≤ 7 in Lean, [`SquareHemisphere`](../../GromovFillingArea/SquareHemisphere.lean) `isLeast_card`; n = 8, 9 by exact computation |
 | G | No calibration proves more than 0.94058 · 2π | proof below plus an exact chain for n = 10; the discrete case n = 7 in Lean, [`CalibrationGapN7`](../../GromovFillingArea/CalibrationGapN7.lean) `calibration_le` |
 
 "Exact" means rational numbers, checked in integer arithmetic by a script that shares no code with
@@ -113,8 +114,11 @@ gives 10 = n(n−1)/2, which is sharp. The surface need not be even.
 
 A square-celled surface is even if its edge graph is bipartite. Even fillings of C₂ₙ map, without
 increasing distances, to the bipartite injective hull of C₂ₙ: a graph on the 2ⁿ sign vectors with
-(3ⁿ−1)/2 edges. Let f_Q(n) be the least weight of a rational combination of its oriented 4-cycles
-with boundary C₂ₙ. It bounds the number of squares from below, and it is a linear program.
+(3ⁿ−1)/2 edges. The map is explicit. For a vertex v and p < n take (d(v, p) − d(v, p+n) + n)/2 and
+round it to the parity of d(v, 0) + p, towards n/2
+([`EvenSquareRetraction`](../../GromovFillingArea/EvenSquareRetraction.lean)). Let f_Q(n) be the
+least weight of a rational combination of oriented 4-cycles of the hull with boundary C₂ₙ. It bounds
+the number of squares from below, and it is a linear program.
 
 | n | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -128,7 +132,11 @@ At n = 7 the value 41/2 comes from one disk of 41 squares whose rim runs twice r
 
 ![41 squares](03_fortyone_squares.png)
 
-For n ≤ 7 the last row is f_Q(n) rounded up. At n = 8 one more step is needed. A filling by 27
+For n ≤ 7 the last row is f_Q(n) rounded up. In Lean this is a certificate: an integer edge function
+with flux at most D around every square of the hull and more than D(n(n−1)/2 − 1) along the cycle.
+The kernel checks all pairs of consecutive edges, about 41,000 for n = 7
+([`HullCertificate`](../../GromovFillingArea/HullCertificate.lean),
+[`SharpSquareCount`](../../GromovFillingArea/SharpSquareCount.lean)). At n = 8 one more step is needed. A filling by 27
 squares can only use squares whose slack is at most 27 − f_Q(8) in every optimal dual. With 277
 rational duals this leaves 3,488 of the 587,584 oriented squares. A branch-and-bound tree with 4
 leaves, each closed by a dual bound in integer arithmetic, excludes those. CP-SAT and HiGHS agree.
@@ -163,7 +171,7 @@ saving in their example at about 0.05%. Here it is 5.9%.
   affine and 1-Lipschitz on each face, and that the rim has a vertex at each multiple of π/4.
 - Everything needs an orientation. Non-orientable fillings are not covered.
 - F concerns even surfaces. For general oriented square-celled surfaces the count n(n−1)/2 is
-  certified for n ≤ 5 only.
+  certified for n ≤ 5 only. The cases n = 8 and 9 of F are computations, not Lean theorems.
 - The ceiling G limits calibrations for the HT area of Finsler metrics. It says nothing about methods
   that use that a metric is Riemannian.
 - "Not found in the literature" describes our search. It is not a proof of novelty.
@@ -196,6 +204,12 @@ python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/finsler/inte
 
 ```bash
 python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/finsler/whitney_calibration.py 7 1 --out out
+```
+
+Write the Lean certificates for F again:
+
+```bash
+.venv/bin/python3 scripts/finsler/export_hull_certificate.py
 ```
 
 Figures come from `scripts/finsler/fig_*.py` (300 dpi). Packages are listed in
