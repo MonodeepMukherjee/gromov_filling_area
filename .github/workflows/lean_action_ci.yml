@@ -22,7 +22,8 @@ jobs:
       - uses: actions/checkout@v4
       # Installs the toolchain from lean-toolchain, fetches the Mathlib cache
       # (`lake exe cache get`), and builds every .lean file of the library, including the
-      # ones GromovFillingArea.lean does not import. lean-action expands the `$(...)`.
+      # ones GromovFillingArea.lean does not import (exceptions: UNVERIFIED in the script).
+      # lean-action expands the `$(...)`.
       - uses: leanprover/lean-action@v1
         with:
           build-args: $(python3 scripts/check_all_modules.py --list)

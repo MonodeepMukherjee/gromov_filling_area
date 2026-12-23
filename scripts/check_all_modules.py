@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cover every `.lean` file of the library, including ones GromovFillingArea.lean omits.
 
-    python3 scripts/check_all_modules.py --list      # all module names, for `lake build`
+    python3 scripts/check_all_modules.py --list      # modules to check, for `lake build`
     python3 scripts/check_all_modules.py --orphans   # modules the root does not reach
     python3 scripts/check_all_modules.py --audit     # axiom audit (build the modules first)
 
@@ -9,6 +9,9 @@ The audit fails if any constant of any module, private ones included, depends on
 other than propext, Classical.choice and Quot.sound. Modules are audited together where
 possible. Files the root never imports may declare the same name twice, which Lean rejects
 within one environment, so a batch that fails to import is split in half and retried.
+
+Modules in UNVERIFIED are neither built nor audited. Every audit prints them, and fails if
+the root starts to import one.
 """
 
 from __future__ import annotations
@@ -23,6 +26,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 ROOT = "GromovFillingArea"
 IMPORT_RE = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.M)
+
+# Not kernel-verified: one monolithic `decide +kernel` each, too heavy for a 16 GB CI runner.
+# See benchmarks/certified_log.md and scripts/build_n10_queue.sh.
+UNVERIFIED = {
+    f"{ROOT}.CertifiedZustBoxesN6M025": "superseded by CertifiedZustFastN6M025",
+    f"{ROOT}.CertifiedZustBoxesN8M05": "superseded by CertifiedZustFastN8M05",
+    f"{ROOT}.CertifiedZustN8Grid18": "generated from Python, never verified",
+}
 
 AUDIT = """import Lean.Util.CollectAxioms
 import Lean.Elab.Command
@@ -89,13 +100,18 @@ def main() -> int:
     mods = modules()
     loose = orphans(mods)
     if args.list:
-        print(" ".join(mods))
+        print(" ".join(m for m in mods if m not in UNVERIFIED))
         return 0
     if args.orphans:
         print("\n".join(loose))
         return 0
     total, problems = 0, []
-    for batch in ([m for m in mods if m not in loose], loose):
+    for m, why in UNVERIFIED.items():
+        print(f"[UNVERIFIED] {m}: {why}")
+        if m not in loose:
+            problems.append(f"{m}: listed as UNVERIFIED but missing or imported by the library")
+    checked = [m for m in mods if m not in UNVERIFIED]
+    for batch in ([m for m in checked if m not in loose], [m for m in checked if m in loose]):
         if batch:
             n, p = audit(batch)
             total, problems = total + n, problems + p
@@ -103,8 +119,8 @@ def main() -> int:
         print(f"[FAIL] {p}")
     if problems:
         return 1
-    print(f"[PASS] {len(mods)} modules ({len(loose)} not reached from {ROOT}.lean), "
-          f"{total} constants: standard axioms only.")
+    print(f"[PASS] {len(checked)} of {len(mods)} modules, {total} constants: standard axioms "
+          f"only. {len(loose)} modules are not reached from {ROOT}.lean.")
     return 0
 
 
