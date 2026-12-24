@@ -1,0 +1,14 @@
+{
+ "name": "A08_genus2_random_start",
+ "genus": 2,
+ "mode": "free",
+ "start": "random",
+ "iterations": 600,
+ "start_score_k3": 30.35594008207583,
+ "scores": {
+  "k3": 7.75388163504736,
+  "k7": 9.195738191832843,
+  "k11": 9.26241271679962
+ },
+ "over_2pi_at_k11": 1.4741587688358913
+}

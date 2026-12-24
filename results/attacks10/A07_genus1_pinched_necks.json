@@ -1,0 +1,14 @@
+{
+ "name": "A07_genus1_pinched_necks",
+ "genus": 1,
+ "mode": "free",
+ "start": "pinched",
+ "iterations": 600,
+ "start_score_k3": 13.313247905351366,
+ "scores": {
+  "k3": 6.409287187378068,
+  "k7": 6.745964022561194,
+  "k11": 6.800577968331342
+ },
+ "over_2pi_at_k11": 1.082345599541772
+}

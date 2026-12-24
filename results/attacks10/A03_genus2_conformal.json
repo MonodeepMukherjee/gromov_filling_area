@@ -1,0 +1,14 @@
+{
+ "name": "A03_genus2_conformal",
+ "genus": 2,
+ "mode": "conformal",
+ "start": "round",
+ "iterations": 600,
+ "start_score_k3": 30.861344194386035,
+ "scores": {
+  "k3": 10.261560186912993,
+  "k7": 10.489588121702987,
+  "k11": 10.54234868088849
+ },
+ "over_2pi_at_k11": 1.6778669043617254
+}
