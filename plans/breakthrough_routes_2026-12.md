@@ -83,3 +83,10 @@ F. Disk case done in Lean: finish uniformization-free proof (Ivanov's cyclic-ord
 - Chen-Li-Zhong have a companion Lean repo: github.com/lowrank/gromov-filling-lower-bound
 - FourierJordanBound.lean already proves the algebra; the Jordan-curve + Z/2 coverage +
   Jacobian-sum steps remain hypotheses in `FourierJordanInput`.
+
+## Update 2026-12-24 (Züst's programs, route C)
+- The programs with f ≥ 0 and Σf ≤ 1 do NOT reach 2π - eps: bounded by one constant M < 2π for all n and
+  meshes (proof in visualizations/zust_lp/README.md, unrefereed). Extrapolated limit about 5.8; best value 5.6520
+  at n = 16, mesh 1/2. This answers the question for this program only, not for general calibrations in l_inf^n.
+- Route C is closed in this form. The calibration with true pointwise sines (visualizations/directions) is
+  not covered by the proof and is already at 5.917.

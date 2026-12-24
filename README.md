@@ -152,6 +152,13 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
+- **Züst's linear programs do not approach $2\pi$.** Recomputed for n = 4, 6, 8 they give 5.4283, 5.5366 and
+  5.5851, and 5.6520 at n = 16. All 63 values are checked in exact arithmetic. They head for about 5.8, and
+  a proof (not refereed, not in Lean) shows that they stay below a constant smaller than $2\pi$ for every n and
+  mesh. See [visualizations/zust_lp](visualizations/zust_lp/README.md).
+
+  ![Trend of Züst's bounds](visualizations/zust_lp/01_trend.png)
+
 - **Klein quartic: symmetry does not save area.** With one disc removed, the most symmetric genus-3
   surface costs 4.37 times the hemisphere in the hyperbolic metric. Its best conformal metric stayed
   above the hemisphere at all 11 hole sizes computed. A short proof puts a price on handles: every
@@ -250,6 +257,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/john/05_minimal_surface.png"><br><sub><b>Cheapest filling in ℓ∞³</b>: six flat corners and one curved piece, 2.3% below the hemisphere</sub></td>
 <td><img src="visualizations/john/03_hemisphere_lenses.png"><br><sub><b>Lenses at the rim</b>: where finitely many anchors undervalue the hemisphere</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/zust_lp/04_hemisphere.png"><br><sub><b>Züst's programs on the hemisphere</b>: how much of the area each one counts, point by point</sub></td>
+<td><img src="visualizations/zust_lp/06_discs.png"><br><sub><b>Cheapest discs in ℓ∞ⁿ</b>: coloured by the anchor pair that carries the mass, n = 4, 6, 8</sub></td>
 </tr>
 </table>
 

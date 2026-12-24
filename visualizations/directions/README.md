@@ -22,7 +22,8 @@ Nothing here is formalised in Lean or refereed.
 shortcuts has area at least **5.91708**.
 
 For comparison: Züst proves 11π²/20 ≈ 5.428 and gives 5.535 as numerical evidence. This repository's
-version of his program reached 5.577 (n = 10). A web preprint
+version of his program reached 5.577 (n = 10), and later [5.652 (n = 16)](../zust_lp/README.md), where a proof shows
+that it cannot approach 2π. A web preprint
 ([Hexagon 2611.01488](https://hexagonmath.org/2611.01488v1)) claims 6.131, but describes itself as
 AI-generated and unchecked, and we do not rely on it. We found no other larger bound; that describes
 our search, not a proof of priority.
