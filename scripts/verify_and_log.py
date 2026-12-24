@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 LOCK_PATH = os.path.join(".lake", "verify_and_log.lock")
 # The build also runs under scripts/memguard.py, which kills it before it can exhaust RAM.
 MEMGUARD = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                         "memguard.py"), "--max-gb", "4", "--"]
+                                         "memguard.py"), "--max-gb", "5", "--"]
 # Resolve lake even when ~/.elan/bin is not on PATH (fresh shells after a reboot).
 LAKE = shutil.which("lake") or os.path.expanduser("~/.elan/bin/lake")
 
