@@ -215,6 +215,12 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   contains an isometric copy of the circle. The main steps are in Lean
   ([`PolyhedralCap`](GromovFillingArea/PolyhedralCap.lean)). See
   [visualizations/polyhedral_cap](visualizations/polyhedral_cap/README.md).
+- **Pinching cannot beat 2π.** If g − 1 jointly non-separating curves have annuli of modulus m,
+  the area is at least 2π(1 − e^(−πm)) in every genus. The collar estimate is in Lean; the surgery
+  and the genus-1 theorem it relies on are not. See
+  [visualizations/throats](visualizations/throats/README.md).
+
+  ![Pinching bound](visualizations/throats/01_pinching_bound.png)
 
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
