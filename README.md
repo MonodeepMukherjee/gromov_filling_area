@@ -35,7 +35,7 @@ all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (140 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (169 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
 | 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. |
 | 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
 | 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
