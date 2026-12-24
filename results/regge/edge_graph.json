@@ -1,0 +1,465 @@
+{
+ "exact": [
+  {
+   "N": 8,
+   "genus": 0,
+   "squares": 6,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 12,
+   "genus": 0,
+   "squares": 15,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 16,
+   "genus": 0,
+   "squares": 28,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 16,
+   "genus": 1,
+   "squares": 38,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 16,
+   "genus": 2,
+   "squares": 52,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 20,
+   "genus": 0,
+   "squares": 45,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 20,
+   "genus": 1,
+   "squares": 55,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 20,
+   "genus": 2,
+   "squares": 69,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 20,
+   "genus": 3,
+   "squares": 83,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 24,
+   "genus": 0,
+   "squares": 66,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 24,
+   "genus": 1,
+   "squares": 76,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 24,
+   "genus": 2,
+   "squares": 114,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 24,
+   "genus": 3,
+   "squares": 100,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 24,
+   "genus": 4,
+   "squares": 134,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 24,
+   "genus": 5,
+   "squares": 172,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 32,
+   "genus": 0,
+   "squares": 120,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 32,
+   "genus": 1,
+   "squares": 134,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 32,
+   "genus": 2,
+   "squares": 168,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 32,
+   "genus": 3,
+   "squares": 186,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 32,
+   "genus": 4,
+   "squares": 232,
+   "graph_isometric": true,
+   "area": 0
+  },
+  {
+   "N": 32,
+   "genus": 5,
+   "squares": 250,
+   "graph_isometric": true,
+   "area": 0
+  }
+ ],
+ "sweep": [
+  {
+   "genus": 0,
+   "eps": 0.586,
+   "area": 4.523568477548839,
+   "edge_graph": {
+    "stretch": 1.4144271570014144,
+    "score": 9.049870015842462
+   },
+   "geodesic": {
+    "stretch": 1.4144271570014146,
+    "score": 9.049870015842464
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.3282997560489295,
+   "area": 4.151246172633001,
+   "edge_graph": {
+    "stretch": 1.1963867369385506,
+    "score": 5.941849779200497
+   },
+   "geodesic": {
+    "stretch": 1.763242458483512,
+    "score": 12.906323845289283
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.1839261601054379,
+   "area": 3.4412389711350766,
+   "edge_graph": {
+    "stretch": 1.1012768071787855,
+    "score": 4.173571122076042
+   },
+   "geodesic": {
+    "stretch": 2.244199582772136,
+    "score": 17.33156527314581
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.10304251449425192,
+   "area": 2.7188161981783603,
+   "edge_graph": {
+    "stretch": 1.054319886071026,
+    "score": 3.022210045521637
+   },
+   "geodesic": {
+    "stretch": 2.8399298226575604,
+    "score": 21.92780020141947
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.05772838288588939,
+   "area": 2.0957000539511395,
+   "edge_graph": {
+    "stretch": 1.0297220957034137,
+    "score": 2.2221285967476923
+   },
+   "geodesic": {
+    "stretch": 3.571991555512044,
+    "score": 26.73929616914051
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.03234166214767352,
+   "area": 1.594223420455544,
+   "edge_graph": {
+    "stretch": 1.0164366249594805,
+    "score": 1.6470614249909534
+   },
+   "geodesic": {
+    "stretch": 4.652650690499186,
+    "score": 34.510406983798916
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.018119044015867097,
+   "area": 1.204038942725736,
+   "edge_graph": {
+    "stretch": 1.0091423473045433,
+    "score": 1.2261550636929959
+   },
+   "geodesic": {
+    "stretch": 6.20493124532898,
+    "score": 46.356910138721204
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.0101509858877969,
+   "area": 0.9057402339844122,
+   "edge_graph": {
+    "stretch": 1.0051013849874062,
+    "score": 0.9150048643491872
+   },
+   "geodesic": {
+    "stretch": 8.281641126282803,
+    "score": 62.12071904577505
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.005686973021535579,
+   "area": 0.6798391200867951,
+   "edge_graph": {
+    "stretch": 1.0028515949826353,
+    "score": 0.6837218999101451
+   },
+   "geodesic": {
+    "stretch": 11.058268159884118,
+    "score": 83.13432714561978
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.0031860611870767478,
+   "area": 0.5096509222489058,
+   "edge_graph": {
+    "stretch": 1.0015955723891685,
+    "score": 0.5112785896236521
+   },
+   "geodesic": {
+    "stretch": 14.769463775317481,
+    "score": 111.17375391290327
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.001784954113437302,
+   "area": 0.3818036012949439,
+   "edge_graph": {
+    "stretch": 1.0008932742835224,
+    "score": 0.38248601662769294
+   },
+   "geodesic": {
+    "stretch": 19.728867089603227,
+    "score": 148.60872720239433
+   }
+  },
+  {
+   "genus": 0,
+   "eps": 0.001,
+   "area": 0.2859168097566592,
+   "edge_graph": {
+    "stretch": 1.0005002501250626,
+    "score": 0.286202941147071
+   },
+   "geodesic": {
+    "stretch": 26.35560849172978,
+    "score": 198.6029908565487
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.586,
+   "area": 6.853891632649756,
+   "edge_graph": {
+    "stretch": 1.4144271570014144,
+    "score": 13.711924266427973
+   },
+   "geodesic": {
+    "stretch": 1.4144271570014144,
+    "score": 13.711924266427973
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.3282997560489295,
+   "area": 6.2897669282318205,
+   "edge_graph": {
+    "stretch": 1.1963867369385506,
+    "score": 9.002802695758332
+   },
+   "geodesic": {
+    "stretch": 1.602226634285642,
+    "score": 16.146650554521948
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.1839261601054379,
+   "area": 5.213998441113754,
+   "edge_graph": {
+    "stretch": 1.1012768071787853,
+    "score": 6.323592609206123
+   },
+   "geodesic": {
+    "stretch": 1.96263644774011,
+    "score": 20.084018676014008
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.10304251449425192,
+   "area": 4.119418482088424,
+   "edge_graph": {
+    "stretch": 1.054319886071026,
+    "score": 4.579106129578237
+   },
+   "geodesic": {
+    "stretch": 2.492213874447896,
+    "score": 25.586243700137445
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.05772838288588939,
+   "area": 3.1753031120471817,
+   "edge_graph": {
+    "stretch": 1.0297220957034137,
+    "score": 3.3668615102237767
+   },
+   "geodesic": {
+    "stretch": 3.236361839708885,
+    "score": 33.25824532222588
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.03234166214767352,
+   "area": 2.4154900309932494,
+   "edge_graph": {
+    "stretch": 1.0164366249594805,
+    "score": 2.4955476136226578
+   },
+   "geodesic": {
+    "stretch": 4.255646546054045,
+    "score": 43.74579869252558
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.018119044015867097,
+   "area": 1.8243014283723271,
+   "edge_graph": {
+    "stretch": 1.0091423473045433,
+    "score": 1.8578107025651451
+   },
+   "geodesic": {
+    "stretch": 5.63525962257227,
+    "score": 57.93279165407055
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.0101509858877969,
+   "area": 1.3723336878551702,
+   "edge_graph": {
+    "stretch": 1.005101384987406,
+    "score": 1.386371006589677
+   },
+   "geodesic": {
+    "stretch": 7.491403085528639,
+    "score": 77.01690383672482
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.005686973021535579,
+   "area": 1.0300592728587805,
+   "edge_graph": {
+    "stretch": 1.0028515949826353,
+    "score": 1.035942272591129
+   },
+   "geodesic": {
+    "stretch": 9.980781211255012,
+    "score": 102.61037791926945
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.0031860611870767478,
+   "area": 0.7721983670437969,
+   "edge_graph": {
+    "stretch": 1.0015955723891685,
+    "score": 0.7746645297328064
+   },
+   "geodesic": {
+    "stretch": 13.313709651163734,
+    "score": 136.87591705298283
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.001784954113437302,
+   "area": 0.5784903049923393,
+   "edge_graph": {
+    "stretch": 1.0008932742835224,
+    "score": 0.5795242676177167
+   },
+   "geodesic": {
+    "stretch": 17.771834257203988,
+    "score": 182.7092746699788
+   }
+  },
+  {
+   "genus": 3,
+   "eps": 0.001,
+   "area": 0.43320728751008974,
+   "edge_graph": {
+    "stretch": 1.0005002501250626,
+    "score": 0.4336408199198047
+   },
+   "geodesic": {
+    "stretch": 23.7319106313834,
+    "score": 243.9838961677455
+   }
+  }
+ ]
+}
