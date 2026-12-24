@@ -164,6 +164,13 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
+- **Züst's linear programs do not approach $2\pi$.** Recomputed for n = 4, 6, 8 they give 5.4283, 5.5366 and
+  5.5851, and 5.6520 at n = 16. All 63 values are checked in exact arithmetic. They head for about 5.8, and
+  a proof (not refereed, not in Lean) shows that they stay below a constant smaller than $2\pi$ for every n and
+  mesh. See [visualizations/zust_lp](visualizations/zust_lp/README.md).
+
+  ![Trend of Züst's bounds](visualizations/zust_lp/01_trend.png)
+
 - **Klein quartic: symmetry does not save area.** With one disc removed, the most symmetric genus-3
   surface costs 4.37 times the hemisphere in the hyperbolic metric. Its best conformal metric stayed
   above the hemisphere at all 11 hole sizes computed. A short proof puts a price on handles: every
@@ -280,6 +287,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/cross_polytope/01_flat_slices.png"><br><sub><b>Flat slices of the cross-polytope</b>: cheap, because opposite rim points are far too close</sub></td>
 <td><img src="visualizations/cross_polytope/03_shadows.png"><br><sub><b>Area as shadows</b>: the walls cross once, so every shadow square is full</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/zust_lp/04_hemisphere.png"><br><sub><b>Züst's programs on the hemisphere</b>: how much of the area each one counts, point by point</sub></td>
+<td><img src="visualizations/zust_lp/06_discs.png"><br><sub><b>Cheapest discs in ℓ∞ⁿ</b>: coloured by the anchor pair that carries the mass, n = 4, 6, 8</sub></td>
 </tr>
 </table>
 
