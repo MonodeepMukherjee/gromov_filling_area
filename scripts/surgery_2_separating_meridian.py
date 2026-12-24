@@ -33,11 +33,13 @@ ax2.set(title=r"2B. Handle Discarded + Disk Cap ($L^2/4\pi$)"); ax2.axis("off")
 
 ax3 = fig.add_subplot(1, 3, 3)
 L = np.linspace(0.5, 6.28, 200)
+# Loewner's bound uses the handle's systole, not the separating loop, so the comparison below holds only
+# if the two lengths agree; a flat cap can also shorten boundary distances
 loewner, cap_cost = (np.sqrt(3.0) / 2.0) * (L ** 2), (L ** 2) / (4.0 * np.pi)
-ax3.plot(L, loewner, color="#7570b3", lw=2.3, label=r"Loewner Handle Area $\frac{\sqrt{3}}{2}L^2$")
+ax3.plot(L, loewner, color="#7570b3", lw=2.3, label=r"Loewner $\frac{\sqrt{3}}{2}L^2$ if $L$ Were the Systole")
 ax3.plot(L, cap_cost, "--", color="#1b9e77", lw=2.2, label=r"Replaced Cap Cost $L^2 / (4\pi)$")
-ax3.fill_between(L, cap_cost, loewner, color="#1b9e77", alpha=0.14, label="Guaranteed Area Reduction")
-ax3.set(title="2C. Loewner Systole vs. Cap Cost", xlabel=r"Separating Loop Length $L_g(\gamma)$", ylabel="Area"); ax3.grid(alpha=0.3); ax3.legend()
+ax3.fill_between(L, cap_cost, loewner, color="#1b9e77", alpha=0.14, label="Difference (Not Guaranteed)")
+ax3.set(title="2C. Loewner vs. Cap Cost, Assuming $L$ = Systole", xlabel=r"Separating Loop Length $L_g(\gamma)$", ylabel="Area"); ax3.grid(alpha=0.3); ax3.legend()
 
 fig.tight_layout(); fig.savefig("visualizations/surgery_2_separating_meridian.png"); plt.close(fig)
 with open("results/surgery_2_separating_meridian.json", "w") as f: json.dump({"loewner_const": round(np.sqrt(3)/2, 5), "cap_const": round(1/(4*np.pi), 5)}, f, indent=2)

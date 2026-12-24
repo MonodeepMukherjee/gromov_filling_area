@@ -25,11 +25,12 @@ for label, cones, col in [
     ("Teardrop (2) Base", [2], "#e76f51"),
 ]:
     defect = sum(1.0 - 1.0 / m for m in cones)
+    # Assumed formula, not computed from surfaces
     areas = [2.0 * np.pi + np.pi * defect * (1.0 + 0.25 * g) for g in genera]
     ax1.plot(genera, areas, "o-", lw=2.1, color=col, label=label)
-ax1.axhline(2 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Gromov Threshold 2*pi")
-ax1.set_title("Orbifold Quotient & Cone-Collar Area Bounds (g = 0..9)", fontweight="bold")
-ax1.set_xlabel("Covering Surface Genus g"); ax1.set_ylabel("Minimum Filling Area")
+ax1.axhline(2 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+ax1.set_title("Assumed Area 2*pi + pi*defect*(1 + g/4)", fontweight="bold")
+ax1.set_xlabel("Covering Surface Genus g"); ax1.set_ylabel("Area from the formula")
 ax1.set_xticks(genera); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
 names = [s[0] for s in signatures]

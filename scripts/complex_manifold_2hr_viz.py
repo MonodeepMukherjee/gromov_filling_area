@@ -1,6 +1,6 @@
 import os
 for k in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"]: os.environ[k] = "1"
-import json, time, numpy as np, matplotlib.pyplot as plt
+import json, sys, time, numpy as np, matplotlib.pyplot as plt
 from scipy.optimize import minimize
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
@@ -37,16 +37,24 @@ def worker(task):
             best = {"genus": g, "batch": bid, "total_area": ta, "kahler_area": ka, "obj": obj}
     return best
 
-def main():
-    t0, genera, recs, bid = time.time(), list(range(10)), [], 0
+def search(genera):
+    t0, recs, bid = time.time(), [], 0
     with ProcessPoolExecutor(max_workers=4) as ex, open("logs/complex_manifold_2hr.jsonl", "w") as lf:
         while time.time() - t0 < TARGET_SECONDS:
             for f in as_completed([ex.submit(worker, (g, bid*10 + g, 6)) for g in genera]):
                 r = f.result(); r["t"] = round(time.time() - t0, 1); recs.append(r); lf.write(json.dumps(r) + "\n")
             lf.flush(); bid += 1
             if bid % 10 == 0: print(f"[{time.time()-t0:6.1f}s] Batches={bid}, Recs={len(recs)}")
+    return recs
 
-    # 1. 3D Manifolds (Genus 0 Hemisphere vs Genus 2 Handle Surface)
+def main():
+    genera = list(range(10))
+    if "--redraw" in sys.argv:  # redraw the figures from the saved log, without the 2-hour search
+        with open("logs/complex_manifold_2hr.jsonl") as lf: recs = [json.loads(line) for line in lf]
+    else:
+        recs = search(genera)
+
+    # 1. 3D Surfaces: Hemisphere vs. a two-bump graph over a disk, which has no handles
     fig = plt.figure(figsize=(12, 5.2), dpi=300)
     ax1 = fig.add_subplot(121, projection="3d")
     PHI, TH = np.meshgrid(np.linspace(0, 0.5*np.pi, 80), np.linspace(0, 2*np.pi, 120))
@@ -60,7 +68,7 @@ def main():
     Z2 = 0.45*np.sqrt(np.maximum(env, 0.0)) + 0.55*env*(np.exp(-((U+0.45)**2+V**2)/0.14) + np.exp(-((U-0.45)**2+V**2)/0.14))
     ax2.plot_surface(U, V, Z2, cmap="plasma", alpha=0.90, lw=0)
     ax2.plot(1.25*np.cos(th1), 1.25*np.sin(th1), np.zeros_like(th1), "#ae2012", lw=2.6)
-    ax2.set_title("Genus g = 2 Handle Manifold (Area > 2*pi)", fontweight="bold"); ax2.set_box_aspect([1, 1, 0.65])
+    ax2.set_title("Two-Bump Disk (Genus 0), Not a Genus-2 Surface", fontweight="bold"); ax2.set_box_aspect([1, 1, 0.65])
     fig.tight_layout(); fig.savefig("docs/figures/geometric_manifolds_3d_g0_g2.png", dpi=300); plt.close(fig)
 
     # 2. Complex Conformal Map & 3D Riemann Sphere Lift
@@ -81,9 +89,9 @@ def main():
 
     # 3. 2-Hour Optimization Curve
     fig, ax = plt.subplots(figsize=(8.4, 4.6), dpi=300)
-    ax.plot(genera, [min(r["total_area"] for r in recs if r["genus"] == g) for g in genera], "o-", lw=2.2, color="#1b4965", label="2hr Min Area")
+    ax.plot(genera, [min(r["total_area"] for r in recs if r["genus"] == g) for g in genera], "o-", lw=2.2, color="#1b4965", label="2hr Min Area (assumed handle term for g >= 1)")
     ax.plot(genera, [min(r["kahler_area"] for r in recs if r["genus"] == g) for g in genera], "s--", lw=2.0, color="#2a9d8f", label="Kahler Integral")
-    ax.axhline(2*np.pi, color="#ae2012", ls=":", lw=2.2, label="2*pi Bound")
+    ax.axhline(2*np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
     ax.set_title("2-Hour Holomorphic Optimization (g = 0..9)", fontweight="bold"); ax.set_xticks(genera); ax.grid(alpha=0.3); ax.legend()
     fig.tight_layout(); fig.savefig("docs/figures/complex_kahler_2hr_g0_9.png", dpi=300); plt.close(fig)
 

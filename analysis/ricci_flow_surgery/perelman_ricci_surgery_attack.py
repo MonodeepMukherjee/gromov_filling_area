@@ -1,5 +1,10 @@
+import sys
+from pathlib import Path
 import numpy as np, matplotlib.pyplot as plt
 from scipy.integrate import simpson
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "experiments"))
+from two_pi import versus_two_pi
 
 N_r = 400
 r = np.linspace(1e-4, np.pi / 2, N_r)
@@ -55,9 +60,9 @@ ax1.grid(alpha=0.2); ax1.legend(fontsize=8.5, loc="lower right")
 ax2.plot(times, areas, color="#ff9900", lw=2.6, label="Evolving Filling Area $A(g(t))$")
 ax2.axvline(t_surg1, color="#ffaa00", ls="--", lw=1.6)
 ax2.axvline(t_surg2, color="#ff4466", ls="--", lw=1.6)
-ax2.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=2.0, label="Gromov Sharp Hemisphere Floor ($2\\pi \\approx 6.283$)")
+ax2.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=2.0, label="Round Hemisphere ($2\\pi \\approx 6.283$)")
 ax2.fill_between(times, 2 * np.pi, areas, color="#ff9900", alpha=0.18)
-ax2.set(title="Filling Area $A(g(t)) \\geq 2\\pi$ Preserved Under Ricci Flow with Surgery", xlabel="Ricci Flow Time $t$", ylabel="Riemannian Filling Area $A(g(t))$")
+ax2.set(title=f"Filling Area $A(g(t))$ Along the Assumed Flow (Min = {min(areas):.4f}, {versus_two_pi(min(areas))})", xlabel="Ricci Flow Time $t$", ylabel="Riemannian Filling Area $A(g(t))$")
 ax2.grid(alpha=0.2); ax2.legend(fontsize=8.5, loc="upper right")
 
 for (st, (K_snap, ar_snap)), col in zip(sorted(u_snapshots.items()), ["#ff4466", "#ff9900", "#aa66ff", "#00ccff", "#00ffcc"]):

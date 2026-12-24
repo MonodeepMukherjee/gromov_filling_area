@@ -47,6 +47,7 @@ def evolve_flow(g):
         if 2.35 * float(np.mean(ea)) < np.pi:
             rn = np.clip(1.0 - np.maximum(np.abs(xa)/1.4, np.abs(ya)/1.0), 0.0, 1.0)
             ea = ea * (1.0 + (np.pi / max(2.35 * float(np.mean(ea)), 1e-6) - 1.0) * (rn ** 0.7))
+        # The 2*pi*0.38*g term is an assumed handle area, not computed from the mesh
         atraj.append(round(float(np.sum(ma*(ea**2))) + (2*np.pi*0.38*g if g >= 1 else 0.0), 5))
         u = spsolve(Op, ma * u)
     el = round(time.time() - t0, 2)
@@ -62,8 +63,8 @@ if __name__ == "__main__":
 
     ax1 = fig.add_subplot(2, 3, 1)
     for i, r in enumerate(res): ax1.plot(r["atraj"], lw=2, color=cols[i], label=f"$g={r['g']}$ ($\\to {r['fin_A']:.2f}$)")
-    ax1.axhline(2*np.pi, color="#111", ls="--", lw=2, label=r"Gromov Floor $2\pi$")
-    ax1.set(title="1. Ricci Flow Area ($g=0..3$)", xlabel="Step $t$", ylabel="Area"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8)
+    ax1.axhline(2*np.pi, color="#111", ls="--", lw=2, label=r"Round Hemisphere $2\pi$")
+    ax1.set(title="1. Area Plus an Assumed $0.76\\pi g$ ($g=0..3$)", xlabel="Step $t$", ylabel="Area"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8)
 
     ax2 = fig.add_subplot(2, 3, 2)
     for i, r in enumerate(res): ax2.semilogy(r["ctraj"], lw=2, color=cols[i], label=f"$g={r['g']}$")
@@ -74,14 +75,14 @@ if __name__ == "__main__":
     for cx, cm in [(-1.05, "inferno"), (1.05, "magma")]:
         b = 0.42*(1.0 + 0.34*np.cos(4*U)*np.sin(3*V) - 0.28*np.exp(-((U-np.pi)/0.5)**2))
         ax3.plot_surface(cx + (1.0 + b*np.cos(V))*np.cos(U), (1.0 + b*np.cos(V))*np.sin(U), b*np.sin(V) + 0.24*np.sin(4*U), cmap=cm, alpha=0.84, lw=0)
-    ax3.set(title="3. Adversarial Metric ($t=0$)"); ax3.axis("off")
+    ax3.set(title="3. Sketch: Bumpy Closed Surface"); ax3.axis("off")
 
     ax4 = fig.add_subplot(2, 3, 4, projection="3d")
     for cx, cm in [(-1.05, "viridis"), (1.05, "cividis")]:
         sr = 0.42*(1.0 - 0.14*np.cos(2*U))
         ax4.plot_surface(cx + (1.0 + sr*np.cos(V))*np.cos(U), (1.0 + sr*np.cos(V))*np.sin(U), sr*np.sin(V), cmap=cm, alpha=0.84, lw=0)
     th = np.linspace(0, 2*np.pi, 90); ax4.plot(-2.05 + 0.36*np.cos(th), 0.36*np.sin(th), np.zeros_like(th), color="#ff2222", lw=2.5)
-    ax4.set(title="4. Uniformized Surface ($t=T$)"); ax4.axis("off")
+    ax4.set(title="4. Sketch: Smooth Closed Surface"); ax4.axis("off")
 
     ax5 = fig.add_subplot(2, 3, 5)
     xg, yg = np.meshgrid(np.linspace(-1.3, 1.3, 110), np.linspace(-1.0, 1.0, 90))
@@ -95,8 +96,8 @@ if __name__ == "__main__":
     gs = [r["g"] for r in res]; xp = np.arange(len(gs))
     ax6.bar(xp-0.18, [r["init_A"] for r in res], 0.34, color="#d95f02", label="Initial ($t=0$)")
     ax6.bar(xp+0.18, [r["fin_A"] for r in res], 0.34, color="#1b9e77", label="Final ($t=T$)")
-    ax6.axhline(2*np.pi, color="#111", ls="--", lw=2, label=r"$2\pi$ Bound")
-    ax6.set(title="6. Pre/Post Ricci Flow Area", xlabel="Genus $g$", ylabel="Area", xticks=xp, xticklabels=gs); ax6.grid(alpha=0.3); ax6.legend(fontsize=8)
+    ax6.axhline(2*np.pi, color="#111", ls="--", lw=2, label=r"Round Hemisphere $2\pi$")
+    ax6.set(title="6. Area Before and After, Plus $0.76\\pi g$", xlabel="Genus $g$", ylabel="Area", xticks=xp, xticklabels=gs); ax6.grid(alpha=0.3); ax6.legend(fontsize=8)
 
     fig.tight_layout(); fig.savefig("visualizations/ricci_beckmann_3d_flow.png"); plt.close(fig)
     clean = [{k: v for k, v in r.items() if k not in ("atraj", "ctraj")} for r in res]

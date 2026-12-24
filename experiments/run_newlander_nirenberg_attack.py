@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -47,14 +48,14 @@ axes[0, 1].plot(eps_v, tor_l2, "#ff4d6d", lw=1.6, ls="--", label="Nijenhuis Tors
 axes[0, 1].set(title="Newlander–Nirenberg Elliptic Chart Obstruction", xlabel="Mixing ε", ylabel="PDE Defect")
 
 axes[1, 0].plot(eps_v, ars_nn, "#00f5d4", lw=1.9, label="Filling Area A(J_ε)")
-axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Holomorphic Infimum 2π"); axes[1, 0].fill_between(eps_v, PI2, ars_nn, color="#00f5d4", alpha=0.14)
-axes[1, 0].set(title=f"Newlander–Nirenberg Area Rigidity (Min={ars_nn.min():.6f} ≥ 2π)", xlabel="Mixing ε", ylabel="Normalized Area")
+axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Round hemisphere 2π"); axes[1, 0].fill_between(eps_v, PI2, ars_nn, color="#00f5d4", alpha=0.14)
+axes[1, 0].set(title=f"Newlander–Nirenberg Area (Min={ars_nn.min():.6f}, {versus_two_pi(ars_nn.min())})", xlabel="Mixing ε", ylabel="Normalized Area")
 
 axes[1, 1].plot(nn_def, ars_nn - PI2, "#fde74c", lw=1.9, label="Area Excess ΔA vs. Elliptic Defect")
-axes[1, 1].axhline(0.0, color="#00f5d4", ls=":", lw=1.2, label="Holomorphic Chart Equality (ΔA=0)"); axes[1, 1].fill_between(nn_def, 0.0, ars_nn - PI2, color="#fde74c", alpha=0.13)
-axes[1, 1].set(title="Area Excess Driven by Holomorphic Chart Obstruction", xlabel="Elliptic Defect ∫|∂̄w - μ∂w|² dV", ylabel="ΔA ≥ 0")
+axes[1, 1].axhline(0.0, color="#00f5d4", ls=":", lw=1.2, label="ΔA = 0"); axes[1, 1].fill_between(nn_def, 0.0, ars_nn - PI2, color="#fde74c", alpha=0.13)
+axes[1, 1].set(title="Area Excess Driven by Holomorphic Chart Obstruction", xlabel="Elliptic Defect ∫|∂̄w - μ∂w|² dV", ylabel="ΔA")
 
-for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="upper left"); a.grid(alpha=0.16)
+for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="best"); a.grid(alpha=0.16)
 plt.tight_layout(); p_nn = f"{OUT}/newlander_nirenberg_attack_600dpi.png"; plt.savefig(p_nn, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
 
 # 3. Zero-Sorry Lean 4 Formalization: GromovFillingArea/NewlanderNirenberg.lean
@@ -116,8 +117,8 @@ if os.path.exists("GromovFillingArea.lean"):
     files.append("GromovFillingArea.lean")
 
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Newlander–Nirenberg Theorem Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{ars_nn.min():.8f} >= 2π`, Peak: `{ars_nn.max():.6f}`\n- Files: `{p_nn}`, `{lean_file}`\n")
+    f.write(f"\n## Newlander–Nirenberg Theorem Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{ars_nn.min():.8f}` ({versus_two_pi(ars_nn.min())}), Peak: `{ars_nn.max():.6f}`\n- Files: `{p_nn}`, `{lean_file}`\n")
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add compressed Newlander-Nirenberg attack, 600DPI plate & Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Newlander-Nirenberg min area = {ars_nn.min():.8f} >= 2pi. Built & pushed.")
+print(f"Done. Newlander-Nirenberg min area = {ars_nn.min():.8f} ({versus_two_pi(ars_nn.min())}). Built & pushed.")

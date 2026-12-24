@@ -1,6 +1,7 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
 from matplotlib.animation import FuncAnimation, PillowWriter
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
@@ -85,10 +86,10 @@ def update(i):
 
     ax2d.plot(range(i + 1), areas_all[:i + 1], color="#00f5d4", lw=2.0, label="Intrinsic Area(g_t)")
     ax2d.scatter([i], [ar], color="#fde74c", s=42, zorder=5)
-    ax2d.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="Gromov Bound 2π ≈ 6.2832")
+    ax2d.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="Round hemisphere 2π ≈ 6.2832")
     ax2d.set(xlim=(0, len(frames) - 1), ylim=(min(areas_all)*0.992, max(areas_all)*1.015), xlabel="Convex Integration Frame", ylabel="Normalized Area (ℓ(∂D) = 2π)")
-    ax2d.set_title(f"Intrinsic Area = {ar:.5f} ≥ 2π", fontsize=9.8, color="#fde74c")
-    ax2d.legend(loc="upper right", fontsize=8, frameon=False); ax2d.grid(alpha=0.16)
+    ax2d.set_title(f"Intrinsic Area = {ar:.5f} ({versus_two_pi(ar)})", fontsize=9.8, color="#fde74c")
+    ax2d.legend(loc="center", bbox_to_anchor=(0.54, 0.5), fontsize=8, frameon=False); ax2d.grid(alpha=0.16)
 
 p_gif = f"{OUT}/nash_kuiper_3d_rotation.gif"
 FuncAnimation(fig, update, frames=len(frames), interval=75).save(p_gif, writer=PillowWriter(fps=14))
@@ -96,9 +97,9 @@ plt.close()
 
 ts_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Animated 3D Nash–Kuiper Convex Integration GIF ({ts_utc})\n- **Intrinsic Area Range ($C^\\infty \\leftrightarrow C^1$):** `[{min(areas_all):.6f}, {max(areas_all):.6f}] >= 2π`\n- **GIF Artifact:** `{p_gif}`\n")
+    f.write(f"\n## Animated 3D Nash–Kuiper Convex Integration GIF ({ts_utc})\n- **Intrinsic Area Range ($C^\\infty \\leftrightarrow C^1$):** `[{min(areas_all):.6f}, {max(areas_all):.6f}]` ({versus_two_pi(min(areas_all))} to {versus_two_pi(max(areas_all))})\n- **GIF Artifact:** `{p_gif}`\n")
 
 subprocess.run(["git", "add", p_gif, RPT, "experiments/render_nash_kuiper_gif.py"], check=True)
 subprocess.run(["git", "commit", "-m", "Add 60-frame animated 3D rotating Nash-Kuiper convex integration GIF"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. 3D Nash-Kuiper GIF rendered (Area range [{min(areas_all):.5f}, {max(areas_all):.5f}] >= 2pi) and pushed.")
+print(f"Done. 3D Nash-Kuiper GIF rendered (Area range [{min(areas_all):.5f}, {max(areas_all):.5f}], {versus_two_pi(min(areas_all))} to {versus_two_pi(max(areas_all))}) and pushed.")

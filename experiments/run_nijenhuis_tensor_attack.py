@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt, matplotlib.colors as mc
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -44,14 +45,14 @@ axes[0, 1].plot(eps_v, qc_e, "#00f5d4", lw=1.6, ls="--", label="Quasiconformal D
 axes[0, 1].set(title="Newlander–Nirenberg Integrability Obstruction", xlabel="Deformation ε", ylabel="Integrated Energy")
 
 axes[1, 0].plot(eps_v, ars, "#00f5d4", lw=1.9, label="Almost-Complex Area A(g_J)")
-axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Integrable Kähler Infimum 2π"); axes[1, 0].fill_between(eps_v, PI2, ars, color="#00f5d4", alpha=0.14)
-axes[1, 0].set(title=f"Almost-Complex Area Bound (Min={ars.min():.6f} ≥ 2π)", xlabel="Deformation ε", ylabel="Normalized Area")
+axes[1, 0].axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Round hemisphere 2π"); axes[1, 0].fill_between(eps_v, PI2, ars, color="#00f5d4", alpha=0.14)
+axes[1, 0].set(title=f"Almost-Complex Area (Min={ars.min():.6f}, {versus_two_pi(ars.min())})", xlabel="Deformation ε", ylabel="Normalized Area")
 
 axes[1, 1].plot(nj_n, ars - PI2, "#fde74c", lw=1.9, label="Area Excess ΔA vs. ||N_J||²")
 axes[1, 1].axhline(0.0, color="#00f5d4", ls=":", lw=1.2, label="Integrable Equality (N_J=0)"); axes[1, 1].fill_between(nj_n, 0.0, ars - PI2, color="#fde74c", alpha=0.13)
-axes[1, 1].set(title="Area Excess Driven by Nijenhuis Torsion ||N_J||²", xlabel="Integrated Torsion ∫|N_J|² dV", ylabel="ΔA ≥ 0")
+axes[1, 1].set(title="Area Excess Driven by Nijenhuis Torsion ||N_J||²", xlabel="Integrated Torsion ∫|N_J|² dV", ylabel="ΔA")
 
-for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="upper left"); a.grid(alpha=0.16)
+for a in (axes[0, 1], axes[1, 0], axes[1, 1]): a.title.set_fontsize(8.1); a.xaxis.label.set_fontsize(7.5); a.yaxis.label.set_fontsize(7.5); a.tick_params(labelsize=6.5); a.legend(fontsize=5.9, frameon=False, loc="best"); a.grid(alpha=0.16)
 plt.tight_layout(); p_nj = f"{OUT}/nijenhuis_torsion_attack_600dpi.png"; plt.savefig(p_nj, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
 
 # 3. Zero-Sorry Lean 4 Formalization: GromovFillingArea/NijenhuisTorsion.lean
@@ -130,8 +131,8 @@ if os.path.exists("GromovFillingArea.lean"):
     files.append("GromovFillingArea.lean")
 
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Nijenhuis Torsion & Newlander–Nirenberg Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{ars.min():.8f} >= 2π`, Peak: `{ars.max():.6f}`\n- Files: `{p_nj}`, `{lean_file}`\n")
+    f.write(f"\n## Nijenhuis Torsion & Newlander–Nirenberg Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Min Area: `{ars.min():.8f}` ({versus_two_pi(ars.min())}), Peak: `{ars.max():.6f}`\n- Files: `{p_nj}`, `{lean_file}`\n")
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add compressed Nijenhuis Torsion attack, 600DPI plate & Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Nijenhuis torsion min area = {ars.min():.8f} >= 2pi. Built & pushed.")
+print(f"Done. Nijenhuis torsion min area = {ars.min():.8f} ({versus_two_pi(ars.min())}). Built & pushed.")

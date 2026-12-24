@@ -5,10 +5,10 @@ import json, time, numpy as np, matplotlib.pyplot as plt
 from concurrent.futures import ProcessPoolExecutor
 
 def solve_eikonal_genus(g):
-    # Solve 1D/2D radial-angular Eikonal coarea integral |grad_g u|_g = 1 across genus g = 0..99
+    # Coarea integral of an assumed level-set length profile; no eikonal equation is solved
     t = np.linspace(0.0, 0.5 * np.pi, 240)
     dt = (0.5 * np.pi) / 239.0
-    # Level-set perimeter L(t) = 2*pi*sin(t) * handle_collar_factor(g, t)
+    # Assumed level-set length L(t) = 2*pi*sin(t)*(1 + 0.05 g sin^2(2t))
     collar = 1.0 + 0.05 * g * (np.sin(2.0 * t) ** 2)
     level_len = 2.0 * np.pi * np.sin(t) * collar
     coarea_area = float(np.trapezoid(level_len, t))
@@ -40,11 +40,11 @@ def main():
     ax1.set_xlabel("x"); ax1.set_ylabel("y")
     fig.colorbar(pcm, ax=ax1, label="Geodesic Distance u(x) in [0, pi/2]")
 
-    # Right: Eikonal Coarea Filling Area Bounds across Genus 0..99
-    ax2.plot(genera, [r["coarea_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Eikonal Coarea Area int L(u^-1(t)) dt (g = 0..99)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Extremal Hemisphere Threshold 2*pi")
-    ax2.set_title("Eikonal Equation & Coarea Area Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Minimum Filling Area")
+    # Right: area from the assumed length profile across genus 0..99
+    ax2.plot(genera, [r["coarea_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Area from assumed L(t) = 2*pi*sin(t)*(1 + 0.05 g sin^2(2t))")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Area From an Assumed Length Profile (g = 0..99)", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout()

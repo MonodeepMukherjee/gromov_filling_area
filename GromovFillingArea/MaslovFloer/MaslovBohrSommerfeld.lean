@@ -1,11 +1,14 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Keller–Maslov Bohr–Sommerfeld Action Quantization & Zoll Cotangent Caustic Cancellation
@@ -19,11 +22,14 @@ lifted into the unit cotangent bundle `(T^*M_g, ω)`:
 2. **Half-Sweep Caustic Action Lower Bound (`bohr_sommerfeld_half_caustic_bound`):**
    At each antipodal caustic turning point (`2 ≤ μ`), the half-sweep action
    `2π * (n + μ / 4)` is at least `π`.
-3. **Zoll Cotangent Caustic Cancellation (`integral_sin_mul_cos_pi` & `zoll_cotangent_wavefront_invariance`):**
+3. **Zoll Cotangent Caustic Cancellation
+   (`integral_sin_mul_cos_pi` & `zoll_cotangent_wavefront_invariance`):**
    Along the geodesic angle `θ ∈ [0, π]`, the first-harmonic Zoll cotangent momentum
    perturbation satisfies `∫ θ in 0..π, sin θ * cos θ = 0`, preserving the exact total
    wavefront action `π * ∫ θ in 0..π, sin θ * (1 + ε * cos θ) = 2π` for all `ε : ℝ`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Real
 
@@ -84,7 +90,8 @@ theorem integral_sin_mul_cos_pi :
   simp only [Real.cos_pi, Real.cos_zero]
   norm_num
 
-/-- **Zoll Cotangent Wavefront Action Invariance (`π * ∫ θ in 0..π, sin θ * (1 + ε * cos θ) = 2π`):**
+/-- **Zoll Cotangent Wavefront Action Invariance
+(`π * ∫ θ in 0..π, sin θ * (1 + ε * cos θ) = 2π`):**
 For every deformation amplitude `ε : ℝ`, the Zoll cotangent momentum profile
 `p_ε(θ) = sin θ * (1 + ε * cos θ)` yields exact total filling area `2π`. -/
 theorem zoll_cotangent_wavefront_invariance (ε : ℝ) :
@@ -104,7 +111,7 @@ theorem zoll_cotangent_wavefront_invariance (ε : ℝ) :
   have h_sin_pi : (∫ θ in (0 : ℝ)..Real.pi, Real.sin θ) = 2 := by
     have hd : ∀ θ ∈ uIcc (0 : ℝ) Real.pi, HasDerivAt (fun x => -Real.cos x) (Real.sin θ) θ := by
       intro θ _
-      simpa using (Real.hasDerivAt_cos θ).neg
+      simpa using (Real.hasDerivAt_cos θ).fun_neg
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd h_int1]
     simp only [Real.cos_pi, Real.cos_zero]
     norm_num

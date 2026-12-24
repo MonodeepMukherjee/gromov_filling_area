@@ -1,6 +1,8 @@
 # CVXPY + CLARABEL Dual SDP Coarea Kernel Results
 
-| Coupling $\kappa$ | $N$ | Status | SDP Certified Bound | Hemisphere LHS | Ratio to $2\pi$ | Slack |
+These values are not area bounds: they exceed $2\pi$, the area of the round hemisphere itself. The coupling uses $\min(\Delta, \pi - \Delta)$, which the hemisphere violates, and its constraint value (Hemisphere LHS) should be at most 1.
+
+| Coupling $\kappa$ | $N$ | Status | SDP Value | Hemisphere LHS | Ratio to $2\pi$ | Slack |
 |---:|---:|:---|---:|---:|---:|---:|
 | 1.0 | 6 | optimal | **11.35424** | 3.61417 | **1.80708** | -80.708% |
 | 1.0 | 8 | optimal_inaccurate | **15.5025** | 4.9346 | **2.4673** | -146.73% |

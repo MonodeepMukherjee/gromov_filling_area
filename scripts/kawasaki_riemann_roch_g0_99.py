@@ -20,6 +20,7 @@ def solve_g(g):
             if abs(gam - round(gam)) < 1e-6 and round(gam) >= 1: models.append((nm, g0, c, int(round(gam))))
     for nm, g0, c, gam in models:
         dfct = sum(1.0 - 1.0/m for m in c)
+        # deg is an assumed formula: the 0.06 and 0.012 g terms are hand-picked
         def obj(x):
             deg = (1.0/gam)*(1.0 + 0.06*dfct*float(np.mean(np.exp(np.clip(x, -1.2, 1.2)))) + 0.012*g)
             return 2*np.pi*gam*deg + 0.05*max(0.0, 666.0*deg - krr_sum(g0, c, deg)) + 0.01*float(np.sum(x**2))
@@ -39,14 +40,14 @@ def main():
     recs.sort(key=lambda x: x["genus"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8), dpi=300)
-    ax1.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.0, color="#1b4965", label="Kawasaki Riemann-Roch Min Area (g = 0..99)")
+    ax1.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.0, color="#1b4965", label="Assumed area formula, slope 0.012*2*pi*g")
     hg = [r["genus"] for r in recs if "Hurwitz" in r["sig"]]; ha = [r["area_lb"] for r in recs if "Hurwitz" in r["sig"]]
     if hg: ax1.scatter(hg, ha, color="#e76f51", zorder=5, s=36, label="Hurwitz (2,3,7) Quotients")
-    ax1.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Gromov Bound 2*pi")
-    ax1.set_title("Kawasaki Orbifold Riemann-Roch Bounds (g = 0..99)", fontweight="bold"); ax1.set_xlabel("Genus g"); ax1.set_ylabel("Min Filling Area"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
+    ax1.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax1.set_title("Assumed Orbifold Area Formula, Not a Bound", fontweight="bold"); ax1.set_xlabel("Genus g"); ax1.set_ylabel("Area from the formula"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
     ax2.plot(genera, [r["krr_k36"] for r in recs], "-", lw=2.0, color="#2a9d8f", label="Cumulative Kawasaki Sections (k = 1..36)")
-    ax2.set_title("Kawasaki Holomorphic Section Growth (g = 0..99)", fontweight="bold"); ax2.set_xlabel("Genus g"); ax2.set_ylabel("Index Sum"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
+    ax2.set_title("Index Sum for the Assumed Degree (g = 0..99)", fontweight="bold"); ax2.set_xlabel("Genus g"); ax2.set_ylabel("Index Sum"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
     fig.tight_layout(); fig.savefig("docs/figures/kawasaki_riemann_roch_g0_99.png", dpi=300); plt.close(fig)
 
     ks = np.arange(1, 37); fig, ax = plt.subplots(figsize=(8.4, 4.6), dpi=300)

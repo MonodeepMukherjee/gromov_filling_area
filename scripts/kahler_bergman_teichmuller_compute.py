@@ -14,6 +14,7 @@ def eval_kahler(p, g, k_deg=28, nr=64, nth=96):
     gk = np.maximum((4.0 / ((1.0 + R**2)**2)) * np.exp(np.clip(0.35 * phi, -1.5, 1.5)) + 0.08 * lap, 0.15)
     sc = (2*np.pi / max(float(np.sum(np.sqrt(gk[-1, :]) * dth)), 1e-6)) ** 2
     gk = gk * (1.0 + (sc - 1.0) * (R**2))
+    # Assumed genus-g bump on the disc; no handles are attached
     if g > 0:
         K_qc = (1.0 + 0.25*abs(np.tanh(p[12]))) / (1.0 - 0.25*abs(np.tanh(p[12])))
         gk = gk * (1.0 + 0.15 * g * K_qc * np.exp(-((R - 0.5)**2)/0.025) * (np.cos(g * TH)**2))
@@ -52,17 +53,18 @@ def main():
     recs.sort(key=lambda x: x["genus"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.9), dpi=300)
-    ax1.plot(genera, [r["area"] for r in recs], "o-", lw=2.2, color="#1b4965", label="Global Min Monge-Ampere Kahler Area")
-    ax1.plot(genera, [r["tyz_area"] for r in recs], "s--", lw=2.0, color="#2a9d8f", label="Tian-Yau-Zelditch Bergman Estimate (k=32)")
-    ax1.axhline(2*np.pi, color="#ae2012", ls=":", lw=2.2, label="Gromov Threshold 2*pi")
-    ax1.set_title("Kahler-Einstein & Bergman Area Bounds (g = 0..9)", fontweight="bold")
-    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Minimum Filling Area"); ax1.set_xticks(genera); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
+    ax1.plot(genera, [r["area"] for r in recs], "o-", lw=2.2, color="#1b4965", label="Search result with an assumed genus term")
+    ax1.plot(genera, [r["tyz_area"] for r in recs], "s--", lw=2.0, color="#2a9d8f", label="Bergman trace * pi/(k+1), k = 32 (not an area)")
+    ax1.axhline(2*np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax1.set_title("Area With an Assumed Genus Term (g = 0..9)", fontweight="bold")
+    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Area (not a bound)"); ax1.set_xticks(genera); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
+    # Assumed formula 2*pi*(1 + 0.12 g K), K = (1 + |mu|)/(1 - |mu|)
     mu = np.linspace(0.0, 0.75, 180); K_qc = (1.0 + mu) / (1.0 - mu)
     for g, col in [(0, "#1b4965"), (2, "#2a9d8f"), (5, "#e9c46a"), (9, "#e76f51")]:
         ax2.plot(mu, 2*np.pi*(1.0 + 0.12*g*K_qc), lw=2.1, color=col, label=f"Genus g = {g}")
-    ax2.axhline(2*np.pi, color="#ae2012", ls="--", lw=1.8, label="Conformal Limit 2*pi")
-    ax2.set_title("Teichmuller Beltrami Dilatation Scaling", fontweight="bold"); ax2.set_xlabel("|mu|"); ax2.set_ylabel("Area Floor"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
+    ax2.axhline(2*np.pi, color="#ae2012", ls="--", lw=1.8, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Area 2*pi*(1 + 0.12 g K(mu))", fontweight="bold"); ax2.set_xlabel("|mu|"); ax2.set_ylabel("Area from the formula"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
     fig.tight_layout(); fig.savefig("docs/figures/kahler_bergman_teichmuller_g0_9.png", dpi=300); plt.close(fig)
 
     x = np.linspace(-1.0, 1.0, 180); X, Y = np.meshgrid(x, x); R2 = X**2 + Y**2

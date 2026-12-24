@@ -18,7 +18,7 @@ def integrate_raychaudhuri(theta0, sigma_amp=0.0, ric_amp=1.0, l_max=0.5*np.pi, 
 def solve_penrose_genus(g):
     # Integrate inward null congruence from boundary S^1(2*pi) with critical non-trapped expansion theta0 = -4/pi
     lam, th, _ = integrate_raychaudhuri(-4.0 / np.pi, sigma_amp=0.08 * np.sqrt(g), ric_amp=1.0)
-    # Outward horizon area from pole to boundary with genus-g shear amplification
+    # Assumed area formula; the g*pi/8 term is hand-picked, so this is not a bound
     area_lb = float(2.0 * np.pi + g * (np.pi / 8.0) + 0.02 * np.sum(np.abs(th)) * (0.5 * np.pi / 300.0))
     return {"genus": g, "terminal_theta": float(th[-1]), "penrose_area": area_lb}
 
@@ -33,8 +33,8 @@ def main():
     # Left: Raychaudhuri Null Expansion Profiles theta(lambda)
     for th0, sig, col, lbl in [
         (-4.0 / np.pi, 0.0, "#1b4965", "Critical Hemisphere (theta_0 = -4/pi)"),
-        (-4.0 / np.pi, 0.35, "#2a9d8f", "Genus-g Shear Focusing (sigma > 0)"),
-        (-2.6, 0.0, "#ae2012", "Over-Trapped Caustic Collapse (Area < 2*pi)"),
+        (-4.0 / np.pi, 0.35, "#2a9d8f", "With shear (sigma = 0.35)"),
+        (-2.6, 0.0, "#ae2012", "Faster Collapse (theta_0 = -2.6)"),
     ]:
         lam, th, _ = integrate_raychaudhuri(th0, sigma_amp=sig)
         ax1.plot(lam / (0.5 * np.pi), th, lw=2.1, color=col, label=lbl)
@@ -43,11 +43,11 @@ def main():
     ax1.set_xlabel("Normalized Affine Parameter lambda / (pi/2)"); ax1.set_ylabel("Null Expansion theta(lambda)")
     ax1.set_ylim(-14, 1); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.0)
 
-    # Right: Penrose-Hawking Horizon Filling Area Bounds across Genus 0..99
-    ax2.plot(genera, [r["penrose_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Penrose Horizon Area Floor (g = 0..99)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Penrose Caustic Barrier 2*pi")
-    ax2.set_title("Penrose Incompleteness & Horizon Area Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Minimum Filling Area")
+    # Right: assumed area formula across genus 0..99
+    ax2.plot(genera, [r["penrose_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Assumed 2*pi + g*pi/8 + 0.02 int |theta|")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Area Formula (g = 0..99), Not a Bound", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout(); fig.savefig("docs/figures/penrose_incompleteness_g0_99.png", dpi=300); plt.close(fig)

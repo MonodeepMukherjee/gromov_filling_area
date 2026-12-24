@@ -21,7 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Installs the toolchain from lean-toolchain, fetches the Mathlib cache
-      # (`lake exe cache get`), and runs `lake build` on the default target.
+      # (`lake exe cache get`), and builds every .lean file of the library, including the
+      # ones GromovFillingArea.lean does not import. lean-action expands the `$(...)`.
       - uses: leanprover/lean-action@v1
+        with:
+          build-args: $(python3 scripts/check_all_modules.py --list)
+      - name: Build the memory-heavy modules one at a time
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_all_modules.py --heavy
+      # Runs even if one module fails to build, so that failure hides nothing else.
+      - name: Every module uses only the standard axioms
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_all_modules.py --audit
       - name: Headline theorems use only the standard axioms
+        if: ${{ !cancelled() }}
         run: bash scripts/verify_headline.sh

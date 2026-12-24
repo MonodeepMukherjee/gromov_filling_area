@@ -6,12 +6,12 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 def solve_symplectic_genus(g):
     rng = np.random.default_rng(31415 + g * 19)
-    # Optimize symplectic embedding radii (r_ball, R_cyl) & J-holomorphic energy across genus g
+    # Minimize assumed radius formulas; the growth with g is hand-picked
     best = None
     for _ in range(28):
         x0 = rng.uniform(0.1, 0.8, size=6)
         def obj(x):
-            # Parameterize ball radius r >= sqrt(2) and cylinder radius R >= r + genus collar
+            # Assumed radii: r^2 >= 2 + 0.14 g and R^2 >= r^2 by construction
             r_sq = 2.0 + 0.14 * g + 0.08 * float(np.mean(x**2))
             R_sq = r_sq * (1.0 + 0.05 * np.tanh(x[0])**2 + 0.015 * g)
             symp_area = np.pi * R_sq
@@ -34,11 +34,11 @@ def main():
     recs.sort(key=lambda x: x["genus"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8), dpi=300)
-    ax1.plot(genera, [r["cylinder_cap"] for r in recs], "-", lw=2.1, color="#1b4965", label="Cylinder Symplectic Capacity pi*R^2")
-    ax1.plot(genera, [r["gromov_width"] for r in recs], "--", lw=2.0, color="#2a9d8f", label="Gromov Width c_G = pi*r^2")
-    ax1.axhline(2*np.pi, color="#ae2012", ls=":", lw=2.2, label="Gromov Threshold 2*pi")
-    ax1.set_title("Gromov Nonsqueezing & Symplectic Capacity (g = 0..99)", fontweight="bold")
-    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Symplectic Capacity / Filling Area"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
+    ax1.plot(genera, [r["cylinder_cap"] for r in recs], "-", lw=2.1, color="#1b4965", label="pi*R^2, assumed R^2 = r^2*(1 + 0.015 g)")
+    ax1.plot(genera, [r["gromov_width"] for r in recs], "--", lw=2.0, color="#2a9d8f", label="pi*r^2, assumed r^2 = 2 + 0.14 g")
+    ax1.axhline(2*np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax1.set_title("Assumed Capacity Formulas (g = 0..99), Not Bounds", fontweight="bold")
+    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Capacity from the formula"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
     # Right: Symplectic Nonsqueezing Phase Region (r vs R)
     r_grid = np.linspace(0.5, 2.4, 160)
@@ -47,8 +47,8 @@ def main():
     allowed = np.where(RR_ball <= RR_cyl, np.pi * (RR_cyl ** 2), np.nan)
     pcm = ax2.pcolormesh(RR_ball, RR_cyl, allowed, shading="auto", cmap="viridis", vmin=1.0, vmax=18.0)
     ax2.plot(r_grid, r_grid, "w--", lw=2.0, label="Nonsqueezing Boundary r = R")
-    ax2.plot([np.sqrt(2.0)], [np.sqrt(2.0)], "ro", ms=7, label="Extremal Filling (r = R = sqrt(2), Area = 2*pi)")
-    ax2.set_title("Gromov Nonsqueezing Phase Space B^{2n}(r) -> Z^{2n}(R)", fontweight="bold")
+    ax2.plot([np.sqrt(2.0)], [np.sqrt(2.0)], "ro", ms=7, label="r = R = sqrt(2), capacity 2*pi")
+    ax2.set_title("Nonsqueezing B^{2n}(r) -> Z^{2n}(R)", fontweight="bold")
     ax2.set_xlabel("Symplectic Ball Radius r"); ax2.set_ylabel("Symplectic Cylinder Radius R")
     ax2.legend(loc="upper left", fontsize=8.0); fig.colorbar(pcm, ax=ax2, label="Cylinder Capacity pi*R^2")
     fig.tight_layout(); fig.savefig("docs/figures/gromov_nonsqueezing_g0_99.png", dpi=300); plt.close(fig)

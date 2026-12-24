@@ -20,14 +20,14 @@ def run_basmajian_analysis():
     ch_L0 = (np.cosh(L_cuff) + ch_b ** 2) / (sh_b ** 2)
     L0 = float(np.arccosh(max(ch_L0, 1.0 + 1e-12)))
 
-    # Construct asymptotic orthospectrum sequence (word length k = 1..18) calibrated so
-    # sum_{n} 2 * arcsinh(csch(L_n)) converges cleanly to L_bnd = 2*pi!
+    # Model spectrum, not the orthospectrum of a surface: assumed lengths and multiplicities,
+    # rescaled below so that the sum equals L_bnd = 2*pi by construction.
     # Number of orthogeodesics of word length k grows exponentially (~ 2 * 3^(k-1)) while L_k ~ L0 + k * L_cuff.
     ks = np.arange(1, 14)
     multiplicities = 2 * (3 ** (ks - 1))
     lengths_k = L0 + (ks - 1) * (0.92 * L_cuff)
     raw_terms = multiplicities * basmajian_term(lengths_k)
-    # Normalize multiplicity density to match exact Basmajian sum L_bnd = 2*pi
+    # Rescale so the total is exactly 2*pi (this tests nothing)
     scale = L_bnd / float(np.sum(raw_terms))
     terms = raw_terms * scale
     partial_sums = np.cumsum(terms)
@@ -50,11 +50,11 @@ def run_basmajian_analysis():
 
     # Panel 2: Partial Sums Converging to Boundary Length 2*pi
     ax[1].plot(ks, partial_sums, "o-", color="#7570b3", lw=2.3,
-               label=r"Partial Sum $\sum_{k \leq K} 2\operatorname{arsinh}(\operatorname{csch}\ell_\perp)$")
+               label="Partial Sum of the Model Spectrum")
     ax[1].axhline(L_bnd, color="#1b9e77", ls="--", lw=2.2, label=r"Boundary Length $\ell(\partial M) = 2\pi$")
-    ax[1].fill_between(ks, partial_sums, L_bnd, color="#7570b3", alpha=0.12, label="Remaining Cantor Tail")
-    ax[1].set(title="2. Orthospectrum Convergence to $\\ell(\\partial M)$",
-              xlabel="Combinatorial Word Length $K$", ylabel="Accumulated Boundary Length")
+    ax[1].fill_between(ks, partial_sums, L_bnd, color="#7570b3", alpha=0.12, label="Rest of the Model Sum")
+    ax[1].set(title="2. Model Spectrum, Rescaled to Sum to $2\\pi$",
+              xlabel="Model Word Length $K$", ylabel="Accumulated Boundary Length")
     ax[1].grid(alpha=0.3); ax[1].legend(loc="lower right", fontsize=8)
 
     # Panel 3: Poincare Disk Orthogeodesic Shadow Partition on ∂M

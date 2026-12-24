@@ -1,6 +1,6 @@
 {
   "ideal_tet_volume_v3": 1.0149416,
   "genus_2_area_hyp": 18.84956,
-  "genus_2_convex_core_vol_lb": 9.5656,
+  "genus_2_assumed_core_vol": 9.5656,
   "plot": "visualizations/poincare_ball_genus2_h3.png"
 }

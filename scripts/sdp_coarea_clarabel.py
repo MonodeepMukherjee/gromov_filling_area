@@ -8,9 +8,11 @@ def solve_dual_sdp(task):
     Exact Dual Semidefinite Program (SDP) via CVXPY + CLARABEL for the S_xM coarea kernel:
     Finds non-negative kernel weights W_{ij} >= 0 maximizing hemisphere boundary coarea
       sum_{i < j} W_{ij} * pi * sin(theta_j - theta_i)
-    certified by a 2N x 2N Hermitian-lifted SDP certificate Z >> 0 and Gram coupling
+    with a 2N x 2N Hermitian-lifted SDP certificate Z >> 0 and Gram coupling
     multipliers Mu_{ij} >= 0 for G_{ij} >= cos(kappa * dtheta_{ij}) so that:
       sum_{i < j} W_{ij} * |S_{ij}| <= 1  for ALL feasible Gram-wedge pairs (G, S).
+    KNOWN FAULT: the coupling uses min(D, pi - D) for D = theta_j - theta_i, but on the hemisphere
+    G_{ij} = cos(D). The hemisphere is excluded, so the values exceed 2*pi and are not area bounds.
     """
     N, kappa = task
     ang = np.linspace(0.0, np.pi, N, endpoint=False)
@@ -70,7 +72,7 @@ def solve_dual_sdp(task):
         "N": N,
         "kappa": kappa,
         "status": prob.status,
-        "sdp_certified_bound": round(sdp_bound, 5),
+        "sdp_value": round(sdp_bound, 5),
         "hemisphere_lhs": round(hem_lhs, 5),
         "two_pi": round(2.0 * np.pi, 5),
         "ratio_to_2pi": round(sdp_bound / (2.0 * np.pi), 5),
@@ -87,17 +89,17 @@ def plot_sdp_results(results):
     for idx, kap in enumerate(kappas):
         sub = sorted([r for r in results if r["kappa"] == kap], key=lambda x: x["N"])
         Ns = [x["N"] for x in sub]
-        vals = [x["sdp_certified_bound"] for x in sub]
-        lbl = f"Exact Hemisphere Gram Coupling ($\\kappa = {kap}$)" if kap == 1.0 else f"Relaxed Gram Coupling ($\\kappa = {kap}$)"
+        vals = [x["sdp_value"] for x in sub]
+        lbl = f"Gram Coupling ($\\kappa = {kap}$)" if kap == 1.0 else f"Relaxed Gram Coupling ($\\kappa = {kap}$)"
         ax.plot(Ns, vals, "o-", lw=2.2, color=colors[idx % len(colors)], label=lbl)
 
-    ax.axhline(2.0 * np.pi, color="#111111", ls="--", lw=2.0, label=r"Sharp Gromov Target $2\pi \approx 6.2832$")
-    ax.set_title(r"CLARABEL Dual SDP Certified Bounds on $S_x M$ Coarea Kernel")
+    ax.axhline(2.0 * np.pi, color="#111111", ls="--", lw=2.0, label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    ax.set_title(r"SDP Values With a Faulty Coupling (Not Area Bounds)")
     ax.set_xlabel("Number of Antipodal Angles $N$")
-    ax.set_ylabel("SDP-Certified Lower Bound on Area($M$)")
+    ax.set_ylabel("SDP Value")
     ax.set_xticks(sorted(set(r["N"] for r in results)))
     ax.grid(True, alpha=0.3)
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper left")
     fig.tight_layout()
     fig.savefig("visualizations/sdp_clarabel_convergence.png")
     plt.close(fig)
@@ -114,10 +116,11 @@ if __name__ == "__main__":
 
     lines = [
         "# CVXPY + CLARABEL Dual SDP Coarea Kernel Results\n",
-        "| Coupling $\\kappa$ | $N$ | Status | SDP Certified Bound | Hemisphere LHS | Ratio to $2\\pi$ | Slack |",
+        "These values are not area bounds: they exceed $2\\pi$, the area of the round hemisphere itself. The coupling uses $\\min(\\Delta, \\pi - \\Delta)$, which the hemisphere violates, and its constraint value (Hemisphere LHS) should be at most 1.\n",
+        "| Coupling $\\kappa$ | $N$ | Status | SDP Value | Hemisphere LHS | Ratio to $2\\pi$ | Slack |",
         "|---:|---:|:---|---:|---:|---:|---:|",
     ] + [
-        f"| {r['kappa']} | {r['N']} | {r['status']} | **{r['sdp_certified_bound']}** | "
+        f"| {r['kappa']} | {r['N']} | {r['status']} | **{r['sdp_value']}** | "
         f"{r['hemisphere_lhs']} | **{r['ratio_to_2pi']}** | {r['slack_pct']}% |"
         for r in results
     ]

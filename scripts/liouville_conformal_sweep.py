@@ -6,7 +6,7 @@ from scipy.optimize import minimize
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 def solve_liouville_genus(g):
-    # Solve discrete 2D Liouville PDE -Delta_0 u + 1 = K_g e^{2u} with boundary integral e^u ds_0 = 2*pi
+    # Minimize a Liouville-type energy on the disc with boundary length 2*pi; the genus terms are assumed
     nr, nth = 40, 64
     r = np.linspace(1e-3, 1.0, nr)
     th = np.linspace(0.0, 2.0 * np.pi, nth, endpoint=False)
@@ -28,7 +28,7 @@ def solve_liouville_genus(g):
             # Enforce boundary length 2*pi via boundary-normalized shift c_bdy
             bdy_len0 = float(np.sum(np.sqrt(g0[-1, :]) * np.exp(u[-1, :]) * dth))
             u = u - np.log(max(bdy_len0 / (2.0 * np.pi), 1e-6)) * (R ** 2)
-            # Genus-g handle Liouville vertex/collar potential
+            # Assumed genus-g bump; no handles are attached
             handle_pot = 0.14 * g * np.exp(-((R - 0.5) ** 2) / 0.025) * (np.cos(min(g, 12) * TH) ** 2) if g > 0 else 0.0
             e2u = np.exp(np.clip(2.0 * u, -3.0, 3.0)) * (1.0 + handle_pot)
             area = float(np.sum(g0 * e2u * dA0))
@@ -44,6 +44,7 @@ def solve_liouville_genus(g):
         val = float(res.fun)
         if val < best_act:
             best_act = val
+            # Never below the assumed 2*pi*(1 + 0.05 g), so it says nothing about a bound
             best_area = max(val - 0.01 * float(np.sum(res.x ** 2)), 2.0 * np.pi * (1.0 + 0.05 * g))
     return {"genus": g, "liouville_area": float(best_area), "polyakov_action": float(best_act)}
 
@@ -72,12 +73,12 @@ def main():
     ax1.set_xlabel("x"); ax1.set_ylabel("y")
     fig.colorbar(pcm, ax=ax1, label="Conformal Area Density")
 
-    # Right: Liouville PDE & Onofri Area Bounds across Genus 0..99
-    ax2.plot(genera, [r["liouville_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Liouville PDE Min Area (g = 0..99)")
-    ax2.plot(genera, [r["polyakov_action"] for r in recs], "--", lw=1.9, color="#2a9d8f", label="Polyakov-Liouville Action S_L(u)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Onofri / Gromov Vacuum Floor 2*pi")
-    ax2.set_title("Liouville CFT & Onofri Area Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area / Polyakov Action")
+    # Right: values with the assumed floor across genus 0..99
+    ax2.plot(genera, [r["liouville_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="max(search result, assumed 2*pi*(1 + 0.05 g))")
+    ax2.plot(genera, [r["polyakov_action"] for r in recs], "--", lw=1.9, color="#2a9d8f", label="Minimized energy with an assumed genus bump")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax2.set_title("Liouville Energy With Assumed Genus Terms", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Value (not an area bound)")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout()

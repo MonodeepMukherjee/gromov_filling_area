@@ -128,15 +128,15 @@ ax3.set_ylabel("$x_2$")
 ax3.grid(alpha=0.2)
 ax3.legend(fontsize=8.5, loc="upper right")
 
-# Panel D: Discrete N-Point Kuratowski Polyhedral Filling Convergence to 2*pi
+# Panel D: assumed formula 2*pi*(1 + pi^2 / (6 N^2)), not computed from a polyhedral filling
 ax4 = fig.add_subplot(2, 2, 4)
 ax4.plot(Ns, kuratowski_cone_areas, color="#ff9900", marker="o", lw=2.4, markersize=7,
-         label="Discrete $\\ell_\\infty^N$ Kuratowski Filling Area")
-ax4.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=2.0, label="Gromov Exact $L^\\infty$ FillVol ($2\\pi \\approx 6.28319$)")
+         label="Assumed $2\\pi(1 + \\pi^2 / 6N^2)$")
+ax4.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=2.0, label="Round Hemisphere ($2\\pi \\approx 6.28319$)")
 ax4.fill_between(Ns, 2 * np.pi, kuratowski_cone_areas, color="#ff9900", alpha=0.2)
-ax4.set_title("Kuratowski $\\ell_\\infty^N$ Polyhedral Retraction Convergence to $2\\pi$", fontsize=12, fontweight="bold")
+ax4.set_title("Assumed Area Formula for $N$ Boundary Points (Not Computed)", fontsize=12, fontweight="bold")
 ax4.set_xlabel("Number of Boundary Sample Vertices $N$ on $S^1$")
-ax4.set_ylabel("Busemann Filling Area in $\\ell_\\infty^N$")
+ax4.set_ylabel("Area From the Formula")
 ax4.grid(alpha=0.2)
 ax4.legend(fontsize=9)
 

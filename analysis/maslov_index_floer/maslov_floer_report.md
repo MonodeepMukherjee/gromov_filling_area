@@ -1,6 +1,8 @@
 # Maslov Index, Bohr–Sommerfeld Quantization & Lagrangian Floer Attack
 
-| Quantum / Floer Mode $n$ | Maslov Index $\mu$ | Half-Sweep Caustic Action $2\pi(n + \mu/4)$ | Full-Cycle Floer Action $2\pi(n + 1)$ | Ratio to $2\pi$ Floor |
+This table lists the Bohr–Sommerfeld formulas $2\pi(n + \mu/4)$ and $2\pi(n + 1)$. It gives no area bound for fillings, and the genus dependence in the plot is an assumed formula. For genus $\geq 2$ the bound $2\pi$ is open.
+
+| Quantum / Floer Mode $n$ | Maslov Index $\mu$ | Half-Sweep Caustic Action $2\pi(n + \mu/4)$ | Full-Cycle Floer Action $2\pi(n + 1)$ | Ratio to $2\pi$ |
 | :---: | :---: | :---: | :---: | :---: |
 | 0 | 2 | 3.14159 | 6.28319 | 1.00 |
 | 1 | 2 | 9.42478 | 12.56637 | 2.00 |

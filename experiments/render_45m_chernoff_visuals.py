@@ -50,7 +50,7 @@ bins = np.linspace(min(allv) - 1e-3, max(allv) + 1e-3, 60)
 for g in range(4):
     v = [r["area_total"] for r in rows if r["g"] == g]
     a.hist(v, bins=bins, alpha=0.55, color=C[g], label=f"g={g}")
-a.axvline(2 * np.pi, color="k", ls="--", label="2π floor")
+a.axvline(2 * np.pi, color="k", ls="--", label="round hemisphere 2π")
 a.set(title="Area (spherical excess + handles)", xlabel="area")
 a.legend(fontsize=8)
 

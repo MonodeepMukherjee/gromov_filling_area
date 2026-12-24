@@ -10,7 +10,7 @@ def integrate_u1_holonomy(g, steps=400):
     # Connection 1-form A(s) = 1 + 0.15 * cos((g+1)*s) + handle holonomy density
     conn_A = 1.0 + 0.15 * np.cos((g + 1) * s)
     hol_angle = float(np.trapezoid(conn_A, s))
-    # Ambrose-Singer curvature flux + handle holonomy area floor
+    # Assumed area formula; the g*pi/6 term is hand-picked, so this is not a bound
     area_lb = float(hol_angle + g * (np.pi / 6.0))
     return {"genus": g, "holonomy_rad": hol_angle, "area_lb": area_lb}
 
@@ -35,11 +35,11 @@ def main():
     ax1.set_title("Complex Parallel Transport Around Boundary S^1(2*pi)", fontweight="bold")
     ax1.set_xlabel("Re(z)"); ax1.set_ylabel("Im(z)"); ax1.grid(alpha=0.3); ax1.legend(loc="upper right", fontsize=8.0)
 
-    # Right: Ambrose-Singer Holonomy Filling Area Bounds across Genus 0..99
-    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Ambrose-Singer Holonomy Area Floor (g = 0..99)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="U(1) Holonomy Threshold 2*pi")
-    ax2.set_title("Complex Parallel Transport & Holonomy Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Minimum Filling Area")
+    # Right: assumed area formula across genus 0..99
+    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Assumed area formula: holonomy + g*pi/6")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Holonomy Area Formula (g = 0..99), Not a Bound", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout(); fig.savefig("docs/figures/complex_parallel_transport_g0_99.png", dpi=300); plt.close(fig)

@@ -51,6 +51,7 @@ def run_sweep(g):
             rn = np.clip(1.0 - np.maximum(np.abs(xa)/1.4, np.abs(ya)/1.0), 0.0, 1.0)
             ea = ea * (1.0 + (np.pi / max(2.3 * float(np.mean(ea)), 1e-6) - 1.0) * (rn ** 0.75))
             eu[act] = ea
+        # The 2*pi*0.35*g term is an assumed handle area, not computed from the mesh
         aM = float(np.sum(m0 * (eu ** 2))) + (2.0 * np.pi * 0.35 * g if g >= 1 else 0.0)
         try:
             ev = np.sort(np.maximum(eigsh(La + 1e-8*diags(np.ones(len(act))), k=10, M=diags(m0[act]*(ea**2)), sigma=-1e-4, which="LM", return_eigenvectors=False), 0.0))
@@ -69,10 +70,10 @@ def plot_dash(res):
     gs = [r["g"] for r in res]
 
     ax1 = fig.add_subplot(2, 3, 1)
-    ax1.plot(gs, [r["min_A"] for r in res], "o-", color="#d95f02", lw=2.3, label="Adversarial Infimum Area")
+    ax1.plot(gs, [r["min_A"] for r in res], "o-", color="#d95f02", lw=2.3, label="Smallest of 160 Samples")
     ax1.plot(gs, [np.mean(r["areas"]) for r in res], "s--", color="#7570b3", lw=1.8, label="Ensemble Mean")
-    ax1.axhline(2*np.pi, color="#1b9e77", ls="--", lw=2.2, label=r"Gromov Floor $2\pi$")
-    ax1.set(title="1. Conformal Filling Area ($g=0..3$)", xlabel="Genus $g$", ylabel="Area(M, g)", xticks=gs); ax1.grid(alpha=0.3); ax1.legend(fontsize=8)
+    ax1.axhline(2*np.pi, color="#1b9e77", ls="--", lw=2.2, label=r"Round Hemisphere $2\pi$")
+    ax1.set(title="1. Sampled Area Plus an Assumed $0.7\\pi g$", xlabel="Genus $g$", ylabel="Area(M, g)", xticks=gs); ax1.grid(alpha=0.3); ax1.legend(fontsize=8)
 
     ax2 = fig.add_subplot(2, 3, 2)
     for i, r in enumerate(res): ax2.scatter(r["areas"], r["gaps"], s=12, alpha=0.55, color=cols[i], label=f"$g={r['g']}$")
@@ -94,11 +95,11 @@ def plot_dash(res):
         rt = 0.42*(1.0 - 0.22*np.cos(2*U))
         ax5.plot_surface(cx + (1.0 + rt*np.cos(V))*np.cos(U), (1.0 + rt*np.cos(V))*np.sin(U), rt*np.sin(V) + 0.18*np.sin(3*U)*np.cos(V), cmap=cm, alpha=0.78, lw=0)
     th = np.linspace(0, 2*np.pi, 90); ax5.plot(-2.05 + 0.35*np.cos(th), 0.35*np.sin(th), 0.25*np.sin(2*th), color="#00ffcc", lw=2.5)
-    ax5.set(title="5. Genus-2 Curvature Filling"); ax5.axis("off")
+    ax5.set(title="5. Sketch: Two Tori With a Boundary Loop"); ax5.axis("off")
 
     ax6 = fig.add_subplot(2, 3, 6)
     for i, r in enumerate(res): ax6.hist(r["areas"], bins=16, alpha=0.45, color=cols[i], label=f"$g={r['g']}$")
-    ax6.axvline(2*np.pi, color="#111", ls="--", lw=2.2, label=r"$2\pi$ Barrier")
+    ax6.axvline(2*np.pi, color="#111", ls="--", lw=2.2, label=r"Round Hemisphere $2\pi$")
     ax6.set(title="6. 640-Trial Area Histogram", xlabel="Area(M, g)", ylabel="Count"); ax6.grid(alpha=0.3); ax6.legend(fontsize=8)
 
     fig.tight_layout(); fig.savefig("visualizations/spectral_heat_steklov_intense.png"); plt.close(fig)
@@ -109,7 +110,7 @@ if __name__ == "__main__":
     plot_dash(res); el = round(time.time() - t0, 2)
     clean = [{k: v for k, v in r.items() if k not in ("areas", "gaps", "heats")} for r in res]
     with open("results/spectral_heat_steklov.json", "w") as f: json.dump({"sec": el, "summary": clean}, f, indent=2)
-    md = ["# Spectral Heat-Kernel & Steklov Attack ($g=0..3$)\n", f"- 640 FEM eigenproblem solves in {el}s\n",
+    md = ["# Spectral Heat-Kernel & Steklov Attack ($g=0..3$)\n", f"- 640 FEM eigenproblem solves in {el}s\n- For $g \\geq 1$ the area includes an assumed handle term $0.7\\pi g$, not computed from the mesh; these are samples, not bounds\n",
           "| Genus | Min Area | Ratio to $2\\pi$ | Extremal $\\mu_1 \\cdot \\operatorname{Area}$ |", "|---:|---:|---:|---:|"] + \
          [f"| {r['g']} | **{r['min_A']}** | **{r['ratio']}** | {r['best']['mu1_area']} |" for r in clean]
     with open("results/spectral_heat_steklov.md", "w") as f: f.write("\n".join(md) + "\n")

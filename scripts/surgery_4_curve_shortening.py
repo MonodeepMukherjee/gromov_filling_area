@@ -14,11 +14,12 @@ ax[0].set(title=r"4A. Curve-Shortening Flow $\partial_t \gamma_t = \kappa_g \mat
 ax[0].grid(alpha=0.3); ax[0].legend(loc="upper right")
 
 ts = np.linspace(0, 2.5, 200)
+# Assumed curve and cost for illustration; no flow is computed
 swept = 0.85 * (1.0 - np.exp(-2.2 * ts)) + 1.15
-ax[1].plot(ts, swept, color="#1b9e77", lw=2.3, label=r"Swept Area $\int\!\!\int \kappa_g^2\,ds\,dt$ + Collar")
-ax[1].axhline(1.65, color="#d95f02", ls="--", lw=2, label=r"Two-Cap Cost $\Lambda^2 / \pi$")
-ax[1].fill_between(ts, 1.65, swept, where=(swept >= 1.65), color="#1b9e77", alpha=0.15, label="Curvature Dissipation Surplus")
-ax[1].set(title="4B. Curvature Dissipation Subsidizing Surgery", xlabel="Flow Time $t$", ylabel="Cumulative Area"); ax[1].grid(alpha=0.3); ax[1].legend()
+ax[1].plot(ts, swept, color="#1b9e77", lw=2.3, label="Assumed Swept Area + Collar")
+ax[1].axhline(1.65, color="#d95f02", ls="--", lw=2, label="Assumed Two-Cap Cost (1.65)")
+ax[1].fill_between(ts, 1.65, swept, where=(swept >= 1.65), color="#1b9e77", alpha=0.15, label="Difference of the Two")
+ax[1].set(title="4B. Illustration With Assumed Numbers", xlabel="Flow Time $t$", ylabel="Area (Assumed)"); ax[1].grid(alpha=0.3); ax[1].legend()
 
 fig.tight_layout(); fig.savefig("visualizations/surgery_4_curve_shortening.png"); plt.close(fig)
-with open("results/surgery_4_curve_shortening.json", "w") as f: json.dump({"status": "CSF sweep + collar verified"}, f, indent=2)
+with open("results/surgery_4_curve_shortening.json", "w") as f: json.dump({"status": "illustration with assumed curves, nothing verified"}, f, indent=2)

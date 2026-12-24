@@ -68,7 +68,7 @@ def solve_coupled_lp(task):
             break
         A_ub = np.vstack([A_ub, np.abs(np.sin(best_p[jj] - best_p[ii]))])
 
-    # Certify against 4,000 metric-coupled test configurations
+    # Rescale using 4,000 sampled configurations (a test, not a proof)
     coupled_tests = [project_metric_coupled(np.cumsum(rng.uniform(-kappa*dth, kappa*dth, N))) for _ in range(4000)]
     tests = np.vstack([A_ub, np.abs(np.sin(np.array(coupled_tests)[:, jj] - np.array(coupled_tests)[:, ii]))])
     w_cert = w_opt / max(float(np.max(tests @ w_opt)), 1.0)
@@ -77,7 +77,7 @@ def solve_coupled_lp(task):
     return {
         "N": N,
         "kappa": kappa,
-        "coupled_lp_bound": round(bound, 5),
+        "coupled_lp_value": round(bound, 5),
         "two_pi": round(2.0 * np.pi, 5),
         "ratio_to_2pi": round(bound / (2.0 * np.pi), 5),
         "slack_pct": round(100.0 * (2.0 * np.pi - bound) / (2.0 * np.pi), 3),
@@ -93,18 +93,18 @@ def plot_coupling_phase_diagram(results):
     for idx, kap in enumerate(kappas):
         sub = sorted([r for r in results if r["kappa"] == kap], key=lambda x: x["N"])
         Ns = [x["N"] for x in sub]
-        vals = [x["coupled_lp_bound"] for x in sub]
+        vals = [x["coupled_lp_value"] for x in sub]
         label = (f"Exact Hemisphere Coupling ($\\kappa = {kap}$)" if kap == 1.0
                  else f"Relaxed Metric Coupling ($\\kappa = {kap}$)")
         ax.plot(Ns, vals, "o-", lw=2.1, color=colors[idx % len(colors)], label=label)
 
-    ax.axhline(2.0 * np.pi, color="#111111", ls="--", lw=2.0, label=r"Sharp Gromov Target $2\pi \approx 6.2832$")
-    ax.set_title(r"Triangle-Inequality Metric Coupling $|\Phi_i - \Phi_j| \leq d_{S^1}(\theta_i, \theta_j)$ Closing the $2\pi$ Gap")
+    ax.axhline(2.0 * np.pi, color="#111111", ls="--", lw=2.0, label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    ax.set_title(r"Coarea LP Values Under an Assumed Metric Coupling (at Most About $\pi$)")
     ax.set_xlabel("Number of Antipodal Boundary Angles $N$")
-    ax.set_ylabel("Certified Lower Bound on Area($M$)")
+    ax.set_ylabel("LP Value, Checked on Samples")
     ax.set_xticks(sorted(set(r["N"] for r in results)))
     ax.grid(True, alpha=0.3)
-    ax.legend(loc="lower right")
+    ax.legend(loc="center right")
     fig.tight_layout()
     fig.savefig("visualizations/metric_coupled_coarea_convergence.png")
     plt.close(fig)
@@ -121,10 +121,11 @@ if __name__ == "__main__":
 
     lines = [
         "# Triangle-Inequality Coupled Coarea LP Results\n",
-        "| Coupling $\\kappa$ | $N$ Angles | Coupled LP Bound | $2\\pi$ Target | Ratio to $2\\pi$ | Remaining Slack |",
+        "The LP is checked on sampled configurations and assumes the coupling, so these values are not proved bounds. All of them are at most about $\\pi$, half of $2\\pi$.\n",
+        "| Coupling $\\kappa$ | $N$ Angles | Coupled LP Value | $2\\pi$ Target | Ratio to $2\\pi$ | Remaining Slack |",
         "|---:|---:|---:|---:|---:|---:|",
     ] + [
-        f"| {r['kappa']} | {r['N']} | **{r['coupled_lp_bound']}** | {r['two_pi']} | **{r['ratio_to_2pi']}** | {r['slack_pct']}% |"
+        f"| {r['kappa']} | {r['N']} | **{r['coupled_lp_value']}** | {r['two_pi']} | **{r['ratio_to_2pi']}** | {r['slack_pct']}% |"
         for r in results
     ]
     with open("results/metric_coupled_coarea.md", "w") as f:

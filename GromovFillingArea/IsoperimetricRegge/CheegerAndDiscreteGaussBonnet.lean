@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Cheeger Bisection Area Bound & Discrete Regge Gauss–Bonnet Deficit Formula
@@ -21,9 +23,12 @@ fillings `(M_g, g)` of arbitrary genus `g ≥ 0` bounded by `∂M_g ≅ S¹`:
    then `2 * Real.pi ≤ area_M`.
 3. **Discrete Regge Gauss–Bonnet Topological Deficit Formula (`discrete_gauss_bonnet_genus`):**
    For a bordered genus-`g` polyhedral surface with one boundary component (`χ(M_g) = 1 - 2g`),
-   if the vertex curvature deficits `ε : V → ℝ` satisfy `∑ v ∈ s, ε v = 2 * Real.pi * (1 - 2 * (g : ℝ))`,
+   if the vertex curvature deficits `ε : V → ℝ` satisfy
+   `∑ v ∈ s, ε v = 2 * Real.pi * (1 - 2 * (g : ℝ))`,
    then the total deficit equals `2 * Real.pi` at `g = 0` and `-2 * Real.pi` at `g = 1`.
 -/
+
+@[expose] public section
 
 open Finset BigOperators
 
@@ -55,15 +60,15 @@ theorem antipodal_bisection_to_filling_area
     linarith
   exact le_trans (cheeger_bisection_area_bound h h_pos h_cap) h_div
 
-/-- **Buser–Cheeger Spectral Gap Lower Bound (`0 < h → h² / 4 ≤ λ₁`):**
+/-- **Buser–Cheeger Spectral Gap Lower Bound (`0 < h → h² / 4 ≤ lam₁`):**
 If `h(M_g) ≥ 2π / area_M` and `area_M > 0`, Buser's dual bound gives a positive lower
-bound on the first Neumann eigenvalue `λ₁`. -/
+bound on the first Neumann eigenvalue `lam₁`. -/
 theorem buser_spectral_lower_bound
-    (h area_M λ₁ : ℝ)
+    (h area_M lam₁ : ℝ)
     (h_area_pos : 0 < area_M)
     (h_cheeger_lb : (2 * Real.pi) / area_M ≤ h)
-    (h_buser : h ^ 2 / 4 ≤ λ₁) :
-    Real.pi ^ 2 / area_M ^ 2 ≤ λ₁ := by
+    (h_buser : h ^ 2 / 4 ≤ lam₁) :
+    Real.pi ^ 2 / area_M ^ 2 ≤ lam₁ := by
   have h_pos_ratio : 0 ≤ (2 * Real.pi) / area_M := by positivity
   have h_sq : ((2 * Real.pi) / area_M) ^ 2 ≤ h ^ 2 := by
     nlinarith

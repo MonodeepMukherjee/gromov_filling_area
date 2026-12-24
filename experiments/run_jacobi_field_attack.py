@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2, HPI = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi, np.pi / 2
 os.makedirs(OUT, exist_ok=True); os.makedirs("GromovFillingArea", exist_ok=True); plt.style.use("dark_background")
@@ -17,7 +18,7 @@ for i in range(len(s) - 1):
 y_hyp = np.sinh(1.35 * S) / 1.35
 
 a_hem, a_var, a_hyp = [float(np.trapezoid(np.trapezoid(y, th, axis=1), s)) for y in (y_hem, y_var, y_hyp)]
-b_var = float(itg.simpson(y_var[-1, :], x=th))
+b_var, b_hyp = [float(itg.simpson(y[-1, :], x=th)) for y in (y_var, y_hyp)]
 kappas = np.linspace(1e-4, 2.5, 200); hyp_areas = PI2 * (np.cosh(kappas * HPI) - 1.0) / (kappas**2)
 
 # 2. 600 DPI 4-Panel Hyperbolic Jacobi & Rauch Plate
@@ -29,19 +30,19 @@ ax = axes[0, 0]
 plt.colorbar(ax.contourf(Xc, Yc, Jc, 45, cmap="viridis"), ax=ax, fraction=0.046, pad=0.03).ax.tick_params(labelsize=6)
 for k in range(0, len(th), 15): ax.plot(X[:, k], Y[:, k], color="#fff", lw=0.45, alpha=0.4)
 ax.add_patch(plt.Circle((0, 0), 1, color="#fde74c", fill=False, lw=1.4)); ax.set(xlim=(-1.05, 1.05), ylim=(-1.05, 1.05), aspect="equal"); ax.axis("off")
-ax.set_title(f"Anisotropic Jacobi Amplitude y(s,θ)\nℓ(∂M)={b_var:.4f} | Area={a_var:.5f} ≥ 2π", fontsize=8.3)
+ax.set_title(f"Anisotropic Jacobi Amplitude y(s,θ)\nℓ(∂M)={b_var:.4f} | Area={a_var:.5f} ({versus_two_pi(a_var)})", fontsize=8.3)
 
 ax = axes[0, 1]
 ax.plot(s, y_hyp[:, 0], "#ff4d6d", lw=1.8, label=f"Hyperbolic sinh(κs)/κ ({a_hyp:.3f})")
 ax.plot(s, y_var[:, 0], "#00f5d4", lw=1.8, label=f"Anisotropic Rauch ({a_var:.3f})")
-ax.plot(s, y_hem[:, 0], "#fde74c", ls="--", lw=1.5, label=f"Hemisphere sin(s) ({a_hem:.5f}=2π)")
+ax.plot(s, y_hem[:, 0], "#fde74c", ls="--", lw=1.5, label=f"Hemisphere sin(s) ({a_hem:.5f}, exact value 2π)")
 ax.fill_between(s, y_hem[:, 0], y_var[:, 0], color="#00f5d4", alpha=0.14)
 ax.set(title="Rauch Comparison: y(s) ≥ sin(s)", xlabel="Arc Length s ∈ [0, π/2]", ylabel="Jacobi Amplitude y(s)")
 
 ax = axes[1, 0]
 ax.plot(kappas, hyp_areas, "#00f5d4", lw=1.8, label="Hyperbolic Area 2π(cosh(κπ/2)-1)/κ²")
 ax.axhline(PI2, color="#fde74c", ls="--", lw=1.3, label="Gromov Infimum 2π"); ax.fill_between(kappas, PI2, hyp_areas, color="#00f5d4", alpha=0.14)
-ax.set(title=f"Hyperbolic Curvature Sweep (Min={hyp_areas.min():.5f} ≥ 2π)", xlabel="Curvature Scale κ (K=-κ²)", ylabel="Filling Area")
+ax.set(title=f"Hyperbolic Curvature Sweep (Min={hyp_areas.min():.5f}, {versus_two_pi(hyp_areas.min())})", xlabel="Curvature Scale κ (K=-κ²)", ylabel="Filling Area")
 
 ax = axes[1, 1]; Kp = np.linspace(0.15, 1.0, 200)
 ax.plot(Kp, np.pi / np.sqrt(Kp), "#ff4d6d", lw=1.8, label="Conjugate Locus π/√K")
@@ -117,7 +118,7 @@ if os.path.exists("GromovFillingArea.lean"):
     files.append("GromovFillingArea.lean")
 
 with open(RPT, "a", encoding="utf-8") as f:
-    f.write(f"\n## Hyperbolic Jacobi & Rauch Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Areas: Hemisphere=`{a_hem:.6f}`, Anisotropic=`{a_var:.6f}`, Hyperbolic=`{a_hyp:.6f}` (`≥ 2π`)\n- Files: `{p_jac}`, `{lean_file}`\n")
+    f.write(f"\n## Hyperbolic Jacobi & Rauch Attack ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Areas: Hemisphere=`{a_hem:.6f}` ({versus_two_pi(a_hem)}, exact value 2π), Anisotropic=`{a_var:.6f}` ({versus_two_pi(a_var)}, boundary length about {b_var:.1f}), Hyperbolic=`{a_hyp:.6f}` ({versus_two_pi(a_hyp)}, boundary length about {b_hyp:.1f})\n- Files: `{p_jac}`, `{lean_file}`\n")
 subprocess.run(["git", "add"] + files, check=True)
 subprocess.run(["git", "commit", "-m", "Add compressed Hyperbolic Jacobi & Rauch attack, 600DPI plate & zero-sorry Lean 4 module"], check=True)
 subprocess.run(["git", "push"], check=True)

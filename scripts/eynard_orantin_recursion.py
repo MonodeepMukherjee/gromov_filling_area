@@ -14,10 +14,11 @@ def run_eynard_orantin_analysis():
     # Extract exact rational polynomial coefficients c_{g, k} of V_{g, 1}(L_0) = sum_{k=0}^{3g-2} c_{g, k} pi^{6g-4-2k} L_0^{2k}
     L = sp.Symbol("L", positive=True)
     V11 = sp.Rational(1, 24) * (L**2 + 4 * pi**2)
-    V21 = sp.Rational(1, 2211840) * (4 * L**6 + 144 * pi**2 * L**4 + 1944 * pi**4 * L**2 + 10032 * pi**6)
+    V21 = sp.Rational(1, 2211840) * (5 * L**8 + 464 * pi**2 * L**6 + 13344 * pi**4 * L**4
+                                     + 129792 * pi**6 * L**2 + 334080 * pi**8)
 
     coeffs_g1 = {k: str(sp.Poly(V11, L).coeff_monomial(L**(2*k)) / pi**(2 - 2*k)) for k in range(2)}
-    coeffs_g2 = {k: str(sp.Poly(V21, L).coeff_monomial(L**(2*k)) / pi**(8 - 2*k)) for k in range(4)}
+    coeffs_g2 = {k: str(sp.Poly(V21, L).coeff_monomial(L**(2*k)) / pi**(8 - 2*k)) for k in range(5)}
 
     # Numerical visualization of K(z0, z) parity & pole structure + polynomial coefficient spectrum
     z_grid = np.linspace(-0.42, 0.42, 400)
@@ -38,10 +39,10 @@ def run_eynard_orantin_analysis():
     # Normalized coefficient weights across degree k in [0, 3g-2]
     k1 = np.arange(2)
     c1 = np.array([4/24, 1/24])
-    k2 = np.arange(4)
-    c2 = np.array([10032, 1944, 144, 4]) / 2211840.0
+    k2 = np.arange(5)
+    c2 = np.array([334080, 129792, 13344, 464, 5]) / 2211840.0
     ax[1].semilogy(k1 / 1.0, c1, "o-", color="#1b9e77", lw=2.2, markersize=7, label=r"Genus 1 ($3g-2 = 1$)")
-    ax[1].semilogy(k2 / 3.0, c2, "s--", color="#e7298a", lw=2.2, markersize=7, label=r"Genus 2 ($3g-2 = 3$)")
+    ax[1].semilogy(k2 / 4.0, c2, "s--", color="#e7298a", lw=2.2, markersize=7, label=r"Genus 2 ($3g-2 = 4$)")
     ax[1].set(title="2. Normalized $\\psi$-Class Coefficient Spectrum $c_{g, k}$",
               xlabel="Normalized Degree $k / (3g - 2)$", ylabel="Exact Rational Coefficient $c_{g, k}$")
     ax[1].grid(alpha=0.3); ax[1].legend(loc="upper right")

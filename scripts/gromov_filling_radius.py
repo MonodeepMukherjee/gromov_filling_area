@@ -9,13 +9,14 @@ def run_filling_radius_analysis():
     area_s2 = float(4.0 * np.pi)
     c2_katz = float(fillrad_s2 / np.sqrt(area_s2))
 
-    # Gromov's universal constant c_n = (n + 1) * n^(n/2) * sqrt((n+1)!) -> for n=2:
-    # Using Gromov's universal bound FillRad(M) <= c_2 * sqrt(Area(M)) and sys_1(M) <= 6 * FillRad(M):
+    # sys_1(M) <= 6 * FillRad(M) is Gromov's theorem. His universal constant in
+    # FillRad(M) <= C * sqrt(Area(M)) is much larger than the round sphere's c2_katz used below,
+    # so the chained curve is only what the sphere's constant would give, not a bound:
     sys_vals = np.linspace(0.5, 4.5, 220)
     fillrad_min = sys_vals / 6.0
 
-    # Area lower bounds:
-    # 1. Gromov Filling-Radius chain: Area(M) >= (sys_1 / (6 * c_2))^2
+    # Area curves:
+    # 1. Filling-radius chain with the round sphere's constant: (sys_1 / (6 * c_2))^2
     area_gromov_chain = (fillrad_min / c2_katz) ** 2
     # 2. Loewner sharp g=1 bound: Area(M) >= (sqrt(3)/2) * sys_1^2
     area_loewner = (np.sqrt(3.0) / 2.0) * (sys_vals ** 2)
@@ -26,14 +27,14 @@ def run_filling_radius_analysis():
     plt.rcParams.update({"figure.dpi": 180, "font.size": 9.5})
     fig, ax = plt.subplots(1, 2, figsize=(12.0, 4.6))
 
-    # Panel 1: FillRad(M) vs sqrt(Area(M)) (Gromov's FillRad <= c_2 * Area^{1/2})
+    # Panel 1: how the filling radius of a round sphere scales with its area
     areas = np.linspace(0.5, 16.0, 220)
     ax[0].plot(areas, c2_katz * np.sqrt(areas), "-", color="#7570b3", lw=2.3,
-               label=rf"Gromov–Katz Envelope $c_2 \sqrt{{\operatorname{{Area}}}}$ ($c_2 \approx {c2_katz:.4f}$)")
+               label=rf"Round Spheres $c_2 \sqrt{{\operatorname{{Area}}}}$ ($c_2 \approx {c2_katz:.4f}$)")
     ax[0].scatter([area_s2], [fillrad_s2], color="#d95f02", s=65, zorder=5,
                   label=rf"Round $S^2$: $\operatorname{{Area}}=4\pi$, $\operatorname{{FillRad}}=\frac{{1}}{{2}}\arccos(-\frac{{1}}{{3}})$")
     ax[0].axvline(2.0 * np.pi, color="#1b9e77", ls="--", lw=1.8, label=r"Hemisphere Area $2\pi \approx 6.2832$")
-    ax[0].set(title=r"1. Gromov Filling Radius Bound $\operatorname{FillRad}(M) \leq c_2 \operatorname{Area}(M)^{1/2}$",
+    ax[0].set(title=r"1. Filling Radius of Round Spheres vs. Area",
               xlabel=r"Riemannian Area $\operatorname{Area}_g(M)$", ylabel=r"Filling Radius $\operatorname{FillRad}(M, g)$")
     ax[0].grid(alpha=0.3); ax[0].legend(loc="upper left", fontsize=8)
 
@@ -41,10 +42,10 @@ def run_filling_radius_analysis():
     ax[1].plot(sys_vals, area_loewner, "-", color="#1b9e77", lw=2.3, label=r"Loewner Sharp ($g=1$): $\frac{\sqrt{3}}{2}\operatorname{sys}_1^2$")
     ax[1].plot(sys_vals, area_hemi_target, "--", color="#d95f02", lw=2.1, label=r"Hemisphere Scaling: $\frac{2}{\pi}\operatorname{sys}_1^2$")
     ax[1].plot(sys_vals, area_gromov_chain, "-.", color="#7570b3", lw=2.2,
-               label=r"Filling-Radius Chain: $\frac{1}{36 c_2^2}\operatorname{sys}_1^2$")
-    ax[1].axhline(2.0 * np.pi, color="#111111", ls=":", lw=1.8, label=r"Gromov Target $2\pi$")
+               label=r"Chain With the Sphere’s $c_2$: $\frac{1}{36 c_2^2}\operatorname{sys}_1^2$")
+    ax[1].axhline(2.0 * np.pi, color="#111111", ls=":", lw=1.8, label=r"Round Hemisphere $2\pi$")
     ax[1].set(title=r"2. Systole-to-Area Chain ($\operatorname{sys}_1 \leq 6\operatorname{FillRad}$)",
-              xlabel=r"1-Systole Length $\operatorname{sys}_1(M, g)$", ylabel=r"Certified Area Floor $\operatorname{Area}_g(M)$")
+              xlabel=r"1-Systole Length $\operatorname{sys}_1(M, g)$", ylabel=r"Area (Only the Loewner Curve Is a Proved Bound)")
     ax[1].grid(alpha=0.3); ax[1].legend(loc="upper left", fontsize=8)
 
     fig.tight_layout()

@@ -8,7 +8,7 @@ def run_cheeger_analysis():
     cheeger_lb = (h_vals ** 2) / 4.0
     # Buser's upper bound in curvature K >= -1: lambda_1 <= 2 * sqrt(1) * h + 10 * h^2
     buser_ub = 2.0 * h_vals + 10.0 * (h_vals ** 2)
-    # Representative dumbbell-neck numerical eigenvalue curve trapped strictly inside [h^2/4, Buser]
+    # Assumed curve drawn between the two bounds; no eigenvalue is computed
     lam1_num = 0.38 * (h_vals ** 2) + 0.22 * h_vals
 
     # Sphere benchmark: unit S^2 has h(S^2) = 1.0 (equator length 2*pi / hemisphere area 2*pi = 1)
@@ -29,7 +29,7 @@ def run_cheeger_analysis():
     ax[0].plot(h_vals, cheeger_lb, "-", color="#1b9e77", lw=2.4,
                label=r"Cheeger Lower Bound $\lambda_1 \geq h(M, g)^2 / 4$")
     ax[0].plot(h_vals, lam1_num, "--", color="#7570b3", lw=2.2,
-               label=r"Pinched Handle Spectrum $\lambda_1(M_\varepsilon)$")
+               label=r"Assumed Example $0.38h^2 + 0.22h$ (Not Computed)")
     ax[0].plot(h_vals[:110], buser_ub[:110], "-.", color="#d95f02", lw=1.9,
                label=r"Buser Upper Bound $2\sqrt{-K}\,h + 10 h^2$")
     ax[0].scatter([h_sphere], [lam1_sphere], color="#e7298a", s=65, zorder=5,
@@ -45,7 +45,7 @@ def run_cheeger_analysis():
     ax[1].plot(areas, h_cap_g0, "-", color="#1b9e77", lw=2.2, label=r"$g=0$: $h \leq \sqrt{32\pi / \operatorname{Area}}$")
     ax[1].plot(areas, h_cap_g2, "--", color="#7570b3", lw=2.2, label=r"$g=1,2$: $h \leq \sqrt{64\pi / \operatorname{Area}}$")
     ax[1].plot(areas, h_cap_g4, "-.", color="#d95f02", lw=2.2, label=r"$g=3,4$: $h \leq \sqrt{96\pi / \operatorname{Area}}$")
-    ax[1].axvline(2.0 * np.pi, color="#111111", ls=":", lw=1.8, label=r"Gromov Area $2\pi \approx 6.2832$")
+    ax[1].axvline(2.0 * np.pi, color="#111111", ls=":", lw=1.8, label=r"Round Hemisphere $2\pi \approx 6.2832$")
     ax[1].set(title="2. Cheeger–Yang–Yau Bottleneck Ceiling vs. Area",
               xlabel=r"Riemannian Area $\operatorname{Area}_g(M)$",
               ylabel="Maximal Cheeger Constant $h(M, g)$", ylim=(0, 8.5))

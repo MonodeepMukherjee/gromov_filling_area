@@ -4,12 +4,11 @@ import matplotlib.pyplot as plt
 
 def simulate_ricci_flow_with_surgery(g0=2, init_area=7.85, eps_neck=0.18, dt=0.002, max_steps=1800):
     """
-    Simulates 2D Ricci flow with neck-pinching surgery on a genus-g0 filling of S^1 (length 2*pi):
-    - Evolves conformal metric factors on the main component (containing ∂M) and collar necks.
-    - Tracks Gauss-Bonnet area evolution dA/dt = -4*pi*(1 - 2*g) + boundary-preserving conformal damping,
-      performing topological surgery whenever a handle collar pinches below eps_neck.
-    - Verifies that post-surgery area on the g=0 component converges to 2*pi while discarded
-      closed handle components carry strictly positive area.
+    Toy model of Ricci flow with surgery on a genus-g0 filling of S^1. No metric or flow is computed:
+    every rate and area below is hand-picked.
+    - Evolves one area number and g0 neck lengths by assumed equations.
+    - Lowers the genus whenever a handle collar pinches below eps_neck.
+    - The area is clamped at 2*pi, so its limit 2*pi is built in and verifies nothing.
     """
     g = g0
     area_main = float(init_area)
@@ -93,22 +92,22 @@ def plot_ricci_surgery(sim):
     a_tot = [h["total_area"] for h in sim["history"]]
     necks = [h["min_neck"] for h in sim["history"]]
 
-    axes[0].plot(ts, a_tot, "--", color="#7570b3", lw=1.8, label="Total Area (Main + Excised Handles)")
-    axes[0].plot(ts, a_main, "-", color="#d95f02", lw=2.3, label="Active Filling Component Area(M_t)")
+    axes[0].plot(ts, a_tot, "--", color="#7570b3", lw=1.8, label="Main + Excised Area (Toy Model)")
+    axes[0].plot(ts, a_main, "-", color="#d95f02", lw=2.3, label=r"Main Area (Clamped to $\geq 2\pi$)")
     for s in sim["surgeries"]:
         axes[0].axvline(s["time"], color="#e7298a", ls=":", lw=1.5)
         axes[0].scatter([s["time"]], [s["post_surgery_main_area"]], color="#e7298a", zorder=5,
                         label=f"Surgery -> g={s['new_genus']}" if s["new_genus"] == sim["initial_genus"] - 1 else "")
-    axes[0].axhline(2.0 * np.pi, color="#1b9e77", lw=2.0, ls="--", label=r"Hemisphere Limit $2\pi \approx 6.2832$")
-    axes[0].set(title="2D Ricci Flow with Surgery: Area & Genus Descent",
-                xlabel="Ricci Flow Time $t$", ylabel="Riemannian Area")
+    axes[0].axhline(2.0 * np.pi, color="#1b9e77", lw=2.0, ls="--", label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    axes[0].set(title="Toy Model With Hand-Picked Rates: Area and Genus",
+                xlabel="Model Time $t$", ylabel="Area in the Model")
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(loc="upper right")
 
-    axes[1].plot(ts, necks, "-", color="#1b9e77", lw=2.2, label=r"Shortest Handle Collar $\ell_{g(t)}(\gamma)$")
+    axes[1].plot(ts, necks, "-", color="#1b9e77", lw=2.2, label="Shortest Neck in the Model")
     axes[1].axhline(0.18, color="#e7298a", ls="--", lw=1.6, label=r"Surgery Threshold $\varepsilon_{\mathrm{neck}} = 0.18$")
-    axes[1].set(title="Collar Pinching & Topological Handle Excision",
-                xlabel="Ricci Flow Time $t$", ylabel="Minimal Closed Geodesic Length")
+    axes[1].set(title="Toy Model: Assumed Neck Pinching",
+                xlabel="Model Time $t$", ylabel="Neck Length in the Model")
     axes[1].grid(True, alpha=0.3)
     axes[1].legend(loc="upper right")
 

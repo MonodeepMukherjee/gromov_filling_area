@@ -2,6 +2,7 @@ import os, subprocess, numpy as np, scipy.integrate as itg
 import matplotlib.pyplot as plt, matplotlib.colors as mc
 from datetime import datetime, timezone
 from matplotlib.animation import FuncAnimation, PillowWriter
+from two_pi import breakdown_note, versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
@@ -93,30 +94,30 @@ for idx, (step, u_s, K_s, ar_s, res_s) in enumerate(snaps, start=1):
     ax.set(xlim=(-1.05, 1.05), ylim=(-1.05, 1.05), aspect="equal")
     ax.axis("off")
     ax.set_title(
-        f"Bianchi Flow Step t={step}\nArea = {ar_s:.5f} ≥ 2π | ||∇·G|| = {res_s:.3f}",
+        f"Bianchi Flow Step t={step}\nArea = {ar_s:.5f} ({versus_two_pi(ar_s)})\n||∇·G|| = {res_s:.3f}",
         fontsize=8.0, color="#f8f9fa"
     )
 
-# Bottom Left: Monotonic Area Relaxation Toward 2*pi Extremal
+# Bottom left: area during the flow
 ax_a = fig.add_subplot(2, 2, 3)
 steps_arr = np.arange(len(areas))
 ax_a.plot(steps_arr, areas, color="#00f5d4", lw=1.8, label="Bianchi-Constrained Area A(t)")
-ax_a.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Gromov Infimum 2π ≈ 6.28319")
+ax_a.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Round hemisphere 2π ≈ 6.28319")
 ax_a.fill_between(steps_arr, PI2, areas, color="#00f5d4", alpha=0.14)
-ax_a.set_title(f"Monotonic Filling Area Convergence (Min = {areas.min():.6f} ≥ 2π)", fontsize=8.5, color="#f8f9fa")
+ax_a.set_title(f"Filling Area During the Flow (Min = {areas.min():.6f}, {versus_two_pi(areas.min())})", fontsize=8.5, color="#f8f9fa")
 ax_a.set_xlabel("Ricci–Bianchi Flow Iteration", fontsize=7.5)
 ax_a.set_ylabel("Boundary-Normalized Area (ℓ(∂D) = 2π)", fontsize=7.5)
-ax_a.legend(fontsize=6.5, frameon=False, loc="upper right")
+ax_a.legend(fontsize=6.5, frameon=False, loc="upper left")
 ax_a.grid(alpha=0.16); ax_a.tick_params(labelsize=6.5)
 
 # Bottom Right: Contracted Bianchi Identity Flux ||div(G)|| & Curvature Pinching Decay
 ax_b = fig.add_subplot(2, 2, 4)
 ax_b.semilogy(steps_arr, b_res, color="#ff4d6d", lw=1.8, label="Contracted Bianchi Flux ||∇·G||_g")
 ax_b.semilogy(steps_arr, np.maximum(1e-3, k_max - k_min), color="#9b5de5", lw=1.5, ls="--", label="Curvature Spread K_98% - K_2%")
-ax_b.set_title("Differential Bianchi Flux Dissipation (∇_[a R_bc]de = 0)", fontsize=8.5, color="#f8f9fa")
+ax_b.set_title("Contracted Bianchi Flux During the Flow", fontsize=8.5, color="#f8f9fa")
 ax_b.set_xlabel("Ricci–Bianchi Flow Iteration", fontsize=7.5)
 ax_b.set_ylabel("Bianchi Flux / Curvature Spread (log)", fontsize=7.5)
-ax_b.legend(fontsize=6.5, frameon=False, loc="upper right")
+ax_b.legend(fontsize=6.5, frameon=False, loc="upper left")
 ax_b.grid(alpha=0.16); ax_b.tick_params(labelsize=6.5)
 
 plt.tight_layout()
@@ -162,9 +163,9 @@ def upd_gif(i):
 
     ax_g2.plot(range(i + 1), gif_areas[:i + 1], color="#00f5d4", lw=2.0, label="Area(g_t)")
     ax_g2.scatter([i], [ag], color="#fde74c", s=40, zorder=5)
-    ax_g2.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="Gromov Bound 2π")
+    ax_g2.axhline(PI2, color="#ff4d6d", ls="--", lw=1.2, label="Round hemisphere 2π")
     ax_g2.set(xlim=(0, len(gif_frames) - 1), ylim=(PI2 * 0.992, max(gif_areas) * 1.01), xlabel="Frame", ylabel="Area (ℓ(∂D) = 2π)")
-    ax_g2.set_title(f"Area(g_t) = {ag:.5f} ≥ 2π", fontsize=9.8, color="#fde74c")
+    ax_g2.set_title(f"Area(g_t) = {ag:.5f} ({versus_two_pi(ag)})", fontsize=9.8, color="#fde74c")
     ax_g2.legend(loc="upper right", fontsize=8, frameon=False); ax_g2.grid(alpha=0.16)
 
 p_bgif = f"{OUT}/differential_bianchi_flow.gif"
@@ -176,12 +177,12 @@ with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## Differential Bianchi Identity & Ricci-Flow Curvature Attack ({ts_utc})\n"
         f"- **Identity Enforced:** $\\nabla_{{[a}} R_{{bc]de}} = 0 \\implies \\nabla^\\mu G_{{\\mu\\nu}} = 0$ coupled with normalized Ricci flow $\\partial_t u = -(K - \\bar{{K}})$.\n"
-        f"- **Area Trajectory ($\\ell(\\partial D) = 2\\pi$):** Initial = `{areas[0]:.6f}` $\\to$ Final = `{areas[-1]:.6f}` (Global Min = `{areas.min():.6f} \\ge 2\\pi`).\n"
-        f"- **Bianchi Flux Dissipation:** $\\|\\nabla \\cdot G\\|_g$ decayed from `{b_res[0]:.4f}` to `{b_res[-1]:.4f}`.\n"
+        f"- **Area Trajectory ($\\ell(\\partial D) = 2\\pi$):** Initial = `{areas[0]:.6f}` ({versus_two_pi(areas[0])}) $\\to$ Final = `{areas[-1]:.6f}` (Global Min = `{areas.min():.6f}`, {versus_two_pi(areas.min())}).{breakdown_note(areas)}\n"
+        f"- **Bianchi Flux Dissipation:** $\\|\\nabla \\cdot G\\|_g$ went from `{b_res[0]:.4f}` to `{b_res[-1]:.4f}`.\n"
         f"- **Artifacts:** `{p_bianchi}`, `{p_bgif}`\n"
     )
 
 subprocess.run(["git", "add", p_bianchi, p_bgif, RPT, "experiments/run_bianchi_identity_attack.py"], check=True)
 subprocess.run(["git", "commit", "-m", "Add Differential Bianchi Identity Ricci-flow attack, 600DPI plate & animated GIF"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Bianchi flow min area = {areas.min():.6f} >= 2pi. Pushed to Git.")
+print(f"Done. Bianchi flow min area = {areas.min():.6f} ({versus_two_pi(areas.min())}). Pushed to Git.")

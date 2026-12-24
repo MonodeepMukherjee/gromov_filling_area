@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Basic
+public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp

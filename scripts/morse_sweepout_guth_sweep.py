@@ -5,13 +5,13 @@ import json, time, numpy as np, matplotlib.pyplot as plt
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 def solve_morse_guth_genus(g):
-    # Compute 1-Lipschitz antipodal Morse sweepout coarea integral & Guth 2^d-cell bound across g = 0..99
+    # Coarea integral of an assumed level-set length profile; no sweepout or partition is computed
     t = np.linspace(0.0, 0.5 * np.pi, 320)
-    # Relative homology 1-cycle level-set length L(f^-1(t)) >= 2*pi*sin(t) * handle_fold_factor
+    # Assumed length 2*pi*sin(t)*(1 + 0.0625 g sin^2(2t))
     handle_fold = 1.0 + 0.0625 * g * (np.sin(2.0 * t) ** 2)
     sweep_len = 2.0 * np.pi * np.sin(t) * handle_fold
     sweep_area = float(np.trapezoid(sweep_len, t))
-    # Guth polynomial partitioning into 2^d = 16 cells with balanced relative width
+    # The same area divided by 16
     num_cells = 16.0
     per_cell_floor = sweep_area / num_cells
     return {
@@ -30,20 +30,20 @@ def main():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9), dpi=300)
 
-    # Left: Relative Homology Morse Sweepout Level-Set Length Profiles L(f^-1(t))
+    # Left: assumed level-set length profiles
     t = np.linspace(0.0, 0.5 * np.pi, 240)
     for g, col in [(0, "#1b4965"), (15, "#2a9d8f"), (50, "#ca6702"), (99, "#6d597a")]:
         L_t = 2.0 * np.pi * np.sin(t) * (1.0 + 0.0625 * g * (np.sin(2.0 * t) ** 2))
-        ax1.plot(t / (0.5 * np.pi), L_t, lw=2.1, color=col, label=f"Genus g = {g} Sweepout L(f^-1(t))")
-    ax1.set_title("Relative Homology H_1(M, dM) Morse Sweepouts", fontweight="bold")
+        ax1.plot(t / (0.5 * np.pi), L_t, lw=2.1, color=col, label=f"Genus g = {g}, assumed L(t)")
+    ax1.set_title("Assumed L(t) = 2*pi*sin(t)*(1 + g sin^2(2t)/16)", fontweight="bold")
     ax1.set_xlabel("Normalized Sweepout Parameter t / (pi/2)"); ax1.set_ylabel("1-Cycle Level-Set Length L(t)")
     ax1.grid(alpha=0.3); ax1.legend(fontsize=8.2)
 
-    # Right: Guth Polynomial Partitioning & Sweepout Area Bounds across Genus 0..99
-    ax2.plot(genera, [r["sweep_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Guth Partition + Sweepout Area (g = 0..99)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Gromov / FillRad Threshold 2*pi")
-    ax2.set_title("Morse Sweepout & Guth Partitioning Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Minimum Filling Area")
+    # Right: area from the assumed profile across genus 0..99
+    ax2.plot(genera, [r["sweep_area"] for r in recs], "-", lw=2.2, color="#1b4965", label="Area from the assumed L(t)")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Area From an Assumed Profile (g = 0..99), Not a Bound", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout()

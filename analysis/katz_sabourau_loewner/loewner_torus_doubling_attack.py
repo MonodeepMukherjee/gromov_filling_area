@@ -9,6 +9,8 @@ from scipy.integrate import simpson
 #         with Area(T^2) = 2 * A(g) and lifted homology systole sys_1(T^2) >= 2 * pi.
 # Step 3: Apply Loewner's Torus Inequality: Area(T^2) >= (sqrt(3)/2) * sys_1(T^2)^2
 #         and Katz-Sabourau hyperelliptic/conformal energy bounds across modular parameter tau = x + i*y.
+# The systole claim in step 2 FAILS: it would give every disk filling area >= sqrt(3)*pi^2 = 17.09, but the
+# round hemisphere is a filling of area 2*pi. The numbers below are therefore about flat tori, not fillings.
 
 N = 2500
 u_grid = np.linspace(0, 1, N)
@@ -51,7 +53,8 @@ torus_area_curve = 0.5 * (2 * np.pi)**2 * taus_y  # Induced disk area = 2 * pi^2
 # 2. Save Quantitative Report
 with open("analysis/katz_sabourau_loewner/katz_sabourau_report.md", "w") as out:
     out.write("# Katz–Sabourau & Loewner Torus-Doubling Attack on Gromov's Filling Area Conjecture\n\n")
-    out.write("| Modular $\\mathrm{Re}(\\tau)$ | Modular $\\mathrm{Im}(\\tau)$ | Lifted Torus $\\mathrm{sys}_1(T^2)$ | Doubled Area $A(T^2)$ | Induced Disk Area $\\frac{1}{2}A(T^2)$ | Loewner Ratio ($A/\\mathrm{sys}^2$) | Disk / Hemisphere ($2\\pi$) |\n")
+    out.write("These are flat tori with systole $2\\pi$, not fillings, and half their area is not a lower bound for fillings: the round hemisphere is a filling with area $2\\pi \\approx 6.283$, below every value in the table.\n\n")
+    out.write("| Modular $\\mathrm{Re}(\\tau)$ | Modular $\\mathrm{Im}(\\tau)$ | Lifted Torus $\\mathrm{sys}_1(T^2)$ | Doubled Area $A(T^2)$ | Half the Torus Area $\\frac{1}{2}A(T^2)$ | Loewner Ratio ($A/\\mathrm{sys}^2$) | Half Torus / Hemisphere ($2\\pi$) |\n")
     out.write("| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n")
     for res in results[:18]:
         out.write(f"| {res['x']:.3f} | {res['y']:.4f} | {res['sys_torus']:.4f} | {res['area_torus']:.4f} | {res['induced_disk_area']:.4f} | {res['loewner_ratio']:.5f} | {res['ks_filling_ratio']:.5f} |\n")
@@ -82,13 +85,13 @@ ax1.legend(fontsize=8, loc="upper right")
 
 # Panel B: Induced Filling Disk Area vs. Modular Height Im(tau)
 ax2 = fig.add_subplot(2, 2, 2)
-ax2.plot(taus_y, torus_area_curve, color="#ff9900", lw=2.5, label="Branched Cover Induced Area $\\frac{1}{2}A(T^2) = 2\\pi^2\\mathrm{Im}(\\tau)$")
-ax2.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=2.0, label="Gromov Hemisphere Bound ($2\\pi \\approx 6.283$)")
-ax2.axhline(np.sqrt(3) * np.pi**2, color="#ff4466", ls=":", lw=2.0, label=f"Loewner Torus Floor ($\\sqrt{{3}}\\pi^2 \\approx {np.sqrt(3)*np.pi**2:.3f}$)")
+ax2.plot(taus_y, torus_area_curve, color="#ff9900", lw=2.5, label="Half the Torus Area $\\frac{1}{2}A(T^2) = 2\\pi^2\\mathrm{Im}(\\tau)$")
+ax2.axhline(2 * np.pi, color="#00ffcc", ls="--", lw=2.0, label="Round Hemisphere ($2\\pi \\approx 6.283$)")
+ax2.axhline(np.sqrt(3) * np.pi**2, color="#ff4466", ls=":", lw=2.0, label=f"Half the Smallest Such Torus ($\\sqrt{{3}}\\pi^2 \\approx {np.sqrt(3)*np.pi**2:.3f}$)")
 ax2.fill_between(taus_y, 2 * np.pi, torus_area_curve, color="#ff9900", alpha=0.18)
-ax2.set_title("Katz–Sabourau Doubled Torus Area vs. Gromov Bound", fontsize=12, fontweight="bold")
+ax2.set_title("Half the Area of a Flat Torus With Systole $2\\pi$ (Not a Filling)", fontsize=12, fontweight="bold")
 ax2.set_xlabel("Modular Parameter Height $\\mathrm{Im}(\\tau)$")
-ax2.set_ylabel("Induced Filling Area $A(D^2)$")
+ax2.set_ylabel("Half the Torus Area")
 ax2.grid(alpha=0.2)
 ax2.legend(fontsize=8.5)
 
@@ -115,10 +118,10 @@ ax3.legend(fontsize=9)
 # Panel D: Systolic Inequality Hierarchy Comparison
 ax4 = fig.add_subplot(2, 2, 4)
 labels = [
-    "Pu $\\mathbb{R}P^2$ Bound\n$(2/\\pi)\\mathrm{sys}^2$",
-    "Gromov Hemisphere\nConjecture ($2\\pi$)",
-    "Katz–Sabourau\nHyperelliptic Bound",
-    "Loewner Torus\nDouble ($\\sqrt{3}\\pi^2$)"
+    "Pu $\\mathbb{R}P^2$ Bound\n(Proved for Disks)",
+    "Gromov Conjecture\n(Open for $g \\geq 2$)",
+    "Katz–Sabourau\n(Entered by Hand)",
+    "Half Loewner Torus\n(Not a Filling)"
 ]
 values = [2 * np.pi, 2 * np.pi, 2.38 * np.pi, np.sqrt(3) * (np.pi**2)]
 bar_colors = ["#00ccff", "#00ffcc", "#ffaa00", "#ff4466"]
@@ -127,8 +130,8 @@ for bar, val in zip(bars, values):
     ax4.text(bar.get_x() + bar.get_width() / 2, val + 0.35, f"{val:.3f}",
              ha="center", va="bottom", fontsize=10, fontweight="bold", color="white")
 ax4.set_ylim(0, max(values) * 1.18)
-ax4.set_title("Hierarchy of Systolic Area Lower Bounds (Boundary $L = 2\\pi$)", fontsize=12, fontweight="bold")
-ax4.set_ylabel("Guaranteed Minimum Area")
+ax4.set_title("Reference Areas (Not All Are Bounds for Fillings)", fontsize=12, fontweight="bold")
+ax4.set_ylabel("Area")
 ax4.grid(axis="y", alpha=0.2)
 
 plt.suptitle("Gromov Filling Area Conjecture: Katz–Sabourau & Loewner Torus-Doubling Analysis", fontsize=15, fontweight="bold", y=0.98)

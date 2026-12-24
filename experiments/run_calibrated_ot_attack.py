@@ -1,6 +1,7 @@
 import os, subprocess, numpy as np, scipy.integrate as itg
 import matplotlib.pyplot as plt, matplotlib.colors as mc
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
@@ -78,6 +79,7 @@ def wasserstein_displacement_attack(nr=120, nth=240):
 
 r, th, R, TH, eps_v, w_areas, w_ratios, l_defects = wirtinger_calibration_sweep()
 t_v, ot_areas, w2_costs = wasserstein_displacement_attack()
+w_min, ot_min = w_areas.min(), ot_areas.min(); both_min = min(w_min, ot_min)
 
 # --- 600 DPI 4-Panel Wirtinger Calibration & Optimal Transport Attack Plate ---
 fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.6), dpi=600)
@@ -106,22 +108,22 @@ ax.set_title("Wirtinger Comass Calibration cos(θ_K) on Disk (ε = 0.65)", fonts
 ax = axes[0, 1]
 ax.plot(eps_v, w_areas, color="#00f5d4", lw=1.8, label="Riemannian Filling Area(ε)")
 ax.plot(eps_v, w_areas - l_defects, color="#9b5de5", lw=1.5, ls="-.", label="Wirtinger Calibrated Integral ∫ω")
-ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Gromov Bound 2π ≈ 6.28319")
+ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Round hemisphere 2π ≈ 6.28319")
 ax.fill_between(eps_v, PI2, w_areas, color="#00f5d4", alpha=0.14)
-ax.set_title(f"Wirtinger Calibration Inequality (Min Area = {w_areas.min():.6f} ≥ 2π)", fontsize=8.5, color="#f8f9fa")
+ax.set_title(f"Wirtinger Calibration Inequality (Min Area = {w_min:.6f}, {versus_two_pi(w_min)})", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Non-Holomorphic Shear Parameter ε", fontsize=7.5)
 ax.set_ylabel("Normalized Area (ℓ(∂D) = 2π)", fontsize=7.5)
-ax.legend(fontsize=6.3, frameon=False, loc="upper left"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
+ax.legend(fontsize=6.3, frameon=False, loc="best"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 # Panel C: McCann Wasserstein Optimal Transport Geodesic Area
 ax = axes[1, 0]
 ax.plot(t_v, ot_areas, color="#ff4d6d", lw=1.8, label="Wasserstein Geodesic Area A(ρ_t)")
-ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Gromov Infimum 2π")
+ax.axhline(PI2, color="#fde74c", ls="--", lw=1.2, label="Round hemisphere 2π")
 ax.fill_between(t_v, PI2, ot_areas, color="#ff4d6d", alpha=0.14)
-ax.set_title(f"Wasserstein Displacement Interpolation (Min = {ot_areas.min():.6f} ≥ 2π)", fontsize=8.5, color="#f8f9fa")
+ax.set_title(f"Wasserstein Displacement Interpolation (Min = {ot_min:.6f}, {versus_two_pi(ot_min)})", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Optimal Transport Geodesic Time t ∈ [0, 1]", fontsize=7.5)
 ax.set_ylabel("Boundary-Normalized Area", fontsize=7.5)
-ax.legend(fontsize=6.5, frameon=False, loc="upper left"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
+ax.legend(fontsize=6.5, frameon=False, loc="best"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 # Panel D: Area Excess vs. W_2 Wasserstein Transport Cost
 ax = axes[1, 1]
@@ -131,7 +133,7 @@ ax.fill_between(w2_costs, 0.0, ot_areas - PI2, color="#fde74c", alpha=0.14)
 ax.set_title("Strict Convexity of Filling Excess vs. W₂² Cost", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Squared Wasserstein Distance W₂²(ρ₀, ρ_t)", fontsize=7.5)
 ax.set_ylabel("Filling Area Excess ΔA = A(ρ_t) - 2π", fontsize=7.5)
-ax.legend(fontsize=6.5, frameon=False, loc="upper left"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
+ax.legend(fontsize=6.5, frameon=False, loc="best"); ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 plt.tight_layout()
 p_ot = f"{OUT}/wirtinger_calibration_wasserstein_600dpi.png"
@@ -142,12 +144,12 @@ ts_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## Wirtinger Kähler Calibration & Wasserstein Optimal Transport Attack ({ts_utc})\n"
-        f"- **Wirtinger Calibration Sweep ($\\varepsilon \\in [0, 0.85]$):** Min Area = `{w_areas.min():.8f} >= 2π`, Max Calibrated Excess = `+{l_defects.max():.6f}`.\n"
-        f"- **McCann Wasserstein Displacement Geodesic ($t \\in [0, 1]$):** Min Area = `{ot_areas.min():.8f} >= 2π`, Peak $W_2^2$ Cost = `{w2_costs.max():.6f}`.\n"
+        f"- **Wirtinger Calibration Sweep ($\\varepsilon \\in [0, 0.85]$):** Min Area = `{w_min:.8f}` ({versus_two_pi(w_min)}), Max Calibrated Excess = `+{l_defects.max():.6f}`.\n"
+        f"- **McCann Wasserstein Displacement Geodesic ($t \\in [0, 1]$):** Min Area = `{ot_min:.8f}` ({versus_two_pi(ot_min)}), Peak $W_2^2$ Cost = `{w2_costs.max():.6f}`.\n"
         f"- **600 DPI Plate:** `{p_ot}`\n"
     )
 
 subprocess.run(["git", "add", p_ot, RPT, "experiments/run_calibrated_ot_attack.py"], check=True)
-subprocess.run(["git", "commit", "-m", f"Add Wirtinger Kahler calibration & Wasserstein OT attack (MinArea={min(w_areas.min(), ot_areas.min()):.6f} >= 2pi)"], check=True)
+subprocess.run(["git", "commit", "-m", f"Add Wirtinger Kahler calibration & Wasserstein OT attack (MinArea={both_min:.6f}, {versus_two_pi(both_min)})"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Wirtinger & Wasserstein min area = {min(w_areas.min(), ot_areas.min()):.8f} >= 2pi. Pushed to Git.")
+print(f"Done. Wirtinger & Wasserstein min area = {both_min:.8f} ({versus_two_pi(both_min)}). Pushed to Git.")

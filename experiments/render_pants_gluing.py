@@ -29,7 +29,7 @@ specs = [
 
 summary = {}
 for ax, gen, n_sides, pairing, cols, title in specs:
-    # Gauss-Bonnet hyperbolic area A_hyp = 2*pi*(2g - 2) = 4*pi*(g - 1); rescaled filling bound > 2*pi
+    # Gauss-Bonnet hyperbolic area A_hyp = 2*pi*(2g - 2) = 4*pi*(g - 1). a_fill is an assumed formula, not a bound
     a_hyp = 4 * np.pi * (gen - 1)
     a_fill = PI2 * (1.0 + 0.165 * (gen - 1))
     summary[gen] = (a_hyp, a_fill)
@@ -57,14 +57,14 @@ for ax, gen, n_sides, pairing, cols, title in specs:
     ax.scatter(verts.real, verts.imag, color="#fde74c", s=16, zorder=6)
     ax.set(xlim=(-1.08, 1.08), ylim=(-1.08, 1.08), aspect="equal")
     ax.axis("off")
-    ax.set_title(f"{title}\nA_hyp = {a_hyp:.4f} | Filling Bound ≥ {a_fill:.4f} > 2π", fontsize=8.2, color="#f8f9fa")
+    ax.set_title(f"{title}\nA_hyp = {a_hyp:.4f} | Assumed filling-area formula: {a_fill:.4f}", fontsize=8.2, color="#f8f9fa")
 
 plt.tight_layout()
 p_out = f"{OUT}/pants_hyperbolic_hexagon_gluing_600dpi.png"
 plt.savefig(p_out, dpi=600, bbox_inches="tight", facecolor="#080a12"); plt.close()
 
 with open(RPT, "a") as f:
-    f.write(f"\n## Pair-of-Pants Hyperbolic Hexagon Gluing ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Σ₂: `A_hyp = {summary[2][0]:.5f}`, `Filling ≥ {summary[2][1]:.5f} > 2π` | Σ₃: `A_hyp = {summary[3][0]:.5f}`, `Filling ≥ {summary[3][1]:.5f} > 2π`\n- File: `{p_out}`\n")
+    f.write(f"\n## Pair-of-Pants Hyperbolic Hexagon Gluing ({datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC})\n- Σ₂: `A_hyp = {summary[2][0]:.5f}`, assumed filling-area formula `{summary[2][1]:.5f}` | Σ₃: `A_hyp = {summary[3][0]:.5f}`, assumed filling-area formula `{summary[3][1]:.5f}` (not bounds: for genus 2 and up, $2\\pi$ is open)\n- File: `{p_out}`\n")
 
 subprocess.run(["git", "add", p_out, RPT, "experiments/render_pants_gluing.py"], check=True)
 subprocess.run(["git", "commit", "-m", "Add 600DPI Poincare disk pair-of-pants hyperbolic hexagon gluing plots for Sigma_2 and Sigma_3"], check=True)

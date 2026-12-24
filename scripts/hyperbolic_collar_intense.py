@@ -36,8 +36,8 @@ def plot_all(res):
     gs = [r["g"] for r in res]
     ax[1].plot(gs, [r["thick_pack"] for r in res], "o-", color="#7570b3", lw=2, label="Thick Collar Pack")
     ax[1].plot(gs, [r["gb_area"] for r in res], "s--", color="#d95f02", label=r"Gauss-Bonnet $2\pi(2g-1)$")
-    ax[1].axhline(2*np.pi, color="#1b9e77", ls="--", lw=2, label=r"Target $2\pi$")
-    ax[1].set(title="Thick Regime: Collar Pack ($g\\geq 2$)", xlabel="Genus $g$", ylabel="Area Bound", xticks=gs); ax[1].grid(alpha=0.3); ax[1].legend()
+    ax[1].axhline(2*np.pi, color="#1b9e77", ls="--", lw=2, label=r"Round Hemisphere $2\pi$")
+    ax[1].set(title="Thick Regime: Collar Pack ($g\\geq 2$)", xlabel="Genus $g$", ylabel="Area", xticks=gs); ax[1].grid(alpha=0.3); ax[1].legend()
 
     L2 = np.random.default_rng(42).uniform(0.2, 4.5, (3000, 4))
     mL, pA = np.min(L2, axis=1), (2*np.pi/np.sinh(np.pi)) + np.sum(collar_A(L2), axis=1)

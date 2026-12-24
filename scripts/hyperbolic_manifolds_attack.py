@@ -13,7 +13,8 @@ def run_hyperbolic_manifolds_attack():
     # 2*pi * sinh(R_hyp) = 2*pi  =>  R_hyp = arcsinh(1) = ln(1 + sqrt(2)) ~ 0.88137
     # Hyperbolic diameter = 2 * arcsinh(1) ~ 1.76275 < pi!
     # Therefore, a genus-0 hyperbolic disk CANNOT be an isometric filling of S^1 (length 2*pi),
-    # whereas g >= 1 hyperbolic surfaces achieve d_hyp(p, -p) >= pi with Area = 2*pi*(2g - 1) >= 2*pi!
+    # For g >= 1 a hyperbolic surface with geodesic boundary has Area = 2*pi*(2g - 1); whether antipodal
+    # boundary points stay at distance >= pi depends on the surface and is not checked here.
     R_hyp_disk = float(np.arcsinh(1.0))
     diam_hyp_disk = 2.0 * R_hyp_disk
     area_hyp_disk = float(2.0 * np.pi * (np.cosh(R_hyp_disk) - 1.0))
@@ -43,14 +44,14 @@ def run_hyperbolic_manifolds_attack():
 
     # Panel B: Gauss-Bonnet Hyperbolic Area 2*pi*(2g - 1) across Genera g >= 1
     ax[1].bar(genera, gb_areas, color="#7570b3", alpha=0.85, width=0.55, label=r"Hyperbolic Area $2\pi(2g - 1)$")
-    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.2, label=r"Sharp Gromov Bound $2\pi \approx 6.2832$")
+    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.2, label=r"Round Hemisphere $2\pi \approx 6.2832$")
     ax[1].set(title=r"2. Gauss-Bonnet Area ($g \geq 1 \Rightarrow \geq 2\pi$)", xlabel="Surface Genus $g$", ylabel="Hyperbolic Area", xticks=genera)
     ax[1].grid(alpha=0.3); ax[1].legend(loc="upper left")
 
     # Panel C: Geodesic Curvature k_g Perturbation on ∂M
     ax[2].plot(k_vals, area_g1_k, color="#d95f02", lw=2.2, label=r"Genus 1: $2\pi(1 + \bar{k}_g)$")
     ax[2].plot(k_vals, area_g2_k, color="#7570b3", lw=2.2, label=r"Genus 2: $2\pi(3 + \bar{k}_g)$")
-    ax[2].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.0, label=r"Gromov Floor $2\pi$")
+    ax[2].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.0, label=r"Round Hemisphere $2\pi$")
     ax[2].axvline(0.0, color="#111", ls=":", lw=1.4, label=r"Geodesic Boundary ($\bar{k}_g = 0$)")
     ax[2].set(title=r"3. Gauss-Bonnet Boundary Curvature Sweep", xlabel=r"Mean Boundary Curvature $\bar{k}_g$", ylabel="Area")
     ax[2].grid(alpha=0.3); ax[2].legend(loc="upper left", fontsize=8)

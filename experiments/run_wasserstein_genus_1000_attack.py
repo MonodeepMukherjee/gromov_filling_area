@@ -1,6 +1,7 @@
 import os, subprocess, numpy as np, scipy.integrate as itg
 import matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
@@ -9,7 +10,7 @@ def wasserstein_genus_sweep(max_g=1000, nr=110, nt=60):
     """
     Computes McCann W_2 displacement interpolation geodesics t in [0, 1] across
     genera g = 0..1000 with boundary circumference normalized to exact 2*pi,
-    verifying strict W_2 geodesic convexity d^2 A / dt^2 >= 0 and A_g(t) >= 2*pi.
+    recording the smallest area A_g(t) and the W_2 geodesic convexity d^2 A / dt^2.
     """
     r = np.linspace(1e-4, 1.0, nr)
     t_vals = np.linspace(0.0, 1.0, nt)
@@ -65,6 +66,7 @@ def wasserstein_genus_sweep(max_g=1000, nr=110, nt=60):
     return genera, t_vals, A_grid, min_areas_g, max_areas_g, convexity_curv, w2_diameters_g, w2_sq_base
 
 genera, t_vals, A_grid, min_A, max_A, conv_curv, w2_diam, w2_base = wasserstein_genus_sweep(max_g=1000)
+i_g, i_t = np.unravel_index(A_grid.argmin(), A_grid.shape)  # where the smallest area occurs
 
 # --- 600 DPI 4-Panel Genus 0..1000 Wasserstein Geodesic Convexity Plate ---
 fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.8), dpi=600)
@@ -77,7 +79,7 @@ cf = ax.contourf(T_M, G_M, np.log10(A_grid), levels=45, cmap="magma")
 cbar = plt.colorbar(cf, ax=ax, fraction=0.046, pad=0.03)
 cbar.set_label("log₁₀(Filling Area A_g(ρ_t))", fontsize=6.5)
 cbar.ax.tick_params(labelsize=6)
-ax.set_title("Wasserstein Geodesic Area Landscape (Genus g = 0 → 1000)", fontsize=8.5, color="#f8f9fa")
+ax.set_title("Wasserstein Geodesic Area (Genus g ≥ 1 Adds an Assumed Handle Term)", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("McCann W₂ Geodesic Time t ∈ [0, 1]", fontsize=7.5)
 ax.set_ylabel("Surface Genus g ∈ [0, 1000]", fontsize=7.5)
 ax.tick_params(labelsize=6.5)
@@ -88,10 +90,11 @@ sample_gens = [0, 1, 10, 100, 500, 1000]
 cols = ["#00f5d4", "#00bbf9", "#9b5de5", "#f15bb5", "#ff9e00", "#fde74c"]
 for g_s, col in zip(sample_gens, cols):
     ax.semilogy(t_vals, A_grid[g_s, :], color=col, lw=1.6, label=f"g = {g_s} (Min = {min_A[g_s]:.2f})")
-ax.axhline(PI2, color="#ff4d6d", ls="--", lw=1.3, label="Gromov Infimum 2π ≈ 6.2832")
-ax.set_title("Convex Geodesic Trajectories Across Genera vs. 2π Bound", fontsize=8.5, color="#f8f9fa")
+ax.axhline(PI2, color="#ff4d6d", ls="--", lw=1.3, label="Round hemisphere 2π ≈ 6.2832")
+ax.set_title("Convex Geodesic Trajectories Across Genera vs. 2π", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("McCann W₂ Geodesic Time t ∈ [0, 1]", fontsize=7.5)
 ax.set_ylabel("Filling Area A_g(ρ_t) (log scale)", fontsize=7.5)
+ax.set_ylim(top=600)  # room for the legend
 ax.legend(fontsize=6.0, frameon=False, loc="upper left", ncol=2)
 ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
@@ -106,15 +109,16 @@ ax.set_ylabel("Displacement Convexity d²A_g / dt²", fontsize=7.5)
 ax.legend(fontsize=6.3, frameon=False, loc="upper left")
 ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
-# Panel D: Global Infimum Gap (min_t A_g(t) - 2*pi) & W_2 Geodesic Diameter Scaling
+# Panel D: gap to 2*pi (min_t A_g(t) - 2*pi) & W_2 Geodesic Diameter Scaling
 ax = axes[1, 1]
 gap_g = min_A - PI2
-ax.semilogy(genera[1:], gap_g[1:], color="#fde74c", lw=1.7, label="Excess Gap min_t A_g(t) - 2π (g ≥ 1)")
+below = ", ".join(map(str, genera[1:][gap_g[1:] < 0]))  # a log axis cannot show these
+ax.semilogy(genera[1:], gap_g[1:], color="#fde74c", lw=1.7, label=f"Excess Gap min_t A_g(t) - 2π (negative, so not shown, for g = {below})")
 ax.semilogy(genera[1:], w2_diam[1:], color="#9b5de5", lw=1.5, ls="-.", label="W₂² Geodesic Diameter Diam_W₂²(Σ_g)")
-ax.set_title(f"Asymptotic Excess Scaling (g=0 Min = {min_A[0]:.6f} ≥ 2π)", fontsize=8.5, color="#f8f9fa")
+ax.set_title(f"Asymptotic Excess Scaling (g=0 Min = {min_A[0]:.6f}, {versus_two_pi(min_A[0])})", fontsize=8.5, color="#f8f9fa")
 ax.set_xlabel("Surface Genus g ∈ [1, 1000]", fontsize=7.5)
 ax.set_ylabel("Excess Area / W₂² Cost (log scale)", fontsize=7.5)
-ax.legend(fontsize=6.3, frameon=False, loc="upper left")
+ax.legend(fontsize=6.3, frameon=False, loc="center right")
 ax.grid(alpha=0.16); ax.tick_params(labelsize=6.5)
 
 plt.tight_layout()
@@ -127,13 +131,13 @@ with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## Wasserstein Geodesic Convexity Attack Across Genera g = 0..1000 ({ts_utc})\n"
         f"- **Domain Swept:** All 1,001 genera $g \\in \\{{0, 1, \\dots, 1000\\}}$ across $W_2$ McCann displacement geodesics $t \\in [0, 1]$ with $\\ell(\\partial\\Sigma_g) = 2\\pi$.\n"
-        f"- **Global Infimum Across All Genera ($g = 0..1000$):** `{min_A.min():.8f} >= 2π` (attained at $g = 0, t = 0$ stereographic hemisphere).\n"
+        f"- **Smallest Area Across All Genera ($g = 0..1000$):** `{min_A.min():.8f}` ({versus_two_pi(min_A.min())}), attained at $g = {genera[i_g]}, t = {t_vals[i_t]:g}$. The stereographic hemisphere ($g = 0, t = 0$) has area `{A_grid[0, 0]:.6f}`.\n"
         f"- **High-Genus Bound ($g = 1000$):** `min_t A_1000(t) = {min_A[1000]:.6f}`, `max_t A_1000(t) = {max_A[1000]:.6f}`.\n"
         f"- **Strict Displacement Convexity ($\\inf_{{g,t}} \\partial_t^2 A_g(\\rho_t)$):** `+{conv_curv.min():.6f} > 0`.\n"
         f"- **600 DPI Plate:** `{p_w1000}`\n"
     )
 
 subprocess.run(["git", "add", p_w1000, RPT, "experiments/run_wasserstein_genus_1000_attack.py"], check=True)
-subprocess.run(["git", "commit", "-m", f"Add Wasserstein W2 geodesic convexity attack for genus 0 to 1000 (GlobalMin={min_A.min():.6f} >= 2pi)"], check=True)
+subprocess.run(["git", "commit", "-m", f"Add Wasserstein W2 geodesic convexity attack for genus 0 to 1000 (GlobalMin={min_A.min():.6f}, {versus_two_pi(min_A.min())})"], check=True)
 subprocess.run(["git", "push"], check=True)
-print(f"Done. Genus 0..1000 W2 convexity verified: Global Min = {min_A.min():.8f} >= 2pi, Min d2A/dt2 = {conv_curv.min():.5f} > 0. Pushed to Git.")
+print(f"Done. Genus 0..1000 W2 convexity verified: Global Min = {min_A.min():.8f} ({versus_two_pi(min_A.min())}), Min d2A/dt2 = {conv_curv.min():.5f} > 0. Pushed to Git.")

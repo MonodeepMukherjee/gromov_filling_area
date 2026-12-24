@@ -1,6 +1,8 @@
 # Katz–Sabourau & Loewner Torus-Doubling Attack on Gromov's Filling Area Conjecture
 
-| Modular $\mathrm{Re}(\tau)$ | Modular $\mathrm{Im}(\tau)$ | Lifted Torus $\mathrm{sys}_1(T^2)$ | Doubled Area $A(T^2)$ | Induced Disk Area $\frac{1}{2}A(T^2)$ | Loewner Ratio ($A/\mathrm{sys}^2$) | Disk / Hemisphere ($2\pi$) |
+These are flat tori with systole $2\pi$, not fillings, and half their area is not a lower bound for fillings: the round hemisphere is a filling with area $2\pi \approx 6.283$, below every value in the table.
+
+| Modular $\mathrm{Re}(\tau)$ | Modular $\mathrm{Im}(\tau)$ | Lifted Torus $\mathrm{sys}_1(T^2)$ | Doubled Area $A(T^2)$ | Half the Torus Area $\frac{1}{2}A(T^2)$ | Loewner Ratio ($A/\mathrm{sys}^2$) | Half Torus / Hemisphere ($2\pi$) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 0.500 | 0.8660 | 6.2832 | 34.1893 | 17.0947 | 0.86603 | 2.72070 |
 | 0.250 | 0.9828 | 6.2832 | 38.7983 | 19.3991 | 0.98277 | 3.08747 |

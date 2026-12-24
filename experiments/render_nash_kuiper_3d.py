@@ -1,5 +1,6 @@
 import os, subprocess, numpy as np, scipy.integrate as itg, matplotlib.pyplot as plt
 from datetime import datetime, timezone
+from two_pi import versus_two_pi
 
 OUT, RPT, PI2 = "visuals/complex_analysis_4k", "docs/reports/COMPLEX_ANALYSIS_RESULTS.md", 2 * np.pi
 os.makedirs(OUT, exist_ok=True); plt.style.use("dark_background")
@@ -86,7 +87,7 @@ for idx, ((X, Y, Z, label), cmap) in enumerate(zip(surfs, cmaps), start=1):
     ax.view_init(elev=32, azim=-48)
     ax.axis("off")
     ax.set_title(
-        f"{label}\nℓ(∂D) = {b_len:.5f} | Area = {area:.5f} ≥ 2π",
+        f"{label}\nℓ(∂D) = {b_len:.5f} | Area = {area:.5f} ({versus_two_pi(area)})",
         fontsize=8.2, color="#f8f9fa", pad=4
     )
 
@@ -99,11 +100,11 @@ ts_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 with open(RPT, "a", encoding="utf-8") as f:
     f.write(
         f"\n## 3D Isometric Embeddings & Nash–Kuiper C¹ Corrugated Fillings ({ts_utc})\n"
-        + "\n".join(f"- **{lbl}:** $\\ell(\\partial D) = {bl:.6f}$, $\\text{{Area}} = {ar:.6f} \\ge 2\\pi$" for lbl, ar, bl in stats)
+        + "\n".join(f"- **{lbl}:** $\\ell(\\partial D) = {bl:.6f}$, $\\text{{Area}} = {ar:.6f}$ ({versus_two_pi(ar)})" for lbl, ar, bl in stats)
         + f"\n- **600 DPI 3D Plate:** `{p_nk}`\n"
     )
 
 subprocess.run(["git", "add", p_nk, RPT, "experiments/render_nash_kuiper_3d.py"], check=True)
 subprocess.run(["git", "commit", "-m", "Add 600DPI 3D isometric embedding & Nash-Kuiper C1 corrugated disk renders"], check=True)
 subprocess.run(["git", "push"], check=True)
-print("Done. 3D Nash-Kuiper C1 isometric renderings verified >= 2pi and pushed to Git.")
+print("Done. 3D Nash-Kuiper renderings pushed to Git. " + "; ".join(f"{lbl}: {versus_two_pi(ar)}" for lbl, ar, _ in stats))

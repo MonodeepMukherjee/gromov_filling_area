@@ -62,14 +62,14 @@ def run_poincare_ball_h3_viz():
     ax3 = fig.add_subplot(1, 3, 3)
     genera = np.array([1, 2, 3, 4, 5])
     area_hyp = 2.0 * np.pi * (2 * genera - 1)
-    # Miyamoto / Kojima / Krasnov-Schlenker lower bound: Vol(C(N)) >= (v_3 / 2) * Area_hyp(∂C(N))
+    # Assumed formula, not a bound: a Fuchsian group's convex core is flat and has volume 0
     # where v_3 ~ 1.01494 is the regular ideal hyperbolic tetrahedron volume
     v3 = 1.0149416
-    vol_core_lb = 0.5 * v3 * area_hyp
-    ax3.plot(genera, area_hyp, "o-", color="#7570b3", lw=2.3, label=r"Convex Core Boundary Area $2\pi(2g-1)$")
-    ax3.plot(genera, vol_core_lb, "s--", color="#d95f02", lw=2.2, label=r"3D Core Volume Floor $\frac{v_3}{2}\operatorname{Area}(\partial C)$")
-    ax3.axhline(2.0 * np.pi, color="#1b9e77", ls=":", lw=2.0, label=r"Gromov Area Bound $2\pi \approx 6.2832$")
-    ax3.set(title=r"3. $\mathbb{H}^3$ Convex Core Volume & Area Bounds",
+    vol_assumed = 0.5 * v3 * area_hyp
+    ax3.plot(genera, area_hyp, "o-", color="#7570b3", lw=2.3, label=r"Hyperbolic Area $2\pi(2g-1)$")
+    ax3.plot(genera, vol_assumed, "s--", color="#d95f02", lw=2.2, label=r"Assumed Volume $\frac{v_3}{2}\operatorname{Area}$ (Not a Bound)")
+    ax3.axhline(2.0 * np.pi, color="#1b9e77", ls=":", lw=2.0, label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    ax3.set(title=r"3. Hyperbolic Area and an Assumed Volume",
             xlabel="Surface Genus $g$", ylabel="Hyperbolic Area / 3D Volume", xticks=genera)
     ax3.grid(alpha=0.3); ax3.legend(loc="upper left", fontsize=8)
 
@@ -80,7 +80,7 @@ def run_poincare_ball_h3_viz():
     meta = {
         "ideal_tet_volume_v3": v3,
         "genus_2_area_hyp": round(float(6.0 * np.pi), 5),
-        "genus_2_convex_core_vol_lb": round(float(0.5 * v3 * 6.0 * np.pi), 5),
+        "genus_2_assumed_core_vol": round(float(0.5 * v3 * 6.0 * np.pi), 5),
         "plot": "visualizations/poincare_ball_genus2_h3.png",
     }
     os.makedirs("results", exist_ok=True)

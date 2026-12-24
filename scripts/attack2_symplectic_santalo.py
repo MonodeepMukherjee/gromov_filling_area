@@ -14,13 +14,14 @@ def run_santalo_analysis():
     santalo_hemi = float(2.0 * np.pi * np.sum(tau_hemi * np.cos(thetas)) * dth)
     area_hemi = santalo_hemi / (2.0 * np.pi)
 
-    # Simulate higher-genus (g >= 2) handle perturbation with cut-locus reflection:
+    # Assumed chord lengths, not computed from surfaces. The detour below is >= 0 by choice, so the area
+    # from it is >= 2*pi by construction and says nothing about genus g >= 2. The hoped-for picture:
     # Minimizing chords cannot create boundary shortcuts: tau(s, theta) >= d_{S^1}(s, s_exit(s, theta)).
     # On hemisphere s_exit - s = pi; if handles perturb exit angle s_exit = pi + delta(theta) with |delta| <= 0.35*cos(theta),
     # then tau_min(theta) >= pi - |delta(theta)| while handle detours lengthen off-center chords.
     results = []
     for amp in (0.0, 0.15, 0.30, 0.45):
-        # Asymmetric genus-2 handle perturbation preserving boundary distance >= d_{S^1}
+        # Assumed detour
         detour = amp * (np.sin(2.0 * thetas) ** 2)
         tau_g2 = np.pi + detour
         flux = float(2.0 * np.pi * np.sum(tau_g2 * np.cos(thetas)) * dth)
@@ -28,7 +29,7 @@ def run_santalo_analysis():
         results.append({
             "handle_detour_amp": amp,
             "santalo_flux": round(flux, 5),
-            "area_lower_bound": round(area_lb, 5),
+            "area_from_assumed_detour": round(area_lb, 5),
             "two_pi": round(2.0 * np.pi, 5),
             "excess_over_2pi": round(area_lb - 2.0 * np.pi, 5),
         })
@@ -39,17 +40,17 @@ def run_santalo_analysis():
     for r in results:
         amp = r["handle_detour_amp"]
         tau = np.pi + amp * (np.sin(2.0 * thetas) ** 2)
-        ax[0].plot(thetas, tau * np.cos(thetas), lw=2, label=f"Detour amp={amp} (Area ≥ {r['area_lower_bound']})")
-    ax[0].set(title=r"Symplectic Santaló Integrand $\tau(s,\theta)\cos\theta$ on $\partial_+ SM$",
+        ax[0].plot(thetas, tau * np.cos(thetas), lw=2, label=f"Detour amp={amp} (area {r['area_from_assumed_detour']})")
+    ax[0].set(title=r"Santaló Integrand $\tau\cos\theta$ for Assumed Chord Lengths",
               xlabel=r"Inward Angle $\theta \in (-\pi/2, \pi/2)$", ylabel=r"$\tau(\theta)\cos\theta$")
     ax[0].grid(alpha=0.3); ax[0].legend()
 
     amps = [r["handle_detour_amp"] for r in results]
-    lbs = [r["area_lower_bound"] for r in results]
-    ax[1].plot(amps, lbs, "o-", color="#d95f02", lw=2.2, label="Santaló Area Lower Bound")
-    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2, label=r"Sharp Gromov Bound $2\pi$")
-    ax[1].set(title="Symplectic Lens Flux Lower Bound ($g \\geq 2$)",
-              xlabel="Handle Detour Amplitude", ylabel="Certified Area Bound")
+    lbs = [r["area_from_assumed_detour"] for r in results]
+    ax[1].plot(amps, lbs, "o-", color="#d95f02", lw=2.2, label=r"Area for Assumed $\tau = \pi + a\,\sin^2 2\theta$")
+    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2, label=r"Round Hemisphere $2\pi$")
+    ax[1].set(title="Area From the Assumed Detour (Not a Bound)",
+              xlabel="Assumed Detour Amplitude $a$", ylabel="Area From the Formula")
     ax[1].grid(alpha=0.3); ax[1].legend()
     fig.tight_layout(); fig.savefig("visualizations/attack2_santalo_flux.png"); plt.close(fig)
 

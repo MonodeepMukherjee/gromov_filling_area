@@ -46,12 +46,12 @@ def main():
     min_hwi = [min(r["hwi"] for r in res if r["genus"] == g) for g in genera]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.9), dpi=300)
-    ax1.plot(genera, min_hwi, "o-", lw=2.2, color="#1b4965", label="Min Otto-Villani HWI Bound")
+    ax1.plot(genera, min_hwi, "o-", lw=2.2, color="#1b4965", label="Min of 0.5*W2^2 + assumed entropy term")
     ax1.plot(genera, mean_bb, "s--", lw=2.0, color="#2a9d8f", label="Mean Benamou-Brenier 0.5*W2^2")
-    ax1.plot(genera, min_bb, "^-.", lw=1.9, color="#ca6702", label="Worst-Case Adversarial min 0.5*W2^2")
-    ax1.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Gromov Threshold 2*pi")
-    ax1.set_title("Sinkhorn-Benamou-Brenier & HWI Area Bounds (g = 0..9)", fontweight="bold")
-    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Min Filling Area"); ax1.set_xticks(genera); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.2)
+    ax1.plot(genera, min_bb, "^-.", lw=1.9, color="#ca6702", label="Min 0.5*W2^2 over 36 random weights")
+    ax1.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax1.set_title("Transport Costs With an Assumed Genus Term (g = 0..9)", fontweight="bold")
+    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Transport cost (not an area bound)"); ax1.set_xticks(genera); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.2)
 
     K_v = np.linspace(0.1, 1.5, 200)
     for Nd, col in [(2.0, "#1b4965"), (3.0, "#2a9d8f"), (4.0, "#ca6702")]:

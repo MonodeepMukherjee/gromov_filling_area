@@ -1,6 +1,7 @@
 import os, json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.optimize import brentq
 
 def generate_markoff_triples(max_depth=7):
     triples = {(1, 1, 1), (1, 1, 2), (1, 2, 5)}
@@ -25,6 +26,26 @@ def mirzakhani_D(L0, l1, l2):
     den = np.exp(-0.5 * L0) + np.exp(half_sum)
     return 2.0 * np.log(num / den)
 
+def one_holed_torus_lengths(L0, max_trace=1e7):
+    """Simple closed geodesic lengths on the symmetric hyperbolic torus with geodesic boundary L0.
+
+    Traces satisfy x^2 + y^2 + z^2 - xyz - 2 = -2 cosh(L0 / 2); each step replaces one trace by
+    z -> xy - z, and every simple closed geodesic appears exactly once.
+    """
+    x0 = brentq(lambda x: 3 * x**2 - x**3 - 2 + 2 * np.cosh(L0 / 2.0), 3.0, 6.0, xtol=1e-14)
+    first = x0 * x0 - x0
+    traces, frontier = [x0] * 3 + [first] * 3, [(x0, x0, first)] * 3
+    while frontier:
+        nxt = []
+        for a, b, c in frontier:
+            for keep, drop in ((a, b), (b, a)):
+                new = keep * c - drop
+                if new < max_trace:
+                    traces.append(new)
+                    nxt.append((keep, c, new))
+        frontier = nxt
+    return np.sort(2.0 * np.arccosh(np.array(traces) / 2.0))
+
 def run_mcshane_analysis():
     m_vals = generate_markoff_triples(max_depth=8)
     terms_punctured, lengths = [], []
@@ -36,11 +57,9 @@ def run_mcshane_analysis():
 
     partial_mcshane = np.cumsum(terms_punctured)
     L0 = 2.0 * np.pi
-    raw_mirz = [
-        (3 if m in (1, 2) else 6) * float(mirzakhani_D(L0, L, L))
-        for m, L in zip(m_vals, lengths)
-    ]
-    partial_mirz = np.cumsum(raw_mirz)
+    lengths_bordered = one_holed_torus_lengths(L0)
+    partial_mirz = np.cumsum(mirzakhani_D(L0, lengths_bordered, lengths_bordered))
+    idx_b = np.arange(1, len(partial_mirz) + 1)
 
     os.makedirs("visualizations", exist_ok=True)
     plt.rcParams.update({"figure.dpi": 180, "font.size": 9.5})
@@ -54,11 +73,11 @@ def run_mcshane_analysis():
               xlabel="Distinct Markoff Length Classes Included", ylabel="Accumulated McShane Weight")
     ax[0].grid(alpha=0.3); ax[0].legend(loc="lower right")
 
-    ax[1].plot(idx, partial_mirz, "s-", color="#7570b3", lw=2.2, markersize=4,
+    ax[1].semilogx(idx_b, partial_mirz, "s-", color="#7570b3", lw=2.2, markersize=4,
                label=r"Mirzakhani Sum $\sum \mathcal{D}(2\pi, \ell(\gamma), \ell(\gamma))$")
     ax[1].axhline(L0, color="#1b9e77", ls="--", lw=2.2, label=r"Boundary Length $L_0 = 2\pi \approx 6.2832$")
     ax[1].set(title=r"2. Mirzakhani Bordered Identity ($L_0 = 2\pi$)",
-              xlabel="Distinct Markoff Length Classes Included", ylabel="Accumulated Boundary Gap")
+              xlabel="Simple Closed Geodesics Included (Symmetric Torus)", ylabel="Accumulated Boundary Gap")
     ax[1].grid(alpha=0.3); ax[1].legend(loc="lower right")
 
     fig.tight_layout(); fig.savefig("visualizations/mcshane_identity.png"); plt.close(fig)
@@ -67,6 +86,7 @@ def run_mcshane_analysis():
         "markoff_classes_evaluated": len(m_vals),
         "mcshane_partial_sum": round(float(partial_mcshane[-1]), 6),
         "mcshane_exact_target": 0.5,
+        "one_holed_torus_geodesics": len(lengths_bordered),
         "mirzakhani_L0": round(L0, 6),
         "mirzakhani_partial_sum": round(float(partial_mirz[-1]), 6),
     }

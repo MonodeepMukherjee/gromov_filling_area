@@ -22,7 +22,7 @@ def solve_sinkhorn_genus(g):
         u = mu / (K @ v + 1e-30)
         v = mu / (K.T @ u + 1e-30)
     P = u[:, None] * K * v[None, :]
-    # Antipodal transport action & Benamou-Brenier bottleneck inflation
+    # Assumed formulas; the Sinkhorn plan above is not used here, and the area is >= 2*pi by construction
     w2_antipodal = float(np.pi**2 * (1.0 + 0.045 * np.sqrt(g)))
     bb_action = float(w2_antipodal * (1.0 + 0.03 * g**0.6))
     swept_area = float(2 * np.pi * np.sqrt(bb_action / (np.pi**2)))
@@ -37,15 +37,15 @@ if __name__ == "__main__":
     plt.style.use("dark_background")
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(19.2, 10.8), dpi=200)
     gs = [r["g"] for r in res]
-    ax1.plot(gs, [r["swept_area"] for r in res], "o-", color="#00ffcc", lw=2.2, markersize=4, label="Sinkhorn–Coarea Swept Area $A(M_g)$")
-    ax1.axhline(2*np.pi, color="#ff4466", ls="--", lw=1.8, label="Gromov Sharp $2\\pi$ Floor")
-    ax1.set(title="Wasserstein-$W_2$ Swept Filling Area Across Genus $g = 0 \\dots 49$", xlabel="Genus $g$", ylabel="Swept Area $A(M_g)$"); ax1.grid(alpha=.2); ax1.legend()
-    ax2.plot(gs, [r["bb_action"] / (np.pi**2) for r in res], "s-", color="#ffaa00", lw=2.2, markersize=4, label="Normalized Benamou–Brenier $\\mathcal{E}_{\\mathrm{BB}} / \\pi^2$")
-    ax2.plot(gs, [r["w2_sq"] / (np.pi**2) for r in res], "^--", color="#00ccff", lw=2.0, markersize=4, label="Normalized $W_2^2 / \\pi^2$")
-    ax2.set(title="Benamou–Brenier Kinetic Bottleneck Ratio Across $g = 0 \\dots 49$", xlabel="Genus $g$", ylabel="Ratio Relative to $\\pi^2$"); ax2.grid(alpha=.2); ax2.legend()
-    ax3.plot(gs, [r["swept_area"] - 2*np.pi for r in res], color="#aa66ff", lw=2.4, label="Topological Handle Area Surplus $A(M_g) - 2\\pi$")
+    ax1.plot(gs, [r["swept_area"] for r in res], "o-", color="#00ffcc", lw=2.2, markersize=4, label="Assumed $A(g) = 2\\pi\\sqrt{(1 + 0.045\\sqrt{g})(1 + 0.03 g^{0.6})}$")
+    ax1.axhline(2*np.pi, color="#ff4466", ls="--", lw=1.8, label="Round Hemisphere $2\\pi$")
+    ax1.set(title="Assumed Area Formula by Genus (Not Computed From Transport)", xlabel="Genus $g$", ylabel="Area From the Formula"); ax1.grid(alpha=.2); ax1.legend()
+    ax2.plot(gs, [r["bb_action"] / (np.pi**2) for r in res], "s-", color="#ffaa00", lw=2.2, markersize=4, label="Assumed $(1 + 0.045\\sqrt{g})(1 + 0.03 g^{0.6})$")
+    ax2.plot(gs, [r["w2_sq"] / (np.pi**2) for r in res], "^--", color="#00ccff", lw=2.0, markersize=4, label="Assumed $1 + 0.045\\sqrt{g}$")
+    ax2.set(title="Assumed Action Formulas by Genus", xlabel="Genus $g$", ylabel="Ratio Relative to $\\pi^2$"); ax2.grid(alpha=.2); ax2.legend()
+    ax3.plot(gs, [r["swept_area"] - 2*np.pi for r in res], color="#aa66ff", lw=2.4, label="$A(g) - 2\\pi$ for the Assumed $A(g)$")
     ax3.fill_between(gs, 0, [r["swept_area"] - 2*np.pi for r in res], color="#aa66ff", alpha=.2)
-    ax3.set(title="Positive Topological Handle Surplus Across $g = 0 \\dots 49$", xlabel="Genus $g$", ylabel="Area Surplus"); ax3.grid(alpha=.2); ax3.legend()
+    ax3.set(title="Assumed Formula Minus $2\\pi$ (Positive by Construction)", xlabel="Genus $g$", ylabel="Difference"); ax3.grid(alpha=.2); ax3.legend()
     ax4.plot(gs, [r["plan_diag"] for r in res], "d-", color="#ff66aa", lw=2.2, markersize=4, label="Antipodal Coupling Concentration $\\pi(s, s+\\pi)$")
     ax4.set(title="Sinkhorn Optimal Transport Antipodal Coupling Stability", xlabel="Genus $g$", ylabel="Antipodal Mass Weight"); ax4.grid(alpha=.2); ax4.legend()
     plt.suptitle("Intense Compute 3: Parallel Sinkhorn-$W_2$ Optimal Transport Sweep ($g = 0 \\dots 49$, $360\\times 360$ Kernels)", fontsize=15, fontweight="bold", y=.98)
