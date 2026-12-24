@@ -26,9 +26,10 @@ VIS = OUT.parents[1] / "visualizations" / "regge"
 BG, INK, SOFT, GRID = "#0b0b14", "#f2f2f7", "#a6a6b8", "#26263a"
 HUE = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"]      # fixed categorical order
 TWO_PI = 2 * np.pi
+LIM = 0.3                                    # colour range of the angle defect
 FIRE = LinearSegmentedColormap.from_list("fire", ["#1b0b3b", "#5b1a8b", "#c22a7e", "#ff6b3d",
                                                   "#ffc94a", "#fff6c8"])
-SPLIT = LinearSegmentedColormap.from_list("split", ["#19e0ff", "#1f7bff", "#3a3a55", "#ff5a36",
+SPLIT = LinearSegmentedColormap.from_list("split", ["#19e0ff", "#1f7bff", "#55557a", "#ff5a36",
                                                     "#ffd23e"])
 plt.rcParams.update({
     "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "text.color": INK,
@@ -64,18 +65,18 @@ def draw_surface(ax, name, view=(24, -60)):
     tri = q[faces]
     n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-    light = np.array([0.35, -0.55, 0.76])
+    light = np.array([0.35, -0.55, 0.75])
     shade = 0.62 + 0.38 * np.abs(n @ light)
     v = defect[faces].mean(1)
-    col = SPLIT(Normalize(-0.6, 0.6)(np.clip(v, -0.6, 0.6)))
-    col[:, :3] *= shade[:, None]
+    col = SPLIT(Normalize(-LIM, LIM)(np.clip(v, -LIM, LIM)))
+    col[:, :3] = np.clip(col[:, :3] * shade[:, None], 0, 1)
     ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors=(1, 1, 1, 0.28),
                                          linewidths=0.45))
     r = np.vstack([q[d["rim"]], q[d["rim"][:1]]])
     ax.plot(*r.T, color="#ffffff", lw=2.2)
     m = 0.82
-    ax.set(xlim=(-m, m), ylim=(-m, m), zlim=(-0.32, 2 * m - 0.32))
-    ax.set_box_aspect((1, 1, 1), zoom=1.35)
+    ax.set(xlim=(-m, m), ylim=(-m, m), zlim=(-0.45, 2 * m - 0.45))
+    ax.set_box_aspect((1, 1, 1), zoom=1.22)
     ax.view_init(*view)
     ax.set_axis_off()
     ax.patch.set_alpha(0)
@@ -83,16 +84,16 @@ def draw_surface(ax, name, view=(24, -60)):
 
 def surfaces():
     R = runs()
-    ids = [k for k in ("sphere_N24_g0_s0", "sphere_N24_g2_s0", "sphere_N24_g3_s0",
-                       "F4_l2_s0", "Klein_l1_s0", "F5_l1_s0") if (OUT / "runs" /
+    ids = [k for k in ("sphere_N24_g0_s0", "sphere_N16_g2_s0", "sphere_N16_g3_s0",
+                       "sphere_N16_g4_s0", "F4_l1_s0", "Klein_l1_s0") if (OUT / "runs" /
                                                                  f"{k}_r3.npz").exists()]
     fig = plt.figure(figsize=(17, 11.6))
     for i, k in enumerate(ids):
         r = R[k]
-        ax = fig.add_axes([0.01 + 0.33 * (i % 3), 0.46 - 0.44 * (i // 3), 0.32, 0.42],
+        ax = fig.add_axes([0.01 + 0.33 * (i % 3), 0.47 - 0.455 * (i // 3), 0.32, 0.46],
                           projection="3d")
         draw_surface(ax, k)
-        x0, y0 = 0.17 + 0.33 * (i % 3), 0.475 - 0.44 * (i // 3)
+        x0, y0 = 0.17 + 0.33 * (i % 3), 0.50 - 0.455 * (i // 3)
         start = "round hemisphere" if k.endswith("g0_s0") else \
             family(r).split(" (")[0] if r["kind"] != "sphere" else f"hemisphere + {r['genus']} "\
             "handles"
@@ -103,8 +104,8 @@ def surfaces():
              "lengths", size=21, weight="bold")
     fig.text(0.02, 0.93, "Best-fit pictures in R³ of intrinsic metrics (edge lengths are fitted, "
              "not exact). White: the boundary circle.", size=13, color=SOFT)
-    cax = fig.add_axes([0.70, 0.945, 0.27, 0.014])
-    cb = fig.colorbar(plt.cm.ScalarMappable(Normalize(-0.6, 0.6), SPLIT), cax=cax,
+    cax = fig.add_axes([0.70, 0.91, 0.27, 0.012])
+    cb = fig.colorbar(plt.cm.ScalarMappable(Normalize(-LIM, LIM), SPLIT), cax=cax,
                       orientation="horizontal", extend="both")
     cb.outline.set_visible(False)
     cax.set_title("curvature per vertex (angle defect, radians)", size=11, color=SOFT,
@@ -167,9 +168,9 @@ def edge_graph():
 
 def descent():
     R = runs()
-    picks = ["sphere_N24_g0_s0", "sphere_N24_g3_s0", "F4_l2_s0", "Klein_l1_s0", "F5_l1_s0"]
+    picks = ["sphere_N24_g0_s0", "sphere_N16_g3_s0", "F4_l1_s0", "Klein_l1_s0", "sphere_N16_g4_s0"]
     labels = ["hemisphere, genus 0", "3 handles, genus 3", "Dyck / F4, genus 3",
-              "Klein quartic, genus 3", "Fermat quintic, genus 6"]
+              "Klein quartic, genus 3", "4 handles, genus 4"]
     fig, ax = plt.subplots(figsize=(13, 7.4))
     for c, k, lab in zip(HUE, picks, labels):
         if k not in R:
@@ -191,7 +192,7 @@ def descent():
     ax.set_xlabel("step  (dot: end of descent; after it, one step = one flip-annealing move)")
     ax.grid(True, lw=0.6)
     ax.legend(loc="upper right", fontsize=12)
-    ax.set_title("Every run falls fast, then stops above the 2π line", size=20, pad=16)
+    ax.set_title("Five descents: a fast fall, then a stall just above the 2π line", size=20, pad=16)
     save(fig, "03_descent.png")
 
 
@@ -223,16 +224,16 @@ def scoreboard():
     ax.set_ylim(y, -1)
     ax.set_xscale("log")
     top = max(max(r["final"], r["fine"]["score"]) for r in R) / TWO_PI
-    ax.set_xlim(0.985, top * 1.13)
-    tk = [t for t in (1, 1.1, 1.25, 1.5, 2, 3, 4, 6, 8) if t < top * 1.1]
+    ax.set_xlim(0.82, top * 1.35)
+    tk = [t for t in (0.85, 1, 1.1, 1.25, 1.5, 2, 3, 4, 6, 8) if t < top * 1.1]
     ax.set_xticks(tk, [str(t) for t in tk])
     ax.minorticks_off()
     ax.grid(True, axis="x", lw=0.6)
-    ax.set_xlabel("area / 2π")
+    ax.set_xlabel("area / 2π", loc="right")
     ax.plot([], [], "o", color=HUE[0], ms=9, label="constraint at the N rim vertices")
     ax.plot([], [], "o", color=HUE[1], ms=9, label="same metric, constraint at 4N rim points")
-    ax.legend(loc="lower right", fontsize=12)
-    ax.set_title("No triangulated filling found below 2π, in any genus tested", size=19, pad=16)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.4, -0.11), ncol=2, fontsize=12)
+    ax.set_title("Checked on a fine rim, nothing falls below 2π", size=19, pad=16)
     save(fig, "04_scoreboard.png")
 
 
@@ -243,22 +244,26 @@ def convergence():
     fig, ax = plt.subplots(figsize=(11.5, 7))
     rows = sorted((r for k, r in R.items() if r["kind"] == "sphere" and r["genus"] == 0),
                   key=lambda r: r["N"])
-    N = np.array([r["N"] for r in rows])
-    for c, key, lab, off in ((HUE[0], lambda r: r["final"], "N rim vertices", -16),
-                             (HUE[1], lambda r: r["fine"]["score"], "4N rim points", 12)):
-        y = np.array([key(r) for r in rows]) / TWO_PI - 1
-        ax.loglog(N, y, "-o", color=c, lw=2.4, ms=9, mec=BG, mew=1.5)
-        ax.annotate(lab, (N[-1], y[-1]), xytext=(10, -4), textcoords="offset points", size=13)
-    mid = np.array([r["fine"]["score"] for r in rows])[0] / TWO_PI - 1
-    ax.loglog(N, mid * 1.5 * (N[0] / N) ** 2, color=SOFT, lw=1.3, ls=(0, (4, 4)))
-    ax.text(N[2], mid * 1.7 * (N[0] / N[2]) ** 2, "slope −2", color=SOFT, size=12)
-    ax.set_xticks(N, [str(n) for n in N])
-    ax.minorticks_off()
-    ax.set_xlim(N[0] * 0.92, N[-1] * 1.35)
+    N = [r["N"] for r in rows]
+    ax.axhline(1, color=INK, lw=1.3, ls=(0, (5, 4)))
+    ax.text(39.8, 1.0025, "2π (proved minimum)", ha="right", size=12)
+    for c, key, lab in ((HUE[1], lambda r: r["fine"]["score"], "checked at 4N rim points"),
+                        (HUE[0], lambda r: r["final"], "checked at the N rim vertices")):
+        y = np.array([key(r) for r in rows]) / TWO_PI
+        ax.plot(N, y, "-o", color=c, lw=2.4, ms=10, mec=BG, mew=1.5, label=lab)
+        for n, v in zip(N, y):
+            up = c == HUE[1]
+            ax.annotate(f"{v:.3f}", (n, v), xytext=(0, 11 if up else -20),
+                        textcoords="offset points", ha="center", size=11, color=SOFT)
+    ax.set_xticks(N)
+    ax.set_xlim(6.5, 40)
+    ax.margins(y=0.12)
     ax.set_xlabel("rim edges N")
-    ax.set_ylabel("excess over 2π  (area / 2π − 1)")
-    ax.grid(True, lw=0.6)
-    ax.set_title("Calibration on the solved case: genus 0 comes down to 2π", size=18, pad=14)
+    ax.set_ylabel("area / 2π")
+    ax.grid(True, axis="y", lw=0.6)
+    ax.legend(loc="upper right", fontsize=13)
+    ax.set_title("Solved case, genus 0: both checks come down to 2π",
+                 size=16, pad=14)
     save(fig, "05_convergence.png")
 
 
@@ -274,19 +279,20 @@ def landscape():
                        vmin=np.nanmin(A), vmax=np.nanquantile(A, 0.97))
     ax.contour(d["u"], d["v"], A.T, levels=14, colors="white", linewidths=0.6, alpha=0.5)
     S = np.where(np.isfinite(st), st, 9.0)
-    ax.contourf(d["u"], d["v"], S.T, levels=[1.0005, 99], colors=[BG], alpha=0.62)
-    ax.contour(d["u"], d["v"], S.T, levels=[1.0005], colors=["#19e0ff"], linewidths=3)
+    ax.contourf(d["u"], d["v"], S.T, levels=[1.001, 99], colors=[BG], alpha=0.62)
+    ax.contour(d["u"], d["v"], S.T, levels=[1.001], colors=["#19e0ff"], linewidths=3)
     ax.plot(0, 0, "*", ms=26, color="white", mec=BG, mew=1.5)
-    ax.annotate("optimised metric", (0, 0), xytext=(18, 16), textcoords="offset points",
-                size=13, weight="bold")
+    ax.annotate("optimised metric", (0, 0), xytext=(-20, 0), textcoords="offset points",
+                size=13, ha="right", va="center", weight="bold")
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
     cb.outline.set_visible(False)
     cb.set_label("area / 2π")
-    ax.set_xlabel("towards feasible metric A")
-    ax.set_ylabel("towards feasible metric B")
+    ax.set_xlabel("direction A (random, feasible)")
+    ax.set_ylabel("direction B (random)")
     ax.set_title("A slice of metric space (Dyck surface, genus 3)", size=18, pad=40)
     ax.text(0, 1.02, "Inside the cyan curve every distance constraint holds. The region is "
-            "convex and the area is concave,\nso minima sit on its boundary.",
+            "convex and the area is concave,\nso minima sit on its boundary. "
+            "Left of the coloured part, some triangle inequality fails.",
             transform=ax.transAxes, color=SOFT, size=12)
     save(fig, "06_landscape.png")
 

@@ -5,6 +5,11 @@ so replacing the area by its tangent plane is an upper bound.  Each step solves 
 program "tangent area subject to tangent cuts of near-critical curves" in a trust region.
 Every cut is valid for all feasible metrics on the same triangulation and is kept.
 
+Rim edges are 2 pi / N, up to 0.5 percent of slack that keeps the programs feasible.  Without the
+cap the optimiser cheats: constraints are only imposed at rim vertices, so it grows long folded
+rim edges whose inner points are far too close (area 3.57 at N = 16, but 310 on a finer rim).
+A slightly longer rim is harmless: a collar of arbitrarily small area restores length 2 pi.
+
 Reported score: ``area * stretch**2``, the area after rescaling until every constraint holds.
 """
 
@@ -14,11 +19,12 @@ import time
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import csr_matrix, vstack
+from scipy.sparse import csr_matrix, hstack, vstack
 
 from geodesic import Geodesics, face_areas
 
 TWO_PI = 2 * np.pi
+RIM_CAP = 1.01              # squared rim edges stay in [1, RIM_CAP] * (2 pi / N)^2
 
 
 def total_area(surf, x):
@@ -60,6 +66,18 @@ def make_feasible(surf, x, slack=3e-3, rounds=60):
     raise ValueError("no feasible start found")
 
 
+def elastic(grad, rows, r, lo, hi, scale):
+    """The same LP with one shared violation variable, at a high price (used if infeasible).
+
+    Needed when the current point breaks a constraint slightly and the trust region is too small
+    to repair it.  The score rescales any violation that is left, so nothing is gained by it.
+    """
+    m = rows.shape[0]
+    a = hstack([-rows, csr_matrix(-np.ones((m, 1)))])
+    return linprog(np.r_[grad, 20 * scale], A_ub=a, b_ub=-r, method="highs",
+                   bounds=np.stack([np.r_[lo, 0.0], np.r_[hi, np.inf]], 1))
+
+
 def minimize(surf, x, steps=60, floor=2e-3, radius=0.25, slack=0.12, edges_only=False, inner=4,
              tol=1e-6, budget=600.0, log=None, start_time=None):
     """Sequential LP.  ``floor`` keeps every triangle area >= floor * (2 pi / N)^2."""
@@ -67,7 +85,7 @@ def minimize(surf, x, steps=60, floor=2e-3, radius=0.25, slack=0.12, edges_only=
     rim = surf.rim_edges()
     h2 = (TWO_PI / surf.n_rim) ** 2
     x = x.copy()
-    x[rim] = h2
+    x[rim] = np.maximum(x[rim], h2)
     best, geo = score(surf, x, edges_only)
     amin = floor * h2
     nf, ne = len(surf.faces), surf.n_edges
@@ -88,18 +106,21 @@ def minimize(surf, x, steps=60, floor=2e-3, radius=0.25, slack=0.12, edges_only=
             cuts.pop(0)
             rhs.pop(0)
     add_cuts(x, geo)
+    x = x * max(geo.stretch, 1.0) ** 2             # every iterate is feasible from here on
     for step in range(1, steps + 1):
         grad = total_area(surf, x)[1]
         lo, hi = x * (1 - radius), x * (1 + radius)
-        lo[rim] = hi[rim] = h2
+        lo[rim], hi[rim] = h2, RIM_CAP * h2
         gain = 0.0
         for _ in range(inner):                      # Kelley rounds: cut, re-solve
             res = linprog(grad, A_ub=-vstack(cuts), b_ub=-np.concatenate(rhs),
                           bounds=np.stack([lo, hi], 1), method="highs")
+            if res.status == 2:
+                res = elastic(grad, vstack(cuts), np.concatenate(rhs), lo, hi, best)
             if res.status != 0:
                 break
             for th in (1.0, 0.4):
-                y = x + th * (res.x - x)
+                y = x + th * (res.x[:ne] - x)
                 val, gy = score(surf, y, edges_only)
                 if gy is not None and val < np.inf:
                     add_cuts(y, gy)
@@ -109,6 +130,7 @@ def minimize(surf, x, steps=60, floor=2e-3, radius=0.25, slack=0.12, edges_only=
                 break
         if gain > 0:
             x, best, geo = keep
+            x = x * max(geo.stretch, 1.0) ** 2
         if gain > 0:
             radius = min(radius * 1.3, 0.6)
         else:

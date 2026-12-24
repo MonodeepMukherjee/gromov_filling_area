@@ -152,6 +152,13 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
+- **Triangulated fillings with exact surface distances, no counterexample.** 34 optimisation runs up
+  to genus 7 stay above 2π; the best genus 3 value is 1.021 × 2π. If only paths along edges count,
+  the area can be made 0 in every genus tested, so that version of the search is not a test. See
+  [visualizations/regge](visualizations/regge/README.md).
+
+  ![Triangulated fillings](visualizations/regge/01_surfaces.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).

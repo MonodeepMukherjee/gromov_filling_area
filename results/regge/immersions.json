@@ -1,6 +1,38 @@
 {
  "sphere_N24_g0_s0": {
-  "median_edge_error": 0.0006597691428336105,
-  "q95_edge_error": 0.0015836477066064505
+  "median_edge_error": 0.0007763363339778895,
+  "q95_edge_error": 0.001338745739830505
+ },
+ "sphere_N24_g1_s0": {
+  "median_edge_error": 0.0008743101278971821,
+  "q95_edge_error": 0.006847253010561844
+ },
+ "sphere_N24_g2_s0": {
+  "median_edge_error": 0.0014641449113200755,
+  "q95_edge_error": 0.029985087178174285
+ },
+ "sphere_N24_g3_s0": {
+  "median_edge_error": 0.004041447962608746,
+  "q95_edge_error": 0.053012378625788024
+ },
+ "sphere_N16_g2_s0": {
+  "median_edge_error": 0.0010429199331772887,
+  "q95_edge_error": 0.04241825453888876
+ },
+ "sphere_N16_g3_s0": {
+  "median_edge_error": 0.003911475595225311,
+  "q95_edge_error": 0.07446993251624508
+ },
+ "sphere_N16_g4_s0": {
+  "median_edge_error": 0.010132970582346523,
+  "q95_edge_error": 0.10862960465525316
+ },
+ "F4_l1_s0": {
+  "median_edge_error": 0.0062220330206481655,
+  "q95_edge_error": 0.10563928676301063
+ },
+ "Klein_l1_s0": {
+  "median_edge_error": 0.010276543784146441,
+  "q95_edge_error": 0.06327825371853213
  }
 }

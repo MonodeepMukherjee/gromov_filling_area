@@ -238,6 +238,14 @@ def split_rim(surf, x, m):
     return new, lengths_from(new, lambda u, v: val[frozenset((u, v))])
 
 
+def refine_rim(surf, x):
+    """The same metric with every rim edge cut into four equal parts."""
+    rim_sides = (surf.twin.reshape(-1, 3) < 0).sum(1)
+    if rim_sides.max() <= 1:
+        return split_rim(surf, x, 4)
+    return subdivide(*subdivide(surf, x))
+
+
 def lengths_from(surf, fn):
     x = np.zeros(surf.n_edges)
     for h in range(len(surf.org)):

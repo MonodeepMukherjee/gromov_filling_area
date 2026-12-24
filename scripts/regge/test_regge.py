@@ -6,7 +6,7 @@ import sys
 import numpy as np
 from geodesic import Geodesics, face_areas
 from optimize import make_feasible, score, total_area
-from surface import split_rim, subdivide, symmetric, with_handles
+from surface import refine_rim, split_rim, subdivide, symmetric, with_handles
 
 from verify_runs import steiner
 
@@ -49,6 +49,12 @@ for surf, x in cases[int(sys.argv[1])::4] if len(sys.argv) > 1 else cases:
         flipdiff = np.abs(Geodesics(s2, y2, cap=6.0).dist - geo.dist).max()
         s3, y3 = subdivide(surf, y)
         subdiff = np.abs(Geodesics(s3, y3, cap=6.0).dist[::2, ::2] - geo.dist).max()
+        for s4, y4 in (refine_rim(surf, y), subdivide(s3, y3), split_rim(s3, y3, 2)):
+            d4 = Geodesics(s4, y4, cap=2.5).dist[::4, ::4]
+            both = geo.dist < 2.49
+            assert s4.n_rim == 4 * surf.n_rim
+            assert np.abs(np.minimum(d4, 2.5) - np.minimum(geo.dist, 2.5)).max() < 1e-8
+            assert np.abs(d4 - geo.dist)[both].max() < 1e-8
         assert flipdiff < 1e-8 and subdiff < 1e-8, (flipdiff, subdiff)
         print(f"{surf.name:32s} g={surf.genus} F={len(surf.faces):4d} steiner gap "
               f"{gap[0].max():.1e} -> {gap[1].max():.1e}; fd err {abs(fd - g @ v) / 1e-6:.1e}; "

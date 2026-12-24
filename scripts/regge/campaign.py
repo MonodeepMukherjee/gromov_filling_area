@@ -14,6 +14,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import argparse
 import json
 import time
+import traceback
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -21,16 +22,16 @@ import numpy as np
 
 from geodesic import Geodesics
 from optimize import make_feasible, minimize, score, total_area
-from surface import Surface, split_rim, symmetric, with_handles
+from surface import Surface, refine_rim, symmetric, with_handles
 
 OUT = Path(__file__).resolve().parents[2] / "results" / "regge"
 
 
-def fine_rim(surf, x, m=4):
-    """Score with the constraint on m times as many rim points (same surface, same metric)."""
-    s, y = split_rim(surf, x, m)
+def fine_rim(surf, x):
+    """Score with the constraint on 4 times as many rim points (same surface, same metric)."""
+    s, y = refine_rim(surf, x)
     geo = Geodesics(s, y)
-    return dict(m=m, stretch=geo.stretch,
+    return dict(m=4, stretch=geo.stretch,
                 score=total_area(s, y)[0] * max(geo.stretch, 1.0) ** 2)
 
 
@@ -104,6 +105,16 @@ def run(job):
     return out
 
 
+def safe_run(job):
+    """One failed job is reported and does not stop the others."""
+    try:
+        run(job)
+        return None
+    except Exception:                                              # noqa: BLE001
+        print(f"FAILED {job['id']}\n{traceback.format_exc()}", flush=True)
+        return job["id"]
+
+
 def load(path):
     d = np.load(path)
     s = Surface(d["faces"], d["rim"], pos=None if d["pos"].size == 0 else d["pos"])
@@ -122,16 +133,16 @@ def jobs():
         add("sphere", 0, 60, 40, N=n, genus=0)
     for g in (1, 2, 3, 4):
         for seed in (0, 1):
-            add("sphere", seed, 60, 60, N=16, genus=g)
-        add("sphere", 0, 90, 60, N=24, genus=g)
+            add("sphere", seed, 100, 60, N=16, genus=g)
+        add("sphere", 0, 130, 60, N=24, genus=g)
     for kind, levels in (("F3", (1, 2)), ("F4", (0, 1, 2)), ("Klein", (0, 1, 2)),
                          ("F5", (0, 1)), ("Macbeath", (0, 1))):
         for lv in levels:
-            add(kind, 0, 60 if lv < 2 else 120, 60, level=lv)
-    add("F4", 1, 60, 60, level=1)
-    add("Klein", 1, 60, 60, level=1)
+            add(kind, 0, 100 if lv < 2 else 150, 60, level=lv)
+    add("F4", 1, 100, 60, level=1)
+    add("Klein", 1, 100, 60, level=1)
     for fl in (1e-4, 2e-2):
-        add("sphere", 0, 60, 60, floor=fl, tag=f"_floor{fl:g}", N=16, genus=3)
+        add("sphere", 0, 100, 60, floor=fl, tag=f"_floor{fl:g}", N=16, genus=3)
     return out
 
 
@@ -143,6 +154,5 @@ if __name__ == "__main__":
     (OUT / "runs").mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs() if a.only in j["id"]]
     with Pool(a.workers, maxtasksperchild=4) as pool:
-        for _ in pool.imap_unordered(run, todo):
-            pass
-    print("campaign finished:", len(todo), "jobs")
+        failed = [r for r in pool.imap_unordered(safe_run, todo) if r]
+    print("campaign finished:", len(todo), "jobs, failed:", failed or "none")

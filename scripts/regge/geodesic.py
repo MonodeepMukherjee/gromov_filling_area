@@ -194,6 +194,8 @@ def add_segment_gradient(org, twin, edge, x, h0, tx, ty, target, grad, tie):
     old[i] = 1.0
     for _ in range(100000):
         cp, cq = tx * py - ty * px, tx * qy - ty * qx       # cp <= 0 <= cq
+        if cq - cp <= 0:
+            return -1.0
         u = min(1.0, max(0.0, -cp / (cq - cp)))
         k = h - f
         ws[:] = -old
