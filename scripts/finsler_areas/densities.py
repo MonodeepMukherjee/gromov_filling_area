@@ -10,8 +10,9 @@ Euclidean disk.
     mass_star     max |xi ^ eta|, xi, eta in B°    (smallest circumscribed parallelogram)
     riemannian    |Loewner ellipse of B°| / pi     (cheapest Euclidean metric >= the norm)
 
-The last one is what a Riemannian surface of any genus has to pay to imitate the norm; see
-``john.py`` for the certificate.
+The last one is what a Riemannian surface of any genus has to pay to imitate the norm. The
+certificate is a John decomposition: contact points xi_i of B° with its Loewner ellipse and
+weights c_i > 0 with sum c_i xi_i xi_i^T = (matrix of the ellipse)^-1. ``certificate`` finds it.
 
     .venv/bin/python3 scripts/finsler_areas/densities.py
 """
@@ -23,7 +24,7 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import minimize, nnls
 from scipy.spatial import ConvexHull
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -108,6 +109,15 @@ def loewner(P, tol=1e-10):
     raise RuntimeError("no convergence")
 
 
+def certificate(D, M):
+    """John decomposition of the ellipse x^T M x <= 1 around D: contact points, weights, error."""
+    P = D[np.einsum("ij,jk,ik->i", D, M, D) > 1 - 1e-6]
+    T = np.linalg.cholesky(M)
+    Q = P @ T  # now the ellipse is the unit disk
+    c, err = nnls(np.array([Q[:, 0] ** 2, Q[:, 1] ** 2, Q[:, 0] * Q[:, 1]]), np.array([1.0, 1, 0]))
+    return P, c, err
+
+
 def densities(B, symmetric=True):
     B = hull(B)
     D = dual(B)
@@ -152,14 +162,16 @@ def random_norm(rng):
 def census(N=6000, seed=0):
     """Ratios density / Holmes-Thompson for random symmetric norms."""
     rng = np.random.default_rng(seed)
-    rows = []
+    rows, worst = [], 0.0
     while len(rows) < N:
         B = random_norm(rng)
         if len(B) < 4 or area(B) < 1e-3 * np.ptp(B, axis=0).prod():
             continue
         d = densities(B)
         rows.append([d[k] / d["holmes"] for k in NAMES])
-    return np.array(rows)
+        D = dual(hull(B))
+        worst = max(worst, certificate(D, loewner(D))[2])
+    return np.array(rows), worst
 
 
 def push_to_extreme(name, sign, k=5, starts=5, seed=1):
@@ -181,8 +193,11 @@ def push_to_extreme(name, sign, k=5, starts=5, seed=1):
 
 def main():
     RES.mkdir(parents=True, exist_ok=True)
-    R = census()
-    out = {"examples": {}, "ranges": {}, "census": {"norms": len(R)}}
+    R, worst = census()
+    assert worst < 1e-5
+    print(f"{len(R)} random norms; John certificates exact up to {worst:.1e}")
+    out = {"examples": {}, "ranges": {},
+           "census": {"norms": len(R), "john_certificate_error": worst}}
     for label, B in {"l1": lp_ball(1), "euclidean": regular(3600), "hexagon": regular(6)}.items():
         out["examples"][label] = {k: round(v, 6) for k, v in densities(B).items()}
     print("examples", json.dumps(out["examples"], indent=1))

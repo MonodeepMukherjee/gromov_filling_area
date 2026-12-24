@@ -158,7 +158,8 @@ def main():
                      "defect_without_collar": str(bare[0]), "defect_with_collar": str(glued[0]),
                      "share_of_2pi": {q: round(share(n, q), 6) for q in CELL}})
         r = rows[-1]["share_of_2pi"]
-        print(f"n={n:3d}: {len(kinds)} tilings, rim distances exact; mass {100*r['gromov_mass']:.2f}%"
+        print(f"n={n:3d}: {len(kinds)} tilings, rim distances exact; "
+              f"mass {100*r['gromov_mass']:.2f}%"
               f"  HT {100*r['holmes']:.2f}%  BH {100*r['busemann']:.2f}%  Riemannian "
               f">= {100*r['riemannian']:.2f}%", flush=True)
     limit = {q: CELL[q] * np.pi / 4 for q in CELL}

@@ -40,7 +40,8 @@ def share_height(s):
     """Busemann area / 2 pi for h = s z."""
     s = np.asarray(s, float)
     with np.errstate(divide="ignore", invalid="ignore"):
-        tail = np.where(s < 1, 3 * (1 - s**2) ** 2 * np.arctanh(np.minimum(s, 1 - 1e-16)) / (8 * s), 0)
+        t = np.arctanh(np.minimum(s, 1 - 1e-16))
+        tail = np.where(s < 1, 3 * (1 - s**2) ** 2 * t / (8 * s), 0)
     return np.where(s < 1e-4, 1 - s**2, (5 - 3 * s**2) / 8 + tail)
 
 

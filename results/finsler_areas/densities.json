@@ -97,6 +97,7 @@
   }
  },
  "census": {
-  "norms": 6000
+  "norms": 6000,
+  "john_certificate_error": 3.1529340778548676e-12
  }
 }
