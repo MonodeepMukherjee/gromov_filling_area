@@ -16,6 +16,13 @@ pytest.importorskip("highspy")
 import program  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def fresh_highs_scheduler():
+    """HiGHS keeps one thread pool per process; other tests start it with another size."""
+    import highspy
+    highspy.Highs.resetGlobalScheduler(True)
+
+
 def every_box(n, m):
     """All boxes straight from the definition: pairwise distances around the antiperiodic cycle."""
     N = n * m

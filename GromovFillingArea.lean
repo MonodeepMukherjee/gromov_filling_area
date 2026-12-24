@@ -396,6 +396,8 @@ public import GromovFillingArea.Witness
 public import GromovFillingArea.ZetaBound
 public import GromovFillingArea.ZonotopeMinkowski
 public import GromovFillingArea.ZustBridge
+public import GromovFillingArea.PolyhedralCap
+public import GromovFillingArea.TorusCellRim
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
