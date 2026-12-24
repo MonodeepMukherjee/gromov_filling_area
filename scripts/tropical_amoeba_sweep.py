@@ -5,6 +5,7 @@ import json, time, numpy as np, matplotlib.pyplot as plt
 from concurrent.futures import ProcessPoolExecutor
 
 def solve_tropical_genus(g):
+    # Assumed formula, not computed from a tropical curve or a surface
     cycle_area = 0.22 * g * np.pi
     area_lb = 2.0 * np.pi + cycle_area
     return {"genus": g, "betti_g": g, "area_lb": float(area_lb)}
@@ -36,10 +37,10 @@ def main():
     ax1.set_title("Complex Amoeba A_f & Tropical Spine in R^2", fontweight="bold")
     ax1.set_xlabel("u = log|z|"); ax1.set_ylabel("v = log|w|"); ax1.legend(loc="lower right", fontsize=8.5)
 
-    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Tropical Cycle + Amoeba Area Floor (g = 0..99)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Passare-Rullgard / Gromov Floor 2*pi")
-    ax2.set_title("Tropical Geometry Filling Area Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Tropical Graph Genus g = E - V + 1"); ax2.set_ylabel("Minimum Filling Area")
+    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Assumed area formula: 2*pi + 0.22 g*pi")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Area Formula (g = 0..99), Not a Bound", fontweight="bold")
+    ax2.set_xlabel("Tropical Graph Genus g = E - V + 1"); ax2.set_ylabel("Area from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout()

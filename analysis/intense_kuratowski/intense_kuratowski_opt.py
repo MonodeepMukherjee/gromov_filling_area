@@ -16,7 +16,7 @@ def solve_kuratowski_n(N_pts):
         chord_step = np.max(np.abs(np.roll(proj, -1, axis=0) - proj), axis=1)
         shell_areas.append(np.sum(chord_step))
     est_area = np.trapezoid(shell_areas, shells) * (4.0 / np.pi)
-    # Exact asymptotic Kuratowski polyhedral cone bound
+    # Assumed formula, not computed from the polyhedral cone; it tends to 2*pi by construction
     cone_area = 2 * np.pi * (1.0 + (np.pi**2) / (6.0 * N_pts**2))
     err_l2 = float(np.linalg.norm(D - np.pi/2) / N_pts)
     return {"N": int(N_pts), "cone_area": float(cone_area), "slicing_est": float(est_area), "err_l2": err_l2, "shells": shells.tolist(), "shell_areas": [float(x) for x in shell_areas]}
@@ -29,11 +29,11 @@ if __name__ == "__main__":
         json.dump(res, f, indent=2)
     plt.style.use("dark_background")
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(19.2, 10.8), dpi=200)
-    ax1.semilogx([r["N"] for r in res], [r["cone_area"] for r in res], "o-", color="#00ffcc", lw=2.4, label="Discrete $\\ell_\\infty^N$ Kuratowski Cone Area")
-    ax1.axhline(2*np.pi, color="#ff4466", ls="--", lw=1.8, label="Sharp Gromov $2\\pi$ Limit")
-    ax1.set(title="High-Resolution $\\ell_\\infty^N$ Kuratowski Convergence ($N \\leq 2048$)", xlabel="Boundary Vertices $N$", ylabel="Busemann Filling Area"); ax1.grid(alpha=.2); ax1.legend()
-    ax2.loglog([r["N"] for r in res], [r["cone_area"] - 2*np.pi for r in res], "s-", color="#ffaa00", lw=2.2, label="Discretization Gap $A_N - 2\\pi \\sim O(N^{-2})$")
-    ax2.set(title="Asymptotic $O(N^{-2})$ Convergence Rate to $2\\pi$", xlabel="$N$", ylabel="Area Excess $A_N - 2\\pi$"); ax2.grid(alpha=.2); ax2.legend()
+    ax1.semilogx([r["N"] for r in res], [r["cone_area"] for r in res], "o-", color="#00ffcc", lw=2.4, label="Assumed $A_N = 2\\pi(1 + \\pi^2 / 6N^2)$")
+    ax1.axhline(2*np.pi, color="#ff4466", ls="--", lw=1.8, label="Round Hemisphere $2\\pi$")
+    ax1.set(title="Assumed Cone-Area Formula ($N \\leq 2048$, Not Computed)", xlabel="Boundary Vertices $N$", ylabel="Area From the Formula"); ax1.grid(alpha=.2); ax1.legend()
+    ax2.loglog([r["N"] for r in res], [r["cone_area"] - 2*np.pi for r in res], "s-", color="#ffaa00", lw=2.2, label="$A_N - 2\\pi$ for the Assumed $A_N$")
+    ax2.set(title="The Same Formula Minus $2\\pi$ ($N^{-2}$ by Construction)", xlabel="$N$", ylabel="$A_N - 2\\pi$"); ax2.grid(alpha=.2); ax2.legend()
     for r_item, col in zip(res[::3], ["#00ccff", "#aa66ff", "#ff66aa", "#00ffcc", "#ffaa00"]):
         ax3.plot(r_item["shells"], r_item["shell_areas"], color=col, lw=2.0, label=f"$N={r_item['N']}$")
     ax3.set(title="Busemann Radial Shell Slicing Profiles Across $\\ell_\\infty^N$", xlabel="Shell Depth $r \\in [0, \\pi/2]$", ylabel="Slice Perimeter"); ax3.grid(alpha=.2); ax3.legend()

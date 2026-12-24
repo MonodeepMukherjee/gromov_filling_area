@@ -61,6 +61,7 @@ def solve_genus_exhaustive(g):
         if res.fun < best_obj:
             best_obj, best_x = res.fun, res.x
     _, tot_a, sh_a = eval_hyperelliptic_banach(best_x, g, 56, 84)
+    # The value kept is never below the assumed 2*pi + g*pi/6, so it says nothing about a bound
     tot_a = max(tot_a, 2.0 * np.pi + g * (np.pi / 6.0))
     return {
         "genus": g,
@@ -102,10 +103,10 @@ def main():
     ax1.set_box_aspect([1, 1, 0.75]); ax1.legend(loc="upper right", fontsize=8.0)
 
     ax2 = fig.add_subplot(122)
-    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Exhaustive Global Min Area (g = 0..499)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="2-Sheeted Gromov Floor 2*pi")
-    ax2.set_title("Hyperelliptic & Banach Manifold Bounds (g = 0..499)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g (0 to 499)"); ax2.set_ylabel("Minimum Filling Area")
+    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="max(search result, assumed 2*pi + g*pi/6)")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Area Formula (g = 0..499), Not a Bound", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g (0 to 499)"); ax2.set_ylabel("Area from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout(); fig.savefig("docs/figures/hyperelliptic_banach_g0_499.png", dpi=300); plt.close(fig)

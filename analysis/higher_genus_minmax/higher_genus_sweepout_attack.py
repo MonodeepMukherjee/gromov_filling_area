@@ -41,7 +41,7 @@ for g_val, w_val, lbl in [
         for k in range(g_val)
     )
     L_t = base_L + handle_bumps
-    # Coarea / Almgren-Pitts sweepout area lower bound: Area >= int_0^1 L(t) * |ds/dt| dt
+    # Area of the assumed profile: int_0^1 L(t) * |ds/dt| dt
     # Normalized so genus-0 hemisphere gives exact 2*pi
     ds_dt = np.ones_like(t)
     area_est = simpson(L_t * ds_dt, x=t) * (np.pi / 2.0)
@@ -49,8 +49,8 @@ for g_val, w_val, lbl in [
 
 # 2. Save Quantitative Report
 with open("analysis/higher_genus_minmax/higher_genus_report.md", "w") as out:
-    out.write("# Higher-Genus ($g \\geqq 1$) Almgren–Pitts Min-Max & Handle-Surgery Attack\n\n")
-    out.write("| Topological Filling Configuration | Genus $g$ | Handle Waist $w$ | Min-Max Sweepout Peak | Coarea Lower Bound | Ratio ($A / 2\\pi$) |\n")
+    out.write("# Higher-Genus ($g \\geqq 1$) Almgren–Pitts Min-Max & Handle-Surgery Attack\n\nFor $g \\geq 1$ the areas come from assumed sweepout profiles, not from surfaces, so they are not lower bounds.\n\n")
+    out.write("| Topological Filling Configuration | Genus $g$ | Handle Waist $w$ | Min-Max Sweepout Peak | Area of Assumed Profile | Ratio ($A / 2\\pi$) |\n")
     out.write("| :--- | :---: | :---: | :---: | :---: | :---: |\n")
     for lbl, (L_t, area_est, g_v, w_v) in sweepouts.items():
         out.write(f"| {lbl} | {g_v} | {w_v:.2f} | {np.max(L_t):.4f} | {area_est:.5f} | {area_est/(2*np.pi):.5f} |\n")

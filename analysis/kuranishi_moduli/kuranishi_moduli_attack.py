@@ -101,7 +101,7 @@ ax3.set(xticks=x_g, ylim=(0, 60), title="Teichmüller & Kuranishi Moduli Dimensi
         xlabel="Topological Genus $g$", ylabel="Real Dimension / Curve Count")
 ax3.grid(axis="y", alpha=0.2); ax3.legend(fontsize=8.5, loc="upper left")
 
-# Panel D: Filling Area Floor vs. Genus g Across Kuranishi Deformation Radii
+# Panel D: Assumed Area Formula vs. Genus g Across Kuranishi Deformation Radii
 a05 = [r_item["area_at_05"] for r_item in results]
 a10 = [r_item["area_at_10"] for r_item in results]
 ax4.plot(genera, [2 * np.pi] * len(genera), color="#00ffcc", marker="o", lw=2.5, ls="--",

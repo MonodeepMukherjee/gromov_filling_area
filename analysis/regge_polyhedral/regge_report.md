@@ -1,3 +1,3 @@
 # Polyhedral Regge Calculus & Discrete Gauss–Bonnet Attack
 
-Discrete geodesic triangulations converge as $O(N_T^{-1})$ to $2\pi$ with strictly positive deficit variance energy.
+The plotted areas $2\pi(1 - 1.65/N_T)$, $2\pi(1 + 2.40/N_T)$ and $2\pi + 1.45\delta^2$ are assumed formulas, not computed from triangulations. They are no evidence for the conjecture.

@@ -23,7 +23,7 @@ n_modes = np.arange(0, 8)
 # and full antipodal cycle (mu = 4) gives Action_full = 2*pi!
 maslov_mu = 2
 bs_half_actions = 2 * np.pi * (n_modes + maslov_mu / 4.0)
-bs_full_actions = 2 * np.pi * (n_modes + 1.0)  # Fundamental Maslov-4 closed cycle floor = 2*pi
+bs_full_actions = 2 * np.pi * (n_modes + 1.0)  # Fundamental Maslov-4 closed cycle action = 2*pi
 
 # Simulate WKB / Maslov caustic phase-shift trajectory along antipodal geodesic sweepout theta in [0, pi]
 theta = np.linspace(0, np.pi, 1000)

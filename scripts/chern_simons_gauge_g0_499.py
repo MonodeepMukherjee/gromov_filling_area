@@ -49,14 +49,15 @@ def main():
             if len(recs) % 50 == 0: print(f"[{time.time()-t0:5.1f}s] {len(recs)}/500 done (g={r['genus']}, Area={r['cs_area']:.4f})")
     recs.sort(key=lambda x: x["genus"])
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9), dpi=300)
-    ax1.plot(genera, [r["cs_area"] for r in recs], lw=2.2, color="#1b4965", label="SU(2) Chern-Simons Min Area (g = 0..499)")
-    ax1.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Bogomolnyi Floor 2*pi")
-    ax1.set_title("SU(2) Chern-Simons & Bogomolnyi Bounds (g = 0..499)", fontweight="bold"); ax1.grid(alpha=0.3); ax1.legend()
+    # Assumed formula, not computed from surfaces; for g >= 2 the area bound 2*pi is open
+    ax1.plot(genera, [r["cs_area"] for r in recs], lw=2.2, color="#1b4965", label="max(search result, assumed 2*pi + g*pi/6)")
+    ax1.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax1.set_title("Assumed Area Formula (g = 0..499), Not a Bound", fontweight="bold"); ax1.grid(alpha=0.3); ax1.legend()
     ks = np.arange(1, 41)
     for g, col in [(0, "#1b4965"), (50, "#2a9d8f"), (200, "#ca6702"), (499, "#6d597a")]:
         ax2.plot(ks, 2*np.pi*(1 + g/12.0)*(1 + 0.25/np.sqrt(ks)), lw=2.0, color=col, label=f"g = {g}")
-    ax2.axhline(2*np.pi, color="#ae2012", ls=":", lw=1.8, label="Large-k Floor 2*pi")
-    ax2.set_title("Witten SU(2) Chern-Simons Level-k Floor", fontweight="bold"); ax2.grid(alpha=0.3); ax2.legend()
+    ax2.axhline(2*np.pi, color="#ae2012", ls=":", lw=1.8, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed 2*pi*(1 + g/12)*(1 + 0.25/sqrt(k)) vs Level k", fontweight="bold"); ax2.grid(alpha=0.3); ax2.legend()
     fig.tight_layout(); fig.savefig("docs/figures/chern_simons_gauge_g0_499.png", dpi=300); plt.close(fig)
     print(f"Done 500 genera in {(time.time()-t0)/60.0:.2f} min.")
 

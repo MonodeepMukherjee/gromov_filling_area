@@ -156,7 +156,7 @@ def panel_d(ax, rows):
     ch = np.minimum(2 * t, 2 * PI - 2 * t)
     ax.plot(t, np.concatenate([[0], np.cumsum(0.5 * (ch[1:] + ch[:-1]) * np.diff(t))]),
             color="#9aa0a6", ls="--", lw=1.0, label="chord floor $\\to\\pi^2/2$")
-    ax.axhline(2 * PI, color="#ff4d4d", lw=1.0, ls=":", label="Gromov floor $2\\pi$")
+    ax.axhline(2 * PI, color="#ff4d4d", lw=1.0, ls=":", label="round hemisphere $2\\pi$")
     ax.axhline(PI ** 2 / 2, color="#9aa0a6", lw=0.6, ls=":")
     ax.set_xlabel("level $t$")
     ax.set_ylabel("$\\int_0^t \\mathcal{H}^1$  (cumulative coarea area)")

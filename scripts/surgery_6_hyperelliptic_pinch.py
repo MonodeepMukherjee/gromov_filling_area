@@ -1,6 +1,7 @@
 import os, json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.optimize import brentq
 
 plt.rcParams.update({"figure.dpi": 180, "font.size": 9.5})
 fig = plt.figure(figsize=(14.5, 4.5))
@@ -26,12 +27,14 @@ ax2.set(title=r"6B. Merged Branch Slit-Cap ($\Lambda^2/4\pi$)"); ax2.axis("off")
 
 # 6C: Cost comparison (Lambda^2 / 4pi vs Lambda^2 / pi)
 ax3 = fig.add_subplot(1, 3, 3)
-Ls = np.linspace(0.2, 3.8, 250)
+Ls = np.linspace(0.2, 5.4, 250)
+# Loop lengths at which each cost equals the collar area 2*l / sinh(l / 2)
+l_caps, l_slit = (brentq(lambda l: 2.0*l/np.sinh(l/2.0) - l**2/(k*np.pi), 1.0, 8.0) for k in (1, 4))
 collar = (2.0 * Ls) / np.sinh(Ls / 2.0)
 ax3.plot(Ls, collar, color="#1b9e77", lw=2.3, label=r"Excised Collar $2\ell/\sinh(\ell/2)$")
-ax3.plot(Ls, (Ls**2)/np.pi, "--", color="#d95f02", lw=1.8, label=r"Standard 2-Cap $\ell^2/\pi$ ($\ell^*\approx 2.643$)")
-ax3.plot(Ls, (Ls**2)/(4.0*np.pi), "-.", color="#7570b3", lw=2.3, label=r"Double-Cover Slit-Cap $\ell^2/(4\pi)$ ($\ell_{\mathrm{hyp}}^*\approx 4.217$!)")
+ax3.plot(Ls, (Ls**2)/np.pi, "--", color="#d95f02", lw=1.8, label=rf"Standard 2-Cap $\ell^2/\pi$ ($\ell^*\approx {l_caps:.3f}$)")
+ax3.plot(Ls, (Ls**2)/(4.0*np.pi), "-.", color="#7570b3", lw=2.3, label=rf"Double-Cover Slit-Cap $\ell^2/(4\pi)$ ($\ell_{{\mathrm{{hyp}}}}^*\approx {l_slit:.3f}$)")
 ax3.set(title="6C. 75% Cap-Cost Reduction via Sheet Pinch", xlabel=r"Lifted Loop Length $\Lambda$", ylabel="Area", ylim=(0, 5.2)); ax3.grid(alpha=0.3); ax3.legend(fontsize=8)
 
 fig.tight_layout(); fig.savefig("visualizations/surgery_6_hyperelliptic_pinch.png"); plt.close(fig)
-with open("results/surgery_6_hyperelliptic_pinch.json", "w") as f: json.dump({"slit_cap_cost": "Lambda^2 / (4*pi)", "critical_l_star": 4.217}, f, indent=2)
+with open("results/surgery_6_hyperelliptic_pinch.json", "w") as f: json.dump({"slit_cap_cost": "Lambda^2 / (4*pi)", "critical_l_star": round(l_slit, 4)}, f, indent=2)

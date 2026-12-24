@@ -20,7 +20,7 @@ def eval_finsler_surface(p, g, nr=32, nth=48):
     u_conf = sum(np.sin(np.pi * R) * (p[2*m]*np.cos((m+1)*TH) + p[2*m+1]*np.sin((m+1)*TH)) for m in range(4))
     g_base = (4.0 / ((1.0 + R**2)**2)) * np.exp(np.clip(0.35 * u_conf, -1.5, 1.5))
 
-    # Genus-g handle collar amplification
+    # Assumed genus-g bump on the disc; no handles are attached
     if g > 0:
         amp = 0.14 * (1.0 + 0.08 * np.log1p(g)) * (1.0 + 0.15 * np.tanh(p[8]))
         g_base = g_base * (1.0 + amp * np.exp(-((R - 0.50)**2)/0.025) * (np.cos(min(g, 12) * TH)**2))
@@ -36,7 +36,8 @@ def eval_finsler_surface(p, g, nr=32, nth=48):
     r_ind = 1.0 / np.maximum(f_ray, 0.2)
     indicatrix_area = 0.5 * np.sum((r_ind ** 2) * DPHI, axis=2)
 
-    # Exact dual co-disc area via Legendre/Santalo-Randers polar duality + anisotropy correction
+    # Approximate co-disc area. The factor (1 - b^2)^(-3/2) is not right: for a Randers metric the
+    # co-disc is a translate of the Riemannian one, so its area does not depend on b
     aniso_dual_r = np.max(COS_DIFF / aniso_ray[None, :], axis=1)
     aniso_dual_area = 0.5 * float(np.sum((aniso_dual_r ** 2) * DPHI))
     codisc_area = aniso_dual_area * ((1.0 - beta_mag ** 2) ** (-1.5))
@@ -115,11 +116,11 @@ def main():
     ax1.set_title("Finsler Unit Indicatrices B_F(x) & John Ellipsoid", fontweight="bold")
     ax1.set_xlabel("v_x"); ax1.set_ylabel("v_y"); ax1.grid(alpha=0.3); ax1.legend(loc="upper right", fontsize=8.0)
 
-    ax2.plot(genera, [r["area_bh"] for r in recs], "-", lw=2.2, color="#1b4965", label="Global Min Busemann-Hausdorff Area_BH")
-    ax2.plot(genera, [r["area_ht"] for r in recs], "--", lw=2.0, color="#2a9d8f", label="Global Min Holmes-Thompson Area_HT")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Ivanov / Gromov Finsler Floor 2*pi")
-    ax2.set_title("Intense Finsler Filling Area Bounds Across Genus g = 0..99", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Minimum Finsler Filling Area")
+    ax2.plot(genera, [r["area_bh"] for r in recs], "-", lw=2.2, color="#1b4965", label="Busemann-Hausdorff area at the search optimum")
+    ax2.plot(genera, [r["area_ht"] for r in recs], "--", lw=2.0, color="#2a9d8f", label="Approximate Holmes-Thompson area, same metric")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax2.set_title("Search Over an Assumed Finsler Family (g = 0..99)", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area (not a bound for fillings)")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout()

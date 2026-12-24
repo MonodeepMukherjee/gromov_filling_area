@@ -1,6 +1,8 @@
 # Triangle-Inequality Coupled Coarea LP Results
 
-| Coupling $\kappa$ | $N$ Angles | Coupled LP Bound | $2\pi$ Target | Ratio to $2\pi$ | Remaining Slack |
+The LP is checked on sampled configurations and assumes the coupling, so these values are not proved bounds. All of them are at most about $\pi$, half of $2\pi$.
+
+| Coupling $\kappa$ | $N$ Angles | Coupled LP Value | $2\pi$ Target | Ratio to $2\pi$ | Remaining Slack |
 |---:|---:|---:|---:|---:|---:|
 | 1.0 | 6 | **3.14159** | 6.28319 | **0.5** | 50.0% |
 | 1.0 | 8 | **3.12728** | 6.28319 | **0.49772** | 50.228% |

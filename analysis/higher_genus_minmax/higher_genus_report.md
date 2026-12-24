@@ -1,6 +1,8 @@
 # Higher-Genus ($g \geqq 1$) Almgren–Pitts Min-Max & Handle-Surgery Attack
 
-| Topological Filling Configuration | Genus $g$ | Handle Waist $w$ | Min-Max Sweepout Peak | Coarea Lower Bound | Ratio ($A / 2\pi$) |
+For $g \geq 1$ the areas come from assumed sweepout profiles, not from surfaces, so they are not lower bounds.
+
+| Topological Filling Configuration | Genus $g$ | Handle Waist $w$ | Min-Max Sweepout Peak | Area of Assumed Profile | Ratio ($A / 2\pi$) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Genus 0 Hemisphere (Sharp $2\pi$) | 0 | 0.00 | 6.2832 | 6.28319 | 1.00000 |
 | Genus 1 Thin-Handle Pinched ($w=0.35$) | 1 | 0.35 | 6.6956 | 6.88930 | 1.09647 |

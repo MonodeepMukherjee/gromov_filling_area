@@ -12,12 +12,13 @@ recs = json.load(open("results/combinatorics_2hr/final.json"))["records"]
 G = sorted({r["g"] for r in recs})
 cols = plt.cm.viridis(np.linspace(0, 0.9, len(G)))
 fig, ax = plt.subplots(2, 2, figsize=(12, 9))
+rng = np.random.default_rng(0)
 
 a = ax[0, 0]
 for g, c in zip(G, cols):
     v = [r["ratio_2pi"] for r in recs if r["g"] == g]
-    a.scatter(np.full(len(v), g) + np.random.uniform(-.15, .15, len(v)), v, s=8, color=c)
-a.axhline(1, color="k", ls="--", lw=1, label="2π floor")
+    a.scatter(np.full(len(v), g) + rng.uniform(-.15, .15, len(v)), v, s=8, color=c)
+a.axhline(1, color="k", ls="--", lw=1, label="round hemisphere 2π")
 a.set(xlabel="genus g", ylabel="best area / 2π", title="(a) Discrete filling area vs genus")
 a.legend()
 

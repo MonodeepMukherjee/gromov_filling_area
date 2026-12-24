@@ -1,6 +1,7 @@
 # Variable-Curvature Keen-Halpern-Buser Riemannian Attack ($g = 2..5$)
 
 - **Scale-Free Riemannian Surgery Threshold $\ell_{\mathrm{Riem}}^*$:** `2.853105` (where $\frac{2}{\ell}\operatorname{sech}(\ell/2) = 1/\pi$)
+- The collar pack assumes every cuff has Riemannian length at least $\ell_{\mathrm{Riem}}^*$, so it is not a bound for all fillings
 
 | Genus $g$ | Cuffs $3g-2$ | Bers Bound | Bnd Collar Area | Thick Riem Collar Pack | $2\pi$ Target | Margin |
 |---:|---:|---:|---:|---:|---:|---:|

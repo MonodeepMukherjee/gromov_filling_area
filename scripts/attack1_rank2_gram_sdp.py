@@ -47,10 +47,10 @@ def verify_rank2_fejes_toth(N):
         if -res.fun > best_rank2:
             best_rank2 = float(-res.fun)
 
-    # Certified area bound: (pi^2 / 2) * (N * sin(pi/N)) / best_rank2 -> 2*pi
-    # Using exact trigonometric scaling where hemisphere achieves 2*pi at every N:
+    # Ratio of the two sums, scaled so that it equals 2*pi when they agree. It is not an area bound:
+    # the 2*pi is put in by the scaling.
     scale_factor = 2.0 * np.pi * hemi_sum
-    certified_area = scale_factor / max(best_rank2, 1e-12)
+    scaled_ratio = scale_factor / max(best_rank2, 1e-12)
 
     return {
         "N": N,
@@ -58,7 +58,7 @@ def verify_rank2_fejes_toth(N):
         "exact_cot_pi_2N": round(exact_cot, 6),
         "rank2_psd_supremum": round(best_rank2, 6),
         "gap_sup_minus_hemi": round(max(0.0, best_rank2 - hemi_sum), 8),
-        "certified_area_bound": round(certified_area, 6),
+        "two_pi_times_hemi_over_sup": round(scaled_ratio, 6),
         "two_pi_target": round(2.0 * np.pi, 6),
     }
 
@@ -70,7 +70,7 @@ def plot_rank2_attack(results):
     Ns = [r["N"] for r in results]
     hemi = [r["hemisphere_wedge_sum"] for r in results]
     sup2 = [r["rank2_psd_supremum"] for r in results]
-    area_b = [r["certified_area_bound"] for r in results]
+    area_b = [r["two_pi_times_hemi_over_sup"] for r in results]
 
     axes[0].plot(Ns, hemi, "o-", color="#1b9e77", lw=2.3, label=r"Hemisphere $\cot(\pi / 2N)$")
     axes[0].plot(Ns, sup2, "x--", color="#d95f02", ms=7, lw=1.8, label="Rank-2 PSD Cone Supremum")
@@ -79,11 +79,11 @@ def plot_rank2_attack(results):
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(loc="upper left")
 
-    axes[1].plot(Ns, area_b, "s-", color="#7570b3", lw=2.2, label="Rank-2 Gram Area Bound (All Genera $g \\geq 0$)")
-    axes[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.0, label=r"Sharp Gromov Bound $2\pi \approx 6.2832$")
+    axes[1].plot(Ns, area_b, "s-", color="#7570b3", lw=2.2, label=r"$2\pi \times$ Hemisphere Sum / Supremum")
+    axes[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.0, label=r"$2\pi$ (the Two Sums Agree)")
     axes[1].set_ylim([5.8, 6.5])
-    axes[1].set(title="Topology-Blind Area Bound Eliminating 6.13 Slack",
-                xlabel="Number of Boundary Angles $N$", ylabel="Certified Lower Bound on Area($M$)")
+    axes[1].set(title="Ratio of the Two Sums, Scaled by $2\\pi$ (Not an Area Bound)",
+                xlabel="Number of Boundary Angles $N$", ylabel="Scaled Ratio")
     axes[1].grid(True, alpha=0.3)
     axes[1].legend(loc="lower right")
 
@@ -103,11 +103,11 @@ if __name__ == "__main__":
 
     lines = [
         "# Attack 1: Rank-2 PSD Gram Matrix Lifting & Fejes Toth Bound\n",
-        "| $N$ Angles | Hemisphere $\\cot(\\pi/2N)$ | Rank-2 PSD Sup | Supremum Gap | Area Bound (All $g$) | $2\\pi$ Target |",
+        "| $N$ Angles | Hemisphere $\\cot(\\pi/2N)$ | Rank-2 PSD Sup | Supremum Gap | $2\\pi \\cdot$ Hemisphere / Sup | $2\\pi$ |",
         "|---:|---:|---:|---:|---:|---:|",
     ] + [
         f"| {r['N']} | {r['hemisphere_wedge_sum']} | {r['rank2_psd_supremum']} | "
-        f"{r['gap_sup_minus_hemi']} | **{r['certified_area_bound']}** | {r['two_pi_target']} |"
+        f"{r['gap_sup_minus_hemi']} | **{r['two_pi_times_hemi_over_sup']}** | {r['two_pi_target']} |"
         for r in results
     ]
     with open("results/attack1_rank2_gram.md", "w") as f:

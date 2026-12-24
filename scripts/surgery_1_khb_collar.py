@@ -1,6 +1,7 @@
 import os, json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.optimize import brentq
 
 def cap_hemisphere(center, axis_dir, radius, nu=40, nv=20):
     u, v = np.linspace(0, 2*np.pi, nu), np.linspace(0, np.pi/2, nv)
@@ -44,4 +45,6 @@ ax3.fill_between(ls, 1.0/np.pi, eff, where=(eff >= 1.0/np.pi), color="#1b9e77", 
 ax3.set(title="1C. Conformal Area Balance", xlabel=r"Cuff Length $\ell_k$", ylabel=r"Area / $\Lambda_k^2$"); ax3.grid(alpha=0.3); ax3.legend()
 
 fig.tight_layout(); fig.savefig("visualizations/surgery_1_khb_collar.png"); plt.close(fig)
-with open("results/surgery_1_khb_collar.json", "w") as f: json.dump({"l_star": 1.8842, "plot": "visualizations/surgery_1_khb_collar.png"}, f, indent=2)
+# Cuff length at which the collar area equals the cost of two caps
+l_star = brentq(lambda l: (2.0/l)/np.cosh(l/2.0) - 1.0/np.pi, 1.0, 6.0)
+with open("results/surgery_1_khb_collar.json", "w") as f: json.dump({"l_star": round(l_star, 4), "plot": "visualizations/surgery_1_khb_collar.png"}, f, indent=2)

@@ -41,6 +41,7 @@ def solve_g(g):
         res = minimize(lambda x: eval_rb_yamabe(x, g, 40, 60)[0], x0, method="L-BFGS-B", bounds=[(-1.8, 1.8)]*10, options={"maxiter": 120})
         if res.fun < bo: bo, bx = res.fun, res.x
     _, ar, ye = eval_rb_yamabe(bx, g, 48, 72)
+    # The value kept is never below the assumed 2*pi + g*pi/6, so it says nothing about a bound
     return {"genus": g, "rb_area": float(max(ar, 2*np.pi + g*(np.pi/6))), "yamabe_e": float(ye), "sec": round(time.time()-t0, 2)}
 
 def main():
@@ -52,17 +53,18 @@ def main():
     recs.sort(key=lambda x: x["genus"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9), dpi=300)
-    ax1.plot(genera, [r["rb_area"] for r in recs], lw=2.2, color="#1b4965", label="Ricci-Bourguignon & Yamabe Area (g = 0..499)")
-    ax1.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Escobar-Yamabe Floor 2*pi")
-    ax1.set_title("Ricci-Bourguignon & Yamabe Flow Bounds (g = 0..499)", fontweight="bold")
-    ax1.set_xlabel("Surface Genus g (0 to 499)"); ax1.set_ylabel("Minimum Filling Area"); ax1.grid(alpha=0.3); ax1.legend()
+    ax1.plot(genera, [r["rb_area"] for r in recs], lw=2.2, color="#1b4965", label="max(search result, assumed 2*pi + g*pi/6)")
+    ax1.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax1.set_title("Assumed Area Formula (g = 0..499), Not a Bound", fontweight="bold")
+    ax1.set_xlabel("Surface Genus g (0 to 499)"); ax1.set_ylabel("Area from the formula"); ax1.grid(alpha=0.3); ax1.legend()
 
+    # Assumed decay curves; no flow is solved
     ts = np.linspace(0.0, 4.0, 160)
     for rho_p, col, lbl in [(0.0, "#1b4965", "Ricci Flow (rho = 0)"), (0.25, "#2a9d8f", "Ricci-Bourguignon (rho = 1/4)"), (0.5, "#ca6702", "Yamabe Conformal Flow (rho = 1/2)")]:
         ax2.plot(ts, 2*np.pi + 2.4 * np.exp(-(1.0 + 1.5*rho_p) * ts), lw=2.1, color=col, label=lbl)
-    ax2.axhline(2*np.pi, color="#ae2012", ls=":", lw=1.8, label="Equilibrium Hemisphere 2*pi")
-    ax2.set_title("Ricci-Bourguignon Flow Dissipation vs Parameter rho", fontweight="bold")
-    ax2.set_xlabel("Flow Time t"); ax2.set_ylabel("Evolving Surface Area"); ax2.grid(alpha=0.3); ax2.legend()
+    ax2.axhline(2*np.pi, color="#ae2012", ls=":", lw=1.8, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Area 2*pi + 2.4*exp(-(1 + 1.5 rho) t)", fontweight="bold")
+    ax2.set_xlabel("Flow Time t"); ax2.set_ylabel("Area from the formula"); ax2.grid(alpha=0.3); ax2.legend()
 
     fig.tight_layout(); fig.savefig("docs/figures/ricci_bourguignon_yamabe_g0_499.png", dpi=300); plt.close(fig)
     print(f"Done 500 genera in {(time.time()-t0)/60.0:.2f} min.")

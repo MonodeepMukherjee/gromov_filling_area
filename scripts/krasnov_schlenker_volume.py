@@ -11,14 +11,14 @@ def run_krasnov_schlenker_sweep():
     # Sweep total pleating bending angle L_bend = int_lambda d(mu_bend) in [0, 4*pi]
     L_bend = np.linspace(0.0, 4.0 * np.pi, 240)
 
-    # By Schlafli's formula dVol(C(N)) = (1/2) dL_bend (with Vol = 0 at Fuchsian locus L_bend = 0)
-    # and distributional mean curvature integral int_{∂C} H dA = (1/2) L_bend:
+    # Assumed linear model for the core volume. Schlafli's formula is dVol = (1/2) sum l_i d(theta_i),
+    # which does not give Vol = L_bend / 2 in general:
     vol_core = 0.5 * L_bend
     mean_curv_int = 0.5 * L_bend
     W_renorm = vol_core - 0.25 * mean_curv_int  # = (3/8) * L_bend
 
-    # Effective pleated filling area in quasi-Fuchsian / bent frame:
-    # Area(M) = Area_Fuchsian + (2 / v3) * W_renorm * 0.25
+    # Assumed formula. A pleated surface is hyperbolic, so by Gauss-Bonnet its area is always 6*pi,
+    # however much it bends:
     area_pleated = area_fuchsian + (0.5 / v3) * W_renorm
 
     sample_bends = [0.0, round(np.pi / 2, 5), round(np.pi, 5), round(2 * np.pi, 5), round(4 * np.pi, 5)]
@@ -33,7 +33,7 @@ def run_krasnov_schlenker_sweep():
             "convex_core_vol": round(vc, 5),
             "mean_curvature_int": round(mci, 5),
             "renormalized_vol_W": round(wr, 5),
-            "pleated_genus2_area": round(ap, 5),
+            "assumed_formula_area": round(ap, 5),
             "ratio_to_2pi": round(ap / (2.0 * np.pi), 5),
         })
 
@@ -42,20 +42,20 @@ def run_krasnov_schlenker_sweep():
     fig, ax = plt.subplots(1, 3, figsize=(15.0, 4.6))
 
     # Panel 1: Vol(C(N)), (1/4) int H dA, and Renormalized Volume W(N) = (3/8) L_bend
-    ax[0].plot(L_bend, vol_core, "-", color="#7570b3", lw=2.2, label=r"Convex Core $\operatorname{Vol}(C(N)) = \frac{1}{2}L_{\mathrm{bend}}$")
+    ax[0].plot(L_bend, vol_core, "-", color="#7570b3", lw=2.2, label=r"Assumed Core Volume $\frac{1}{2}L_{\mathrm{bend}}$")
     ax[0].plot(L_bend, 0.25 * mean_curv_int, "--", color="#d95f02", lw=2.0, label=r"Curvature Term $\frac{1}{4}\int H\,dA = \frac{1}{8}L_{\mathrm{bend}}$")
-    ax[0].plot(L_bend, W_renorm, "-", color="#1b9e77", lw=2.5, label=r"Renormalized $W(N) = \frac{3}{8}L_{\mathrm{bend}}$")
-    ax[0].set(title="1. Krasnov–Schlenker Volume Decomposition",
-              xlabel=r"Total Bending Measure $L(\mu_{\mathrm{bend}})$", ylabel="3D Hyperbolic Volume")
+    ax[0].plot(L_bend, W_renorm, "-", color="#1b9e77", lw=2.5, label=r"$W = \frac{3}{8}L_{\mathrm{bend}}$ in This Model")
+    ax[0].set(title="1. Assumed Linear Volume Model",
+              xlabel=r"Total Bending Measure $L(\mu_{\mathrm{bend}})$", ylabel="Volume in the Model")
     ax[0].grid(alpha=0.3); ax[0].legend(loc="upper left", fontsize=8)
 
     # Panel 2: Pleated Genus-2 Area vs Fuchsian Floor 6*pi and Gromov Bound 2*pi
-    ax[1].plot(L_bend, area_pleated, "-", color="#7570b3", lw=2.4, label="Pleated Genus-2 Area(M)")
-    ax[1].axhline(area_fuchsian, color="#d95f02", ls="--", lw=2.0, label=r"Fuchsian Genus-2 Floor $6\pi \approx 18.8496$")
-    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls=":", lw=2.2, label=r"Gromov Target $2\pi \approx 6.2832$")
-    ax[1].set(title="2. Pleated Filling Area Above Fuchsian Floor",
-              xlabel=r"Total Bending Measure $L(\mu_{\mathrm{bend}})$", ylabel="Filling Area")
-    ax[1].grid(alpha=0.3); ax[1].legend(loc="upper left", fontsize=8)
+    ax[1].plot(L_bend, area_pleated, "-", color="#7570b3", lw=2.4, label=r"Assumed Formula $6\pi + W/(2v_3)$")
+    ax[1].axhline(area_fuchsian, color="#d95f02", ls="--", lw=2.0, label=r"True Area for Every Bending: $6\pi \approx 18.8496$")
+    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls=":", lw=2.2, label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    ax[1].set(title="2. Assumed Area Formula vs. True Pleated Area",
+              xlabel=r"Total Bending Measure $L(\mu_{\mathrm{bend}})$", ylabel="Area")
+    ax[1].grid(alpha=0.3); ax[1].legend(loc="center left", fontsize=8)
 
     # Panel 3: 3D Pleated Hyperbolic Surface Ridge (Bending Lamination Hinge)
     ax3 = fig.add_subplot(1, 3, 3, projection="3d")

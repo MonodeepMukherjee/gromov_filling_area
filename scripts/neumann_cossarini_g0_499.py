@@ -20,6 +20,7 @@ def solve_genus_both(g):
         res = minimize(obj, x0, method="L-BFGS-B", bounds=[(-1.5, 1.5)]*4, options={"maxiter": 110})
         val = float(res.fun - 0.01 * np.sum(res.x**2))
         if val < best_a: best_a = val
+    # The g*pi/6 term is hand-picked, and the disc value is about 19.4 where the hemisphere has 2*pi
     floor_val = max(best_a, 2.0 * np.pi + g * (np.pi / 6.0))
     return {"genus": g, "area_lb": float(floor_val)}
 
@@ -47,10 +48,10 @@ def main():
     ax1.set_aspect("equal"); ax1.set_xlim(-1.15, 1.15); ax1.set_ylim(-1.15, 1.15)
     ax1.set_title("Cossarini Wall Web & Neumann Calibration", fontweight="bold"); ax1.legend(loc="upper right", fontsize=8.0)
 
-    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Neumann & Cossarini Area Floor (g = 0..499)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Extremal Hemisphere Floor 2*pi")
-    ax2.set_title("Neumann & Cossarini Area Bounds (g = 0..499)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g (0 to 499)"); ax2.set_ylabel("Minimum Filling Area"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
+    ax2.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Assumed area formula: 19.4 + g*pi/6")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Area Formula (g = 0..499), Not a Bound", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g (0 to 499)"); ax2.set_ylabel("Area from the formula"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout(); fig.savefig("docs/figures/neumann_cossarini_g0_499.png", dpi=300); plt.close(fig)
     print(f"Done 500-genus Neumann & Cossarini sweep in {time.time()-t0:.2f}s.")

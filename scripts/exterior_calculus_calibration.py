@@ -18,6 +18,7 @@ def build_dec_surface_mesh(genus: int, n_radial: int = 16, n_theta: int = 48):
     g_rr = np.ones_like(R)
     g_tt = np.maximum(np.sin(0.5 * np.pi * R) ** 2, 1e-6)
     if genus > 0:
+        # Assumed genus-g bump on the disc; no handles are attached
         handle_bump = 0.18 * genus * np.exp(-((R - 0.55) ** 2) / 0.03) * (np.cos(genus * TH) ** 2)
         g_rr = g_rr + handle_bump
 
@@ -45,12 +46,12 @@ def main():
         cal_bounds.append(lb)
 
     fig, ax = plt.subplots(figsize=(8.5, 5.0), dpi=300)
-    ax.plot(genera, areas, "o-", linewidth=2.2, color="#1b4965", label=r"Riemannian Filling Area $\mathrm{Area}(\Sigma_g, g)$")
-    ax.plot(genera, cal_bounds, "s--", linewidth=2.0, color="#ca6702", label=r"Stokes Calibration Bound $\int_{\partial \Sigma_g}\alpha / \|d\alpha\|^*$")
-    ax.axhline(2.0 * np.pi, color="#ae2012", linestyle=":", linewidth=2.0, label=r"Gromov Conjecture Threshold $2\pi \approx 6.2832$")
-    ax.set_title("Exterior Calculus Comass Calibration Bounds Across Genus g = 0..9", fontsize=12, fontweight="bold")
+    ax.plot(genera, areas, "o-", linewidth=2.2, color="#1b4965", label="Area of a disc with an assumed genus-g bump")
+    ax.plot(genera, cal_bounds, "s--", linewidth=2.0, color="#ca6702", label=r"Stokes bound for that disc, $\int\alpha / \max\|d\alpha\|^*$")
+    ax.axhline(2.0 * np.pi, color="#ae2012", linestyle=":", linewidth=2.0, label=r"Round hemisphere $2\pi \approx 6.2832$")
+    ax.set_title("Stokes Bound for a Disc Model of Radius 1 (Not an Isometric Filling)", fontsize=12, fontweight="bold")
     ax.set_xlabel("Surface Genus g", fontsize=11)
-    ax.set_ylabel("Area / Calibration Lower Bound", fontsize=11)
+    ax.set_ylabel("Area / Stokes bound for the model", fontsize=11)
     ax.set_xticks(genera)
     ax.grid(True, alpha=0.3)
     ax.legend(frameon=True)

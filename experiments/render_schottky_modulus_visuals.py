@@ -136,7 +136,7 @@ def panel_d(ax, rows):
         tag = "" if r["admissible"] else " (inadmissible)"
         ax.plot(r["alpha"], r["bound"], color=COL[g], lw=1.1,
                 label=f"genus {g}: sup {r['best_bound']:.3f}, Area {r['area']:.2f}{tag}")
-    ax.axhline(2 * PI, color="#ff4d4d", ls=":", lw=1, label="Gromov floor $2\\pi$")
+    ax.axhline(2 * PI, color="#ff4d4d", ls=":", lw=1, label="round hemisphere $2\\pi$")
     ax.axhline(PI ** 2 / 2, color="#9aa0a6", ls="--", lw=0.8,
                label="Attack #10 chord floor $\\pi^2/2$")
     ax.set_xlabel("arc angle $\\alpha$")

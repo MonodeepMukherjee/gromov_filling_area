@@ -39,7 +39,7 @@ def analyze_riemannian_genus(g):
     # Minimize min_bnd_collar_area + sum_{k=1}^{3g-2} Lambda_k^2 * khb_riem_factor(l_k)
     # subject to l_riem_star <= l_k <= bers and Lambda_k >= l_riem_star.
     def thick_riem_obj(l_vec):
-        # Conservative lower bound with Lambda_k = l_riem_star on every thick cuff
+        # ASSUMES Lambda_k >= l_riem_star on every cuff; without that this sum bounds nothing
         return min_bnd_collar_area + float(np.sum((l_riem_star ** 2) * khb_riem_factor(l_vec)))
 
     best_pack = 999.0
@@ -80,10 +80,10 @@ def plot_khb_riemannian(results):
     gs = [r["genus"] for r in results]
     packs = [r["thick_riem_collar_pack"] for r in results]
     ax[1].plot(gs, packs, "o-", color="#7570b3", lw=2.3, markersize=7,
-               label="Worst-Case Riemannian Collar Pack ($g \\geq 2$)")
-    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.2, label=r"Gromov Target $2\pi \approx 6.2832$")
-    ax[1].set(title="Thick-Regime Riemannian Area Lower Bound",
-              xlabel="Surface Genus $g$", ylabel="Certified Riemannian Area(M, g)", xticks=gs)
+               label="Smallest Collar Sum if Every $\\Lambda_k \\geq \\ell^*$")
+    ax[1].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.2, label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    ax[1].set(title="Collar Sum Under an Assumed Cuff-Length Bound",
+              xlabel="Surface Genus $g$", ylabel="Collar Sum", xticks=gs)
     ax[1].grid(alpha=0.3); ax[1].legend(loc="upper left")
 
     fig.tight_layout(); fig.savefig("visualizations/khb_riemannian_collars.png"); plt.close(fig)
@@ -99,7 +99,7 @@ if __name__ == "__main__":
 
     md = [
         "# Variable-Curvature Keen-Halpern-Buser Riemannian Attack ($g = 2..5$)\n",
-        f"- **Scale-Free Riemannian Surgery Threshold $\\ell_{{\\mathrm{{Riem}}}}^*$:** `{l_riem_star:.6f}` (where $\\frac{{2}}{{\\ell}}\\operatorname{{sech}}(\\ell/2) = 1/\\pi$)\n",
+        f"- **Scale-Free Riemannian Surgery Threshold $\\ell_{{\\mathrm{{Riem}}}}^*$:** `{l_riem_star:.6f}` (where $\\frac{{2}}{{\\ell}}\\operatorname{{sech}}(\\ell/2) = 1/\\pi$)\n- The collar pack assumes every cuff has Riemannian length at least $\\ell_{{\\mathrm{{Riem}}}}^*$, so it is not a bound for all fillings\n",
         "| Genus $g$ | Cuffs $3g-2$ | Bers Bound | Bnd Collar Area | Thick Riem Collar Pack | $2\\pi$ Target | Margin |",
         "|---:|---:|---:|---:|---:|---:|---:|",
     ] + [

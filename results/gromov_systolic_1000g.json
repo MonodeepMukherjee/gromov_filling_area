@@ -8,58 +8,58 @@
   "milestones": [
     {
       "genus": 1,
-      "systolic_ratio_bound": 1.154701,
-      "min_area_for_sys_pi": 8.54733
+      "systolic_ratio_loewner_or_leading_term": 1.154701,
+      "pi_squared_over_ratio": 8.54733
     },
     {
       "genus": 2,
-      "systolic_ratio_bound": 0.076466,
-      "min_area_for_sys_pi": 129.071
+      "systolic_ratio_loewner_or_leading_term": 0.076466,
+      "pi_squared_over_ratio": 129.071
     },
     {
       "genus": 3,
-      "systolic_ratio_bound": 0.128061,
-      "min_area_for_sys_pi": 77.0694
+      "systolic_ratio_loewner_or_leading_term": 0.128061,
+      "pi_squared_over_ratio": 77.0694
     },
     {
       "genus": 7,
-      "systolic_ratio_bound": 0.172186,
-      "min_area_for_sys_pi": 57.31946
+      "systolic_ratio_loewner_or_leading_term": 0.172186,
+      "pi_squared_over_ratio": 57.31946
     },
     {
       "genus": 10,
-      "systolic_ratio_bound": 0.168765,
-      "min_area_for_sys_pi": 58.48146
+      "systolic_ratio_loewner_or_leading_term": 0.168765,
+      "pi_squared_over_ratio": 58.48146
     },
     {
       "genus": 50,
-      "systolic_ratio_bound": 0.097428,
-      "min_area_for_sys_pi": 101.30172
+      "systolic_ratio_loewner_or_leading_term": 0.097428,
+      "pi_squared_over_ratio": 101.30172
     },
     {
       "genus": 100,
-      "systolic_ratio_bound": 0.067506,
-      "min_area_for_sys_pi": 146.20366
+      "systolic_ratio_loewner_or_leading_term": 0.067506,
+      "pi_squared_over_ratio": 146.20366
     },
     {
       "genus": 250,
-      "systolic_ratio_bound": 0.038817,
-      "min_area_for_sys_pi": 254.2621
+      "systolic_ratio_loewner_or_leading_term": 0.038817,
+      "pi_squared_over_ratio": 254.2621
     },
     {
       "genus": 500,
-      "systolic_ratio_bound": 0.024587,
-      "min_area_for_sys_pi": 401.41364
+      "systolic_ratio_loewner_or_leading_term": 0.024587,
+      "pi_squared_over_ratio": 401.41364
     },
     {
       "genus": 750,
-      "systolic_ratio_bound": 0.0186,
-      "min_area_for_sys_pi": 530.62206
+      "systolic_ratio_loewner_or_leading_term": 0.0186,
+      "pi_squared_over_ratio": 530.62206
     },
     {
       "genus": 1000,
-      "systolic_ratio_bound": 0.015189,
-      "min_area_for_sys_pi": 649.79405
+      "systolic_ratio_loewner_or_leading_term": 0.015189,
+      "pi_squared_over_ratio": 649.79405
     }
   ]
 }

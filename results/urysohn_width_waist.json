@@ -1,6 +1,6 @@
 {
-  "hemisphere_uw_constant": 0.626657,
+  "hemisphere_uw_constant": 0.835543,
   "balacheff_sabourau_constant": 1.128379,
   "almgren_gromov_waist_constant": 1.772454,
-  "hemisphere_area_at_width_pi_half": 6.283185
+  "hemisphere_area_at_width_two_pi_thirds": 6.283185
 }

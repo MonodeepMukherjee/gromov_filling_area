@@ -1,6 +1,7 @@
 # Spectral Heat-Kernel & Steklov Attack ($g=0..3$)
 
 - 640 FEM eigenproblem solves in 5.16s
+- For $g \geq 1$ the area includes an assumed handle term $0.7\pi g$, not computed from the mesh; these are samples, not bounds
 
 | Genus | Min Area | Ratio to $2\pi$ | Extremal $\mu_1 \cdot \operatorname{Area}$ |
 |---:|---:|---:|---:|

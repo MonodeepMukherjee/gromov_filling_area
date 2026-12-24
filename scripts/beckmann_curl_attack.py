@@ -77,10 +77,10 @@ def plot_res(res):
     ax[0].plot(lams, mks, "o-", color="#d95f02", lw=2, label=r"$M_K(\lambda)$"); ax[0].axhline(np.pi/2, color="#1b9e77", ls="--", label=r"$\pi/2$")
     ax[0].set(title=r"Dual Supremum $M_K(\lambda)$", xlabel=r"$\lambda$", ylabel=r"$M_K$"); ax[0].grid(alpha=0.3); ax[0].legend()
     ax[1].plot(lams, lbs, "s-", color="#7570b3", lw=2, label=r"$\pi^2/M_K(\lambda)$"); ax[1].axhline(2*np.pi, color="#1b9e77", ls="--", label=r"$2\pi$")
-    ax[1].fill_between(lams, lbs, 2*np.pi, color="#7570b3", alpha=0.12); ax[1].set(title=r"Area Bound $\to 2\pi$", xlabel=r"$\lambda$", ylabel="Bound"); ax[1].grid(alpha=0.3); ax[1].legend()
+    ax[1].fill_between(lams, lbs, 2*np.pi, color="#7570b3", alpha=0.12); ax[1].set(title=r"$\pi^2/M_K(\lambda)$: Not an Area Bound for $\lambda > 0$", xlabel=r"$\lambda$", ylabel=r"$\pi^2/M_K(\lambda)$"); ax[1].grid(alpha=0.3); ax[1].legend()
     s = np.linspace(0, np.pi, res[0]["N"], endpoint=False)
-    ax[2].plot(s, s, "--", color="#1b9e77", label=r"$\phi(s)=s$"); ax[2].plot(s, np.array(res[0]["phi"])%np.pi, ".", color="#d95f02", ms=4, label=r"$\lambda=0$ Spikes")
-    ax[2].plot(s, np.array(res[-1]["phi"])%np.pi, "-", color="#7570b3", lw=2, label=f"$\\lambda={res[-1]['lam']}$ Locked")
+    ax[2].plot(s, s, "--", color="#1b9e77", label=r"$\phi(s)=s$"); ax[2].plot(s, np.array(res[0]["phi"])%np.pi, ".", color="#d95f02", ms=4, label=r"$\lambda=0$")
+    ax[2].plot(s, np.array(res[-1]["phi"])%np.pi, "-", color="#7570b3", lw=2, label=f"$\\lambda={res[-1]['lam']}$")
     ax[2].set(title=r"Angle Field $\phi(s)$", xlabel="$s$", ylabel=r"$\phi(s)$"); ax[2].grid(alpha=0.3); ax[2].legend()
     fig.tight_layout(); fig.savefig("visualizations/beckmann_dual_phase_transition.png"); plt.close(fig)
 
@@ -91,8 +91,8 @@ if __name__ == "__main__":
     dm = disk_fem_check(); plot_res(res)
     clean = [{k: v for k, v in r.items() if k != "phi"} for r in res]
     with open("results/beckmann_curl_attack.json", "w") as f: json.dump({"sec": round(time.time()-t0, 2), "disk": dm, "sweep": clean}, f, indent=2)
-    md = ["# Beckmann Dual + Curl Regularization Attack ($N=128$)\n", f"- Disk FEM: $M_K = {dm['disk_M_K']}$, Bound $= {dm['disk_lb']}$\n",
-          "| $\\lambda$ | $M_K(\\lambda)$ | Bound $\\pi^2/M_K$ | Ratio to $2\\pi$ | Defect |", "|---:|---:|---:|---:|---:|"] + \
+    md = ["# Beckmann Dual + Curl Regularization Attack ($N=128$)\n", f"- Disk FEM: $M_K = {dm['disk_M_K']}$, $\\pi^2/M_K = {dm['disk_lb']}$\n- For $\\lambda > 0$ the penalty lowers $M_K(\\lambda)$, so $\\pi^2/M_K(\\lambda)$ is not an area bound\n",
+          "| $\\lambda$ | $M_K(\\lambda)$ | $\\pi^2/M_K$ | Ratio to $2\\pi$ | Defect |", "|---:|---:|---:|---:|---:|"] + \
          [f"| {r['lam']} | {r['M_K']} | **{r['lb']}** | **{r['ratio']}** | {r['defect']} |" for r in clean]
     with open("results/beckmann_curl_attack.md", "w") as f: f.write("\n".join(md) + "\n")
     print("\n".join(md))

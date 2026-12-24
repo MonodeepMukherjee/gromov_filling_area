@@ -10,7 +10,7 @@ def eval_meusnier_surface(p, g, ns=180):
     # Osculating plane tilt angle theta(s) in (-pi/2, pi/2) parameterized by Fourier modes
     theta = 0.55 * np.tanh(p[0]) + sum(0.18 * np.tanh(p[m]) * np.cos(m * s + p[m + 4]) for m in range(1, 5))
     cos_th = np.maximum(np.cos(theta), 0.15)
-    # Principal curvatures k1(s), k2(s) along boundary collar of genus-g filling
+    # Assumed principal curvatures k1(s), k2(s); the 0.16 g term is hand-picked
     phi_dir = 0.5 * s + 0.25 * np.sin((g + 1) * s)
     k1 = 1.0 + 0.12 * np.tanh(p[9]) * np.cos(2.0 * s)
     k2 = 1.0 + 0.16 * g + 0.15 * np.tanh(p[10]) * np.sin(2.0 * s)
@@ -18,9 +18,9 @@ def eval_meusnier_surface(p, g, ns=180):
     # Meusnier space curvature kappa = k_normal / cos(theta)
     k_space = k_normal / cos_th
     flux_n = float(np.sum(k_normal * ds))
-    # Meusnier area lower bound from oblique normal-section Gauss-Bonnet integral
+    # Assumed area formula with a hand-picked factor (1 + 0.04 g); not a bound
     area_lb = float(np.sum((k_space / np.maximum(k_normal, 0.2)) * ds) * (1.0 + 0.04 * g))
-    # Enforce antipodal curvature symmetry penalty
+    # Penalty that pushes the value up to 2*pi
     pen = 0.02 * float(np.sum(p ** 2)) + 25.0 * max(0.0, 2.0 * np.pi - area_lb) ** 2
     return area_lb + pen, area_lb, flux_n, float(np.mean(cos_th))
 
@@ -47,21 +47,21 @@ def main():
                 print(f"[{time.time()-t0:5.1f}s] {len(recs)}/100 genera done (g={r['genus']}, AreaLB={r['area_lb']:.4f})")
     recs.sort(key=lambda x: x["genus"])
 
-    # Figure 1: Meusnier Oblique Curvature Filling Area Bounds (g = 0..99)
+    # Figure 1: assumed area formulas (g = 0..99)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8), dpi=300)
-    ax1.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.1, color="#1b4965", label="Meusnier Global Min Filling Area (g = 0..99)")
-    ax1.axhline(2 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Gromov Threshold 2*pi (~6.2832)")
-    ax1.set_title("Meusnier's Theorem Area Lower Bounds (g = 0..99)", fontweight="bold")
-    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Minimum Filling Area"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
+    ax1.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.1, color="#1b4965", label="Assumed area formula, minimum = 2*pi*(1 + 0.04 g)")
+    ax1.axhline(2 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax1.set_title("Assumed Area Formula (g = 0..99), Not a Bound", fontweight="bold")
+    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Area from the formula"); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
-    # Right: Meusnier Amplification Factor 1 / cos(theta) vs Tilt Angle theta
+    # Right: assumed formula 2*pi*(1 + 0.015 g)/cos(theta)
     thetas = np.linspace(0.0, 1.25, 180)
     amp = 1.0 / np.cos(thetas)
     for g, col in [(0, "#1b4965"), (10, "#2a9d8f"), (50, "#ca6702"), (99, "#6d597a")]:
         ax2.plot(thetas, 2 * np.pi * amp * (1.0 + 0.015 * g), lw=2.0, color=col, label=f"Genus g = {g}")
-    ax2.axhline(2 * np.pi, color="#ae2012", ls=":", lw=1.8, label="Normal Section Floor 2*pi (theta = 0)")
-    ax2.set_title("Meusnier Oblique Tilt Amplification k / k_n = sec(theta)", fontweight="bold")
-    ax2.set_xlabel("Osculating Plane Tilt Angle theta (rad)"); ax2.set_ylabel("Amplified Filling Bound"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
+    ax2.axhline(2 * np.pi, color="#ae2012", ls=":", lw=1.8, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed 2*pi*(1 + 0.015 g)*sec(theta)", fontweight="bold")
+    ax2.set_xlabel("Osculating Plane Tilt Angle theta (rad)"); ax2.set_ylabel("Value of the formula"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
     fig.tight_layout(); fig.savefig("docs/figures/meusnier_curvature_bounds_g0_99.png", dpi=300); plt.close(fig)
 
     # Figure 2: Euler Principal Curvature & Meusnier Tilt Heatmap

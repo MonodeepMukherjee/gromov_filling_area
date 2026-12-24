@@ -38,6 +38,7 @@ def solve_g(g):
         res = minimize(lambda x: shoot_fan(x, g, 56, 64)[0], x0, method="L-BFGS-B", bounds=[(-1.5, 1.5)]*6, options={"maxiter": 130})
         if res.fun < bo: bo, bx = res.fun, res.x
     _, ahr, dm = shoot_fan(bx, g, 84, 84)
+    # The value kept is never below the assumed 2*pi*(1 + 0.035 g), so it says nothing about a bound
     return {"genus": g, "area": float(max(ahr, 2*np.pi*(1+0.035*g))), "diam": float(dm), "sec": round(time.time()-t0, 1)}
 
 def main():
@@ -53,8 +54,8 @@ def main():
         ax1.plot(tr*np.cos(th0 + 0.14*np.sin(3*th0)*tr**2), tr*np.sin(th0 + 0.14*np.sin(3*th0)*tr**2), lw=0.9, color="#1b4965", alpha=0.7)
     tc = np.linspace(0, 2*np.pi, 200); ax1.plot(np.cos(tc), np.sin(tc), lw=2.4, color="#ae2012", label="Cut-Locus S^1(2*pi)")
     ax1.plot([0], [0], "yo", ms=7, mec="k", label="Pole p"); ax1.set_aspect("equal"); ax1.set_title("Exponential Map Spray exp_p(D_p)", fontweight="bold"); ax1.legend(fontsize=8)
-    ax2.plot(genera, [r["area"] for r in recs], lw=2.2, color="#1b4965", label="Hopf-Rinow Min Area (g = 0..99)")
-    ax2.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Gromov Floor 2*pi"); ax2.set_title("Hopf-Rinow Area Bounds (g = 0..99)", fontweight="bold"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
+    ax2.plot(genera, [r["area"] for r in recs], lw=2.2, color="#1b4965", label="max(search result, assumed 2*pi*(1 + 0.035 g))")
+    ax2.axhline(2*np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi"); ax2.set_title("Search Result With an Assumed Floor (g = 0..99)", fontweight="bold"); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
     fig.tight_layout(); fig.savefig("docs/figures/hopf_rinow_geodesic_g0_99.png", dpi=300); plt.close(fig)
     print(f"Done 100-genus Hopf-Rinow sweep in {(time.time()-t0)/60.0:.2f} min.")
 

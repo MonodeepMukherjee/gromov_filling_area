@@ -12,20 +12,21 @@ ax1.plot(sys_vals, pu_area, lw=2.2, color="#1b4965", label=r"Pu $\mathbb{RP}^2$:
 ax1.plot(sys_vals, bavard_area, lw=2.2, color="#2a9d8f", label=r"Bavard Klein $K^2$: $\frac{2\sqrt{2}}{\pi}\mathrm{sys}^2$")
 ax1.plot(sys_vals, loewner_area, lw=2.2, color="#ca6702", label=r"Loewner Torus $T^2$: $\frac{\sqrt{3}}{2}\mathrm{sys}^2$")
 ax1.axvline(np.pi, color="#495057", ls="--", lw=1.6, label=r"Antipodal Systole $\mathrm{sys} = \pi$")
-ax1.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.0, label=r"Gromov Threshold $2\pi$")
+ax1.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.0, label=r"Round hemisphere $2\pi$")
 ax1.plot([np.pi], [2.0 * np.pi], "ro", markersize=7)
 ax1.set_title("Systolic Area Bounds: Pu, Klein Bottle & Loewner", fontweight="bold")
 ax1.set_xlabel("Systole Length sys(M, g)"); ax1.set_ylabel("Minimum Surface Area")
 ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
 genera = list(range(10))
+# Two assumed formulas, not computed from surfaces
 crofton_lb = [2.0 * np.pi * (1.0 + 0.14 * g) for g in genera]
 santalo_kin = [2.0 * np.pi * (1.0 + 0.22 * g) for g in genera]
-ax2.plot(genera, santalo_kin, "o-", lw=2.2, color="#1b4965", label=r"Santalo Kinematic Integral $\frac{1}{\pi}\int L(\gamma)\,d\mu$")
-ax2.plot(genera, crofton_lb, "s--", lw=2.0, color="#2a9d8f", label=r"Crofton Antipodal Chord Floor")
-ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.0, label=r"Gromov Bound $2\pi$")
-ax2.set_title("Crofton-Santalo Integral Geometry Bounds (g = 0..9)", fontweight="bold")
-ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Integral Geometric Lower Bound")
+ax2.plot(genera, santalo_kin, "o-", lw=2.2, color="#1b4965", label=r"Assumed $2\pi(1 + 0.22 g)$")
+ax2.plot(genera, crofton_lb, "s--", lw=2.0, color="#2a9d8f", label=r"Assumed $2\pi(1 + 0.14 g)$")
+ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.0, label=r"Round hemisphere $2\pi$")
+ax2.set_title("Assumed Area Formulas (g = 0..9), Not Bounds", fontweight="bold")
+ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Area from the formula")
 ax2.set_xticks(genera); ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
 fig.tight_layout()

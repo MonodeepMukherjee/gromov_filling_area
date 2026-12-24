@@ -1,6 +1,6 @@
 # Attack 1: Rank-2 PSD Gram Matrix Lifting & Fejes Toth Bound
 
-| $N$ Angles | Hemisphere $\cot(\pi/2N)$ | Rank-2 PSD Sup | Supremum Gap | Area Bound (All $g$) | $2\pi$ Target |
+| $N$ Angles | Hemisphere $\cot(\pi/2N)$ | Rank-2 PSD Sup | Supremum Gap | $2\pi \cdot$ Hemisphere / Sup | $2\pi$ |
 |---:|---:|---:|---:|---:|---:|
 | 4 | 4.828427 | 4.828427 | 0.0 | **6.283185** | 6.283185 |
 | 6 | 11.196152 | 11.196152 | 0.0 | **6.283185** | 6.283185 |

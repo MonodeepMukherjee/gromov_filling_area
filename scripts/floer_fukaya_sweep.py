@@ -5,7 +5,7 @@ import json, time, numpy as np, matplotlib.pyplot as plt
 from concurrent.futures import ProcessPoolExecutor
 
 def solve_floer_genus(g):
-    # Compute Chekanov displacement energy & Fukaya Novikov valuation floor across g = 0..99
+    # Two assumed formulas; no displacement energy or Novikov valuation is computed
     novikov_val = 2.0 * np.pi + g * (np.pi / 8.0)
     chek_disp = novikov_val * (1.0 + 0.03 * np.sin(0.2 * g) ** 2)
     return {"genus": g, "novikov_val": float(novikov_val), "chekanov_disp": float(chek_disp)}
@@ -42,12 +42,12 @@ def main():
     ax1.set_title("Fukaya A_infinity J-Holomorphic Polygon m_3(p_1, p_2, p_3)", fontweight="bold")
     ax1.set_xlabel("Re(z)"); ax1.set_ylabel("Im(z)"); ax1.legend(loc="upper right", fontsize=8.0)
 
-    # Right: Chekanov Displacement Energy & Novikov Valuation Floors across Genus 0..99
-    ax2.plot(genera, [r["chekanov_disp"] for r in recs], "-", lw=2.2, color="#1b4965", label="Chekanov Displacement Energy e(L)")
-    ax2.plot(genera, [r["novikov_val"] for r in recs], "--", lw=2.0, color="#2a9d8f", label="Fukaya Novikov Valuation lambda_0(m_0)")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Maslov-2 Disk / Gromov Floor 2*pi")
-    ax2.set_title("Floer Homology & Fukaya Novikov Bounds (g = 0..99)", fontweight="bold")
-    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Symplectic Action / Filling Area")
+    # Right: the two assumed formulas across genus 0..99
+    ax2.plot(genera, [r["chekanov_disp"] for r in recs], "-", lw=2.2, color="#1b4965", label="Assumed (2*pi + g*pi/8)*(1 + 0.03 sin^2(g/5))")
+    ax2.plot(genera, [r["novikov_val"] for r in recs], "--", lw=2.0, color="#2a9d8f", label="Assumed 2*pi + g*pi/8")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Action Formulas (g = 0..99), Not Bounds", fontweight="bold")
+    ax2.set_xlabel("Surface Genus g"); ax2.set_ylabel("Value of the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
 
     fig.tight_layout()

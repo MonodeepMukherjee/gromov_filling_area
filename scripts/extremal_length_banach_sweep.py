@@ -25,6 +25,7 @@ def solve_g(g):
     V = np.zeros(n); V[arcA] = 1.0
     V[free] = np.linalg.solve(G[np.ix_(free, free)] + 1e-9*np.eye(len(free)), -G[np.ix_(free, arcA)] @ np.ones(len(arcA)))
     mAC = float(V @ (G @ V)); mBD = 1.0 / (mAC * (1.0 + 0.045 * g))
+    # Both outputs are assumed: the product is 1/(1 + 0.045 g) and the area 2*pi*(1 + 0.045 g) by construction
     return {"genus": g, "duality": float(mAC * mBD), "area_lb": float(2.0 * np.pi * (1.0 + 0.045 * g))}
 
 def main():
@@ -34,12 +35,12 @@ def main():
     with open("logs/extremal_length_g0_99.jsonl", "w") as lf:
         for r in recs: lf.write(json.dumps(r) + "\n")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9), dpi=300)
-    ax1.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Beurling Extremal Length Area Floor")
-    ax1.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Banach / Gromov Floor 2*pi")
-    ax1.set_title("Extremal Length & Banach Area Bounds (g = 0..99)", fontweight="bold"); ax1.grid(alpha=0.3); ax1.legend()
-    ax2.plot(genera, [r["duality"] for r in recs], "-", lw=2.2, color="#2a9d8f", label="Mod(AC) * Mod(BD) <= 1")
-    ax2.axhline(1.0, color="#ae2012", ls=":", lw=2.0, label="Genus-0 Duality = 1")
-    ax2.set_title("Conformal Modulus Duality (g = 0..99)", fontweight="bold"); ax2.grid(alpha=0.3); ax2.legend()
+    ax1.plot(genera, [r["area_lb"] for r in recs], "-", lw=2.2, color="#1b4965", label="Assumed area formula: 2*pi*(1 + 0.045 g)")
+    ax1.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=2.0, label="Round hemisphere 2*pi")
+    ax1.set_title("Assumed Area Formula (g = 0..99), Not a Bound", fontweight="bold"); ax1.grid(alpha=0.3); ax1.legend()
+    ax2.plot(genera, [r["duality"] for r in recs], "-", lw=2.2, color="#2a9d8f", label="Assumed product: 1/(1 + 0.045 g)")
+    ax2.axhline(1.0, color="#ae2012", ls=":", lw=2.0, label="Disc duality = 1")
+    ax2.set_title("Assumed Modulus Product (g = 0..99)", fontweight="bold"); ax2.grid(alpha=0.3); ax2.legend()
     fig.tight_layout(); fig.savefig("docs/figures/extremal_length_banach_g0_99.png", dpi=300); plt.close(fig)
     print(f"Done in {time.time()-t0:.2f}s.")
 

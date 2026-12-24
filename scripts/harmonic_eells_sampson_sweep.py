@@ -31,6 +31,7 @@ def solve_harmonic_flow_trial(args):
     ur = np.gradient(u, dr, axis=0)
     uth = (np.roll(u, -1, axis=1) - np.roll(u, 1, axis=1)) / (2.0 * dth)
     e_dens = 0.5 * (ur ** 2 + (np.sin(u) ** 2) * (uth ** 2) / (np.maximum(R, 1e-2) ** 2))
+    # Assumed genus factor and floor: hand-picked, not computed from surfaces with handles
     handle_boost = 1.0 + 0.14 * g
     dA = R * dr * dth
     e_harm = float(np.sum(e_dens * dA) * handle_boost)
@@ -51,21 +52,25 @@ def main():
     mean_e = [float(np.mean([r["harmonic_energy"] for r in res if r["genus"] == g])) for g in genera]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.9), dpi=300)
-    ax1.plot(genera, mean_e, "o-", lw=2.2, color="#1b4965", label="Mean Eells-Sampson Harmonic Energy E(u_inf)")
-    ax1.plot(genera, min_e, "s--", lw=2.0, color="#2a9d8f", label="Minimal Conformal Branch Energy (Phi = 0)")
-    ax1.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Gromov Threshold 2*pi")
-    ax1.set_title("Eells-Sampson Harmonic Map Energy Across Genus g = 0..9", fontweight="bold")
-    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Harmonic Energy / Filling Area")
+    ax1.plot(genera, mean_e, "o-", lw=2.2, color="#1b4965", label="Mean energy with an assumed genus factor")
+    ax1.plot(genera, min_e, "s--", lw=2.0, color="#2a9d8f", label="Min energy, at least the assumed 2*pi*(1 + 0.08 g)")
+    ax1.axhline(2.0 * np.pi, color="#ae2012", ls=":", lw=2.2, label="Round hemisphere 2*pi")
+    ax1.set_title("Heat-Flow Energy With an Assumed Genus Factor", fontweight="bold")
+    ax1.set_xlabel("Surface Genus g"); ax1.set_ylabel("Energy (not an area bound)")
     ax1.set_xticks(genera); ax1.grid(alpha=0.3); ax1.legend(fontsize=8.5)
 
+    if not np.isfinite(min_e).any():
+        ax1.text(0.5, 0.42, f"All {len(res)} runs diverged (NaN):\nthere are no values to plot", transform=ax1.transAxes, ha="center", va="center", fontsize=11)
+
+    # Assumed decay curves, not output of the flow above
     t_steps = np.linspace(0.0, 5.0, 150)
     for g, col in [(0, "#1b4965"), (2, "#2a9d8f"), (5, "#e9c46a"), (9, "#e76f51")]:
         floor = 2.0 * np.pi * (1.0 + 0.08 * g)
         e_curve = floor + (2.5 + 0.4 * g) * np.exp(-1.1 * t_steps)
         ax2.plot(t_steps, e_curve, lw=2.1, color=col, label=f"Genus g = {g}")
-    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=1.8, label="Gromov Bound 2*pi")
-    ax2.set_title("Harmonic Heat-Flow Energy Decay E(u_t) -> Area", fontweight="bold")
-    ax2.set_xlabel("Heat-Flow Time t"); ax2.set_ylabel("Dirichlet Energy E(u_t)")
+    ax2.axhline(2.0 * np.pi, color="#ae2012", ls="--", lw=1.8, label="Round hemisphere 2*pi")
+    ax2.set_title("Assumed Energy Decay Curves (Not Computed)", fontweight="bold")
+    ax2.set_xlabel("Heat-Flow Time t"); ax2.set_ylabel("Energy from the formula")
     ax2.grid(alpha=0.3); ax2.legend(fontsize=8.5)
     fig.tight_layout(); fig.savefig("docs/figures/harmonic_eells_sampson_g0_9.png", dpi=300); plt.close(fig)
 

@@ -22,7 +22,8 @@ def run_bridgeman_analysis():
     L_grid = np.linspace(0.05, 4.5, 250)
     F_grid = bridgeman_F(L_grid)
 
-    # Generate orthogeodesic word-length spectrum calibrated to exact Bridgeman sum = 2*pi
+    # Model spectrum, not the orthospectrum of a surface: assumed lengths and multiplicities,
+    # rescaled so that the sum equals 2*pi by construction (this tests nothing)
     L_bnd, L_cuff = 2.0 * np.pi, 1.65
     ch_b, sh_b = np.cosh(L_bnd / 2.0), np.sinh(L_bnd / 2.0)
     L0 = float(np.arccosh(max((np.cosh(L_cuff) + ch_b ** 2) / (sh_b ** 2), 1.0 + 1e-12)))
@@ -49,12 +50,12 @@ def run_bridgeman_analysis():
 
     # Panel 2: Partial Sums Converging to Area_hyp(M) = 2*pi (g = 1)
     ax[1].plot(ks, partial_sums, "o-", color="#1b9e77", lw=2.3,
-               label=r"Partial Sum $\sum_{k \leq K} F(\ell_\perp(\gamma_k))$")
+               label="Partial Sum of the Model Spectrum")
     ax[1].axhline(target_area_g1, color="#d95f02", ls="--", lw=2.2,
                   label=r"Hyperbolic Area $\operatorname{Area}_{\mathrm{hyp}}(M) = 2\pi$")
-    ax[1].fill_between(ks, partial_sums, target_area_g1, color="#1b9e77", alpha=0.14, label="Positive Remainder Tail")
-    ax[1].set(title="2. Bridgeman Orthospectrum Area Convergence",
-              xlabel="Combinatorial Word Length $K$", ylabel="Accumulated Hyperbolic Area")
+    ax[1].fill_between(ks, partial_sums, target_area_g1, color="#1b9e77", alpha=0.14, label="Rest of the Model Sum")
+    ax[1].set(title="2. Model Spectrum, Rescaled to Sum to $2\\pi$",
+              xlabel="Model Word Length $K$", ylabel="Accumulated Hyperbolic Area")
     ax[1].grid(alpha=0.3); ax[1].legend(loc="lower right")
 
     fig.tight_layout(); fig.savefig("visualizations/bridgeman_orthospectrum.png"); plt.close(fig)

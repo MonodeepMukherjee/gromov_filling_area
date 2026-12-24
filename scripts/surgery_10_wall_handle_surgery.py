@@ -20,7 +20,7 @@ n_walls = np.arange(4, 25)
 crossings_with_handle = n_walls * (n_walls - 1) // 2 + n_walls
 crossings_after_del = n_walls * (n_walls - 1) // 2
 ax[1].plot(n_walls, crossings_with_handle, "o-", color="#d95f02", lw=2, label=r"Pre-Surgery Crossings $\binom{n}{2} + m$")
-ax[1].plot(n_walls, crossings_after_del, "s--", color="#1b9e77", lw=2, label=r"Post-Surgery Crossings $\binom{n}{2}$ ($d_{\partial M}$ Preserved)")
+ax[1].plot(n_walls, crossings_after_del, "s--", color="#1b9e77", lw=2, label=r"Post-Surgery Crossings $\binom{n}{2}$ (Assumes $d_{\partial M}$ Is Kept)")
 ax[1].set(title="10B. Zero-Cap-Cost Discrete Handle Reduction", xlabel="Number of Boundary Walls $n$", ylabel="Total Wall Crossings")
 ax[1].grid(alpha=0.3); ax[1].legend(loc="upper left")
 

@@ -12,7 +12,9 @@ def run_gromov_systolic_1000g():
     # g = 1: Loewner's sharp bound 2 / sqrt(3)
     ratios[0] = 2.0 / np.sqrt(3.0)
 
-    # g = 2..1000: Gromov-Katz-Sabourau systolic ratio bound C * (log g)^2 / g (C = 1 / pi)
+    # g = 2..1000: leading term (log g)^2 / (pi g) of the Katz-Sabourau bound, which holds only as
+    # g -> infinity. It is not a bound at a given g: at g = 2 it is 0.076, but the Bolza surface has
+    # systolic ratio 0.744.
     C_ks = 1.0 / np.pi
     g_hi = genera[1:]
     ratios[1:] = C_ks * (np.log(g_hi) ** 2) / g_hi
@@ -28,8 +30,8 @@ def run_gromov_systolic_1000g():
     table = [
         {
             "genus": int(g),
-            "systolic_ratio_bound": round(float(ratios[g - 1]), 6),
-            "min_area_for_sys_pi": round(float((np.pi ** 2) / ratios[g - 1]), 5),
+            "systolic_ratio_loewner_or_leading_term": round(float(ratios[g - 1]), 6),
+            "pi_squared_over_ratio": round(float((np.pi ** 2) / ratios[g - 1]), 5),
         }
         for g in milestones
     ]
@@ -40,27 +42,27 @@ def run_gromov_systolic_1000g():
 
     # Panel 1: Low-Genus Peak of (log g)^2 / g around g = 7
     ax[0].plot(g_hi[:49], ratios[1:50], "o-", color="#7570b3", lw=2.2, markersize=4,
-               label=r"Katz–Sabourau $\frac{1}{\pi}\frac{(\log g)^2}{g}$")
+               label=r"Leading Term $\frac{1}{\pi}\frac{(\log g)^2}{g}$ (Large $g$ Only)")
     ax[0].scatter([peak_g], [peak_val], color="#d95f02", s=65, zorder=5,
                   label=rf"Discrete Peak at $g={peak_g}$ ($\approx {peak_val:.4f}$)")
     ax[0].axhline(ratios[0], color="#1b9e77", ls="--", lw=1.8, label=r"Loewner $g=1$: $2/\sqrt{3} \approx 1.1547$")
-    ax[0].set(title="1. Low-Genus Systolic Ratio Peak ($g = 2..50$)",
-              xlabel="Surface Genus $g$", ylabel=r"Maximal $\operatorname{sys}_1(M)^2 / \operatorname{Area}(M)$")
+    ax[0].set(title="1. Leading Term at Low Genus: Not a Bound There",
+              xlabel="Surface Genus $g$", ylabel="Value of the Leading Term")
     ax[0].grid(alpha=0.3); ax[0].legend(loc="upper right", fontsize=8)
 
     # Panel 2: Full 1,000-Genus Decay (g = 2..1000) vs Buser-Sarnak Arithmetic Surfaces
-    ax[1].loglog(g_hi, ratios[1:], "-", color="#7570b3", lw=2.3, label=r"Gromov Upper Bound $\frac{1}{\pi}\frac{(\log g)^2}{g}$")
-    ax[1].loglog(g_hi, buser_sarnak_ratio, "--", color="#1b9e77", lw=2.0, label=r"Buser–Sarnak Surfaces $\frac{4(\log g)^2}{9\pi(g-1)}$")
-    ax[1].set(title="2. 1,000-Genus Log-Log Systolic Decay ($g = 2..1000$)",
+    ax[1].loglog(g_hi, ratios[1:], "-", color="#7570b3", lw=2.3, label=r"Upper Bound, Leading Term $\frac{1}{\pi}\frac{(\log g)^2}{g}$")
+    ax[1].loglog(g_hi, buser_sarnak_ratio, "--", color="#1b9e77", lw=2.0, label=r"Buser–Sarnak, Leading Term $\frac{4(\log g)^2}{9\pi(g-1)}$")
+    ax[1].set(title="2. Leading Terms as $g$ Grows ($g = 2..1000$)",
               xlabel="Surface Genus $g$", ylabel="Systolic Ratio (Log Scale)")
     ax[1].grid(True, which="both", alpha=0.3); ax[1].legend(loc="lower left", fontsize=8)
 
     # Panel 3: Minimum Area Required when sys_1(M) >= pi across 1,000 Genera
     min_area_pi = (np.pi ** 2) / ratios[1:]
-    ax[2].plot(g_hi, min_area_pi, "-", color="#d95f02", lw=2.3, label=r"$\operatorname{Area}(M) \geq \frac{\pi^3 g}{(\log g)^2}$ ($\operatorname{sys}_1 \geq \pi$)")
-    ax[2].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.0, label=r"Gromov Filling Floor $2\pi \approx 6.2832$")
-    ax[2].set(title="3. Area Floor for Thick Systole ($\operatorname{sys}_1 \geq \pi$, $g=2..1000$)",
-              xlabel="Surface Genus $g$", ylabel="Certified Area Lower Bound")
+    ax[2].plot(g_hi, min_area_pi, "-", color="#d95f02", lw=2.3, label=r"$\pi^3 g/(\log g)^2$ (Leading Term)")
+    ax[2].axhline(2.0 * np.pi, color="#1b9e77", ls="--", lw=2.0, label=r"Round Hemisphere $2\pi \approx 6.2832$")
+    ax[2].set(title=r"3. Large-$g$ Area Growth When $\operatorname{sys}_1 \geq \pi$",
+              xlabel="Surface Genus $g$", ylabel="Value of the Leading Term")
     ax[2].grid(alpha=0.3); ax[2].legend(loc="upper left", fontsize=8)
 
     fig.tight_layout()

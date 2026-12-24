@@ -1,8 +1,9 @@
 # Beckmann Dual + Curl Regularization Attack ($N=128$)
 
-- Disk FEM: $M_K = 4.361121$, Bound $= 2.263089$
+- Disk FEM: $M_K = 4.361121$, $\pi^2/M_K = 2.263089$
+- For $\lambda > 0$ the penalty lowers $M_K(\lambda)$, so $\pi^2/M_K(\lambda)$ is not an area bound
 
-| $\lambda$ | $M_K(\lambda)$ | Bound $\pi^2/M_K$ | Ratio to $2\pi$ | Defect |
+| $\lambda$ | $M_K(\lambda)$ | $\pi^2/M_K$ | Ratio to $2\pi$ | Defect |
 |---:|---:|---:|---:|---:|
 | 0.0 | 2.0 | **4.934802** | **0.785398** | 0.0 |
 | 0.002 | 1.993717 | **4.950353** | **0.787873** | 0.0 |
