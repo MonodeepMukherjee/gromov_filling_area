@@ -145,6 +145,13 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
   so no calibration can prove the sharp bound for Finsler metrics. For square-celled surfaces the
   sharp count holds in every genus up to boundary length 14 (M11). See
   [visualizations/finsler](visualizations/finsler/README.md).
+- **Riemannian area at least 5.917 for oriented fillings of every genus** (94.1% of $2\pi$),
+  up from Züst's 5.4283. The proof is short and rests on a computer certificate; it is neither in Lean
+  nor refereed. The same study tests four other routes. See
+  [visualizations/directions](visualizations/directions/README.md).
+
+  ![Lower bounds](visualizations/directions/01_bounds.png)
+
 - **Klein quartic: symmetry does not save area.** With one disc removed, the most symmetric genus-3
   surface costs 4.37 times the hemisphere in the hyperbolic metric. Its best conformal metric stayed
   above the hemisphere at all 11 hole sizes computed. A short proof puts a price on handles: every

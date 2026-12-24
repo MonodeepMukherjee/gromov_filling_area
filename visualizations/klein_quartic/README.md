@@ -132,6 +132,10 @@ Some unit combination ω of the ω_j has |c_{n−1}|² = Σ_j|c_{j,n−1}|², an
 With x = 0 this is the constant 14ζ(3)/π ≈ 5.357 of Chen, Li and Zhong. We did not find the handle
 term in our search of the literature, which was limited to search results.
 
+This repository's [torus calibration](../directions/README.md) gives Area ≥ 5.917 for every genus,
+which is stronger when x₁ is small. The handle inequality is the better one for x₁ > 0.0522. The two
+arguments are independent.
+
 For a round hole of radius r at a heptagon centre x₁ = πB tanh²(r/2) with B = 0.4738474. So on K:
 
 - a round hole with uniform rim and **r ≥ 0.4825 cannot carry a counterexample**, whatever the
