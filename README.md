@@ -176,6 +176,11 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![Domes made of cross-polytope slices](visualizations/cross_polytope/00_domes.png)
 
+- **Systolic inequalities do not rule out a genus-3 handle core.** An argument that they do was checked
+  step by step and does not hold; what does fail is any flat collar, because chords that miss the core
+  are already shortcuts. On paper, not in Lean. See
+  [visualizations/systolic_core](visualizations/systolic_core/README.md).
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
