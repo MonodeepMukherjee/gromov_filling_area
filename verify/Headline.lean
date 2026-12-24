@@ -20,9 +20,10 @@ import GromovFillingArea.SquareHemisphere
 import GromovFillingArea.CalibrationGapN7
 import GromovFillingArea.CrossPolytopeFloor
 import GromovFillingArea.CrossPolytopeTargets
+import GromovFillingArea.TorusBound
 
 open MeasureTheory Set Metric
-open scoped ENNReal
+open scoped ENNReal Manifold Bundle
 
 variable {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
@@ -149,6 +150,25 @@ example (F : IsometricFilling M) :
 #print axioms CrossPolytope.floor_repaired
 #print axioms CrossPolytope.pi_lt_bh_area
 #print axioms CrossPolytope.flat_disc_area
+/-- **(8) Riemannian surfaces of every genus:** a compact orientable `C¹` surface with a continuous
+Riemannian metric (`dist` is the Riemannian distance) whose boundary is an isometric image of the
+circle of length `2π` has area at least `5.917`, where area is `π/4 · μH[2]`. Orientable means:
+a family `𝒜` of `C¹` charts covers `M` and all coordinate changes in `𝒜` have positive Jacobian.
+The coordinate change is differentiated within the closed half-plane. -/
+example {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
+    [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M]
+    (hor : ∃ 𝒜 ⊆ IsManifold.maximalAtlas (𝓡∂ 2) 1 M, (∀ x : M, ∃ e ∈ 𝒜, x ∈ e.source) ∧
+      ∀ e ∈ 𝒜, ∀ e' ∈ 𝒜, ∀ x ∈ e.source ∩ e'.source,
+        0 < (fderivWithin ℝ (e'.extend (𝓡∂ 2) ∘ (e.extend (𝓡∂ 2)).symm) (range (𝓡∂ 2))
+          (e.extend (𝓡∂ 2) x)).det)
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (4 / Real.pi * 5.917) ≤ μH[2] (univ : Set M) :=
+  TorusBound.filling_area_ge hor hι hbd
+
+#print axioms TorusBound.filling_area_ge
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 

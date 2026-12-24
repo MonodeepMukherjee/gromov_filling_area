@@ -5,14 +5,16 @@ produced exact limits or small exact values.
 
 | Direction | Result | Kind of evidence |
 | :-- | :-- | :-- |
-| 1. Calibrations with the true pointwise constant | **Area ≥ 5.91708** (94.17% of 2π) for oriented fillings of every genus | proof below + computer certificate |
+| 1. Calibrations with the true pointwise constant | **Area ≥ 5.91708** (94.17% of 2π) for oriented fillings of every genus | proof below + computer certificate; **≥ 5.917 proved in Lean** |
 | 2. Genus and gradient directions | genus g ≥ 1 allows at most 4g blocks; genus = block-interchange distance | proof below, checked for N ≤ 7 |
 | 2. Constant weights with genus known | at most 6.073, 5.930, 5.484 for genus 0, 1, 2 with 32 anchors | explicit measures, floating point |
 | 3. Santaló with an optimised scattering map | the relaxation bottoms out at 2π(4√2 − 5) ≈ 4.127, or at 0 with fewer constraints | explicit maps + linear program |
 | 4. Extremal length of orientation-reversing loops | least area 1.18 to 2.31 times RP² in 12 conformal classes with handles; no counterexample | numerics on coarse meshes |
 | 5. Triangle fillings of short cycles | 1, 4, 5, 10, 13, 20, 21 triangles for n = 3, …, 9, over all surfaces | exact integer programs (solver, no separate proof check) |
 
-Nothing here is formalised in Lean or refereed.
+The bound 5.917 of direction 1 is proved in Lean
+([`TorusBound.filling_area_ge`](../../GromovFillingArea/TorusBound.lean)). The other results are not
+formalised, and nothing here is refereed.
 
 ![Bounds](01_bounds.png)
 
@@ -20,6 +22,14 @@ Nothing here is formalised in Lean or refereed.
 
 **Statement.** Every compact oriented Riemannian surface that fills the circle of length 2π without
 shortcuts has area at least **5.91708**.
+
+**In Lean.** `TorusBound.filling_area_ge` proves the bound 5.917: `M` is a compact orientable C¹ surface
+with a continuous Riemannian metric, and its boundary is an isometric image of the circle of length
+2π. Area is π/4 times Mathlib's `μH[2]`. All 265,720 boxes are checked by the Lean kernel
+through 5,659 integer certificates, one per symmetry class, with only the axioms `propext`,
+`Classical.choice` and `Quot.sound`. [`verify/Headline.lean`](../../verify/Headline.lean), item 8,
+states the theorem with every hypothesis written out, and
+`scripts/directions/torus_lean/run.sh` regenerates the certificates.
 
 For comparison: Züst proves 11π²/20 ≈ 5.428 and gives 5.535 as numerical evidence. This repository's
 version of his program reached 5.577 (n = 10), and later [5.652 (n = 16)](../zust_lp/README.md), where a proof shows

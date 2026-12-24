@@ -355,6 +355,7 @@ public import GromovFillingArea.TiltedProjectionDual
 public import GromovFillingArea.TopologicalDiskFilling
 public import GromovFillingArea.TopologicalFilling
 public import GromovFillingArea.TopologicalSurfaceFilling
+public import GromovFillingArea.TorusBound
 public import GromovFillingArea.TropicalAmoebaBounds
 public import GromovFillingArea.UniformizedRP2Filling
 public import GromovFillingArea.UniversalAreaBound
