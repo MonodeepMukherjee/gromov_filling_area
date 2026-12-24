@@ -23,7 +23,8 @@ This file proves:
 
 * `symmL_eq_mfderiv`: the inverse of the chart derivative at `y` is the trivialization's `symmL`;
 * `inner_symmL_eq_quadForm`: the Riemannian norm of `(d φ⁻¹)_y v` is the quadratic form of `gram`;
-* `continuousAt_gram`: `gram x₀` is continuous at `x₀` (the bundle metric varies continuously).
+* `continuousAt_gram`: `gram x₀` is continuous on the chart domain, because the bundle metric
+  varies continuously.
 -/
 
 @[expose] public section
@@ -84,12 +85,15 @@ theorem inner_symmL_eq_quadForm (x₀ y : M) (v : EuclideanSpace ℝ (Fin 2)) :
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
   [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
-/-- The frame, as a section of the tangent bundle, is continuous at `x₀`. -/
-theorem continuousAt_frame (x₀ : M) (i : Fin 2) :
+/-- The frame, as a section of the tangent bundle, is continuous on the chart domain at `x₀`. -/
+theorem continuousAt_frame (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) (i : Fin 2) :
     ContinuousAt (fun y : M ↦ (TotalSpace.mk' (EuclideanSpace ℝ (Fin 2)) y (frame x₀ i y) :
-      TotalSpace (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)))) x₀ := by
+      TotalSpace (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)))) y₀ := by
   set e := trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)) x₀ with he
-  have hbase : e.baseSet ∈ 𝓝 x₀ := e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt _ _ _)
+  have hbase : e.baseSet ∈ 𝓝 y₀ := e.open_baseSet.mem_nhds (by
+    rw [he, TangentBundle.trivializationAt_baseSet]
+    exact hy₀)
   have hc : ContinuousOn (fun y : M ↦ (TotalSpace.mk' (EuclideanSpace ℝ (Fin 2)) y
       (e.symm y (EuclideanSpace.single i (1 : ℝ))))) e.baseSet :=
     e.continuousOn_symm.comp (continuousOn_id.prodMk continuousOn_const)
@@ -99,8 +103,10 @@ theorem continuousAt_frame (x₀ : M) (i : Fin 2) :
   simp only [frame]
   rw [Trivialization.symmL_apply _ hy]
 
-theorem continuousAt_gram (x₀ : M) (i j : Fin 2) :
-    ContinuousAt (fun y : M ↦ gram x₀ y i j) x₀ :=
-  ContinuousAt.inner_bundle (continuousAt_frame x₀ i) (continuousAt_frame x₀ j)
+/-- The Gram matrix is continuous on the chart domain. -/
+theorem continuousAt_gram (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) (i j : Fin 2) :
+    ContinuousAt (fun y : M ↦ gram x₀ y i j) y₀ :=
+  ContinuousAt.inner_bundle (continuousAt_frame x₀ hy₀ i) (continuousAt_frame x₀ hy₀ j)
 
 end RiemannChart

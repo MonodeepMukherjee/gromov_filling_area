@@ -87,22 +87,27 @@ theorem gram_symm (x y : M) (i j : Fin 2) : gram x y i j = gram x y j i :=
 omit [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
   [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
   (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
-/-- The trivialization's `symmL` at the base point is injective. -/
-theorem symmL_injective (x₀ : M) :
+/-- The trivialization's `symmL` is injective at points of the chart domain. -/
+theorem symmL_injective (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) :
     Function.Injective ((trivializationAt (EuclideanSpace ℝ (Fin 2))
-      (TangentSpace (𝓡∂ 2)) x₀).symmL ℝ x₀) := by
+      (TangentSpace (𝓡∂ 2)) x₀).symmL ℝ y₀) := by
   intro v w h
-  have hb := mem_baseSet_trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)) x₀
+  have hb : y₀ ∈
+      (trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)) x₀).baseSet := by
+    rw [TangentBundle.trivializationAt_baseSet]
+    exact hy₀
   have := congrArg ((trivializationAt (EuclideanSpace ℝ (Fin 2))
-    (TangentSpace (𝓡∂ 2)) x₀).continuousLinearMapAt ℝ x₀) h
+    (TangentSpace (𝓡∂ 2)) x₀).continuousLinearMapAt ℝ y₀) h
   rwa [Trivialization.continuousLinearMapAt_symmL _ hb,
     Trivialization.continuousLinearMapAt_symmL _ hb] at this
 
 omit [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
   (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
 /-- The Gram matrix at a point is positive definite. -/
-theorem quadForm_gram_pos (x₀ : M) {v : Fin 2 → ℝ} (hv : v ≠ 0) :
-    0 < quadForm (gram x₀ x₀) v := by
+theorem quadForm_gram_pos (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) {v : Fin 2 → ℝ} (hv : v ≠ 0) :
+    0 < quadForm (gram x₀ y₀) v := by
   set w : EuclideanSpace ℝ (Fin 2) := (EuclideanSpace.equiv (Fin 2) ℝ).symm v with hw
   have hcoord : (fun i => w i) = v := by
     funext i
@@ -114,68 +119,71 @@ theorem quadForm_gram_pos (x₀ : M) {v : Fin 2 → ℝ} (hv : v ≠ 0) :
     rw [← hcoord]
     funext i
     simp [h]
-  have hL : (trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)) x₀).symmL ℝ x₀ w
+  have hL : (trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)) x₀).symmL ℝ y₀ w
       ≠ 0 := by
     intro h0
     apply hw0
-    apply symmL_injective x₀
+    apply symmL_injective x₀ hy₀
     rw [map_zero]
     exact h0
-  rw [← hcoord, ← inner_symmL_eq_quadForm x₀ x₀ w]
+  rw [← hcoord, ← inner_symmL_eq_quadForm x₀ y₀ w]
   exact real_inner_self_pos.2 hL
 
-/-- The matrix `A₀` normalizing the chart at `x₀`. -/
-noncomputable def A0 (x₀ : M) : Fin 2 → Fin 2 → ℝ :=
-  cholInv (gram x₀ x₀ 0 0) (gram x₀ x₀ 0 1) (gram x₀ x₀ 1 1)
+/-- The matrix `A₀` normalizing the chart at `x₀`, at the point `y₀` of its domain. -/
+noncomputable def A0 (x₀ y₀ : M) : Fin 2 → Fin 2 → ℝ :=
+  cholInv (gram x₀ y₀ 0 0) (gram x₀ y₀ 0 1) (gram x₀ y₀ 1 1)
 
 omit [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
   (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
-theorem gram_det_pos (x₀ : M) :
-    0 < gram x₀ x₀ 0 0 ∧ 0 < gram x₀ x₀ 0 0 * gram x₀ x₀ 1 1 - gram x₀ x₀ 0 1 ^ 2 := by
-  have ha : 0 < gram x₀ x₀ 0 0 := by
-    have h := quadForm_gram_pos x₀ (v := ![1, 0]) (by
+theorem gram_det_pos (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) :
+    0 < gram x₀ y₀ 0 0 ∧ 0 < gram x₀ y₀ 0 0 * gram x₀ y₀ 1 1 - gram x₀ y₀ 0 1 ^ 2 := by
+  have ha : 0 < gram x₀ y₀ 0 0 := by
+    have h := quadForm_gram_pos x₀ hy₀ (v := ![1, 0]) (by
       intro h
       have := congrFun h 0
       simp at this)
     simpa [quadForm, Fin.sum_univ_two] using h
   refine ⟨ha, ?_⟩
-  have hv : (![-(gram x₀ x₀ 0 1), gram x₀ x₀ 0 0] : Fin 2 → ℝ) ≠ 0 := by
+  have hv : (![-(gram x₀ y₀ 0 1), gram x₀ y₀ 0 0] : Fin 2 → ℝ) ≠ 0 := by
     intro h
     have := congrFun h 1
     simp only [Matrix.cons_val_one, Pi.zero_apply] at this
     exact ha.ne' this
-  have h := quadForm_gram_pos x₀ hv
-  have hsym := gram_symm x₀ x₀ 1 0
+  have h := quadForm_gram_pos x₀ hy₀ hv
+  have hsym := gram_symm x₀ y₀ 1 0
   simp only [quadForm, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at h
-  have h2 : 0 < gram x₀ x₀ 0 0 * (gram x₀ x₀ 0 0 * gram x₀ x₀ 1 1 - gram x₀ x₀ 0 1 ^ 2) := by
+  have h2 : 0 < gram x₀ y₀ 0 0 * (gram x₀ y₀ 0 0 * gram x₀ y₀ 1 1 - gram x₀ y₀ 0 1 ^ 2) := by
     rw [hsym] at h
     nlinarith [h]
   exact (pos_iff_pos_of_mul_pos h2).1 ha
 
-theorem continuousAt_transf (x₀ : M) (A : Fin 2 → Fin 2 → ℝ) :
-    ContinuousAt (fun y : M ↦ transf A (gram x₀ y)) x₀ := by
+theorem continuousAt_transf (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) (A : Fin 2 → Fin 2 → ℝ) :
+    ContinuousAt (fun y : M ↦ transf A (gram x₀ y)) y₀ := by
   refine continuousAt_pi.2 fun i => continuousAt_pi.2 fun j => ?_
   unfold transf
   unfold ContinuousAt
   refine tendsto_finsetSum _ fun k _ => tendsto_finsetSum _ fun l _ => ?_
-  exact (tendsto_const_nhds.mul (continuousAt_gram x₀ k l)).mul tendsto_const_nhds
+  exact (tendsto_const_nhds.mul (continuousAt_gram x₀ hy₀ k l)).mul tendsto_const_nhds
 
-/-- **Normalized chart.** Near `x₀`, in the coordinates given by `A₀`, the Riemannian metric is
+/-- **Normalized chart.** Near `y₀`, in the coordinates given by `A₀`, the Riemannian metric is
 within a factor `1 ± ε` of the Euclidean one. -/
-theorem chart_normalized (x₀ : M) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ y in 𝓝 x₀, ∀ u : Fin 2 → ℝ,
-      (1 - ε) * RiemannSharp.sq u ≤ quadForm (transf (A0 x₀) (gram x₀ y)) u ∧
-      quadForm (transf (A0 x₀) (gram x₀ y)) u ≤ (1 + ε) * RiemannSharp.sq u := by
-  obtain ⟨ha, hd⟩ := gram_det_pos x₀
-  have hmat : (![![gram x₀ x₀ 0 0, gram x₀ x₀ 0 1], ![gram x₀ x₀ 0 1, gram x₀ x₀ 1 1]] :
-      Fin 2 → Fin 2 → ℝ) = gram x₀ x₀ := by
+theorem chart_normalized (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ y in 𝓝 y₀, ∀ u : Fin 2 → ℝ,
+      (1 - ε) * RiemannSharp.sq u ≤ quadForm (transf (A0 x₀ y₀) (gram x₀ y)) u ∧
+      quadForm (transf (A0 x₀ y₀) (gram x₀ y)) u ≤ (1 + ε) * RiemannSharp.sq u := by
+  obtain ⟨ha, hd⟩ := gram_det_pos x₀ hy₀
+  have hmat : (![![gram x₀ y₀ 0 0, gram x₀ y₀ 0 1], ![gram x₀ y₀ 0 1, gram x₀ y₀ 1 1]] :
+      Fin 2 → Fin 2 → ℝ) = gram x₀ y₀ := by
     funext i j
-    fin_cases i <;> fin_cases j <;> simp [gram_symm x₀ x₀ 1 0]
-  have hG : transf (A0 x₀) (gram x₀ x₀) = one2 := by
+    fin_cases i <;> fin_cases j <;> simp [gram_symm x₀ y₀ 1 0]
+  have hG : transf (A0 x₀ y₀) (gram x₀ y₀) = one2 := by
     have h := cholInv_normalizes ha hd
     rw [hmat] at h
     exact h
-  exact eventually_quadForm_sandwich (continuousAt_transf x₀ (A0 x₀)) hG hε
+  exact eventually_quadForm_sandwich (continuousAt_transf x₀ hy₀ (A0 x₀ y₀)) hG hε
 
 end Riemann
 

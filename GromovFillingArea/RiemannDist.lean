@@ -36,13 +36,13 @@ theorem lin_cholInvPR_cholBPR {a b p r : ℝ} (hp0 : p ≠ 0) (hr0 : r ≠ 0)
     | (simp [lin, cholInvPR, cholBPR, Fin.sum_univ_two]; field_simp; done)
     | (simp [lin, cholInvPR, cholBPR, Fin.sum_univ_two]; field_simp; ring)
 
-/-- The explicit inverse `B₀` of `A₀` at `x₀`. -/
+/-- The explicit inverse `B₀` of `A₀`. -/
 noncomputable def Bmat {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]
     [IsManifold (𝓡∂ 2) 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-    (x₀ : M) : Fin 2 → Fin 2 → ℝ :=
-  cholBPR (gram x₀ x₀ 0 1)
-    (Real.sqrt (gram x₀ x₀ 0 0))
-    (Real.sqrt ((gram x₀ x₀ 0 0 * gram x₀ x₀ 1 1 - gram x₀ x₀ 0 1 ^ 2) / gram x₀ x₀ 0 0))
+    (x₀ y₀ : M) : Fin 2 → Fin 2 → ℝ :=
+  cholBPR (gram x₀ y₀ 0 1)
+    (Real.sqrt (gram x₀ y₀ 0 0))
+    (Real.sqrt ((gram x₀ y₀ 0 0 * gram x₀ y₀ 1 1 - gram x₀ y₀ 0 1 ^ 2) / gram x₀ y₀ 0 0))
 
 section Riemann
 
@@ -58,9 +58,10 @@ noncomputable def chartVec (x₀ y : M) (v : TangentSpace (𝓡∂ 2) y) : Eucli
 
 omit [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
   (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
-theorem lin_A0_Bmat (x₀ : M) (u : Fin 2 → ℝ) :
-    lin (A0 x₀) (lin (Bmat x₀) u) = u := by
-  obtain ⟨ha, hd⟩ := gram_det_pos x₀
+theorem lin_A0_Bmat (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) (u : Fin 2 → ℝ) :
+    lin (A0 x₀ y₀) (lin (Bmat x₀ y₀) u) = u := by
+  obtain ⟨ha, hd⟩ := gram_det_pos x₀ hy₀
   exact lin_cholInvPR_cholBPR (Real.sqrt_pos.2 ha).ne' (Real.sqrt_pos.2 (div_pos hd ha)).ne'
     (Real.sq_sqrt ha.le) u
 
@@ -68,14 +69,16 @@ omit [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
   (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
 /-- **Pointwise comparison.** In the normalized coordinates `z = B₀ (dφ_y v)` of a tangent vector
 `v` at a point `y` where the normalization sandwich holds, `‖v‖ ≥ √(1-ε) |z|`. -/
-theorem norm_ge_normalized (x₀ y : M) (hy : y ∈ (chartAt (EuclideanHalfSpace 2) x₀).source)
+theorem norm_ge_normalized (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source)
+    (y : M) (hy : y ∈ (chartAt (EuclideanHalfSpace 2) x₀).source)
     {ε : ℝ} (hε1 : ε < 1)
     (hsand : ∀ u : Fin 2 → ℝ, (1 - ε) * RiemannSharp.sq u ≤
-        quadForm (transf (A0 x₀) (gram x₀ y)) u ∧
-      quadForm (transf (A0 x₀) (gram x₀ y)) u ≤ (1 + ε) * RiemannSharp.sq u)
+        quadForm (transf (A0 x₀ y₀) (gram x₀ y)) u ∧
+      quadForm (transf (A0 x₀ y₀) (gram x₀ y)) u ≤ (1 + ε) * RiemannSharp.sq u)
     (v : TangentSpace (𝓡∂ 2) y) :
     Real.sqrt (1 - ε) * Real.sqrt (RiemannSharp.sq
-        (lin (Bmat x₀) (fun i => chartVec x₀ y v i))) ≤ ‖v‖ := by
+        (lin (Bmat x₀ y₀) (fun i => chartVec x₀ y v i))) ≤ ‖v‖ := by
   set w := chartVec x₀ y v with hw
   have hb : y ∈
       (trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡∂ 2)) x₀).baseSet := by
@@ -91,8 +94,8 @@ theorem norm_ge_normalized (x₀ y : M) (hy : y ∈ (chartAt (EuclideanHalfSpace
     exact (Trivialization.symmL_continuousLinearMapAt _ hb v).symm
   have hnorm : ‖v‖ ^ 2 = quadForm (gram x₀ y) (fun i => w i) := by
     rw [← inner_symmL_eq_quadForm x₀ y w, ← hvw, real_inner_self_eq_norm_sq]
-  set z := lin (Bmat x₀) (fun i => w i) with hz
-  have hAz : lin (A0 x₀) z = fun i => w i := lin_A0_Bmat x₀ _
+  set z := lin (Bmat x₀ y₀) (fun i => w i) with hz
+  have hAz : lin (A0 x₀ y₀) z = fun i => w i := lin_A0_Bmat x₀ hy₀ _
   have key : (1 - ε) * RiemannSharp.sq z ≤ quadForm (gram x₀ y) (fun i => w i) := by
     have := (hsand z).1
     rw [quadForm_transf, hAz] at this
