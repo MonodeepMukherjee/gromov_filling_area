@@ -137,6 +137,9 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
 ### What the numerics found
 
+- **Ten rotationally symmetric attacks** (disks, Möbius bands, rims wrapped round a core) found
+  nothing below $2\pi$: [results/attacks_rotational](results/attacks_rotational/README.md).
+
 - **No counterexample.** Adversarial searches over genus 0–8 found nothing below $2\pi$. They
   used piecewise-flat metrics, Fenchel–Nielsen handle lengths, parallel tempering, Ricci–Yamabe
   flow, and 100-hour runs. Discrete metrics certified at Steiner resolution $k=64$ on genus 0–3
