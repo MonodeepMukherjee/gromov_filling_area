@@ -146,8 +146,9 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
   sharp count holds in every genus up to boundary length 14 (M11). See
   [visualizations/finsler](visualizations/finsler/README.md).
 - **Riemannian area at least 5.917 for oriented fillings of every genus** (94.1% of $2\pi$),
-  up from Züst's 5.4283. The proof is short and rests on a computer certificate; it is neither in Lean
-  nor refereed. The same study tests four other routes. See
+  up from Züst's 5.4283. Proved in Lean 4, certificate included
+  ([`TorusBound.filling_area_ge`](GromovFillingArea/TorusBound.lean)), with only the standard axioms;
+  not refereed. The same study tests four other routes. See
   [visualizations/directions](visualizations/directions/README.md).
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
