@@ -348,6 +348,7 @@ public import GromovFillingArea.ThreeAnchorAreaBound
 public import GromovFillingArea.ThreeAnchorBrunnMinkowski
 public import GromovFillingArea.ThreeAnchorDualBound
 public import GromovFillingArea.ThreeAnchorRectangle
+public import GromovFillingArea.ThroatSurgery
 public import GromovFillingArea.ThreePointEmbedding
 public import GromovFillingArea.TightSpanFour
 public import GromovFillingArea.TiltedProjectionDual
