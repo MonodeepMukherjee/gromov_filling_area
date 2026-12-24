@@ -1,0 +1,36 @@
+{
+ "heptagon centre (order 7)": {
+  "cost": 4.366150129105818,
+  "hole_radius": 0.8190545222399198,
+  "lambda": 0.9137411640567744
+ },
+ "heptagon vertex (order 3)": {
+  "cost": 5.800365780930069,
+  "hole_radius": 0.733230864778894,
+  "lambda": 0.8007206173729589
+ },
+ "edge midpoint (order 2)": {
+  "cost": 5.954528776143227,
+  "hole_radius": 0.7255764678784681,
+  "lambda": 0.7909342766746342
+ },
+ "Klein quartic, 6000 punctures": {
+  "best_cost": 4.366150129105818,
+  "best_hole_radius": 0.8190545222399198,
+  "best_is_centre": true,
+  "worst_cost": 5.954528682535373,
+  "median_cost": 5.904456666334509
+ },
+ "Wiman curve, 6000 punctures": {
+  "best_cost": 2.900055433629651,
+  "best_hole_radius": 0.9507601887347038,
+  "best_is_centre": true,
+  "worst_cost": 9.706991733901063,
+  "median_cost": 7.948005183353503
+ },
+ "Wiman curve at a Weierstrass point": {
+  "cost": 5.276075498212297,
+  "hole_radius": 0.7612750257954436,
+  "lambda": 0.8369668982159223
+ }
+}
