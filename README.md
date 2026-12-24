@@ -145,6 +145,13 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
   so no calibration can prove the sharp bound for Finsler metrics. For square-celled surfaces the
   sharp count holds in every genus up to boundary length 14 (M11). See
   [visualizations/finsler](visualizations/finsler/README.md).
+- **Riemannian area at least 5.917 for oriented fillings of every genus** (94.1% of $2\pi$),
+  up from Züst's 5.4283. The proof is short and rests on a computer certificate; it is neither in Lean
+  nor refereed. The same study tests four other routes. See
+  [visualizations/directions](visualizations/directions/README.md).
+
+  ![Lower bounds](visualizations/directions/01_bounds.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
