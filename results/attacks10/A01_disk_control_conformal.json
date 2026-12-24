@@ -1,0 +1,14 @@
+{
+ "name": "A01_disk_control_conformal",
+ "genus": 0,
+ "mode": "conformal",
+ "start": "round",
+ "iterations": 600,
+ "start_score_k3": 6.283433740292908,
+ "scores": {
+  "k3": 6.194372736467232,
+  "k7": 6.28544251311232,
+  "k11": 6.305453550809316
+ },
+ "over_2pi_at_k11": 1.0035441010476462
+}
