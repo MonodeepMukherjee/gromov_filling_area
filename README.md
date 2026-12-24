@@ -167,6 +167,15 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![The John unit ball](visualizations/john/01_john_ball.png)
 
+- **Cross-polytope slices lead back to the hemisphere.** Bending a flat slice of the ℓ₁ⁿ ball into a dome
+  was proposed as a way down to area π³/8 or π. Any surface over that rim has area at least 2π(1 − 1/n),
+  in every genus ([`CrossPolytopeFloor`](GromovFillingArea/CrossPolytopeFloor.lean) for oriented
+  surfaces). An explicit dome attains this, and tends to the hemisphere. On paper the bound 2π follows for
+  every surface that embeds isometrically in L¹. See
+  [visualizations/cross_polytope](visualizations/cross_polytope/README.md).
+
+  ![Domes made of cross-polytope slices](visualizations/cross_polytope/00_domes.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
@@ -250,6 +259,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/john/05_minimal_surface.png"><br><sub><b>Cheapest filling in ℓ∞³</b>: six flat corners and one curved piece, 2.3% below the hemisphere</sub></td>
 <td><img src="visualizations/john/03_hemisphere_lenses.png"><br><sub><b>Lenses at the rim</b>: where finitely many anchors undervalue the hemisphere</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/cross_polytope/01_flat_slices.png"><br><sub><b>Flat slices of the cross-polytope</b>: cheap, because opposite rim points are far too close</sub></td>
+<td><img src="visualizations/cross_polytope/03_shadows.png"><br><sub><b>Area as shadows</b>: the walls cross once, so every shadow square is full</sub></td>
 </tr>
 </table>
 
