@@ -167,6 +167,13 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![The John unit ball](visualizations/john/01_john_ball.png)
 
+- **A pyramid in ℓ∞³ is not a counterexample.** A proposed cap with area π³/8 < 2π has a rim whose
+  opposite points are π/2 apart instead of π, and its area is really π³/16. At twice the size the rim
+  is long enough, but the area is π³/4 > 2π. More generally, no normed space of finite dimension
+  contains an isometric copy of the circle. The main steps are in Lean
+  ([`PolyhedralCap`](GromovFillingArea/PolyhedralCap.lean)). See
+  [visualizations/polyhedral_cap](visualizations/polyhedral_cap/README.md).
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
