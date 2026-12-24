@@ -35,7 +35,7 @@ all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (140 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (169 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
 | 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. |
 | 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
 | 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
@@ -174,6 +174,15 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![The John unit ball](visualizations/john/01_john_ball.png)
 
+- **Cross-polytope slices lead back to the hemisphere.** Bending a flat slice of the ℓ₁ⁿ ball into a dome
+  was proposed as a way down to area π³/8 or π. Any surface over that rim has area at least 2π(1 − 1/n),
+  in every genus ([`CrossPolytopeFloor`](GromovFillingArea/CrossPolytopeFloor.lean) for oriented
+  surfaces). An explicit dome attains this, and tends to the hemisphere. On paper the bound 2π follows for
+  every surface that embeds isometrically in L¹. See
+  [visualizations/cross_polytope](visualizations/cross_polytope/README.md).
+
+  ![Domes made of cross-polytope slices](visualizations/cross_polytope/00_domes.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
@@ -257,6 +266,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/john/05_minimal_surface.png"><br><sub><b>Cheapest filling in ℓ∞³</b>: six flat corners and one curved piece, 2.3% below the hemisphere</sub></td>
 <td><img src="visualizations/john/03_hemisphere_lenses.png"><br><sub><b>Lenses at the rim</b>: where finitely many anchors undervalue the hemisphere</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/cross_polytope/01_flat_slices.png"><br><sub><b>Flat slices of the cross-polytope</b>: cheap, because opposite rim points are far too close</sub></td>
+<td><img src="visualizations/cross_polytope/03_shadows.png"><br><sub><b>Area as shadows</b>: the walls cross once, so every shadow square is full</sub></td>
 </tr>
 <tr>
 <td><img src="visualizations/zust_lp/04_hemisphere.png"><br><sub><b>Züst's programs on the hemisphere</b>: how much of the area each one counts, point by point</sub></td>

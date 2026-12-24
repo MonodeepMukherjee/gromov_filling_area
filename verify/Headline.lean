@@ -18,6 +18,8 @@ import GromovFillingArea.IvanovAreaFromPaths
 import GromovFillingArea.FinslerPLFilling
 import GromovFillingArea.SquareHemisphere
 import GromovFillingArea.CalibrationGapN7
+import GromovFillingArea.CrossPolytopeFloor
+import GromovFillingArea.CrossPolytopeTargets
 
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -120,6 +122,33 @@ example (α : (Fin 7 → ℤ) → (Fin 7 → ℤ) → ℝ) (hα : ∀ f g, α g 
 #print axioms FinslerPL.htArea_ge
 #print axioms SquareHemisphere.isLeast_card
 #print axioms CalibrationGapN7.calibration_le
+
+/-! ### Surfaces that map to `ℓ¹ⁿ`, and the values `π` and `π³/8` -/
+
+/-- **(8) Fillings over the cube curve in `ℓ¹ⁿ`, every genus:** Holmes–Thompson area at least
+`2π (1 - 1/n)`. `hlip` says that the map `x` to `ℓ¹ⁿ`, affine on faces, does not increase lengths:
+the unit ball of each face lies in the slice `∑ᵢ |⟨u, dxᵢ⟩| ≤ 1` of the cross-polytope. `hN` and
+`hrim` say that the rim has `2n` corners, and that coordinate `i` of corner `k` is `π/n` for
+`i < k ≤ i + n` and `0` otherwise. -/
+example (F : OrientedPLFilling M) (m : FinslerPL.PLFinsler F) {n : ℕ} (hn : 0 < n)
+    (x : Fin n → M → ℝ)
+    (hlip : ∀ f, ∀ u ∈ m.ball f, ∑ i, |PlanarPolar.dot u (FinslerPL.cov F (x i) f)| ≤ 1)
+    (hN : F.N = 2 * n)
+    (hrim : ∀ i : Fin n, ∀ k ≤ F.N, x i (F.ι (F.bdry (k : ZMod F.N))) =
+      if (i : ℕ) < k ∧ k ≤ i + n then Real.pi / n else 0) :
+    2 * Real.pi * (1 - 1 / n) ≤ m.htArea :=
+  CrossPolytope.htArea_ge_floor m hn x hlip ⟨hN, hrim⟩
+
+/-- **(9) No filling has Busemann–Hausdorff area `π`:** this area is `(π/4) μH[2]`. -/
+example (F : IsometricFilling M) :
+    ENNReal.ofReal Real.pi < ENNReal.ofReal (Real.pi / 4) * μH[2] (univ : Set M) :=
+  CrossPolytope.pi_lt_bh_area F
+
+#print axioms CrossPolytope.htArea_ge_floor
+#print axioms CrossPolytope.floor_tendsto
+#print axioms CrossPolytope.floor_repaired
+#print axioms CrossPolytope.pi_lt_bh_area
+#print axioms CrossPolytope.flat_disc_area
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 
