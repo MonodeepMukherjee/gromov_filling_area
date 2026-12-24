@@ -1,7 +1,7 @@
 """Can handles make a Finsler cell cheaper for Riemannian surfaces? An attack on our own theorem.
 
 The cell is the unit square with the l1 metric. A Riemannian surface imitates it if its boundary
-is the boundary of the square and d(p, q) >= |p - q|_1 for all boundary points p, q. Theorem C in
+is the boundary of the square and d(p, q) >= |p - q|_1 for all boundary points p, q. Theorem D in
 visualizations/finsler_areas/README.md: such a surface has area >= 2, whatever its genus. Without
 handles 2 is attained, by sqrt(2) times the Euclidean metric.
 

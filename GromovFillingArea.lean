@@ -133,6 +133,7 @@ public import GromovFillingArea.EmbeddedAreaSum
 public import GromovFillingArea.EmbeddedParamFilling
 public import GromovFillingArea.ExteriorCalculusCalibration
 public import GromovFillingArea.ExtremalLengthElectricalBounds
+public import GromovFillingArea.FinslerAreaComparison
 public import GromovFillingArea.FinslerAreaDensities
 public import GromovFillingArea.FinslerVolumeBounds
 public import GromovFillingArea.FloerFukayaBounds
@@ -292,6 +293,7 @@ public import GromovFillingArea.PlanarIsodiametric
 public import GromovFillingArea.PlanarMobius
 public import GromovFillingArea.PlanarPolarBody
 public import GromovFillingArea.PlanarProjectionBound
+public import GromovFillingArea.PlanarSantalo
 public import GromovFillingArea.PlanarStripOrder
 public import GromovFillingArea.PostnikovStrands
 public import GromovFillingArea.PuConformalEight
@@ -307,10 +309,13 @@ public import GromovFillingArea.RadialIsodiametric
 public import GromovFillingArea.RadialIsothermal
 public import GromovFillingArea.RadialOrigin
 public import GromovFillingArea.RadialRetraction
+public import GromovFillingArea.RandersBusemannCollapse
 public import GromovFillingArea.RectifiableFilling
+public import GromovFillingArea.RhombusDisk
 public import GromovFillingArea.RicciBourguignonYamabeBounds
 public import GromovFillingArea.RicciFlowSurgery
 public import GromovFillingArea.RiemannianCLZ
+public import GromovFillingArea.RiemannianCellPrice
 public import GromovFillingArea.RiemannianFromEmbedding
 public import GromovFillingArea.RiemannianParamFilling
 public import GromovFillingArea.RiemannianSurfaceFilling
@@ -391,5 +396,5 @@ public import GromovFillingArea.ZustBridge
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
-Imports all 352 verified Lean 4 modules in `GromovFillingArea/`.
+Imports 393 verified Lean 4 modules from `GromovFillingArea/`.
 -/
