@@ -34,7 +34,7 @@ bounds), `FinslerAreaDensities` (density defs, density-form pullback bounds). No
   seg((a+b)/2) + seg((a−b)/2)`, area `2|det|` via `Zonotope.volume_zono`; (2) the parallelogram
   containment above.
 - `PlanarMahler.lean` proves `8 ≤ λ(B) λ(B°)`.
-- `PrekopaLeindler1D.lean` and `PlanarSantalo.lean` prove `λ(B) λ(B°) ≤ π²`.
+- `PrekopaLeindler1D.lean` and `PlanarSantalo.lean` prove `λ(B) λ(B°) ≤ π²`. **Done**, for every set, all in `PlanarSantalo.lean`.
 - `FinslerAreaDensities.lean`: `busemannDensity B = π / λ(B)` and
   `holmesThompsonDensity B = λ(B°)/π`, with the example values (disk 1/1, square π/4 and 2/π,
   `ℓ¹` ball π/2 and 4/π), `(8/π²)·BH ≤ HT ≤ BH`, and both pullback inequalities.

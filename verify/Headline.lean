@@ -18,6 +18,10 @@ import GromovFillingArea.IvanovAreaFromPaths
 import GromovFillingArea.FinslerPLFilling
 import GromovFillingArea.SquareHemisphere
 import GromovFillingArea.CalibrationGapN7
+import GromovFillingArea.PlanarSantalo
+import GromovFillingArea.RiemannianCellPrice
+import GromovFillingArea.RhombusDisk
+import GromovFillingArea.RandersBusemannCollapse
 
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -121,6 +125,64 @@ example (α : (Fin 7 → ℤ) → (Fin 7 → ℤ) → ℝ) (hα : ∀ f g, α g 
 #print axioms SquareHemisphere.isLeast_card
 #print axioms CalibrationGapN7.calibration_le
 
+/-! ### Other definitions of area for Finsler metrics
+
+In a plane whose norm has the unit ball `B`, Holmes–Thompson area has the density `|B°| / π`,
+Busemann–Hausdorff area `π / |B|`, and Gromov's mass `1 / max |v ∧ w|` with `v, w` in `B`. The
+four statements below say which of them respect the bound `2π` for reversible metrics, for
+one-way metrics and for Riemannian surfaces that imitate a norm. The write-up is
+`visualizations/finsler_areas/README.md`. -/
+
+/-- **(8) Blaschke–Santaló in the plane, for every set.** For reversible norms this says that
+Busemann–Hausdorff area is never below Holmes–Thompson area. -/
+example (B : Set (Fin 2 → ℝ)) :
+    volume B * volume {w : Fin 2 → ℝ | ∀ v ∈ B, |v 0 * w 0 + v 1 * w 1| ≤ 1} ≤
+      ENNReal.ofReal (Real.pi ^ 2) :=
+  PlanarSantalo.santalo B
+
+/-- **(9) One-way metrics can have as little Busemann–Hausdorff area as we like.** On the round
+hemisphere (`θ` longitude, `φ` latitude) take the norm `√(cos² φ θ'² + φ'²) + s φ'`. Its
+Busemann–Hausdorff area is below any `ε > 0` for a suitable `s < 1`. The length of a path between
+rim points does not depend on `s` (`RandersCollapse.length_eq_of_rim`). -/
+example {ε : ℝ} (hε : 0 < ε) : ∃ s, 0 < s ∧ s < 1 ∧
+    ∫ φ in (0 : ℝ)..(Real.pi / 2), ∫ _θ in (0 : ℝ)..(2 * Real.pi),
+      Real.pi / (volume {v : Fin 2 → ℝ |
+        √(Real.cos φ ^ 2 * v 0 ^ 2 + 1 * v 1 ^ 2) + s * v 1 ≤ 1}).toReal < ε :=
+  let ⟨s, h0, h1, h, _⟩ := RandersCollapse.exists_busemannAreaLat_lt hε
+  ⟨s, h0, h1, h⟩
+
+/-- **(10) Gromov's mass goes below `2π` on reversible disks.** The rhombus disk has `2n` rim
+edges and `n (n + 1) / 2` unit cells with the `ℓ¹` norm. Scaled to rim length `2π` its mass is
+`π² / 2 (1 + 1 / n) < 2π` for `n ≥ 4`. It has no shortcuts: before scaling, every path between the
+rim points `s` and `t` is at least as long as the arc between them. -/
+example {n : ℕ} (hn : 4 ≤ n) :
+    RhombusDisk.massArea n (by omega) = Real.pi ^ 2 / 2 * (1 + 1 / n) ∧
+      RhombusDisk.massArea n (by omega) < 2 * Real.pi ∧
+      ∀ s ∈ Icc (0 : ℝ) (2 * n), ∀ t ∈ Icc (0 : ℝ) (2 * n), ∀ L,
+        RhombusDisk.Path n (.inl (s, 1 / 2)) (.inl (t, 1 / 2)) L →
+          min |s - t| (2 * n - |s - t|) ≤ L :=
+  ⟨RhombusDisk.massArea_eq n _, RhombusDisk.massArea_lt_two_pi hn, fun _ hs _ ht _ h =>
+    RhombusDisk.arc_le_of_path hs.1 hs.2 ht.1 ht.2 h⟩
+
+/-- **(11) Handles do not help a Riemannian surface to imitate the `ℓ¹` plane.** `S` is an oriented
+triangulated surface of any genus with a piecewise flat metric `m`, and `P` is a polygon in the
+plane. `hu`–`hvb` say that the boundary values `x + y` and `x - y` of `P` extend to `1`-Lipschitz
+functions on `S`. They do if boundary points are at least as far apart in `S` as in the `ℓ¹` norm.
+Then `S` has at least twice the area of `P`. A flat disk attains this. -/
+example {V : Type*} {S : RiemannianCell.OrientedSurface V} (m : RiemannianCell.FlatMetric S)
+    (P : ZMod S.N → ℂ) (u v : V → ℝ) (hu : m.OneLipschitz u) (hv : m.OneLipschitz v)
+    (hub : ∀ k, u (S.bdry k) = (P k).re + (P k).im)
+    (hvb : ∀ k, v (S.bdry k) = (P k).re - (P k).im) :
+    2 * |RiemannianCell.polyArea P| ≤ m.area :=
+  RiemannianCell.two_mul_abs_polyArea_le_area m P u v hu hv hub hvb
+
+#print axioms PlanarSantalo.santalo
+#print axioms RandersCollapse.exists_busemannAreaLat_lt
+#print axioms RandersCollapse.length_eq_of_rim
+#print axioms RhombusDisk.massArea_lt_two_pi
+#print axioms RhombusDisk.arc_le_of_path
+#print axioms RiemannianCell.two_mul_abs_polyArea_le_area
+
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 
 #check @gromov_lipschitz_sixteen_pi_sq_div_27
@@ -130,6 +192,9 @@ example (α : (Fin 7 → ℤ) → (Fin 7 → ℤ) → ℝ) (hα : ∀ f g, α g 
 #check @PuCrofton.conformal_hemisphere_rigidity
 #check @FourierJordan.clz_hausdorff_bound
 #check @IvanovPolarDisk.two_pi_le_area
+#check @FinslerAreaComparison.busemannArea_ge
+#check @FinslerAreaComparison.massArea_ge
+#check @RiemannianCell.abs_polyArea_le_area
 
 #print axioms gromov_lipschitz_sixteen_pi_sq_div_27
 #print axioms disk_filling_area_ge_pi_sq_div_two
@@ -138,3 +203,6 @@ example (α : (Fin 7 → ℤ) → (Fin 7 → ℤ) → ℝ) (hα : ∀ f g, α g 
 #print axioms PuCrofton.conformal_hemisphere_rigidity
 #print axioms FourierJordan.clz_hausdorff_bound
 #print axioms IvanovPolarDisk.two_pi_le_area
+#print axioms FinslerAreaComparison.busemannArea_ge
+#print axioms FinslerAreaComparison.massArea_ge
+#print axioms RiemannianCell.abs_polyArea_le_area

@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "s": 0.0,
+   "busemann_share_height": 1.0,
+   "busemann_share_latitude": 1.0,
+   "holmes_share": 1.0
+  },
+  {
+   "s": 0.25,
+   "busemann_share_height": 0.9382883750410583,
+   "busemann_share_latitude": 0.9077304717673633,
+   "holmes_share": 1.0
+  },
+  {
+   "s": 0.5,
+   "busemann_share_height": 0.7629885296409294,
+   "busemann_share_latitude": 0.649519052838329,
+   "holmes_share": 1.0
+  },
+  {
+   "s": 0.75,
+   "busemann_share_height": 0.5071773411169046,
+   "busemann_share_latitude": 0.2893790496476896,
+   "holmes_share": 1.0
+  },
+  {
+   "s": 0.9,
+   "busemann_share_height": 0.3433946348224809,
+   "busemann_share_latitude": 0.08281907992727276,
+   "holmes_share": 1.0
+  },
+  {
+   "s": 0.99,
+   "busemann_share_height": 0.2578595078870529,
+   "busemann_share_latitude": 0.002807240459953517,
+   "holmes_share": 1.0
+  },
+  {
+   "s": 0.999,
+   "busemann_share_height": 0.25075532530317735,
+   "busemann_share_latitude": 8.93756454466186e-05,
+   "holmes_share": 1.0
+  }
+ ],
+ "limits": {
+  "height": 0.25,
+  "latitude": 0.0
+ },
+ "ball_check_max_rel_error": 2.4484236482713584e-07,
+ "mesh_points": 1515,
+ "mesh_rim_distance_change": 0.0,
+ "mesh_largest_change": 1.4922565104551522,
+ "mesh_law_error": 2.6645352591003757e-15
+}
