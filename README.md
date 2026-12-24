@@ -314,6 +314,51 @@ bash scripts/verify_headline.sh          # statement fidelity + axiom audit of t
 .venv/bin/python3 scripts/render_readme_figures.py && .venv/bin/python3 scripts/analyze_agent_loop.py
 ```
 
+## Contributing Without Local Lean (Mac / Cloud Workflow)
+
+A fresh Mac with no `lean` or `lake` is enough: Claude edits, and a remote machine runs the
+kernel. Claude's own opinion of a proof never counts as verification.
+
+**1. Edit with Claude.** Open your fork or branch in Claude Code (web, desktop or terminal).
+It reads [`CLAUDE.md`](CLAUDE.md) automatically. That file requires `verify_and_log.py` after
+every `.lean` edit, which needs `lake`. Without it, ask Claude to report the proof as
+**unverified** until step 2 or 3 passes. Add any new module to
+[`GromovFillingArea.lean`](GromovFillingArea.lean); CI does not build a module that nothing
+imports.
+
+**2. Verify with GitHub Actions.** Every push and pull request runs
+[`lean_action_ci.yml`](.github/workflows/lean_action_ci.yml) (on a fork, enable Actions first):
+
+| Job | What it checks |
+| :--- | :--- |
+| `hygiene` | `scripts/check_no_sorry.sh`: no `sorry`, `admit` or custom `axiom` |
+| `build` | `lake build` with the Mathlib cache, then `scripts/verify_headline.sh`: headline statements match and use only the standard axioms |
+
+If a job fails, paste the first Lean error from its log into Claude, then push the fix.
+
+**3. Or verify interactively in GitHub Codespaces.** This gives faster feedback and is the way
+to run `verify_and_log.py`, whose per-module axiom audit and source-style checks (`module`
+header, line length) are not part of CI. Choose **Code → Codespaces → Create codespace**,
+preferably with 16 GB of RAM. The repository has no dev container, so install Lean once:
+
+```bash
+curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+```
+
+```bash
+source "$HOME/.elan/env" && lake exe cache get
+```
+
+Then run the per-module check from [§7](#7-reproduce) on each file you changed, and the
+headline audit:
+
+```bash
+bash scripts/verify_headline.sh
+```
+
+A proof is ready to merge when both CI jobs are green and `verify_and_log.py` prints `[PASS]`
+for every changed module.
+
 ## Repository layout
 
 | Path | Contents |
