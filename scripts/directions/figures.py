@@ -52,7 +52,8 @@ def bounds():
             ("Chen–Li–Zhong 2026, every filling", 14 * 1.2020569 / math.pi, S.AXIS),
             ("Chen–Li–Zhong 2026, orientable", 5.40154, S.AXIS),
             ("Züst 2026, n = 4", 11 * math.pi**2 / 20, S.AXIS),
-            ("Züst's program, n = 8 (this repository)", 5.5565, S.AXIS),
+            ("Züst's program, n = 10 (this repository)",
+             (math.pi / 10)**2 * 11301441 / 200000, S.AXIS),
             (f"Torus calibration, n = {best['n']} (here)", best["bound"], S.ORANGE)]
     fig, ax = plt.subplots(figsize=(12, 6.6))
     fig.subplots_adjust(left=.34, right=.94, top=.76, bottom=.14)
@@ -236,7 +237,7 @@ def stars():
 
 def genus_fig():
     M = [r for p in sorted(RES.glob("genus_N*.json")) for r in load(p.name)["method"]]
-    C = load("genus_N8_16.json")["census"]
+    C = load("genus_N8.json")["census"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(14, 6.8), gridspec_kw=dict(width_ratios=[1, 1.25]))
     fig.subplots_adjust(left=.06, right=.9, top=.75, bottom=.12, wspace=.22)
     ramp = [S.AXIS, "#84b9f3", "#257de0", "#0e3d7e"]
