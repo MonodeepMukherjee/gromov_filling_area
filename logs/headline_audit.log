@@ -13,6 +13,12 @@
 'CrossPolytope.pi_lt_bh_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossPolytope.flat_disc_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TorusBound.filling_area_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSantalo.santalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandersCollapse.exists_busemannAreaLat_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandersCollapse.length_eq_of_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhombusDisk.massArea_lt_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhombusDisk.arc_le_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianCell.two_mul_abs_polyArea_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 @gromov_lipschitz_sixteen_pi_sq_div_27 : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
   [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] (F : LipschitzParamFilling M),
   ENNReal.ofReal (16 * Real.pi ^ 2 / 27) ≤ μH[2] univ
@@ -52,6 +58,32 @@ PuCrofton.conformal_hemisphere_rigidity : ∀ (ρ : ℂ → ℝ≥0∞),
 @IvanovPolarDisk.two_pi_le_area : ∀ {ρ : ℝ × ℝ → ℝ},
   IntegrableOn ρ IvanovPolar.box volume →
     ∀ (D : (n : ℕ) → 2 ≤ n → IvanovPolarDisk.CyclicFamily n ρ), 2 * Real.pi ≤ ∫ (x : ℝ × ℝ) in IvanovPolar.box, ρ x
+@FinslerAreaComparison.busemannArea_ge : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
+  [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] (F : OrientedPLFilling M) (m : FinslerPL.PLFinsler F),
+  (∀ (f : F.Face), 0 < (volume (m.ball f)).toReal) →
+    (∀ (k : Fin 4), m.OneLipschitz (FinslerPL.anchor F k)) →
+      ∀ (t : ℕ → ℝ),
+        (∀ k < F.N, F.bdry ↑k = ↑(t k)) →
+          (∀ k < F.N, t k ≤ t (k + 1)) →
+            t F.N = t 0 + 2 * Real.pi →
+              (∀ k < F.N, BoundaryCirculation.NoMultiple 4 (t k) (t (k + 1))) →
+                3 * Real.pi / 2 ≤ FinslerAreaComparison.busemannArea m
+@FinslerAreaComparison.massArea_ge : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
+  [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] (F : OrientedPLFilling M) (m : FinslerPL.PLFinsler F),
+  (∀ (f : F.Face), ∃ v ∈ m.ball f, ∃ w ∈ m.ball f, PlanarPolar.det2 v w ≠ 0) →
+    (∀ (k : Fin 4), m.OneLipschitz (FinslerPL.anchor F k)) →
+      ∀ (t : ℕ → ℝ),
+        (∀ k < F.N, F.bdry ↑k = ↑(t k)) →
+          (∀ k < F.N, t k ≤ t (k + 1)) →
+            t F.N = t 0 + 2 * Real.pi →
+              (∀ k < F.N, BoundaryCirculation.NoMultiple 4 (t k) (t (k + 1))) →
+                3 * Real.pi ^ 2 / 8 ≤ FinslerAreaComparison.massArea m
+@RiemannianCell.abs_polyArea_le_area : ∀ {V : Type u_2} {S : RiemannianCell.OrientedSurface V} {ι : Type u_3}
+  [inst : Fintype ι] (m : RiemannianCell.FlatMetric S) (J : RiemannianCell.JohnFrame ι) (P : ZMod S.N → ℂ)
+  (h : ι → V → ℝ),
+  (∀ (i : ι), m.OneLipschitz (h i)) →
+    (∀ (i : ι) (k : ZMod S.N), h i (S.bdry k) = ((starRingEnd ℂ) (J.ξ i) * P k).re) →
+      |RiemannianCell.polyArea P| ≤ m.area
 'gromov_lipschitz_sixteen_pi_sq_div_27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'disk_filling_area_ge_pi_sq_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IsodiametricPlane.planarIsodiametricInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -59,3 +91,6 @@ PuCrofton.conformal_hemisphere_rigidity : ∀ (ρ : ℂ → ℝ≥0∞),
 'PuCrofton.conformal_hemisphere_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourierJordan.clz_hausdorff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IvanovPolarDisk.two_pi_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinslerAreaComparison.busemannArea_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinslerAreaComparison.massArea_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianCell.abs_polyArea_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]

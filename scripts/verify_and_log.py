@@ -6,8 +6,11 @@ from datetime import datetime, timezone
 # 2026-12-05. Every build through this script takes an exclusive lock and waits for it.
 LOCK_PATH = os.path.join(".lake", "verify_and_log.lock")
 # The build also runs under scripts/memguard.py, which kills it before it can exhaust RAM.
+# The default cap is 5 GB, right for the 8 GB host. On a machine with more RAM, raise it for one run with
+# VERIFY_MAX_GB=8 python3 scripts/verify_and_log.py ...
+MAX_GB = os.environ.get("VERIFY_MAX_GB") or "5"
 MEMGUARD = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                         "memguard.py"), "--max-gb", "5", "--"]
+                                         "memguard.py"), "--max-gb", MAX_GB, "--"]
 # Resolve lake even when ~/.elan/bin is not on PATH (fresh shells after a reboot).
 LAKE = shutil.which("lake") or os.path.expanduser("~/.elan/bin/lake")
 

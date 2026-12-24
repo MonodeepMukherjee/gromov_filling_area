@@ -1,0 +1,114 @@
+{
+ "examples": {
+  "l1": {
+   "holmes": 1.27324,
+   "busemann": 1.570796,
+   "gromov_mass": 1.0,
+   "mass_star": 2.0,
+   "riemannian": 2.0
+  },
+  "euclidean": {
+   "holmes": 1.0,
+   "busemann": 1.000001,
+   "gromov_mass": 1.0,
+   "mass_star": 1.000001,
+   "riemannian": 1.000001
+  },
+  "hexagon": {
+   "holmes": 1.102658,
+   "busemann": 1.2092,
+   "gromov_mass": 1.154701,
+   "mass_star": 1.154701,
+   "riemannian": 1.333333
+  }
+ },
+ "ranges": {
+  "gromov_mass": {
+   "exact": [
+    0.7853981633974483,
+    1.0471975511965976
+   ],
+   "extremal_balls": [
+    "parallelogram",
+    "affine regular hexagon"
+   ],
+   "random_norms": [
+    0.7853981633974374,
+    1.0393707631740876
+   ],
+   "local_search": [
+    0.7853981633974472,
+    1.0471975511873532
+   ]
+  },
+  "busemann": {
+   "exact": [
+    1.0,
+    1.2337005501361697
+   ],
+   "extremal_balls": [
+    "ellipse",
+    "parallelogram"
+   ],
+   "random_norms": [
+    1.0276161448746945,
+    1.233700550136177
+   ],
+   "local_search": [
+    1.0335583911904782,
+    1.2337005501361715
+   ]
+  },
+  "mass_star": {
+   "exact": [
+    1.0,
+    1.5707963267948966
+   ],
+   "extremal_balls": [
+    "ellipse",
+    "parallelogram"
+   ],
+   "random_norms": [
+    1.0438649495448038,
+    1.5707963267948968
+   ],
+   "local_search": [
+    1.0471975511966025,
+    1.5707963267948968
+   ]
+  },
+  "riemannian": {
+   "exact": [
+    1.0,
+    1.5707963267948966
+   ],
+   "extremal_balls": [
+    "ellipse",
+    "parallelogram"
+   ],
+   "random_norms": [
+    1.0799756298907632,
+    1.5707963268930942
+   ],
+   "local_search": [
+    1.0715281748694625,
+    1.5707963267949192
+   ]
+  }
+ },
+ "census": {
+  "norms": 6000,
+  "john_certificate_error": 3.1529340778548676e-12
+ },
+ "one_way_busemann": {
+  "exact": [
+   0,
+   1.4621636149762012
+  ],
+  "extremal_ball": "triangle about its centroid",
+  "random_norms": [
+   2.972210209899605e-08,
+   1.4621034637299084
+  ]
+ }
+}
