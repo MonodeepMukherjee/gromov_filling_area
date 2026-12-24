@@ -305,7 +305,7 @@ ATTACKS = [
     ("A06_genus2_free_edges", 2, "free", "round", 600),
     ("A07_genus1_pinched_necks", 1, "free", "pinched", 600),
     ("A08_genus2_random_start", 2, "free", "random", 600),
-    ("A09_genus5_conformal", 5, "conformal", "round", 600),
+    ("A09_genus5_free_edges", 5, "free", "round", 600),
     ("A10_genus2_wide_necks", 2, "free", "wide", 600),
 ]
 
