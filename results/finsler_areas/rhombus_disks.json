@@ -1,0 +1,172 @@
+{
+ "disks": [
+  {
+   "n": 3,
+   "tilings_checked": 4,
+   "subdivision": 8,
+   "rim_points": 48,
+   "unit_cells": "6",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 1.047198,
+    "holmes": 1.333333,
+    "busemann": 1.644934,
+    "mass_star": 2.094395,
+    "riemannian": 2.094395
+   }
+  },
+  {
+   "n": 4,
+   "tilings_checked": 3,
+   "subdivision": 8,
+   "rim_points": 64,
+   "unit_cells": "10",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.981748,
+    "holmes": 1.25,
+    "busemann": 1.542126,
+    "mass_star": 1.963495,
+    "riemannian": 1.963495
+   }
+  },
+  {
+   "n": 5,
+   "tilings_checked": 4,
+   "subdivision": 8,
+   "rim_points": 80,
+   "unit_cells": "15",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.942478,
+    "holmes": 1.2,
+    "busemann": 1.480441,
+    "mass_star": 1.884956,
+    "riemannian": 1.884956
+   }
+  },
+  {
+   "n": 6,
+   "tilings_checked": 3,
+   "subdivision": 8,
+   "rim_points": 96,
+   "unit_cells": "21",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.916298,
+    "holmes": 1.166667,
+    "busemann": 1.439317,
+    "mass_star": 1.832596,
+    "riemannian": 1.832596
+   }
+  },
+  {
+   "n": 8,
+   "tilings_checked": 3,
+   "subdivision": 4,
+   "rim_points": 64,
+   "unit_cells": "36",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.883573,
+    "holmes": 1.125,
+    "busemann": 1.387913,
+    "mass_star": 1.767146,
+    "riemannian": 1.767146
+   }
+  },
+  {
+   "n": 9,
+   "tilings_checked": 4,
+   "subdivision": 4,
+   "rim_points": 72,
+   "unit_cells": "45",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.872665,
+    "holmes": 1.111111,
+    "busemann": 1.370778,
+    "mass_star": 1.745329,
+    "riemannian": 1.745329
+   }
+  },
+  {
+   "n": 12,
+   "tilings_checked": 3,
+   "subdivision": 4,
+   "rim_points": 96,
+   "unit_cells": "78",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.850848,
+    "holmes": 1.083333,
+    "busemann": 1.336509,
+    "mass_star": 1.701696,
+    "riemannian": 1.701696
+   }
+  },
+  {
+   "n": 15,
+   "tilings_checked": 4,
+   "subdivision": 4,
+   "rim_points": 120,
+   "unit_cells": "120",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.837758,
+    "holmes": 1.066667,
+    "busemann": 1.315947,
+    "mass_star": 1.675516,
+    "riemannian": 1.675516
+   }
+  },
+  {
+   "n": 21,
+   "tilings_checked": 4,
+   "subdivision": 4,
+   "rim_points": 168,
+   "unit_cells": "231",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.822798,
+    "holmes": 1.047619,
+    "busemann": 1.292448,
+    "mass_star": 1.645596,
+    "riemannian": 1.645596
+   }
+  },
+  {
+   "n": 25,
+   "tilings_checked": 4,
+   "subdivision": 4,
+   "rim_points": 200,
+   "unit_cells": "325",
+   "defect_without_collar": "-1",
+   "defect_with_collar": "0",
+   "share_of_2pi": {
+    "gromov_mass": 0.816814,
+    "holmes": 1.04,
+    "busemann": 1.283049,
+    "mass_star": 1.633628,
+    "riemannian": 1.633628
+   }
+  }
+ ],
+ "limit_share_of_2pi": {
+  "gromov_mass": 0.7853981633974483,
+  "holmes": 1.0,
+  "busemann": 1.2337005501361697,
+  "mass_star": 1.5707963267948966,
+  "riemannian": 1.5707963267948966
+ },
+ "first_n_below_2pi": 4
+}
