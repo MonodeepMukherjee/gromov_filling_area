@@ -167,6 +167,21 @@ theorem continuousAt_transf (x₀ : M) {y₀ : M}
   refine tendsto_finsetSum _ fun k _ => tendsto_finsetSum _ fun l _ => ?_
   exact (tendsto_const_nhds.mul (continuousAt_gram x₀ hy₀ k l)).mul tendsto_const_nhds
 
+omit [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+  (fun x : M ↦ TangentSpace (𝓡∂ 2) x)] in
+/-- In the coordinates given by `A₀`, the Gram matrix at `y₀` is the identity. -/
+theorem transf_A0_gram (x₀ : M) {y₀ : M}
+    (hy₀ : y₀ ∈ (chartAt (EuclideanHalfSpace 2) x₀).source) :
+    transf (A0 x₀ y₀) (gram x₀ y₀) = one2 := by
+  obtain ⟨ha, hd⟩ := gram_det_pos x₀ hy₀
+  have hmat : (![![gram x₀ y₀ 0 0, gram x₀ y₀ 0 1], ![gram x₀ y₀ 0 1, gram x₀ y₀ 1 1]] :
+      Fin 2 → Fin 2 → ℝ) = gram x₀ y₀ := by
+    funext i j
+    fin_cases i <;> fin_cases j <;> simp [gram_symm x₀ y₀ 1 0]
+  have h := cholInv_normalizes ha hd
+  rw [hmat] at h
+  exact h
+
 /-- **Normalized chart.** Near `y₀`, in the coordinates given by `A₀`, the Riemannian metric is
 within a factor `1 ± ε` of the Euclidean one. -/
 theorem chart_normalized (x₀ : M) {y₀ : M}
@@ -174,16 +189,8 @@ theorem chart_normalized (x₀ : M) {y₀ : M}
     ∀ᶠ y in 𝓝 y₀, ∀ u : Fin 2 → ℝ,
       (1 - ε) * RiemannSharp.sq u ≤ quadForm (transf (A0 x₀ y₀) (gram x₀ y)) u ∧
       quadForm (transf (A0 x₀ y₀) (gram x₀ y)) u ≤ (1 + ε) * RiemannSharp.sq u := by
-  obtain ⟨ha, hd⟩ := gram_det_pos x₀ hy₀
-  have hmat : (![![gram x₀ y₀ 0 0, gram x₀ y₀ 0 1], ![gram x₀ y₀ 0 1, gram x₀ y₀ 1 1]] :
-      Fin 2 → Fin 2 → ℝ) = gram x₀ y₀ := by
-    funext i j
-    fin_cases i <;> fin_cases j <;> simp [gram_symm x₀ y₀ 1 0]
-  have hG : transf (A0 x₀ y₀) (gram x₀ y₀) = one2 := by
-    have h := cholInv_normalizes ha hd
-    rw [hmat] at h
-    exact h
-  exact eventually_quadForm_sandwich (continuousAt_transf x₀ hy₀ (A0 x₀ y₀)) hG hε
+  exact eventually_quadForm_sandwich (continuousAt_transf x₀ hy₀ (A0 x₀ y₀))
+    (transf_A0_gram x₀ hy₀) hε
 
 end Riemann
 
