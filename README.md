@@ -152,6 +152,11 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
+- **Klein quartic: symmetry does not save area.** With one disc removed, the most symmetric genus-3
+  surface costs 4.37 times the hemisphere in the hyperbolic metric. Its best conformal metric stayed
+  above the hemisphere at all 11 hole sizes computed. A short proof puts a price on handles: every
+  orientable filling has Area ≥ 14ζ(3)/π + (32/π)·x₁/(1−x₁), where x₁ measures how strongly the
+  handles couple to the rim. See [visualizations/klein_quartic](visualizations/klein_quartic/README.md).
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
@@ -227,6 +232,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/finsler/03_fortyone_squares.png"><br><sub><b>41 squares</b>: one disk that fills the 14-cycle twice, where two hemispheres need 42</sub></td>
 <td><img src="visualizations/finsler/02_calibrations_on_hemisphere.png"><br><sub><b>Finsler calibrations</b>: how efficient each one is at every point of the hemisphere</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/klein_quartic/00_punctured_klein_quartic.png"><br><sub><b>Punctured Klein quartic</b>: genus 3, next to the hemisphere with the same rim</sub></td>
+<td><img src="visualizations/klein_quartic/02_four_gluings.png"><br><sub><b>Four gluings</b>: the further the handles reach around the rim, the more area they cost</sub></td>
 </tr>
 </table>
 
