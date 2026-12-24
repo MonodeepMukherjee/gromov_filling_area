@@ -37,7 +37,8 @@ theorem interpZ_affine (i : ℤ) {m : ℕ} :
     rw [hf, h]
     push_cast
     ring
-  · have hf : ⌊t⌋ = (m : ℤ) := Int.floor_eq_iff.2 ⟨by push_cast; exact ht.1, by push_cast; linarith⟩
+  · have hf : ⌊t⌋ = (m : ℤ) :=
+      Int.floor_eq_iff.2 ⟨by push_cast; exact ht.1, by push_cast; linarith⟩
     unfold interpZ
     rw [hf]
     push_cast
