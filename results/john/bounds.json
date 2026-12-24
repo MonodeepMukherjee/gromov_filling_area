@@ -1,0 +1,123 @@
+[
+ {
+  "n": 2,
+  "lower": 4.9348,
+  "certificate": "torus_n2_m1.json",
+  "upper": 4.93480220054465,
+  "surface": "disc",
+  "disc": 4.93480220054465,
+  "hemisphere": 4.934802200544679,
+  "threshold": 1.5707963267948966,
+  "window": 4.4592377596071715e-07
+ },
+ {
+  "n": 3,
+  "lower": 5.37782,
+  "certificate": "torus_n3_m1-32.json",
+  "upper": 5.385170421364101,
+  "surface": "disc",
+  "disc": 5.385170421364101,
+  "hemisphere": 5.509247943590788,
+  "threshold": 2.7925268031909276,
+  "window": 0.001366803158919707
+ },
+ {
+  "n": 4,
+  "lower": 5.59938,
+  "certificate": "torus_n4_m1-16.json",
+  "upper": 5.616125804700171,
+  "surface": "disc",
+  "disc": 5.616125804700171,
+  "hemisphere": 5.7268163356807715,
+  "threshold": 3.5342917352885173,
+  "window": 0.0029906533759399665
+ },
+ {
+  "n": 5,
+  "lower": 5.70699,
+  "certificate": "torus_n5_m1-4.json",
+  "upper": 5.761236648823273,
+  "surface": "disc",
+  "disc": 5.761236648823273,
+  "hemisphere": 5.8462070349668664,
+  "threshold": 4.0212385965949355,
+  "window": 0.009505299435126478
+ },
+ {
+  "n": 6,
+  "lower": 5.79945,
+  "certificate": "torus_n6_m1-4.json",
+  "upper": 5.866184640439018,
+  "surface": "disc",
+  "disc": 5.866184640439018,
+  "hemisphere": 5.922555408367221,
+  "threshold": 4.363323129985824,
+  "window": 0.011507063676558581
+ },
+ {
+  "n": 7,
+  "lower": 5.82477,
+  "certificate": "torus_n7_m1-2.json",
+  "upper": 5.958399330246724,
+  "surface": "disc",
+  "disc": 5.958399330246724,
+  "hemisphere": 5.975849803660683,
+  "threshold": 4.616217776703371,
+  "window": 0.022941563400224248
+ },
+ {
+  "n": 8,
+  "lower": 5.8763,
+  "certificate": "torus_n8_m1-2.json",
+  "upper": 6.015260715407622,
+  "surface": "hemisphere",
+  "disc": 6.022969022868124,
+  "hemisphere": 6.015260715407622,
+  "threshold": 4.81056375080937,
+  "window": 0.023647655056348724
+ },
+ {
+  "n": 9,
+  "lower": 5.84449,
+  "certificate": "torus_n9_m1.json",
+  "upper": 6.045630106582966,
+  "surface": "hemisphere",
+  "disc": 6.083180227978512,
+  "hemisphere": 6.045630106582966,
+  "threshold": 4.964492094561648,
+  "window": 0.03441533933379392
+ },
+ {
+  "n": 10,
+  "lower": 5.85858,
+  "certificate": "torus_n10_m1.json",
+  "upper": 6.069769332208227,
+  "surface": "hemisphere",
+  "disc": 6.179161739453783,
+  "hemisphere": 6.069769332208227,
+  "threshold": 5.089380098815465,
+  "window": 0.03604787033858498
+ },
+ {
+  "n": 11,
+  "lower": 5.9078,
+  "certificate": "torus_n11_m1.json",
+  "upper": 6.0894276430302865,
+  "surface": "hemisphere",
+  "disc": 6.265488747637408,
+  "hemisphere": 6.0894276430302865,
+  "threshold": 5.192715129900484,
+  "window": 0.030743702060036994
+ },
+ {
+  "n": 12,
+  "lower": 5.91708,
+  "certificate": "torus_n12_m1.json",
+  "upper": 6.105752558876914,
+  "surface": "hemisphere",
+  "disc": 6.311213052815792,
+  "hemisphere": 6.105752558876914,
+  "threshold": 5.279620987282846,
+  "window": 0.03188609227472233
+ }
+]

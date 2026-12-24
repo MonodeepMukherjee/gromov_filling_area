@@ -13,6 +13,19 @@
   "hemisphere_max_density": 0.9999999999999389
  },
  {
+  "file": "torus_n3_m1-16.json",
+  "n": 3,
+  "mesh": "1/16",
+  "boxes": 17968,
+  "sup_found": 0.9999999992894055,
+  "sup_proved": 1.0000000022896847,
+  "bound": 5.37233,
+  "share": 0.8550341874835936,
+  "hemisphere_integral": 5.372342810835906,
+  "stokes": 5.372338256239484,
+  "hemisphere_max_density": 0.9999936853932424
+ },
+ {
   "file": "torus_n3_m1-2.json",
   "n": 3,
   "mesh": "1/2",
@@ -26,6 +39,45 @@
   "hemisphere_max_density": 0.9999995531991692
  },
  {
+  "file": "torus_n3_m1-32.json",
+  "n": 3,
+  "mesh": "1/32",
+  "boxes": 137312,
+  "sup_found": 1.000000000183332,
+  "sup_proved": 1.000000003183718,
+  "bound": 5.37782,
+  "share": 0.855907934507675,
+  "hemisphere_integral": 5.37783975858734,
+  "stokes": 5.377828175523917,
+  "hemisphere_max_density": 0.999997488993415
+ },
+ {
+  "file": "torus_n3_m1-4.json",
+  "n": 3,
+  "mesh": "1/4",
+  "boxes": 364,
+  "sup_found": 1.0000000001870561,
+  "sup_proved": 1.000000003187356,
+  "bound": 5.33788,
+  "share": 0.849550964902957,
+  "hemisphere_integral": 5.3379102639149,
+  "stokes": 5.337886157397581,
+  "hemisphere_max_density": 0.999999746366777
+ },
+ {
+  "file": "torus_n3_m1-8.json",
+  "n": 3,
+  "mesh": "1/8",
+  "boxes": 2456,
+  "sup_found": 1.000000000027709,
+  "sup_proved": 1.0000000030281944,
+  "bound": 5.36009,
+  "share": 0.8530860005958852,
+  "hemisphere_integral": 5.360108291640638,
+  "stokes": 5.3600974409414395,
+  "hemisphere_max_density": 0.9999987600596028
+ },
+ {
   "file": "torus_n4_m1.json",
   "n": 4,
   "mesh": "1",
@@ -37,6 +89,19 @@
   "hemisphere_integral": 5.391295557897847,
   "stokes": 5.391283212230234,
   "hemisphere_max_density": 0.9999998617548459
+ },
+ {
+  "file": "torus_n4_m1-16.json",
+  "n": 4,
+  "mesh": "1/16",
+  "boxes": 592960,
+  "sup_found": 0.9999836298897838,
+  "sup_proved": 1.0000000032242011,
+  "bound": 5.59938,
+  "share": 0.8911699272447451,
+  "hemisphere_integral": 5.59938377247836,
+  "stokes": 5.5993858111236285,
+  "hemisphere_max_density": 0.9999823148230679
  },
  {
   "file": "torus_n4_m1-2.json",
@@ -63,6 +128,19 @@
   "hemisphere_integral": 5.569338800932573,
   "stokes": 5.569316405124915,
   "hemisphere_max_density": 0.9999749551618462
+ },
+ {
+  "file": "torus_n4_m1-8.json",
+  "n": 4,
+  "mesh": "1/8",
+  "boxes": 41760,
+  "sup_found": 0.9999886546155046,
+  "sup_proved": 1.0000000035698091,
+  "bound": 5.58891,
+  "share": 0.8895030690428083,
+  "hemisphere_integral": 5.588922511761394,
+  "stokes": 5.588912634057861,
+  "hemisphere_max_density": 0.9999882184150823
  },
  {
   "file": "torus_n5_m1.json",

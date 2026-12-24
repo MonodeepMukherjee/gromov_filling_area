@@ -1,0 +1,129 @@
+[
+ {
+  "n": 2,
+  "hemisphere_john_area": 4.934802200544679,
+  "share": 0.7853981633974483,
+  "threshold": 1.5707963267948966,
+  "asymptotic": 5.224167691672385,
+  "rim_distortion": 0.5,
+  "direct": 4.934787244212464
+ },
+ {
+  "n": 3,
+  "hemisphere_john_area": 5.509247943590788,
+  "share": 0.8768240429413333,
+  "threshold": 2.7925268031909276,
+  "asymptotic": 5.5771735635081185,
+  "rim_distortion": 0.6666666666666669,
+  "direct": 5.509236177984652
+ },
+ {
+  "n": 4,
+  "hemisphere_john_area": 5.7268163356807715,
+  "share": 0.9114511280030098,
+  "threshold": 3.5342917352885173,
+  "asymptotic": 5.7536764994259855,
+  "rim_distortion": 0.7499999999999999
+ },
+ {
+  "n": 5,
+  "hemisphere_john_area": 5.8462070349668664,
+  "share": 0.9304527479535898,
+  "threshold": 4.0212385965949355,
+  "asymptotic": 5.859578260976705,
+  "rim_distortion": 0.8,
+  "direct": 5.846197665850241
+ },
+ {
+  "n": 6,
+  "hemisphere_john_area": 5.922555408367221,
+  "share": 0.942603968977282,
+  "threshold": 4.363323129985824,
+  "asymptotic": 5.930179435343852,
+  "rim_distortion": 0.8333333333333334
+ },
+ {
+  "n": 7,
+  "hemisphere_john_area": 5.975849803660683,
+  "share": 0.95108603542733,
+  "threshold": 4.616217776703371,
+  "asymptotic": 5.9806088456061,
+  "rim_distortion": 0.8571428571428571
+ },
+ {
+  "n": 8,
+  "hemisphere_john_area": 6.015260715407622,
+  "share": 0.9573584768436136,
+  "threshold": 4.81056375080937,
+  "asymptotic": 6.018430903302786,
+  "rim_distortion": 0.8750000000000001,
+  "direct": 6.015252682177465
+ },
+ {
+  "n": 9,
+  "hemisphere_john_area": 6.045630106582966,
+  "share": 0.9621919155678611,
+  "threshold": 4.964492094561648,
+  "asymptotic": 6.047848059289097,
+  "rim_distortion": 0.8888888888888891
+ },
+ {
+  "n": 10,
+  "hemisphere_john_area": 6.069769332208227,
+  "share": 0.966033792648532,
+  "threshold": 5.089380098815465,
+  "asymptotic": 6.071381784078146,
+  "rim_distortion": 0.9
+ },
+ {
+  "n": 11,
+  "hemisphere_john_area": 6.0894276430302865,
+  "share": 0.9691625099886997,
+  "threshold": 5.192715129900484,
+  "asymptotic": 6.09063664981464,
+  "rim_distortion": 0.909090909090909
+ },
+ {
+  "n": 12,
+  "hemisphere_john_area": 6.105752558876914,
+  "share": 0.9717607010412497,
+  "threshold": 5.279620987282846,
+  "asymptotic": 6.106682371261719,
+  "rim_distortion": 0.9166666666666667
+ },
+ {
+  "n": 16,
+  "hemisphere_john_area": 6.150417221749144,
+  "share": 0.9788693029188982,
+  "threshold": 5.522330836388308,
+  "asymptotic": 6.150808105241186
+ },
+ {
+  "n": 24,
+  "hemisphere_john_area": 6.194818312161408,
+  "share": 0.9859359559366802,
+  "threshold": 5.770494839406252,
+  "asymptotic": 6.194933839220653
+ },
+ {
+  "n": 32,
+  "hemisphere_john_area": 6.216948010925117,
+  "share": 0.9894580068840589,
+  "threshold": 5.896622148632405,
+  "asymptotic": 6.216996706210386
+ },
+ {
+  "n": 48,
+  "hemisphere_john_area": 6.239045153987237,
+  "share": 0.9929748764306041,
+  "threshold": 6.024112996336678,
+  "asymptotic": 6.2390595732001195
+ },
+ {
+  "n": 64,
+  "hemisphere_john_area": 6.250084924919016,
+  "share": 0.994731910544999,
+  "threshold": 6.08836974711811,
+  "asymptotic": 6.250091006694986
+ }
+]
