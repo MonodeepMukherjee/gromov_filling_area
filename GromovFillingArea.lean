@@ -34,6 +34,7 @@ public import GromovFillingArea.CapDeficitIdentity
 public import GromovFillingArea.CapExcessSymmetric
 public import GromovFillingArea.CapExcessSymmetricBound
 public import GromovFillingArea.CapExcessThreshold
+public import GromovFillingArea.CategoricalFilling
 public import GromovFillingArea.CertifiedBoxLP
 public import GromovFillingArea.CertifiedBoxWalk
 public import GromovFillingArea.CertifiedCellArea

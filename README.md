@@ -126,6 +126,15 @@ theorem gromov_universal_pi_sq_div_two_bound (F : IsometricFilling M) :
     ENNReal.ofReal (Real.pi ^ 2 / 2) ≤ MeasureTheory.Measure.hausdorffMeasure 2 (univ : Set M)
 ```
 
+### Category theory: a reduction, not a new bound
+
+Treating metric spaces as enriched categories, the Kuratowski map is the Yoneda embedding. The
+conjecture as stated in [`Basic.lean`](GromovFillingArea/Basic.lean) holds if and only if it holds
+for the Yoneda images of fillings, which are compact sets of boundary distance profiles. See
+[visualizations/categorical](visualizations/categorical/README.md).
+
+![Yoneda embedding of the hemisphere](visualizations/categorical/02_yoneda_embedding.png)
+
 ### What the numerics found
 
 - **No counterexample.** Adversarial searches over genus 0–8 found nothing below $2\pi$. They
