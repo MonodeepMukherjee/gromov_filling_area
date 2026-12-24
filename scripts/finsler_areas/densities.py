@@ -174,6 +174,21 @@ def census(N=6000, seed=0):
     return np.array(rows), worst
 
 
+def census_one_way(N=6000, seed=0):
+    """Busemann / Holmes-Thompson for random norms that need not be reversible."""
+    rng = np.random.default_rng(seed)
+    out = []
+    while len(out) < N:
+        P = hull(rng.normal(size=(int(rng.integers(3, 9)), 2)))
+        lam = rng.dirichlet(np.full(len(P), rng.choice([0.4, 1.0, 4.0, 30.0])))
+        P = P - lam @ P  # a random interior point becomes the origin
+        try:
+            out.append(np.pi**2 / area(P) / area(dual(P)))
+        except ValueError:
+            continue
+    return np.array(out)
+
+
 def push_to_extreme(name, sign, k=5, starts=5, seed=1):
     """Local search for the extreme ratio over symmetric 2k-gons (an independent check)."""
     rng = np.random.default_rng(seed)
@@ -212,7 +227,14 @@ def main():
                             "random_norms": [a, b], "local_search": [slo, shi]}
         print(f"{k:12s} / HT in [{lo:.6f}, {hi:.6f}]  random [{a:.6f}, {b:.6f}]  "
               f"searched [{slo:.6f}, {shi:.6f}]", flush=True)
-    np.save(RES / "census.npy", R.astype(np.float32))
+    W = census_one_way()
+    top = np.pi**2 / 6.75
+    T = regular(3)
+    assert abs(np.pi**2 / area(T) / area(dual(T)) - top) < 1e-12 and W.max() <= top + 1e-9
+    out["one_way_busemann"] = {"exact": [0, top], "extremal_ball": "triangle about its centroid",
+                               "random_norms": [W.min(), W.max()]}
+    print(f"one-way norms: busemann / HT in (0, {top:.6f}]  random [{W.min():.6f}, {W.max():.6f}]")
+    np.save(RES / "census.npy", np.column_stack([R, W]).astype(np.float32))
     (RES / "densities.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

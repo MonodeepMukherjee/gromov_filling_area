@@ -99,5 +99,16 @@
  "census": {
   "norms": 6000,
   "john_certificate_error": 3.1529340778548676e-12
+ },
+ "one_way_busemann": {
+  "exact": [
+   0,
+   1.4621636149762012
+  ],
+  "extremal_ball": "triangle about its centroid",
+  "random_norms": [
+   2.972210209899605e-08,
+   1.4621034637299084
+  ]
  }
 }
