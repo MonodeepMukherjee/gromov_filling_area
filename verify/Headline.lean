@@ -28,6 +28,7 @@ import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
+import GromovFillingArea.HemisphereStability
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -261,6 +262,37 @@ example {ι : Circle2Pi → M} (hinj : Function.Injective ι) {ε : ℝ} (hε : 
 #print axioms MetricStructures.eight_le_sq_mul_muH_of_sphere_map
 #print axioms MetricStructures.mem_range_of_segments
 #print axioms MetricStructures.sum_volume_le_muH
+
+/-! ### Stability of the hemisphere, every genus
+
+`ProfileClose F ε`: every point has a partner on the round hemisphere with the same distances to
+the rim, up to `ε`. -/
+
+example (F : IsometricFilling M) (ε : ℝ) : Stability.ProfileClose F ε ↔
+    ∀ p : M, ∃ a : Hemisphere.Hemi, ∀ x : Circle2Pi,
+      |dist (F.ι x) p - dist (Hemisphere.ι x) a| ≤ ε := Iff.rfl
+
+/-- **Compact metric fillings:** `2π - 1088 π ε^(2/3) ≤ μH[2](M)`. -/
+example (F : IsometricFilling M) {ε : ℝ} (hε : 0 ≤ ε) (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (2 * Real.pi - 1088 * Real.pi * ε ^ (2 / 3 : ℝ)) ≤ μH[2] (univ : Set M) :=
+  Stability.metric_stability F hε h
+
+/-- **Riemannian surfaces of any genus:** `Area(M) ≥ 2π - 1088 π ε^(2/3)`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+      (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (F : IsometricFilling M)
+    (hbd : (𝓡∂ 2).boundary M = range F.ι) {ε : ℝ} (hε : 0 ≤ ε)
+    (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (4 / Real.pi * (2 * Real.pi - 1088 * Real.pi * ε ^ (2 / 3 : ℝ))) ≤
+      μH[2] (univ : Set M) :=
+  Stability.riemannian_stability F hbd hε h
+
+#print axioms Stability.metric_stability
+#print axioms Stability.riemannian_stability
+#print axioms Stability.riemannian_of_exact_profiles
+#print axioms Stability.profileClose_hemisphere
 
 /-! ### Yau's first eigenvalue conjecture (side study, not about fillings)
 

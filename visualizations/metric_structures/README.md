@@ -1,7 +1,8 @@
 # Metric structures: fillings close to the hemisphere, and spaces that are not Riemannian
 
 **Outcome.** The conjecture stays open for genus ≥ 2. New here: a filling whose rim distances are within ε of the
-hemisphere's has area at least 2π − O(ε^(2/3)), with explicit numbers, for **every genus**. So handles cannot save a
+hemisphere's has area at least 2π − O(ε^(2/3)), for **every genus**. This rate is proved in Lean. The sharper numbers in the table
+are computed. So handles cannot save a
 fixed amount of area while the surface stays close to the hemisphere. The tools come from Gromov's *Metric Structures for
 Riemannian and Non-Riemannian Spaces*: closeness of metric spaces, dilatation, and areas for metrics that are not
 Riemannian.
@@ -31,7 +32,9 @@ Then Area(M) ≥ B(ε):
 - **Range.** It improves on this repository's [bound 6.0289](../polyhedral/README.md) for all oriented surfaces only up to
   ε = 0.001. That is a small neighbourhood.
 
-### Proof
+### Proof of the table
+
+This argument gives the numbers B(ε). The Lean proof of the rate is shorter (section 2).
 
 ![One tile](03_one_tile.png)
 
@@ -56,17 +59,42 @@ Then Area(M) ≥ B(ε):
 
 ## 2. What is proved in Lean
 
-[`MetricStructures`](../../GromovFillingArea/MetricStructures.lean), standard axioms only. M is any compact metric space whose rim is
-not a retract, so every genus is covered.
+Standard axioms only.
+
+**The stability theorem**, [`HemisphereStability`](../../GromovFillingArea/HemisphereStability.lean). Under the hypothesis of section 1, for
+every ε ≥ 0:
+
+| Theorem | Fillings | Bound |
+| :-- | :-- | :-- |
+| `riemannian_stability` | compact C¹ surfaces with a continuous Riemannian metric, any genus | Area(M) ≥ 2π − 1088π ε^(2/3) |
+| `metric_stability` | every compact metric filling | μH²(M) ≥ 2π − 1088π ε^(2/3) (the hemisphere has μH² = 8) |
+| `riemannian_of_exact_profiles` | as in the first row, ε = 0 | Area(M) ≥ 2π |
+
+- **The constant is crude.** The bound is positive only for ε < 7.8 · 10⁻⁵, and beats 6.0289 only for ε < 6 · 10⁻⁷. The table B(ε) is far
+  better, but it is not in Lean.
+- **Topology** enters only as "M does not retract onto its rim", a field of `IsometricFilling`. This holds for every compact
+  surface whose boundary is the rim, orientable or not.
+
+*The Lean proof.* It needs no averaging and no homotopy.
+
+1. [`StabilityTile`](../../GromovFillingArea/StabilityTile.lean): take rim points φ and φ + π/2, and let u, v be the distances to them (cut off at π).
+   On the rim, (cos u, cos v) is *exactly* the unit circle. So it covers the disk, or M would retract onto its rim.
+2. The point that covers a given q in the disk has the height and the longitude of q up to a multiple of ε. So the piece of M over a tile covers a
+   slightly smaller tile, and pieces over different tiles are disjoint.
+3. [`StabilityChart`](../../GromovFillingArea/StabilityChart.lean): on the hemisphere, (u, v) keeps at least the share 1 − ϑ²/(2z²) of the area, at height z and
+   within longitude ϑ of φ.
+4. [`RiemannianPairArea`](../../GromovFillingArea/RiemannianPairArea.lean): a pair of 1-Lipschitz functions does not increase Riemannian area.
+5. Height bands (2^-(k+1), 2^-k], cut into ⌈8n (5/3)^k⌉ sectors, lose at most 17π/n² when ε ≤ 1/(64n³).
+
+**Other bounds**, [`MetricStructures`](../../GromovFillingArea/MetricStructures.lean). M is any compact metric space whose rim is
+not a retract.
 
 | Theorem | Statement |
 | :-- | :-- |
 | `rim_defect_bound` | If rim distances fall short of the circle's by at most ε, then (π − 2ε)²/2 ≤ μH²(M). For ε = 0 this is the universal π²/2. |
 | `eight_le_sq_mul_muH_of_sphere_map` | A K-Lipschitz map to a round sphere of any dimension, with the rim going once round a great circle, gives 8 ≤ K² μH²(M). |
-| `mem_range_of_segments` | The covering step (3 above) for the diamond: a map to the plane covers q if correcting its rim values along segments never meets q. |
-| `sum_volume_le_muH` | The adding-up step (4 above), in the sup norm. |
-
-The theorem of section 1 is **not** in Lean. Steps 1 and 2, the covering step for general tiles and the table are on paper or numerical.
+| `mem_range_of_segments` | The covering step (3 in section 1) for the diamond: a map to the plane covers q if correcting its rim values along segments never meets q. |
+| `sum_volume_le_muH` | The adding-up step (4 in section 1), in the sup norm. |
 
 The dilatation bound covers Gromov's Lipschitz distance: a filling at Lipschitz distance log K from the hemisphere, rims matched, has
 area at least 2π/K². It beats π²/2 as long as K < 4/π.
