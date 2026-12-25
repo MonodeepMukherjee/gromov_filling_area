@@ -313,7 +313,8 @@ def laplace(X, F, k=12):
     perp       lowest eigenvalue on the complement of 1, x1..x4, rescaled so that coord = 2
     violations number of directions orthogonal to 1, x1..x4 with Rayleigh quotient below 2. Yau's
                conjecture says 0. This is an exact inertia count for the mesh, with no tolerance.
-               It means this only on minimal surfaces, where x1..x4 are eigenfunctions.
+               It means this only on minimal surfaces, where x1..x4 are eigenfunctions. If they
+               make L - 2 M singular, the threshold is raised a little, which can only add some.
     """
     L, M = stiffness(X, F), mass(X, F)
     lam, U = spectrum(L, M, k)
@@ -324,9 +325,14 @@ def laplace(X, F, k=12):
     V = V[:, w > .5]
     e, W = np.linalg.eigh(V.T @ (lam[:, None] * V))
     coord = np.linalg.eigvalsh(C[:, 1:].T @ (L @ C[:, 1:]))
-    s = 2 / coord.mean()
-    return dict(lam=lam, coord=coord, perp=e[0] * s, fun=U @ (V @ W[:, 0]),
-                violations=inertia_perp(L - 2 * M, M @ C))
+    for below in (2, 2.0002, 2.0005, None):
+        try:
+            count = inertia_perp(L - below * M, M @ C)
+            break
+        except ArithmeticError:
+            continue
+    return dict(lam=lam, coord=coord, perp=e[0] * 2 / coord.mean(), fun=U @ (V @ W[:, 0]),
+                violations=count)
 
 
 def jacobi(X, F, k=0, wide=8):

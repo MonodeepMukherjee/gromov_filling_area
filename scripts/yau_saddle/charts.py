@@ -19,6 +19,8 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter, NullLocator
 
+from census import distinct, families
+
 ROOT = Path(__file__).resolve().parents[2]
 RES, VIS = ROOT / 'results' / 'yau_saddle', ROOT / 'visualizations' / 'yau_saddle'
 MESH = ROOT / 'build' / 'yau_saddle'
@@ -91,18 +93,14 @@ def mountain_pass():
 
 
 def census():
-    mir = {(r['genus'], round(r['area'], 2)): r for r in load('mirrors')}.values()
-    vor = [r for v in load('vortices').values() for r in v['critical'] if 'genus' in r]
-    vor += load('hopf') + [r for r in load('weighted') if 'genus' in r]
-    seen, hop = set(), []
-    for r in vor:                                          # the same surface can occur twice
-        k = r['genus'], round(r['area'], 2)
-        if k not in seen and k not in {(m['genus'], round(m['area'], 2)) for m in mir}:
-            seen.add(k)
-            hop.append(r)
+    S = distinct()
+    mir = [r for f, _, r in S if f == 'mirrors']
+    hop = [r for f, _, r in S if f in ('hopf', 'vortices', 'weighted')]
+    hel = [r for f, _, r in S if f == 'helical']
     tow, con = load('lawson_margins'), [r for r in load('controls') if r['below_two'] > 1]
     bad = [r for r in load('price') if r.get('closed_surface')]
     fig = plt.figure(figsize=(17.45, 10.4))
+    tow = tow + hel
     n = len(mir) + len(hop) + len(tow)
     heading(fig, 'Every embedded saddle stays above Yau’s line',
             f'λ⊥ is the lowest Laplace eigenvalue beyond the constants and the four coordinate '
@@ -141,7 +139,7 @@ def census():
         Line2D([], [], marker='D', color=ORANGE, ms=9, ls='none', mec=BG,
                label=f'vortex surfaces over point configurations ({len(hop)})'),
         Line2D([], [], marker='s', color=AQUA, ms=8, ls='none', mec=BG,
-               label=f'Lawson surfaces as Scherk towers ({len(tow)})')],
+               label=f'towers on great spheres, Lawson’s and helical ({len(tow)})')],
         loc='upper right', bbox_to_anchor=(1, .915), fontsize=13.5, handletextpad=.3)
     save(fig, '05_census.png')
     return n
@@ -187,10 +185,10 @@ def price():
 def towers():
     T, W = load('lawson_margins'), [r for r in load('limits') if r['b'] == 1 and r['a'] > 1]
     fig = plt.figure(figsize=(17.45, 9.6))
-    heading(fig, 'The margin above 2 dies like 1/genus along Lawson’s surfaces',
+    heading(fig, 'The margin above 2 dies like 1/genus along the towers',
             'ξ(m−1, k−1) has genus (m−1)(k−1). For large m it looks like k great spheres joined '
             'along a circle by a Scherk tower with m periods.\nThe margin λ⊥ − 2 tends to 0. It '
-            'is positive in every case computed, and a formula predicts it.', gap=.048)
+            'is positive in every case computed. For Lawson’s surfaces a formula predicts it.', gap=.048)
     a = fig.add_axes([.06, .095, .53, .72])
     a.set_xscale('log')
     a.set_yscale('log')
@@ -202,13 +200,17 @@ def towers():
         a.plot(g, y, 'o', color=c, ms=8.5, mec=BG, mew=1)
         a.annotate(f'k = {k}', (g[-1], y[-1]), (11, {6: 4, 4: -4}.get(k, 0)),
                    textcoords='offset points', va='center', fontsize=12.5)
+    q = [r for r in load('helical') if r['k'] == 3]
+    a.plot([r['genus'] for r in q], [r['perp'] - 2 for r in q], 'D', color=BLUE, ms=8.5, mec=BG, mew=1)
     a.set(xlabel='genus', ylabel='margin λ⊥ − 2', xlim=(2.4, 11000), ylim=(8e-4, 3))
     a.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f'{x:,.0f}'))
     a.legend(handles=[Line2D([], [], marker='o', color=ORANGES[2], ms=9, ls='none',
-                             label='computed'),
-                      Line2D([], [], color=INK, lw=1.4, ls=(0, (4, 3)), label='formula 3(S₂ − S₁)/m')],
+                             label='Lawson’s towers of k spheres, computed'),
+                      Line2D([], [], color=INK, lw=1.4, ls=(0, (4, 3)), label='formula 3(S₂ − S₁)/m'),
+                      Line2D([], [], marker='D', color=BLUE, ms=9, ls='none',
+                             label='helical towers of 3 spheres, computed')],
              loc='lower left', fontsize=13.5)
-    a.set_title('Finite genus: ξ(m−1, k−1)')
+    a.set_title('Finite genus')
     a = fig.add_axes([.675, .095, .305, .72])
     a.grid(axis='y', lw=.8)
     a.axhline(2, color=INK, lw=1.6)
@@ -224,9 +226,10 @@ def towers():
 
 
 def index_law():
-    rows = [(int(N), r['index_of_energy'], r['flat'], r['index'], '') for N, v in
-            load('vortices').items() for r in v['critical'] if 'genus' in r]
-    rows += [(r['N'], r['index_of_energy'], r['flat'], r['index'], r['solid']) for r in load('hopf')]
+    rows = [(r['N'], r['index_of_energy'], r['flat'], r['index'], r.get('solid', ''))
+            for f in ('hopf', 'vortices') for _, r in families()[f]
+            if f == 'hopf' or not any(q['N'] == r['N'] and abs(q['energy'] - r['energy']) < 1e-3
+                                      for _, q in families()['hopf'])]
     fig = plt.figure(figsize=(17.45, 9.6))
     base = lambda n: 2 * n * n - n - 2
     ok = [r for r in rows if r[3] == base(r[0]) + r[1]]
@@ -269,11 +272,13 @@ def index_law():
             a.text(x, y, str(n), ha='center', va='center', fontsize=13, fontweight='bold',
                    color='#0d0e1a')
     if off:
-        r = off[0]
-        a.annotate('N = 7: the energy is almost flat\nthere, and area breaks the tie',
-                   (r[1], r[3] - base(r[0])), (0, 26), textcoords='offset points', fontsize=13)
+        for r in off:
+            print('off the law:', r, 'law', base(r[0]) + r[1])
+            if r[4]:
+                a.annotate(r[4], (r[1], r[3] - base(r[0])), (-16, 0), textcoords='offset points',
+                           ha='right', va='center', fontsize=12.5)
     a.set(xlabel='index of the point configuration', ylabel='index of the surface − (2N² − N − 2)',
-          xlim=(-.6, m + .6), ylim=(-.6, m + .8))
+          xlim=(-.6, m + .6), ylim=(-.6, max(r[3] - base(r[0]) for r in rows) + 1))
     a.set_title('Excess index (numbers count surfaces)')
     save(fig, '11_index_law.png')
 

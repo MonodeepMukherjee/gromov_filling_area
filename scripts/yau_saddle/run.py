@@ -1,11 +1,12 @@
 """Yau's eigenvalue conjecture under attack: compute saddles of area in S^3 and test each one.
 
-    python3 scripts/yau_saddle/run.py [mirrors] [hopf] [vortices] [weighted] [towers]
-                                      [lawson_index] [limits] [passes] [price] [controls]
+    python3 scripts/yau_saddle/run.py [mirrors] [hopf] [fine_index] [vortices] [weighted]
+                                      [helical] [towers] [lawson_index] [limits] [passes]
+                                      [price] [controls]
 
-With no argument every part runs, one after the other. Each part writes results/yau_saddle/*.json;
-the meshes that the renders use go to build/yau_saddle/ (not under version control). Parts are
-independent, so two can run side by side; see the RAM rules in CLAUDE.md.
+With no argument every part runs, one after the other; fine_index needs hopf first. Each part
+writes results/yau_saddle/*.json; the meshes that the renders use go to build/yau_saddle/ (not under version
+control). Parts are independent, so two can run side by side; see the RAM rules in CLAUDE.md.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import numpy as np
 import controls
 import coxeter as C
 import doubling as D
+import helical
 import hopf
 import limits
 import saddles
@@ -149,6 +151,34 @@ def polyhedra():
         save('hopf', rows)
 
 
+def fine_index(cases=(('cuboctahedron', (10, 14, 20)), ('icosidodecahedron', (5, 7, 9)))):
+    """The index from three meshes, for polyhedra where two are not enough. The eigenvalues near
+    the threshold are extrapolated with an h^2 and an h^4 term. Updates hopf.json."""
+    for solid, sizes in cases:
+        t, rank, raw = time.time(), [], []
+        name = next(k for k, v in hopf.NAMES.items() if v == solid)
+        for n in sizes:
+            j = jacobi(*hopf.surface(*name, n)[:2], wide=50)
+            first = j['index'] - int((j['near'] < 0).sum())
+            rank.append({first + i + 1: v for i, v in enumerate(np.sort(j['near']))})
+            raw.append(j['index'])
+        record_index(solid, sizes, rank, raw)
+        print(f'{solid}: {time.time() - t:.0f}s', flush=True)
+
+
+def record_index(solid, sizes, rank, raw):
+    lo, hi = max(map(min, rank)), min(map(max, rank))
+    w = np.linalg.inv([[1, n ** -2., n ** -4.] for n in sizes])[0]
+    z = np.array([sum(a * r[i] for a, r in zip(w, rank)) for i in range(lo, hi + 1)])
+    assert z[0] < 0 < z[-1], 'the window does not contain the threshold'
+    rows = json.loads((OUT / 'hopf.json').read_text())
+    r = next(r for r in rows if r['solid'] == solid)
+    r |= dict(index=lo - 1 + int((z < 0).sum()), margin=float(z[abs(z).argmin()]), index_mesh=raw,
+              index_sizes=sizes, near=np.round(z, 4).tolist())
+    print(solid, r['index'], r['index_mesh'], r['near'], flush=True)
+    save('hopf', rows)
+
+
 def vortices(sizes=(3, 4, 5, 6, 7, 8)):
     out = {}
     for N in sizes:
@@ -202,6 +232,25 @@ def weighted(cases=None):
         rows.sort(key=lambda r: WEIGHTED.index(tuple(r[k] for k in 'abpq')))
         report(f'{a, b, p, q}', rec, t)
         save('weighted', rows)
+
+
+# k = 5 needs a better mesh, and so does the index for p > 10
+HELICAL = {3: ((16, 24), (2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 24, 32))}
+
+
+def helical_towers(only=(3,)):
+    """k great spheres joined along a circle by a tower with a helicoid inside, p periods."""
+    old = json.loads((OUT / 'helical.json').read_text()) if (OUT / 'helical.json').exists() else []
+    rows = [r for r in old if r['k'] not in only]
+    for k in only:
+        (n0, n1), sizes = HELICAL[k]
+        for p in sizes:
+            t = time.time()
+            (*a, _), (*b, o) = (helical.surface(k, p, n) for n in (n0, n1))
+            rows.append(o | survey(f'helical_{k}_{p}', a, b, n1 / n0, stability=p <= 10))
+            rows.sort(key=lambda r: (r['k'], r['p']))
+            report(f"k={k} p={p} p(perp - 2) = {p * (rows[-1]['perp'] - 2):.4f}", rows[-1], t)
+            save('helical', rows)
 
 
 def lawson_margins():
@@ -334,9 +383,9 @@ def control_tori():
     save('controls', rows)
 
 
-PARTS = dict(mirrors=mirrors, hopf=polyhedra, vortices=vortices, weighted=weighted,
-             towers=lawson_margins, lawson_index=lawson_index, limits=limit_spectra, passes=passes, price=price,
-             controls=control_tori)
+PARTS = dict(mirrors=mirrors, hopf=polyhedra, fine_index=fine_index, vortices=vortices, weighted=weighted,
+             helical=helical_towers, towers=lawson_margins, lawson_index=lawson_index,
+             limits=limit_spectra, passes=passes, price=price, controls=control_tori)
 
 if __name__ == '__main__':
     for part in sys.argv[1:] or PARTS:

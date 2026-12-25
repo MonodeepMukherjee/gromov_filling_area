@@ -167,7 +167,8 @@ def test_immersed_controls(m, k, count):
 
 
 def test_recorded_census():
-    rows = load("mirrors") + load("hopf") + [r for r in load("weighted") if "genus" in r]
+    rows = load("mirrors") + load("hopf") + load("helical")
+    rows += [r for r in load("weighted") if "genus" in r]
     rows += [r for v in load("vortices").values() for r in v["critical"] if "genus" in r]
     assert len(rows) > 50
     for r in rows:
@@ -179,3 +180,18 @@ def test_recorded_census():
     assert all(r["below"] == 1 and r["at_two"] == 4 for r in load("limits"))
     assert all(r["below_two"] == r["penskoi"] for r in load("controls"))
     assert all(r["index"] == r["theorem"] for r in load("lawson_index"))
+
+
+@pytest.mark.parametrize("p,perp,area", ((3, 3.770, 30.612), (5, 2.888, 33.590)))
+def test_helical_tower_agrees_with_level_set_method(p, perp, area):
+    """The reference values come from `run.py weighted`, a construction without symmetry."""
+    import helical
+    got = []
+    for n in (16, 24):
+        X, F, _ = helical.surface(3, p, n)
+        assert s3.genus(F) == 3 * p - 2 and s3.crossings(X, F) == 0
+        o = s3.laplace(X, F)
+        assert o["violations"] == 0
+        got.append((o["perp"], s3.flat_areas(X, F).sum()))
+    limit = (2.25 * np.array(got[1]) - got[0]) / 1.25
+    assert np.allclose(limit, (perp, area), atol=.01)

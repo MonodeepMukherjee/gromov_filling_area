@@ -165,6 +165,13 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
 
+- **Side study: no counterexample to Yau's eigenvalue conjecture.** Saddle point search produced 105
+  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. None has $\lambda_1 < 2$. This is
+  numerical evidence, not a proof, and it does not bear on the filling area conjecture. See
+  [visualizations/yau_saddle](visualizations/yau_saddle/README.md).
+
+  ![Minimal surfaces over seven polyhedra](visualizations/yau_saddle/01_hopf_fans.png)
+
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
   77.6%. Surfaces whose rim runs several times round the circle need only 93.4% of $2\pi$ per turn,

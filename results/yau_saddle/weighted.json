@@ -125,23 +125,7 @@
   "p": 4,
   "q": 2,
   "predicted_genus": 10,
-  "genus": 10,
-  "vertices": 48686,
-  "area": 32.47215230058988,
-  "perp": 2.9715971838494117,
-  "perp_mesh": 3.0228337515918935,
-  "coord": 2.00050409500816,
-  "first": 1.9981265008530407,
-  "violations": 0,
-  "index": 31,
-  "margin": -0.27141609534256333,
-  "index_mesh": [
-   30,
-   31
-  ],
-  "rotations": 6,
-  "crossings": 2,
-  "residual": 5.8040882859523035e-12
+  "failed": "Newton iteration did not converge"
  },
  {
   "a": 0,
@@ -173,23 +157,7 @@
   "p": 6,
   "q": 2,
   "predicted_genus": 16,
-  "genus": 16,
-  "vertices": 55714,
-  "area": 34.302281878097254,
-  "perp": 2.7307299314220455,
-  "perp_mesh": 2.721548126311724,
-  "coord": 2.000377208745647,
-  "first": 1.9992968374604645,
-  "violations": 0,
-  "index": 49,
-  "margin": -0.45506809525009134,
-  "index_mesh": [
-   42,
-   49
-  ],
-  "rotations": 6,
-  "crossings": 7,
-  "residual": 6.465738036926412e-10
+  "failed": "Newton iteration did not converge"
  },
  {
   "a": 1,

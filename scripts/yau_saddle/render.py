@@ -1,7 +1,7 @@
 """3D renders, animations and models of the saddles.
 
     python3 scripts/yau_saddle/render.py [fans] [geodes] [cabinet] [modes] [immersed]
-        [landscape] [climb_tiles] [neck_tiles] [climb] [pinch] [flow_601] [flow_841] [models] [--draft]
+        [landscape] [helical] [climb_tiles] [neck_tiles] [climb] [pinch] [flow_601] [flow_841] [models] [--draft]
 
 Run run.py first: it writes the meshes to build/yau_saddle/. Needs pyvista (off-screen OpenGL),
 pillow and trimesh. Surfaces of S^3 are drawn by stereographic projection from a point far from
@@ -14,6 +14,7 @@ import importlib.util
 import json
 import math
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,6 +26,7 @@ from PIL import Image, ImageDraw
 from scipy.spatial import cKDTree
 
 import coxeter as C
+from census import distinct
 from levelset import frame_to, stereo
 from s3 import unit
 
@@ -213,7 +215,7 @@ def fans():
     res = {r['solid']: r for r in read('hopf')}
     u, g, top, foot = px(1000), px(24), px(230), px(110)
     W, H = 5 * u + 6 * g, top + 2 * (u + foot) + g
-    im, d = canvas(W, H, 'Seven saddles of area over the Platonic world',
+    im, d = canvas(W, H, 'Saddles of area over seven polyhedra',
                    ['Closed embedded minimal surfaces in S³ through the Hopf circles over the '
                     'vertices of a polyhedron, cut open. Hue = longitude of the Hopf fibre on S².',
                     'λ⊥ is the lowest Laplace eigenvalue beyond the coordinate functions. '
@@ -266,22 +268,21 @@ def geodes():
 # ---------------------------------------------------------------- the whole collection
 
 def specimens():
-    """All embedded minimal surfaces of the census: (mesh name, label, sublabel, family)."""
+    """All embedded minimal surfaces of the census: (mesh name, record, sublabel, family)."""
     out = []
-    for r in read('mirrors'):
-        a, b = r['separates']
-        out.append((f"mirror_{r['group']}_{a}{b}", r, r['group'].replace('x', '×'), 'mirror'))
-    for r in read('hopf'):
-        out.append((f"hopf_{r['solid']}", r, r['solid'], 'hopf'))
-    for N, v in read('vortices').items():
-        for i, r in enumerate(v['critical']):
-            if 'genus' in r and int(N) > 3:
-                out.append((f'vortex_{N}_{i}', r, f'{N} vortices, saddle {i + 1}', 'hopf'))
-    for r in read('weighted'):
-        if 'genus' in r:
-            n = [r[k] for k in 'abpq']
-            out.append(('weighted_{}{}_{}_{}'.format(*n), r, 'f = ' + polynomial(*n), 'hopf'))
-    return sorted(out, key=lambda t: t[1]['genus'])
+    for f, name, r in distinct():
+        if f == 'mirrors':
+            a, b = r['separates']
+            what = (f"doubled sphere, {r['genus'] + 1} necks" if 'x' in r['group'] else
+                    f"mirrors of {r['group']}, edges {a + 1}{b + 1}")
+        elif f == 'vortices':
+            what = f"{r['N']} vortices, saddle {r['saddle']}"
+        elif f == 'helical':
+            what = f"helical tower, {r['k']} spheres, {r['p']} periods"
+        else:
+            what = r['solid'] if f == 'hopf' else 'f = ' + polynomial(*(r[k] for k in 'abpq'))
+        out.append((name, r, what, 'mirror' if f == 'mirrors' else 'hopf'))
+    return out
 
 
 def polynomial(a, b, p, q):
@@ -293,6 +294,13 @@ def polynomial(a, b, p, q):
 
 def specimen(name, family, size, quantile=.965, limit=2.3, zoom=1.45):
     X, F, _ = load(name)
+    if 'xA1' in name:                                      # two parallel spheres, cut in half
+        P = stereo(X @ frame_to(C.tetrahedron(name.split('_')[1])[1][3]).T)
+        r = np.linalg.norm(P, axis=1)
+        wide = max(1, .42 / np.log(r).max())               # draw a narrow gap wider
+        P, r = P * (r ** (wide - 1))[:, None], r ** wide
+        c = L.ramp(STOPS, np.clip(.48 + 1.1 * np.log(r), 0, 1) * .93).astype(float)
+        return shot([(solid(P, F, c, None, .02), {})], (size, size), 1.42, box=min(r.max(), 1.75))
     P = stereo(X @ frame_to(void(X)).T)
     radius = min(limit, float(np.quantile(np.linalg.norm(P, axis=1), quantile)))
     c = hopf_color(X) if family == 'hopf' else shell_color(np.clip(P, -radius, radius))
@@ -301,19 +309,20 @@ def specimen(name, family, size, quantile=.965, limit=2.3, zoom=1.45):
 
 
 def cabinet():
-    S, cols, u, g, foot, top = specimens(), 10, px(480), px(14), px(92), px(200)
+    S, cols, u, g, foot, top = specimens(), 10, px(480), px(14), px(104), px(240)
     rows, s = -(-len(S) // cols), px(1000) / 1000
     low = min(r['perp'] for _, r, _, _ in S)
     im, d = canvas(cols * (u + g) + g, top + rows * (u + foot) + g,
                    f'{len(S)} saddles of area, no violation of Yau’s bound',
                    ['Every closed embedded minimal surface in the census, by genus, cut open. λ⊥ is '
                     f'the lowest eigenvalue beyond the coordinates; the smallest here is {low:.3f}. '
-                    'The conjecture asks for at least 2.'], s)
+                    'The conjecture asks for at least 2.', 'Doubled spheres are drawn with a wider '
+                    'gap between their two sheets, to show the necks.'], s)
     for i, (name, r, what, family) in enumerate(S):
         x, y = g + (i % cols) * (u + g), top + (i // cols) * (u + foot)
         im.paste(specimen(name, family, u), (x, y))
         label(d, x + u // 2, y + u - px(4), f"genus {r['genus']}   λ⊥ {r['perp']:.2f}", what,
-              .72 * s)
+              .86 * s)
     write(im, '03_cabinet.png')
 
 
@@ -365,9 +374,9 @@ def vortices_on_sphere(points, size):
     w = (P[:, 0] + 1j * P[:, 1]) / (2 * up)
     col = hopf_color(unit(np.stack([up, 0 * up, w.real, w.imag], 1)))
     items = [(pv.Sphere(radius=.93, theta_resolution=80, phi_resolution=80),
-              dict(color=(58, 62, 92), specular=.25))]
+              dict(color=(92, 98, 140), specular=.25))]
     for q, c in zip(P, col):
-        items.append((pv.Sphere(radius=.16, center=q, theta_resolution=40, phi_resolution=40),
+        items.append((pv.Sphere(radius=.2, center=q, theta_resolution=40, phi_resolution=40),
                       dict(color=tuple(np.clip(c, 0, 255).astype(int)))))
     return shot(items, (size, size), 1.12, box=1.05, occlusion=0)
 
@@ -385,7 +394,7 @@ def landscape(N='8'):
     im, d = canvas(W, H, f'The landscape of {N} vortices',
                    ['Every column holds critical points of one index: the number of directions in '
                     'which the configuration on the small sphere can still lower its energy.',
-                    'Lines are descents found by the saddle search. Each configuration carries a '
+                    'Lines are descents found by the saddle search. Beside each configuration: the '
                     f'minimal surface of genus {(int(N) - 1) ** 2} in S³ through its Hopf circles, '
                     'in matching colours.'], s)
     at = {}
@@ -403,11 +412,16 @@ def landscape(N='8'):
             x = p0[0] + (p1[0] - p0[0]) * t
             y = p0[1] + (p1[1] - p0[1]) * (3 * t ** 2 - 2 * t ** 3)
             d.line(list(zip(x, y)), fill=(120, 128, 175), width=max(1, px(7)), joint='curve')
+    solids = [r for r in read('hopf') if r['N'] == int(N)]
     for i, r in enumerate(R):
         x, y = at[i]
+        mesh = f'vortex_{N}_{i}'
+        for q in solids:                                   # already solved by reflections
+            if abs(q['energy'] - r['energy']) < 1e-3:
+                mesh, r = f"hopf_{q['solid']}", r | q
         if 'genus' in r:
-            lay(im, specimen(f'vortex_{N}_{i}', 'hopf', u), (x, y))
-            ball, where = px(190), (x, y + u - px(190))
+            lay(im, specimen(mesh, 'hopf', u), (x, y))
+            ball, where = px(230), (x - px(20), y + u - px(220))
             what = f"λ⊥ = {r['perp']:.2f},  area {r['area']:.2f}"
         else:
             ball, where = px(330), (x + (u - px(330)) // 2, y + (u - px(330)) // 2)
@@ -439,6 +453,28 @@ def immersed():
         label(d, x + u // 2, y + u - px(6), f'τ({key[0]},{key[1]}):  λ₁ = {r["lowest"][0]:.3f}',
               f'{r["below_two"]} eigenvalues below 2, formula {r["penskoi"]}', s)
     write(im, '09_immersed_controls.png')
+
+
+def helical():
+    """Towers of three great spheres around a helicoid, with more and more periods."""
+    res = {(r['k'], r['p']): r for r in read('helical')}
+    pick, u, g, top, foot = (3, 5, 8, 16), px(1250), px(24), px(230), px(130)
+    s = px(1000) / 1000
+    im, d = canvas(4 * (u + g) + g, top + u + foot, 'Closest to the bound: helical towers without '
+                   'mirrors', ['Three great spheres joined along a circle by a tower with p periods '
+                               'around a helicoid, cut open. No reflection maps the surface to '
+                               'itself.', 'λ⊥ falls towards 2 as p grows, but stays above it in '
+                               'every case computed. Hue = longitude of the Hopf fibre on S².'], s)
+    for i, p in enumerate(pick):
+        X, F, _ = load(f'helical_3_{p}', 200000)
+        c = unit(np.array([.55, 0, .6 * math.cos(1.05), .6 * math.sin(1.05)]))
+        P = stereo(X @ frame_to(c).T)
+        r = res[3, p]
+        im.paste(shot([(solid(P, F, hopf_color(X), 3.0, None), {})], (u, u), 1.3, box=2.75),
+                 (g + i * (u + g), top))
+        label(d, g + i * (u + g) + u // 2, top + u - px(6), f"{p} periods: genus {r['genus']}",
+              f"λ⊥ = {r['perp']:.3f},  area {r['area']:.2f}", 1.15 * s)
+    write(im, '12_helical_towers.png')
 
 
 # ---------------------------------------------------------------- tiles for the charts
@@ -497,38 +533,55 @@ def neck_tiles():
 
 # ---------------------------------------------------------------- animations
 
-def climb(size=620, frames=60):
+def film(frames, name, ms, width, repeat=1):
+    """Write the frames as a video at full size and as a GIF of the given width."""
+    VIS.mkdir(parents=True, exist_ok=True)
+    w, h = frames[0].size
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s',
+           f'{w}x{h}', '-r', str(1000 / ms), '-i', '-', '-c:v', 'libx264', '-crf', '19', '-preset',
+           'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(VIS / f'{name}.mp4')]
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as p:
+        for f in frames * repeat:
+            p.stdin.write(f.tobytes())
+    small = [f.resize((width, h * width // w), Image.LANCZOS) for f in frames]
+    L.gif(small, VIS / f'{name}.gif', ms)
+    for e in ('mp4', 'gif'):
+        print(f'{name}.{e}', f'{(VIS / f"{name}.{e}").stat().st_size / 1e6:.1f} MB', flush=True)
+
+
+def climb(size=1080, frames=60):
     q, p, G = climb_states()
     V = np.array([r['volume'] for r in q['path']])
     W = np.array([r['w'] for r in q['path']])
     A, E = (np.array([r[k] for r in q['path']]) for k in ('area', 'first'))
-    s = .5 - .5 * np.cos(2 * PI * np.arange(frames) / frames)
+    s, u = .5 - .5 * np.cos(2 * PI * np.arange(frames) / frames), size / 620
     out = []
     for t in V[0] + s * (V[-1] - V[0]):
         w = np.array([np.interp(t, V, W[:, k]) for k in range(W.shape[1])])
-        im = Image.new('RGB', (size + 380, size), BG)
+        im = Image.new('RGB', (2 * int(size + 380 * u) // 2, size), BG)
         im.paste(climb_view(p, G, w, size), (0, 0))
         d = ImageDraw.Draw(im)
-        d.text((18, 14), 'Over the mountain pass', font=L.font(24, True), fill=INK)
+        text = lambda x, y, a, n, bold=False, c=INK: d.text((x * u, y * u), a, fill=c,
+                                                            font=L.font(int(n * u), bold))
+        text(18, 14, 'Over the mountain pass', 24, True)
         for k, (y, name, col) in enumerate(((A, 'area', (51, 140, 237)),
                                             (E, 'first eigenvalue λ₁', (231, 102, 36)))):
-            x0, y0, w_, h_ = size + 20, 70 + k * 280, 330, 190
+            x0, y0, w_, h_ = 640, 70 + k * 280, 330, 190
             lo, hi = y.min() - .06 * np.ptp(y), y.max() + .10 * np.ptp(y)
-            f = lambda a, b: (x0 + (a - V[0]) / np.ptp(V) * w_, y0 + h_ - (b - lo) / (hi - lo) * h_)
-            d.line([(x0, y0 + h_), (x0 + w_, y0 + h_)], fill=(70, 74, 98), width=1)
-            d.line([f(a, b) for a, b in zip(V, y)], fill=col, width=4, joint='curve')
-            cx, cy = f(t, np.interp(t, V, y))
-            d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=INK)
-            d.text((x0, y0 - 34), f'{name} = {np.interp(t, V, y):.3f}', font=L.font(20, True),
-                   fill=INK)
-        d.text((size + 20, size - 44), 'enclosed volume →', font=L.font(18), fill=SOFT)
+            f = lambda a, b: ((x0 + (a - V[0]) / np.ptp(V) * w_) * u,
+                              (y0 + h_ - (b - lo) / (hi - lo) * h_) * u)
+            d.line([(x0 * u, (y0 + h_) * u), ((x0 + w_) * u, (y0 + h_) * u)], fill=(70, 74, 98),
+                   width=2)
+            d.line([f(a, b) for a, b in zip(V, y)], fill=col, width=int(4 * u), joint='curve')
+            (cx, cy), r = f(t, np.interp(t, V, y)), 9 * u
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=INK)
+            text(x0, y0 - 34, f'{name} = {np.interp(t, V, y):.3f}', 20, True)
+        text(640, 576, 'enclosed volume →', 18, c=SOFT)
         out.append(im)
-    VIS.mkdir(parents=True, exist_ok=True)
-    L.gif(out, VIS / 'mountain_pass.gif', 80)
-    print('mountain_pass.gif', round((VIS / 'mountain_pass.gif').stat().st_size / 1e6, 1), 'MB')
+    film(out, 'mountain_pass', 80, 1000, 2)
 
 
-def flow_601(size=640, frames=36):
+def flow_601(size=1200, frames=36):
     """A Clifford translation by 36 degrees maps the surface to itself, so the film is a loop."""
     p, w, _ = C.mountain_pass('H4', (0, 1), 4)
     G = C.group('H4')
@@ -545,11 +598,10 @@ def flow_601(size=640, frames=36):
         col = L.ramp(STOPS, np.clip((np.log(r) + 1.75) / 2.3, 0, 1)).astype(float)
         out.append(shot([(solid(P, F[keep], col, radius, .12 * radius), {})], (size, size), 1.5,
                         box=radius, occlusion=.09))
-    L.gif(out, VIS / 'flow_genus_601.gif', 70)
-    print('flow_genus_601.gif', round((VIS / 'flow_genus_601.gif').stat().st_size / 1e6, 1), 'MB')
+    film(out, 'flow_genus_601', 70, 600, 4)
 
 
-def flow_841(size=640, frames=30):
+def flow_841(size=1200, frames=30):
     """The Hopf flow by the angle pi / 30 maps the surface to itself."""
     X, F, _ = load('hopf_icosidodecahedron')
     R, col, out = frame_to(void(X)), hopf_color(X), []
@@ -559,22 +611,20 @@ def flow_841(size=640, frames=30):
         P = stereo(np.stack([z.real, z.imag, w.real, w.imag], 1) @ R.T)
         out.append(shot([(solid(P, F, col, 2.0, .1), {})], (size, size), 1.55, box=2.0,
                         occlusion=.06))
-    L.gif(out, VIS / 'flow_genus_841.gif', 70)
-    print('flow_genus_841.gif', round((VIS / 'flow_genus_841.gif').stat().st_size / 1e6, 1), 'MB')
+    film(out, 'flow_genus_841', 70, 600, 4)
 
 
-def pinch(size=600):
-    T = np.r_[2.0, np.arange(1.95, .59, -.05)]
+def pinch(size=1080):
+    T, u = np.r_[2.0, np.arange(1.95, .59, -.05)], size / 600
     fr = []
-    for t, tau, im in necks(size, T, n=10):
+    for t, tau, im in necks(size, T, n=12):
         d = ImageDraw.Draw(im)
-        d.text((18, 14), f'λ₁ = {t:.2f}   neck radius {tau:.4f}', font=L.font(24, True), fill=INK)
-        d.text((18, 46), 'the closest to minimal at this λ₁' if t < 2 else 'minimal surface, genus 5',
-               font=L.font(19), fill=SOFT)
+        d.text((18 * u, 14 * u), f'λ₁ = {t:.2f}   neck radius {tau:.4f}', fill=INK,
+               font=L.font(int(24 * u), True))
+        d.text((18 * u, 46 * u), 'the closest to minimal at this λ₁' if t < 2 else
+               'minimal surface, genus 5', font=L.font(int(19 * u)), fill=SOFT)
         fr.append(im)
-    fr = [fr[0]] * 6 + fr + [fr[-1]] * 6 + fr[::-1]
-    L.gif(fr, VIS / 'pinching_necks.gif', 110)
-    print('pinching_necks.gif', round((VIS / 'pinching_necks.gif').stat().st_size / 1e6, 1), 'MB')
+    film([fr[0]] * 6 + fr + [fr[-1]] * 6 + fr[::-1], 'pinching_necks', 110, 540, 2)
 
 
 # ---------------------------------------------------------------- models
@@ -609,6 +659,10 @@ def models():
         save(f"hopf_{hopf.NAMES[group, j]}_genus{(o['N'] - 1) ** 2}", P, F, hopf_color(X),
              group == 'A3xA1')
 
+    import helical as tower
+    X, F, o = tower.surface(3, 5, 16)
+    save('helical_tower_genus13', stereo(X @ frame_to(void(X)).T), F, hopf_color(X))
+
     def cut(name, X, F, c, pole, radius):
         P = stereo(X @ frame_to(pole).T)
         m = solid(P, F, c(X, P), radius, .1 * radius).triangulate().clean()
@@ -621,8 +675,8 @@ def models():
     cut('fan_genus841', X, F, lambda X, P: hopf_color(X), void(X), 2.0)
 
 
-PARTS = ['fans', 'geodes', 'cabinet', 'modes', 'immersed', 'landscape', 'climb_tiles', 'neck_tiles', 'climb',
-         'pinch', 'flow_601', 'flow_841', 'models']
+PARTS = ['fans', 'geodes', 'cabinet', 'modes', 'immersed', 'landscape', 'helical',
+         'climb_tiles', 'neck_tiles', 'climb', 'pinch', 'flow_601', 'flow_841', 'models']
 
 if __name__ == '__main__':
     for part in [a for a in sys.argv[1:] if a[0] != '-'] or PARTS:

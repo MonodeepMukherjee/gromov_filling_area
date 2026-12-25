@@ -477,5 +477,39 @@
   "coord": 2.000112228910525,
   "first": 2.000065076107893,
   "violations": 0
+ },
+ {
+  "group": "H4",
+  "separates": [
+   0,
+   3
+  ],
+  "order": 14400,
+  "predicted_genus": 1681,
+  "genus": 1681,
+  "vertices": 515040,
+  "area": 148.56441685971967,
+  "perp": 5.325184400055762,
+  "perp_mesh": 5.313198637515221,
+  "coord": 2.000223598612174,
+  "first": 1.998286108659635,
+  "violations": 0
+ },
+ {
+  "group": "H4",
+  "separates": [
+   0,
+   2
+  ],
+  "order": 14400,
+  "predicted_genus": 2281,
+  "genus": 2281,
+  "vertices": 513840,
+  "area": 150.3525344325272,
+  "perp": 5.31362678485918,
+  "perp_mesh": 5.303996766141075,
+  "coord": 2.0002381646601055,
+  "first": 1.9959426401958866,
+  "violations": 0
  }
 ]
