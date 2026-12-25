@@ -277,6 +277,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Multi-valued functions on fillings](visualizations/tate_shafarevich/01_multivalued_functions.png)
 
+- **Close to the hemisphere, handles save little.** If the distances to the rim are within ε of the hemisphere's, the
+  area is at least 2π − O(ε^(2/3)) in every genus, for Riemannian area and for Gromov's mass\* of Finsler metrics: 99.1% of 2π at
+  ε = 0.0001 and 95.9% at ε = 0.001. This is a paper proof with computed constants. Lean proves the covering step
+  for the diamond, a dilatation bound, and (π − 2ε)²/2 ≤ μH² for rims with shortcuts of size ε
+  ([`MetricStructures`](GromovFillingArea/MetricStructures.lean)). See
+  [visualizations/metric_structures](visualizations/metric_structures/README.md).
+
+  ![Tilings behind the bound](visualizations/metric_structures/02_tilings.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).

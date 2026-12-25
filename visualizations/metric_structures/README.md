@@ -1,0 +1,120 @@
+# Metric structures: fillings close to the hemisphere, and spaces that are not Riemannian
+
+**Outcome.** The conjecture stays open for genus ≥ 2. New here: a filling whose rim distances are within ε of the
+hemisphere's has area at least 2π − O(ε^(2/3)), with explicit numbers, for **every genus**. So handles cannot save a
+fixed amount of area while the surface stays close to the hemisphere. The tools come from Gromov's *Metric Structures for
+Riemannian and Non-Riemannian Spaces*: closeness of metric spaces, dilatation, and areas for metrics that are not
+Riemannian.
+
+## 1. Area near the hemisphere
+
+![Bound](01_stability.png)
+
+**Statement.** Let H be the round hemisphere and M a compact surface, of any genus and orientable or not, that fills the circle
+of length 2π without shortcuts. Suppose every point p of M has a partner a in H such that
+
+> |d_M(x, p) − d_H(x, a)| ≤ ε for all rim points x.
+
+Then Area(M) ≥ B(ε):
+
+| ε | 0.00001 | 0.0001 | 0.0004 | 0.001 | 0.0015 | 0.002 | 0.004 | 0.01 |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| B(ε) | 6.266 | 6.228 | 6.147 | 6.031 | 5.954 | 5.884 | 5.651 | 5.169 |
+| share of 2π | 99.7% | 99.1% | 97.8% | 95.9% | 94.7% | 93.6% | 89.9% | 82.2% |
+
+- **Which area.** Riemannian area, and Gromov's mass\* for reversible Finsler metrics. For other metric spaces the same number
+  bounds μH², where the hemisphere has 8, not 2π.
+- **Gromov–Hausdorff form.** If M and H lie in one metric space, with Hausdorff distance at most δ and matching rim points at most
+  δ apart, the hypothesis holds with ε = 2δ.
+- **What it excludes.** A filling with area below 6.031 has a point whose rim distances differ by more than 0.001 from those
+  of every point of H.
+- **Range.** It improves on this repository's [bound 6.0289](../polyhedral/README.md) for all oriented surfaces only up to
+  ε = 0.001. That is a small neighbourhood.
+
+### Proof
+
+![One tile](03_one_tile.png)
+
+1. *The rim sees everything.* For a, b in H, the great circle through a and b meets the rim, so
+   sup over x of |d(x, a) − d(x, b)| is d(a, b). Hence partners of nearby points of M are at most about 2ε apart.
+2. *A continuous map.* Average partners with a partition of unity (centre of mass in H). This gives a continuous h: M → H, with
+   h(p) at most 2ε from the partners used. For a rim point x, Taylor's formula gives |d_M(x, p) − d_H(x, h(p))| ≤ s, where
+   s = min(3ε, ε + 2Cε²) and C is the largest |cot d_H(x, ·)| within 2ε. Rim points move by at most ε. (Each
+   statement holds up to an error as small as we like.)
+3. *One tile.* Let V be a tile of H, and u, v the distances to two rim points a quarter turn apart. On H the pair g = (u, v) is
+   one-to-one. Let q be a point whose error rectangle (half-sides s_u, s_v) lies in the interior of g(V). Then the pair f of the same
+   distances in M takes the value q at some p with h(p) in V. Otherwise, deform g∘h towards f where g∘h is near q; the
+   result misses q. Followed by g⁻¹ it maps M to H minus a point, and on the rim it can be deformed to the identity
+   without meeting that point. By homotopy extension M would retract onto its rim, which is impossible in every genus.
+4. *Add up.* u and v are 1-Lipschitz, so f does not increase area. Different tiles use disjoint parts of M. Hence Area(M) is
+   at least the sum of the areas of the eroded images. ∎
+
+**Rate.** Take tiles of size r. At their centres u and v have orthogonal gradients, so distortion costs a share r² and the error costs a share
+ε/r. The best r is ε^(1/3), which gives ε^(2/3). The computed loss is about 25 ε^(2/3) between ε = 0.0001 and 0.001.
+
+![Tilings](02_tilings.png)
+
+## 2. What is proved in Lean
+
+[`MetricStructures`](../../GromovFillingArea/MetricStructures.lean), standard axioms only. M is any compact metric space whose rim is
+not a retract, so every genus is covered.
+
+| Theorem | Statement |
+| :-- | :-- |
+| `rim_defect_bound` | If rim distances fall short of the circle's by at most ε, then (π − 2ε)²/2 ≤ μH²(M). For ε = 0 this is the universal π²/2. |
+| `eight_le_sq_mul_muH_of_sphere_map` | A K-Lipschitz map to a round sphere of any dimension, with the rim going once round a great circle, gives 8 ≤ K² μH²(M). |
+| `mem_range_of_segments` | The covering step (3 above) for the diamond: a map to the plane covers q if correcting its rim values along segments never meets q. |
+| `sum_volume_le_muH` | The adding-up step (4 above), in the sup norm. |
+
+The theorem of section 1 is **not** in Lean. Steps 1 and 2, the covering step for general tiles and the table are on paper or numerical.
+
+The dilatation bound covers Gromov's Lipschitz distance: a filling at Lipschitz distance log K from the hemisphere, rims matched, has
+area at least 2π/K². It beats π²/2 as long as K < 4/π.
+
+## 3. A family that leaves Riemannian geometry
+
+![Berger spheres](04_towards_subriemannian.png)
+
+Stretch the Hopf fibres of S³ by λ ≥ 1. For λ → ∞ the metrics tend to a Carnot–Carathéodory (sub-Riemannian) metric.
+
+- A great circle orthogonal to the fibres keeps its length and all its distances, so it is a legal rim for every λ.
+- The identity map to the round S³ is 1-Lipschitz. By [`SphericalFilling`](../../GromovFillingArea/SphericalFilling.lean) every filling
+  of this rim, of any genus, has area at least 2π.
+- The hemisphere it spans has area π ∫₋₁¹ √(1 + (λ² − 1)(1 − y²)) dy: 2π at λ = 1, and (π²/2) λ to leading order. Whether another surface does
+  better for large λ was not studied.
+- In the limit, surfaces have Hausdorff dimension at least 3 (Gromov), so μH² is infinite. Going to the
+  sub-Riemannian limit gives no cheap filling.
+
+These hemispheres leave the range of section 1 quickly: the profile error is about (π/2)(λ − 1), already 0.03 at λ = 1.02.
+
+## Limits
+
+- **Not refereed**, and novelty was not checked. Lower semicontinuity of area under Gromov–Hausdorff limits is known in several settings (Ivanov);
+  the explicit constants and the hypothesis on rim distances alone are what this study adds.
+- **Numbers.** B(ε) is floating point, rounded down to three decimals. The table takes the smaller of two polygon computations, one with an
+  exact erosion. A Monte Carlo test with the inverse chart agrees. This is not interval arithmetic.
+- **Not optimal.** Other tiles and rim points would give a larger B(ε).
+- **Profile errors in section 3** come from a graph with distances up to 0.002 too long, at 251 sample points.
+
+## Reproduce
+
+```bash
+python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/metric_structures/stability.py
+```
+
+```bash
+.venv/bin/python3 scripts/metric_structures/check.py && .venv/bin/python3 scripts/metric_structures/berger.py
+```
+
+```bash
+.venv/bin/python3 scripts/metric_structures/figures.py
+```
+
+These take about one minute in total.
+
+## References
+
+- M. Gromov, *Metric Structures for Riemannian and Non-Riemannian Spaces*, Birkhäuser (1999).
+- M. Gromov, *Filling Riemannian manifolds*, J. Differential Geom. 18 (1983).
+- M. Gromov, *Carnot–Carathéodory spaces seen from within*, in *Sub-Riemannian Geometry*, Birkhäuser (1996).
+- S. V. Ivanov, *Gromov–Hausdorff convergence and volumes of manifolds*, St. Petersburg Math. J. 9 (1998).

@@ -27,6 +27,7 @@ import GromovFillingArea.RhombusDisk
 import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
 import GromovFillingArea.YauLawsonTori
+import GromovFillingArea.MetricStructures
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -245,6 +246,21 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F : Isomet
 
 #print axioms SphericalFilling.eight_le_muH_of_sphere_map
 #print axioms SphericalFilling.eight_le_muH_of_mem_squares
+
+/-- **Rims with shortcuts of size `ε`, every genus, any metric:** `ι` is an injective curve in `M`
+whose distances fall short of the circle's by at most `ε`. If the rim is not a retract of `M`, then
+`(π - 2 ε)² / 2 ≤ μH[2](M)`. -/
+example {ι : Circle2Pi → M} (hinj : Function.Injective ι) {ε : ℝ} (hε : 0 ≤ ε)
+    (hε' : ε < Real.pi / 2) (hup : ∀ a b, dist (ι a) (ι b) ≤ dist a b)
+    (hlo : ∀ a b, dist a b - ε ≤ dist (ι a) (ι b))
+    (hr : ¬ ∃ r : M → Circle2Pi, Continuous r ∧ ∀ y, r (ι y) = y) :
+    ENNReal.ofReal ((Real.pi - 2 * ε) ^ 2 / 2) ≤ μH[2] (univ : Set M) :=
+  MetricStructures.rim_defect_bound hinj hε hε' hup hlo hr
+
+#print axioms MetricStructures.rim_defect_bound
+#print axioms MetricStructures.eight_le_sq_mul_muH_of_sphere_map
+#print axioms MetricStructures.mem_range_of_segments
+#print axioms MetricStructures.sum_volume_le_muH
 
 /-! ### Yau's first eigenvalue conjecture (side study, not about fillings)
 
