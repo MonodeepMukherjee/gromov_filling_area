@@ -294,12 +294,13 @@ def spectrum(L, M, k, sigma=-.3):
     return lam[o], U[:, o]
 
 
-def inertia_perp(S, C):
+def inertia_perp(S, C, f=None):
     """Number of negative directions of S on the subspace {u : C^T u = 0} (C has full rank).
+    `f` is the factorization of S if there is one already.
 
     The bordered matrix [[S, C], [C^T, 0]] has exactly rank(C) more negative eigenvalues than that,
     and its inertia is the inertia of S plus that of the Schur complement -C^T S^-1 C."""
-    f = Factor(S)
+    f = f or Factor(S)
     schur = -C.T @ f.solve(C)
     return int(f.negative + (np.linalg.eigvalsh(schur + schur.T) < 0).sum() - C.shape[1])
 
@@ -345,9 +346,10 @@ def jacobi(X, F, k=0, wide=8):
     Z = Z @ (V[:, w > 1e-4 * w[-1]] / np.sqrt(w[w > 1e-4 * w[-1]]))
     sig = np.linalg.eigvalsh(Z.T @ (L @ Z))
     s = sig.mean()
-    out = dict(index=inertia_perp(L - s * M, M @ Z), killing=Z.shape[1])
+    f = Factor(L - s * M)
+    out = dict(index=inertia_perp(L - s * M, M @ Z, f), killing=Z.shape[1])
     m = Z.shape[1] + wide
-    lam, U = near(L, M, m, s)
+    lam, U = near(L, M, m, s, f)
     q, _ = np.linalg.qr(U.T @ (M @ Z))
     w, V = np.linalg.eigh(np.eye(m) - q @ q.T)
     e = np.linalg.eigvalsh(V[:, w > .5].T @ (lam[:, None] * V[:, w > .5])) * 2 / s
@@ -369,9 +371,9 @@ def index_limit(a, b, ratio=2.0):
     return lo + int((z < 0).sum()), z
 
 
-def near(L, M, k, s):
-    """The k eigenpairs of L u = lam M u closest to s."""
-    f, n = Factor(L - s * M), L.shape[0]
+def near(L, M, k, s, f=None):
+    """The k eigenpairs of L u = lam M u closest to s. `f` is a factorization of L - s M."""
+    f, n = f or Factor(L - s * M), L.shape[0]
     return eigsh(L, k, M, sigma=s, which='LM', tol=1e-10,
                  OPinv=LinearOperator((n, n), matvec=f.solve, dtype=float))
 
@@ -388,10 +390,23 @@ def subdivide(X, F):
         [np.c_[f, a, c], np.c_[g, b, a], np.c_[h, c, b], np.c_[a, b, c]])
 
 
-def finer(X, F):
-    """The same minimal surface on the subdivided mesh."""
+def folded(X, F):
+    """Number of triangles whose normal points against the normal at one of their vertices."""
+    a, b, c = X[F[:, 0]], X[F[:, 1]], X[F[:, 2]]
+    w = cross4(a, b - a, c - a)
+    return int((np.einsum('fk,fvk->fv', w, normals(X, F)[F]) < 0).any(1).sum())
+
+
+def finer(X, F, soft=0.0):
+    """The same minimal surface on the subdivided mesh. With soft > 0 the first Newton iteration
+    leaves the soft modes alone (see `newton`), and only the second one is free."""
     X, F = subdivide(X, F)
-    return newton(X, F)[0], F
+    if soft:
+        X = newton(X, F, soft=soft)[0]
+    X = newton(X, F)[0]
+    if folded(X, F):
+        raise FloatingPointError('the refined mesh is folded')
+    return X, F
 
 
 def genus(F):

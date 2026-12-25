@@ -82,8 +82,11 @@ def step(p, B, y):
 
 
 @njit(cache=True)
-def dynamics(p, k, steps=600, tol=1e-12):
-    """Index-k saddle dynamics with Newton-like step lengths. Returns (points, residual)."""
+def dynamics(p, k, steps=600, tol=1e-12, strict=False):
+    """Index-k saddle dynamics with Newton-like step lengths. Returns (points, residual).
+
+    Near a critical point Newton's method takes over; if strict, only when the index is k, so that
+    a small push away from another saddle does not fall back onto it."""
     res = 1e9
     for _ in range(steps):
         B = frames(p)
@@ -94,7 +97,7 @@ def dynamics(p, k, steps=600, tol=1e-12):
         ev, U = np.linalg.eigh(H)
         c = U.T @ g
         y = np.zeros(len(c))
-        near = res < 1e-2                      # then a plain Newton step, whatever the index is
+        near = res < 1e-2 and (not strict or (ev < -1e-6).sum() == k)
         for i in range(len(c)):
             if abs(ev[i]) > 1e-7:
                 y[i] = -c[i] / ev[i] if near else (c[i] if i < k else -c[i]) / max(abs(ev[i]), .3)
@@ -151,11 +154,11 @@ class Landscape:
         while done < len(self.items):                                   # downward search
             it = self.items[done]
             B, ev, U = modes(it['points'])
-            for trial in range(12 * it['index']):
+            for trial in range(24 * it['index']):
                 m = it['index'] - 1 - trial % it['index']
                 y = U[:, :it['index']] @ rng.normal(size=it['index'])
                 q = step(it['points'], B, .05 * y / np.linalg.norm(y))
-                j = self.add(*dynamics(q, m))
+                j = self.add(*dynamics(q, m, 1500, 1e-12, True))
                 if j is not None and self.items[j]['energy'] < it['energy'] - 1e-9:
                     self.edges.add((done, j))
             done += 1

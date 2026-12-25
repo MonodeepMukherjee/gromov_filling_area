@@ -1,7 +1,7 @@
 """3D renders, animations and models of the saddles.
 
     python3 scripts/yau_saddle/render.py [fans] [geodes] [cabinet] [modes] [immersed]
-        [climb_tiles] [neck_tiles] [climb] [pinch] [flow_601] [flow_841] [models] [--draft]
+        [landscape] [climb_tiles] [neck_tiles] [climb] [pinch] [flow_601] [flow_841] [models] [--draft]
 
 Run run.py first: it writes the meshes to build/yau_saddle/. Needs pyvista (off-screen OpenGL),
 pillow and trimesh. Surfaces of S^3 are drawn by stereographic projection from a point far from
@@ -49,9 +49,29 @@ def px(n):
     return n // 3 if DRAFT else n
 
 
-def load(name):
+def load(name, size=90000):
     d = np.load(MESH / f'{name}.npz')
-    return d['X'], d['F'], d['fun']
+    return smooth(d['X'], d['F'].astype(int), d['fun'], size)
+
+
+def smooth(X, F, f=None, size=90000):
+    """Loop subdivision until the mesh is fine enough for a close view. Only for pictures."""
+    Q = np.c_[X, np.zeros(len(X)) if f is None else f]
+    while len(Q) < size:
+        n, m = len(Q), len(F)
+        E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1)
+        E, i = np.unique(E, axis=0, return_inverse=True)
+        i = i.ravel()
+        across, deg = np.concatenate([F[:, 2], F[:, 0], F[:, 1]]), np.bincount(E.ravel())
+        add = lambda at, v, k: np.stack([np.bincount(at, c, k) for c in v.T], 1)
+        new = .375 * (Q[E[:, 0]] + Q[E[:, 1]]) + .125 * add(i, Q[across], len(E))
+        ring = add(E.ravel(), Q[E[:, ::-1].ravel()], n)
+        beta = np.where(deg > 3, 3 / (8 * deg), 3 / 16)[:, None]
+        Q = np.r_[(1 - deg[:, None] * beta) * Q + beta * ring, new]
+        a, b, c = i.reshape(3, m) + n
+        F = np.concatenate([np.c_[F[:, 0], a, c], np.c_[F[:, 1], b, a], np.c_[F[:, 2], c, b],
+                            np.c_[a, b, c]])
+    return unit(Q[:, :4]), F, Q[:, 4]
 
 
 def read(name):
@@ -161,6 +181,12 @@ def canvas(w, h, title, lines, s=1.0):
 def label(d, x, y, a, b, s=1.0):
     d.text((x, y), a, font=L.font(int(38 * s), True), fill=INK, anchor='ma')
     d.text((x, y + 50 * s), b, font=L.font(int(29 * s)), fill=SOFT, anchor='ma')
+
+
+def lay(im, tile, where):
+    """Paste a render without its background."""
+    a = np.asarray(tile).astype(int)
+    im.paste(tile, where, Image.fromarray((abs(a - BG).sum(2) > 5).astype(np.uint8) * 255))
 
 
 def write(im, name):
@@ -302,8 +328,9 @@ def modes():
                    'What the saddles sound like, and how they fall',
                    ['Top: the eigenfunction of λ⊥, the first Laplace tone beyond the coordinate '
                     'functions. Yau’s conjecture says it is never lower than 2.',
-                    'Bottom: directions in which the area of the genus 6 surface decreases to '
-                    'second order. Blue and orange move to opposite sides.'], s)
+                    'Bottom: directions in which the area of the genus 6 surface decreases. Blue and '
+                    'orange move to opposite sides. The multiplicities add up to the Morse index '
+                    '19.'], s)
     for i, (name, what) in enumerate(pick):
         X, F, f = load(name)
         P = stereo(X @ frame_to(void(X)).T)
@@ -312,22 +339,85 @@ def modes():
                  (g + i * (u + g), top))
         perp = [r for n, r, _, _ in specimens() if n == name][0]['perp']
         label(d, g + i * (u + g) + u // 2, top + u - px(6), what, f'λ⊥ = {perp:.3f}', s)
-    p, w, _ = C.mountain_pass('A4', (0, 1), 12)
+    p, w, _ = C.mountain_pass('A4', (0, 1), 16)
     X, F = C.assemble(p.points(w)[0], p.F, C.rim(p.shape), C.group('A4'))
-    j = jacobi(X, F, 20)
-    P = stereo(X @ frame_to(unit(p.V[3])).T)
+    j = jacobi(X, F, 26)
     sig, seen = j['sigma'], []
     for k, v in enumerate(sig):
-        if not seen or v > sig[seen[-1]] * 1.02 + .01:
+        if v < 1.995 and (not seen or v > sig[seen[-1]] + .01):
             seen.append(k)
     y = top + u + foot
     for i, k in enumerate(seen[:len(pick)]):
-        m = int((abs(sig - sig[k]) < .01 * (1 + sig[k])).sum())
-        im.paste(shot([(solid(P, F, signed_color(j['modes'][:, k])), {})], (u, u), 1.3,
-                      box=np.abs(P).max()), (g + i * (u + g), y))
+        m = int((abs(sig - sig[k]) < .008).sum())
+        Y, T, f = smooth(X, F, j['modes'][:, k])
+        P = stereo(Y @ frame_to(unit(p.V[3])).T)
+        im.paste(shot([(solid(P, T, signed_color(f)), {})], (u, u), 1.3, box=np.abs(P).max()),
+                 (g + i * (u + g), y))
         label(d, g + i * (u + g) + u // 2, y + u - px(6), f'unstable direction, σ = {sig[k]:.2f}',
               f'multiplicity {m}; unstable means σ < 2', s)
     write(im, '08_modes.png')
+
+
+def vortices_on_sphere(points, size):
+    """The configuration on S^2, each point in the colour of its Hopf fibre."""
+    P = np.array(points)
+    up = np.sqrt(np.maximum((1 + P[:, 2]) / 2, 1e-12))
+    w = (P[:, 0] + 1j * P[:, 1]) / (2 * up)
+    col = hopf_color(unit(np.stack([up, 0 * up, w.real, w.imag], 1)))
+    items = [(pv.Sphere(radius=.93, theta_resolution=80, phi_resolution=80),
+              dict(color=(58, 62, 92), specular=.25))]
+    for q, c in zip(P, col):
+        items.append((pv.Sphere(radius=.16, center=q, theta_resolution=40, phi_resolution=40),
+                      dict(color=tuple(np.clip(c, 0, 255).astype(int)))))
+    return shot(items, (size, size), 1.12, box=1.05, occlusion=0)
+
+
+def landscape(N='8'):
+    """All critical configurations of N vortices by index, with their minimal surfaces."""
+    v = read('vortices')[N]
+    R, E = v['critical'], [tuple(e) for e in v['connections']]
+    level = [r['index_of_energy'] for r in R]
+    top_level, u, s = max(level), px(600), px(1000) / 1000
+    gx, gy, top, foot = px(56), px(40), px(250), px(150)
+    cols = [[i for i in range(len(R)) if level[i] == k] for k in range(top_level, -1, -1)]
+    rows = max(map(len, cols))
+    W, H = len(cols) * (u + gx) + gx, top + rows * (u + foot + gy) + gy
+    im, d = canvas(W, H, f'The landscape of {N} vortices',
+                   ['Every column holds critical points of one index: the number of directions in '
+                    'which the configuration on the small sphere can still lower its energy.',
+                    'Lines are descents found by the saddle search. Each configuration carries a '
+                    f'minimal surface of genus {(int(N) - 1) ** 2} in S³ through its Hopf circles, '
+                    'in matching colours.'], s)
+    at = {}
+    for c, nodes in enumerate(cols):
+        y0 = top + (H - top - len(nodes) * (u + foot + gy)) // 2
+        for k, i in enumerate(nodes):
+            at[i] = (gx + c * (u + gx), y0 + k * (u + foot + gy))
+    for i in range(len(R)):                                # only the descents to the next level down
+        down = [j for a, j in E if a == i and level[j] < level[i]]
+        near = [j for j in down if level[j] == max(level[q] for q in down)] if down else []
+        for j in near:
+            a, b = at[i], at[j]
+            p0, p1 = (a[0] + u - px(20), a[1] + u // 2), (b[0] + px(20), b[1] + u // 2)
+            t = np.linspace(0, 1, 60)
+            x = p0[0] + (p1[0] - p0[0]) * t
+            y = p0[1] + (p1[1] - p0[1]) * (3 * t ** 2 - 2 * t ** 3)
+            d.line(list(zip(x, y)), fill=(120, 128, 175), width=max(1, px(7)), joint='curve')
+    for i, r in enumerate(R):
+        x, y = at[i]
+        if 'genus' in r:
+            lay(im, specimen(f'vortex_{N}_{i}', 'hopf', u), (x, y))
+            ball, where = px(190), (x, y + u - px(190))
+            what = f"λ⊥ = {r['perp']:.2f},  area {r['area']:.2f}"
+        else:
+            ball, where = px(330), (x + (u - px(330)) // 2, y + (u - px(330)) // 2)
+            what = 'no minimal surface found'
+        lay(im, vortices_on_sphere(r['points'], ball), where)
+        label(d, x + u // 2, y + u + px(4), f"energy {r['energy']:.3f}", what, .85 * s)
+    for c, k in enumerate(range(top_level, -1, -1)):
+        d.text((gx + c * (u + gx) + u // 2, top - px(40)), f'index {k}', font=L.font(int(36 * s), True),
+               fill=SOFT, anchor='ma')
+    write(im, '10_landscape.png')
 
 
 def immersed():
@@ -340,7 +430,7 @@ def immersed():
                     'nonconstant eigenfunction.', 'The same code finds every eigenvalue below 2 '
                     'that Penskoi’s formula predicts.'], s)
     for i, key in enumerate(pick):
-        X, F, f = load('control_{}_{}'.format(*key))
+        X, F, f = load('control_{}_{}'.format(*key), 400000)
         P = stereo(X @ frame_to(void(X)).T)
         R = min(2.4, float(np.quantile(np.linalg.norm(P, axis=1), .965)))
         x, y, r = g + (i % 3) * (u + g), top + (i // 3) * (u + foot), res[key]
@@ -359,20 +449,23 @@ def climb_states(case=0):
     return q, p, C.group(q['group'])
 
 
-def climb_view(p, G, w, size, pole=3, zoom=1.28, box=2.3, turn=0.0):
-    X, F = C.assemble(p.points(np.asarray(w))[0], p.F, C.rim(p.shape), G)
-    P = spin(stereo(X @ frame_to(unit(p.V[pole])).T), turn)
+def climb_view(p, G, w, size, box=2.75, zoom=1.3, radius=None, turn=0.0, fine=90000):
+    """One surface of a mountain pass family, cut open by a plane through the centre."""
+    X, F, _ = smooth(*C.assemble(p.points(np.asarray(w))[0], p.F, C.rim(p.shape), G), size=fine)
+    P = spin(stereo(X @ frame_to(unit(p.V[3])).T), turn)
     r = np.linalg.norm(P, axis=1)
-    c = L.ramp(STOPS, np.clip((np.log(r) + 1.2) / 2.3, 0, 1) * .93).astype(float)
-    return shot([(solid(P, F, c, 2.6 * box, None), {})], (size, size), zoom, box=box)
+    c = L.ramp(STOPS, np.clip((np.log(r) + 1.5) / 2.6, 0, 1) * .93).astype(float)
+    return shot([(solid(P, F, c, radius or 1.5 * box, .05), {})], (size, size), zoom, box=box)
 
 
 def climb_tiles():
-    q, p, G = climb_states()
-    V = np.array([r['volume'] for r in q['path']])
-    for i, v in enumerate(np.linspace(V[0], V[-1], 7)):
-        r = q['path'][int(abs(V - v).argmin())]
-        climb_view(p, G, r['w'], px(640)).save(MESH / f'tile_climb_{i}.png')
+    for case, box, zoom, radius in ((0, 2.75, 1.3, None), (3, 2.3, 1.45, 2.3)):
+        q, p, G = climb_states(case)
+        V = np.array([r['volume'] for r in q['path']])
+        for i, v in enumerate(np.linspace(V[0], V[-1], 3)):
+            r = q['path'][int(abs(V - v).argmin())]
+            climb_view(p, G, r['w'], px(1100), box, zoom, radius).save(
+                MESH / f'tile_climb_{case}_{i}.png')
     print('climb tiles')
 
 
@@ -528,7 +621,7 @@ def models():
     cut('fan_genus841', X, F, lambda X, P: hopf_color(X), void(X), 2.0)
 
 
-PARTS = ['fans', 'geodes', 'cabinet', 'modes', 'immersed', 'climb_tiles', 'neck_tiles', 'climb',
+PARTS = ['fans', 'geodes', 'cabinet', 'modes', 'immersed', 'landscape', 'climb_tiles', 'neck_tiles', 'climb',
          'pinch', 'flow_601', 'flow_841', 'models']
 
 if __name__ == '__main__':

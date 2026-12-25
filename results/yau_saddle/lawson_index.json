@@ -1,0 +1,112 @@
+[
+ {
+  "genus": 2,
+  "index": 7,
+  "theorem": 7,
+  "index_mesh": [
+   7,
+   7
+  ],
+  "margin": -0.5242509972412053
+ },
+ {
+  "genus": 3,
+  "index": 9,
+  "theorem": 9,
+  "index_mesh": [
+   9,
+   9
+  ],
+  "margin": -0.2943479028757358
+ },
+ {
+  "genus": 4,
+  "index": 11,
+  "theorem": 11,
+  "index_mesh": [
+   11,
+   11
+  ],
+  "margin": -0.18359616816880422
+ },
+ {
+  "genus": 5,
+  "index": 13,
+  "theorem": 13,
+  "index_mesh": [
+   13,
+   13
+  ],
+  "margin": -0.1246584028975203
+ },
+ {
+  "genus": 6,
+  "index": 15,
+  "theorem": 15,
+  "index_mesh": [
+   15,
+   15
+  ],
+  "margin": -0.09012440504837313
+ },
+ {
+  "genus": 7,
+  "index": 17,
+  "theorem": 17,
+  "index_mesh": [
+   17,
+   17
+  ],
+  "margin": -0.06842519870256186
+ },
+ {
+  "genus": 8,
+  "index": 19,
+  "theorem": 19,
+  "index_mesh": [
+   19,
+   19
+  ],
+  "margin": -0.054486248287983235
+ },
+ {
+  "genus": 9,
+  "index": 21,
+  "theorem": 21,
+  "index_mesh": [
+   21,
+   21
+  ],
+  "margin": -0.047045064958595686
+ },
+ {
+  "genus": 10,
+  "index": 23,
+  "theorem": 23,
+  "index_mesh": [
+   23,
+   23
+  ],
+  "margin": -0.053723765622452326
+ },
+ {
+  "genus": 11,
+  "index": 25,
+  "theorem": 25,
+  "index_mesh": [
+   25,
+   25
+  ],
+  "margin": -0.056747468714967504
+ },
+ {
+  "genus": 12,
+  "index": 27,
+  "theorem": 27,
+  "index_mesh": [
+   31,
+   27
+  ],
+  "margin": -0.05513795231963776
+ }
+]

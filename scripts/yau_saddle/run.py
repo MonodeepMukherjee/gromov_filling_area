@@ -1,7 +1,7 @@
 """Yau's eigenvalue conjecture under attack: compute saddles of area in S^3 and test each one.
 
-    python3 scripts/yau_saddle/run.py [mirrors] [hopf] [vortices] [weighted] [towers] [limits]
-                                      [passes] [price] [controls]
+    python3 scripts/yau_saddle/run.py [mirrors] [hopf] [vortices] [weighted] [towers]
+                                      [lawson_index] [limits] [passes] [price] [controls]
 
 With no argument every part runs, one after the other. Each part writes results/yau_saddle/*.json;
 the meshes that the renders use go to build/yau_saddle/ (not under version control). Parts are
@@ -48,34 +48,36 @@ def keep(name, X, F, **extra):
     np.savez_compressed(MESH / f'{name}.npz', X=X, F=F.astype(np.int32), **extra)
 
 
-def survey(name, coarse, fine, ratio=2.0):
+def survey(name, coarse, fine, ratio=2.0, stability=True):
     """Everything that is recorded about one closed surface, from two meshes (X, F) of it.
 
     `area`, `perp` and `index` are extrapolated to infinitely fine meshes; `perp_mesh`, `coord`,
     `first`, `violations` and `crossings` are read off the finer mesh. `margin` is the distance of
     the extrapolated Jacobi eigenvalue closest to the threshold: near 0 the index is unsure."""
-    A, S, J = [], [], []
+    A, S = [], []
     for X, F in (coarse, fine):
         A.append(flat_areas(X, F).sum())
         S.append(laplace(X, F, 14))
-        J.append(jacobi(X, F, wide=20))
     s, up = S[1], lambda x, y: float((ratio ** 2 * y - x) / (ratio ** 2 - 1))
-    index, near = index_limit(*J, ratio)
     out = dict(genus=genus(F), vertices=len(X), area=up(*A), perp=up(*(q['perp'] for q in S)),
                perp_mesh=float(s['perp']), coord=float(s['coord'].mean()), first=float(s['lam'][1]),
-               violations=s['violations'], index=index, margin=float(near[abs(near).argmin()]),
-               index_mesh=[j['index'] for j in J], rotations=J[1]['killing'])
+               violations=s['violations'])
+    if stability:
+        J = [jacobi(X, F, wide=20) for X, F in (coarse, fine)]
+        index, near = index_limit(*J, ratio)
+        out |= dict(index=index, margin=float(near[abs(near).argmin()]),
+                    index_mesh=[j['index'] for j in J], rotations=J[1]['killing'])
     if len(X) < 160000:
         out['crossings'] = crossings(X, F)
     keep(name, X, F, fun=s['fun'], lam=s['lam'])
     return out
 
 
-def persist(name, X, F, size=30000):
+def persist(name, X, F, soft=0.0, size=30000):
     """The survey of a surface that was found on a coarse mesh. It has to survive refinement."""
     old = X, F
     while len(X) < size:
-        old, (X, F) = (X, F), finer(X, F)
+        old, (X, F) = (X, F), finer(X, F, soft)
     return survey(name, old, (X, F)) | dict(residual=residual(X, F)[0])
 
 
@@ -103,9 +105,16 @@ def mirror_disk(name, ab, n):
     return p.points(w)[0], p.F, C.rim(p.shape), {}
 
 
-def mirrors():
+def mirrors(cases=None):
+    """All reflection surfaces, or the given (group, edge) pairs, replacing their old records."""
     rows = []
+    if cases:
+        rows = [r for r in json.loads((OUT / 'mirrors.json').read_text())
+                if (r['group'], tuple(r['separates'])) not in cases]
+    order = [c[:2] for c in MIRRORS]
     for name, ab, n0, n1 in MIRRORS:
+        if cases and (name, ab) not in cases:
+            continue
         t, G = time.time(), C.group(name)
         meshes = []
         for n in (n0, n1):
@@ -113,8 +122,10 @@ def mirrors():
             meshes.append(C.assemble(X, F, rim, G))
         rec = dict(group=name, separates=ab, order=len(G),
                    predicted_genus=C.topology(name, ab, len(G)))
-        rec |= survey(f'mirror_{name}_{ab[0]}{ab[1]}', *meshes, n1 / n0) | extra
+        rec |= survey(f'mirror_{name}_{ab[0]}{ab[1]}', *meshes, n1 / n0,
+                      stability=name != 'H4') | extra      # its index would take too long
         rows.append(rec)
+        rows.sort(key=lambda r: order.index((r['group'], tuple(r['separates']))))
         report(f'{name} {ab}', rec, t)
         save('mirrors', rows)
 
@@ -169,7 +180,11 @@ WEIGHTED = [(1, 0, 3, 2), (1, 0, 4, 2), (1, 0, 5, 2), (1, 0, 6, 2), (0, 1, 3, 2)
 
 
 def weighted(cases=None):
+    """All cases, or the given ones, which then replace their old records."""
     rows = []
+    if cases:
+        rows = [r for r in json.loads((OUT / 'weighted.json').read_text())
+                if tuple(r[k] for k in 'abpq') not in cases]
     for a, b, p, q in cases or WEIGHTED:
         t, rec = time.time(), dict(a=a, b=b, p=p, q=q, predicted_genus=V.milnor(a, b, p, q))
         for soft in (.06, 0.0):
@@ -178,12 +193,13 @@ def weighted(cases=None):
                 res, R, grow = V.scale(a, b, p, q, h)[0]
                 X, F = V.start(V.weighted(a, b, p, q, R, grow), h)
                 X, F, _ = V.relax(X, F, h, soft=soft)
-                rec |= persist(f'weighted_{a}{b}_{p}_{q}', X, F)
+                rec |= persist(f'weighted_{a}{b}_{p}_{q}', X, F, .06)
                 rec.pop('failed', None)
                 break
             except (AssertionError, ArithmeticError, RuntimeError, ValueError, IndexError) as e:
                 rec['failed'] = str(e)
         rows.append(rec)
+        rows.sort(key=lambda r: WEIGHTED.index(tuple(r[k] for k in 'abpq')))
         report(f'{a, b, p, q}', rec, t)
         save('weighted', rows)
 
@@ -207,6 +223,20 @@ def lawson_margins():
     save('lawson_margins', rows)
 
 
+def lawson_index():
+    """The index of xi(g, 1), which is 2g + 3 by a theorem of Kapouleas and Wiygul."""
+    rows = []
+    for m in range(3, 14):
+        name = f'I{m}x2'
+        J = [jacobi(*C.assemble(p.points(w)[0], p.F, C.rim(p.shape), C.group(name)), wide=16)
+             for p, w, _ in (C.mountain_pass(name, (0, 2), n) for n in (27, 36))]
+        index, near = index_limit(*J, 4 / 3)
+        rows.append(dict(genus=m - 1, index=index, theorem=2 * m + 1,
+                         index_mesh=[j['index'] for j in J], margin=float(near[abs(near).argmin()])))
+        print(rows[-1], flush=True)
+    save('lawson_index', rows)
+
+
 def limit_spectra():
     pairs = [(a, b) for a in range(1, 10) for b in range(1, a + 1) if math.gcd(a, b) == 1]
     pairs += [(a, 1) for a in (12, 16, 24, 32, 48, 64, 96)]
@@ -217,8 +247,8 @@ def limit_spectra():
 
 def passes():
     out = []
-    for name, ab, n, step in (('A4', (0, 1), 14, .02), ('A4', (0, 3), 14, .02),
-                              ('D4', (0, 1), 12, .025), ('F4', (0, 1), 7, .03)):
+    for name, ab, n, step in (('A4', (0, 1), 14, .01), ('A4', (0, 3), 14, .01),
+                              ('D4', (0, 1), 12, .0125), ('F4', (0, 1), 7, .01)):
         t, G = time.time(), C.group(name)
         p, top, _ = C.mountain_pass(name, ab, n)
         whole = p.volume(np.ones(len(top)))[0]
@@ -305,7 +335,7 @@ def control_tori():
 
 
 PARTS = dict(mirrors=mirrors, hopf=polyhedra, vortices=vortices, weighted=weighted,
-             towers=lawson_margins, limits=limit_spectra, passes=passes, price=price,
+             towers=lawson_margins, lawson_index=lawson_index, limits=limit_spectra, passes=passes, price=price,
              controls=control_tori)
 
 if __name__ == '__main__':
