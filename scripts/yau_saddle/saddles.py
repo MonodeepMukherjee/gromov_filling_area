@@ -125,13 +125,13 @@ class Landscape:
     def add(self, p, res):
         if not res < 1e-9:
             return None
-        k = key(p)
-        for i, it in enumerate(self.items):
-            if abs(k - it['key']).max() < 1e-5:
-                return i
+        k, e = key(p), energy(p)
+        for i, it in enumerate(self.items):                # loose in the points: a degenerate
+            if abs(e - it['energy']) < 1e-7 and abs(k - it['key']).max() < 1e-2:   # minimum is
+                return i                                   # found only to low accuracy
         _, ev, _ = modes(p)
-        self.items.append(dict(points=p, key=k, energy=energy(p), index=int((ev < -1e-6).sum()),
-                               nullity=int((abs(ev) <= 1e-6).sum())))
+        self.items.append(dict(points=p, key=k, energy=e, index=int((ev < -1e-4).sum()),
+                               flat=int((abs(ev) <= 1e-4).sum()) - 3))
         return len(self.items) - 1
 
     def explore(self, starts=40, seed=0):

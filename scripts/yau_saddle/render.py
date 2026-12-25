@@ -1,0 +1,536 @@
+"""3D renders, animations and models of the saddles.
+
+    python3 scripts/yau_saddle/render.py [fans] [geodes] [cabinet] [modes] [immersed]
+        [climb_tiles] [neck_tiles] [climb] [pinch] [flow_601] [flow_841] [models] [--draft]
+
+Run run.py first: it writes the meshes to build/yau_saddle/. Needs pyvista (off-screen OpenGL),
+pillow and trimesh. Surfaces of S^3 are drawn by stereographic projection from a point far from
+them, which keeps angles but not sizes. Most are cut open: by a sphere around the centre of
+projection and by a plane facing the camera.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+os.environ.setdefault('OMP_NUM_THREADS', '2')
+
+import numpy as np
+import pyvista as pv
+from PIL import Image, ImageDraw
+from scipy.spatial import cKDTree
+
+import coxeter as C
+from levelset import frame_to, stereo
+from s3 import unit
+
+ROOT = Path(__file__).resolve().parents[2]
+VIS, MESH = ROOT / 'visualizations' / 'yau_saddle', ROOT / 'build' / 'yau_saddle'
+RES = ROOT / 'results' / 'yau_saddle'
+_spec = importlib.util.spec_from_file_location('first_study',
+                                               ROOT / 'scripts/li_yau_hypersphere/render.py')
+sys.path.insert(0, str(ROOT / 'scripts/li_yau_hypersphere'))
+L = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(L)                                # ramp, font, gif, palette of the first study
+BG, STOPS, INK, SOFT = L.BG, L.STOPS, (255, 255, 255), (185, 190, 215)
+PI = math.pi
+CAM = np.array([1.5, -2.6, 1.6])
+DRAFT = '--draft' in sys.argv
+# signed quantities: blue - near-black - orange, the two hues of the charts
+SIGNED = np.array([[150, 215, 255], [51, 140, 237], [24, 58, 110], [34, 32, 44], [120, 52, 18],
+                   [231, 102, 36], [255, 205, 150]], float)
+
+
+def px(n):
+    return n // 3 if DRAFT else n
+
+
+def load(name):
+    d = np.load(MESH / f'{name}.npz')
+    return d['X'], d['F'], d['fun']
+
+
+def read(name):
+    return json.loads((RES / f'{name}.json').read_text())
+
+
+def void(X, seed=0):
+    """The point of S^3 farthest from the surface (a local maximum of the distance)."""
+    T, rng = cKDTree(X), np.random.default_rng(seed)
+    c = unit(rng.normal(size=(4000, 4)))
+    d = T.query(c)[0]
+    c, best, s = c[d.argmax()], d.max(), .1
+    for _ in range(80):
+        q = unit(c + s * rng.normal(size=(64, 4)))
+        d = T.query(q)[0]
+        if d.max() > best:
+            c, best = q[d.argmax()], d.max()
+        else:
+            s *= .8
+    return c
+
+
+def hopf_color(X):
+    """Hue = longitude of the Hopf fibre on S^2, lighter towards one pole, darker to the other."""
+    z, w = X[:, 0] + 1j * X[:, 1], X[:, 2] + 1j * X[:, 3]
+    q, h = 2 * np.conj(z) * w, abs(z) ** 2 - abs(w) ** 2
+    c = L.ramp(STOPS, np.angle(q) / (2 * PI) % 1).astype(float)
+    h = h[:, None]
+    return np.where(h > 0, c + (255 - c) * .5 * np.maximum(h, 0) ** 1.5,
+                    c * (1 - .4 * np.maximum(-h, 0) ** 1.5))
+
+
+def shell_color(P):
+    """Rainbow by rank of the distance from the centre of the picture."""
+    r = np.linalg.norm(P, axis=1)
+    t = np.interp(np.log(r), *_quantiles(np.log(r)))
+    return L.ramp(STOPS, t).astype(float)
+
+
+def _quantiles(v, n=200):
+    q = np.quantile(v, np.linspace(0, 1, n))
+    return q + 1e-9 * np.arange(n), .5 * np.linspace(0, 1, n) + .5 * (q - q[0]) / (q[-1] - q[0])
+
+
+def signed_color(f):
+    s = np.quantile(abs(f), .985)
+    f = np.clip(f / s, -1, 1)
+    return L.ramp(SIGNED, .5 + .5 * np.sign(f) * abs(f) ** .8).astype(float)
+
+
+def solid(P, F, rgb, radius=None, plane=None, view=CAM):
+    """The mesh cut by the ball of the given radius and by a plane facing the camera."""
+    m = L.poly(P, F)
+    m['c'], m['r'] = rgb.astype(float), np.linalg.norm(P, axis=1)
+    if radius is not None:
+        m = m.clip_scalar(scalars='r', value=radius)
+    if plane is not None:
+        n = view / np.linalg.norm(view)
+        m = m.clip(normal=n, origin=n * plane)
+    if not isinstance(m, pv.PolyData):
+        m = m.extract_surface(algorithm='dataset_surface')
+    m['rgb'] = np.clip(np.asarray(m['c']), 0, 255).astype(np.uint8)
+    return m
+
+
+def shot(items, size, zoom=1.0, cam=CAM, box=1.0, occlusion=.07, scale=2, up=(0, 0, 1)):
+    """items: list of (mesh, options). Rendered at `scale` times the size, then reduced."""
+    if DRAFT:
+        scale = 1
+    p = pv.Plotter(off_screen=True, window_size=(size[0] * scale, size[1] * scale),
+                   lighting='none')
+    p.set_background(tuple(c / 255 for c in BG))
+    for pos, power, col in (((4, -5, 7), .95, 'white'), ((-6, -2, 3), .5, '#9fc0ff'),
+                            ((1, 6, -4), .4, '#ffb0e0')):
+        p.add_light(pv.Light(position=pos, focal_point=(0, 0, 0), intensity=power, color=col))
+    p.add_light(pv.Light(light_type='headlight', intensity=.2))
+    for m, o in items:
+        o = dict(smooth_shading=True, specular=.6, specular_power=40, ambient=.2,
+                 diffuse=.85) | (dict(scalars='rgb', rgb=True) if 'rgb' in m.array_names
+                                 and 'color' not in o else {}) | o
+        p.add_mesh(m, **o)
+    p.camera_position = [tuple(cam), (0, 0, 0), up]
+    p.reset_camera(bounds=(-box, box) * 3)
+    p.camera.zoom(zoom)
+    if occlusion:
+        p.enable_ssao(radius=occlusion * box, bias=occlusion * box / 40, kernel_size=64, blur=True)
+    im = Image.fromarray(p.screenshot(None, return_img=True))
+    p.close()
+    return im.resize(size, Image.LANCZOS) if scale > 1 else im
+
+
+def spin(P, a):
+    """Rotate about the vertical axis."""
+    c, s = math.cos(a), math.sin(a)
+    return P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+
+
+def canvas(w, h, title, lines, s=1.0):
+    im = Image.new('RGB', (w, h), BG)
+    d = ImageDraw.Draw(im)
+    d.text((int(48 * s), int(34 * s)), title, font=L.font(int(64 * s), True), fill=INK)
+    for i, t in enumerate(lines):
+        d.text((int(50 * s), int((118 + 44 * i) * s)), t, font=L.font(int(32 * s)), fill=SOFT)
+    return im, d
+
+
+def label(d, x, y, a, b, s=1.0):
+    d.text((x, y), a, font=L.font(int(38 * s), True), fill=INK, anchor='ma')
+    d.text((x, y + 50 * s), b, font=L.font(int(29 * s)), fill=SOFT, anchor='ma')
+
+
+def write(im, name):
+    VIS.mkdir(parents=True, exist_ok=True)
+    out = (MESH if DRAFT else VIS) / name
+    im.save(out, optimize=True)
+    print(out.name, im.size, f'{out.stat().st_size / 1e6:.1f} MB', flush=True)
+
+
+# ---------------------------------------------------------------- still pictures
+
+SOLIDS = ['icosidodecahedron', 'dodecahedron', 'icosahedron', 'cuboctahedron', 'cube',
+          'octahedron', 'tetrahedron']
+
+
+def fan(solid_name, size, radius=2.0, zoom=1.5):
+    X, F, _ = load(f'hopf_{solid_name}')
+    P = stereo(X @ frame_to(void(X)).T)
+    return shot([(solid(P, F, hopf_color(X), radius, .1), {})], (size, size), zoom, box=radius,
+                occlusion=.06)
+
+
+def fans():
+    res = {r['solid']: r for r in read('hopf')}
+    u, g, top, foot = px(1000), px(24), px(230), px(110)
+    W, H = 5 * u + 6 * g, top + 2 * (u + foot) + g
+    im, d = canvas(W, H, 'Seven saddles of area over the Platonic world',
+                   ['Closed embedded minimal surfaces in S³ through the Hopf circles over the '
+                    'vertices of a polyhedron, cut open. Hue = longitude of the Hopf fibre on S².',
+                    'λ⊥ is the lowest Laplace eigenvalue beyond the coordinate functions. '
+                    'Yau’s conjecture says λ⊥ ≥ 2 for every closed embedded minimal surface.'],
+                   px(1000) / 1000)
+    s = px(1000) / 1000
+    big = 2 * u + g + foot
+    im.paste(fan(SOLIDS[0], big, zoom=1.55), (g, top - g))
+    r = res[SOLIDS[0]]
+    label(d, g + big // 2, top + 2 * u + foot + px(8), f"{SOLIDS[0]}: genus {r['genus']}",
+          f"λ⊥ = {r['perp']:.2f},  area {r['area']:.2f}", s)
+    x0 = big + 2 * g
+    w = (W - x0 - 3 * g) // 3
+    for i, nm in enumerate(SOLIDS[1:]):
+        r = res[nm]
+        x, y = x0 + (i % 3) * (w + g), top + (i // 3) * (w + foot + (2 * (u - w)) // 2)
+        im.paste(fan(nm, w), (x, y))
+        label(d, x + w // 2, y + w + px(4), f"{nm}: genus {r['genus']}",
+              f"λ⊥ = {r['perp']:.2f},  area {r['area']:.2f}", s)
+    write(im, '01_hopf_fans.png')
+
+
+def geode(name, pole, size, radius, n=5, zoom=1.45, plane=.12):
+    group, ab = name.split('_')
+    p, w, _ = C.mountain_pass(group, (int(ab[0]), int(ab[1])), n)
+    X, F = C.assemble(p.points(w)[0], p.F, C.rim(p.shape), C.group(group))
+    P = stereo(X @ frame_to(unit(p.V[pole])).T)
+    keep = (np.linalg.norm(P, axis=1)[F] < 1.3 * radius).all(1)
+    m = solid(P, F[keep], shell_color(np.clip(P, -radius, radius)), radius, plane * radius)
+    return shot([(m, {})], (size, size), zoom, box=radius, occlusion=.09)
+
+
+def geodes():
+    res = {(r['group'], tuple(r['separates'])): r for r in read('mirrors')}
+    u, g, top, foot = px(1600), px(30), px(230), px(130)
+    s = px(1000) / 1000
+    im, d = canvas(3 * u + 4 * g, top + u + foot, 'Mountain passes of the 600-cell',
+                   ['The mirrors of the 600-cell cut S³ into 14,400 congruent tetrahedra. A minimal '
+                    'disk sits at each of the three mountain passes of area between opposite edges.',
+                    'Its mirror images close up to an embedded minimal surface, shown here cut '
+                    'open. Colour runs from the centre of the picture outwards.'], s)
+    for i, (ab, pole, radius) in enumerate((((0, 1), 3, 1.6), ((0, 3), 1, 1.5), ((0, 2), 3, 1.6))):
+        r = res['H4', ab]
+        im.paste(geode(f'H4_{ab[0]}{ab[1]}', pole, u, radius), (g + i * (u + g), top))
+        label(d, g + i * (u + g) + u // 2, top + u - px(6), f"genus {r['genus']}",
+              f"λ⊥ = {r['perp']:.2f},  area {r['area']:.2f}", 1.15 * s)
+    write(im, '02_geodes_600_cell.png')
+
+
+# ---------------------------------------------------------------- the whole collection
+
+def specimens():
+    """All embedded minimal surfaces of the census: (mesh name, label, sublabel, family)."""
+    out = []
+    for r in read('mirrors'):
+        a, b = r['separates']
+        out.append((f"mirror_{r['group']}_{a}{b}", r, r['group'].replace('x', '×'), 'mirror'))
+    for r in read('hopf'):
+        out.append((f"hopf_{r['solid']}", r, r['solid'], 'hopf'))
+    for N, v in read('vortices').items():
+        for i, r in enumerate(v['critical']):
+            if 'genus' in r and int(N) > 3:
+                out.append((f'vortex_{N}_{i}', r, f'{N} vortices, saddle {i + 1}', 'hopf'))
+    for r in read('weighted'):
+        if 'genus' in r:
+            n = [r[k] for k in 'abpq']
+            out.append(('weighted_{}{}_{}_{}'.format(*n), r, 'f = ' + polynomial(*n), 'hopf'))
+    return sorted(out, key=lambda t: t[1]['genus'])
+
+
+def polynomial(a, b, p, q):
+    sup = dict(zip('123456789', ('', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹')))
+    m = 'z' * a + 'w' * b
+    core = f'w{sup[str(q)]} − Rz{sup[str(p)]}'
+    return f'{m}({core})' if m else core
+
+
+def specimen(name, family, size, quantile=.965, limit=2.3, zoom=1.45):
+    X, F, _ = load(name)
+    P = stereo(X @ frame_to(void(X)).T)
+    radius = min(limit, float(np.quantile(np.linalg.norm(P, axis=1), quantile)))
+    c = hopf_color(X) if family == 'hopf' else shell_color(np.clip(P, -radius, radius))
+    return shot([(solid(P, F, c, radius, .08 * radius), {})], (size, size), zoom, box=radius,
+                occlusion=.07)
+
+
+def cabinet():
+    S, cols, u, g, foot, top = specimens(), 10, px(480), px(14), px(92), px(200)
+    rows, s = -(-len(S) // cols), px(1000) / 1000
+    low = min(r['perp'] for _, r, _, _ in S)
+    im, d = canvas(cols * (u + g) + g, top + rows * (u + foot) + g,
+                   f'{len(S)} saddles of area, no violation of Yau’s bound',
+                   ['Every closed embedded minimal surface in the census, by genus, cut open. λ⊥ is '
+                    f'the lowest eigenvalue beyond the coordinates; the smallest here is {low:.3f}. '
+                    'The conjecture asks for at least 2.'], s)
+    for i, (name, r, what, family) in enumerate(S):
+        x, y = g + (i % cols) * (u + g), top + (i // cols) * (u + foot)
+        im.paste(specimen(name, family, u), (x, y))
+        label(d, x + u // 2, y + u - px(4), f"genus {r['genus']}   λ⊥ {r['perp']:.2f}", what,
+              .72 * s)
+    write(im, '03_cabinet.png')
+
+
+def modes():
+    """The lowest eigenfunction beyond the coordinates on six surfaces, and unstable directions."""
+    from s3 import jacobi
+    pick = [('mirror_A4_01', 'genus 6'), ('hopf_octahedron', 'genus 25'),
+            ('mirror_F4_01', 'genus 73'), ('mirror_H3xA1_23', 'genus 11, 12 necks'),
+            ('hopf_dodecahedron', 'genus 361')]
+    u, g, top, foot, s = px(900), px(20), px(230), px(120), px(1000) / 1000
+    im, d = canvas(len(pick) * (u + g) + g, top + 2 * (u + foot) + g,
+                   'What the saddles sound like, and how they fall',
+                   ['Top: the eigenfunction of λ⊥, the first Laplace tone beyond the coordinate '
+                    'functions. Yau’s conjecture says it is never lower than 2.',
+                    'Bottom: directions in which the area of the genus 6 surface decreases to '
+                    'second order. Blue and orange move to opposite sides.'], s)
+    for i, (name, what) in enumerate(pick):
+        X, F, f = load(name)
+        P = stereo(X @ frame_to(void(X)).T)
+        R = min(2.0, float(np.quantile(np.linalg.norm(P, axis=1), .965)))
+        im.paste(shot([(solid(P, F, signed_color(f), R, .08 * R), {})], (u, u), 1.45, box=R),
+                 (g + i * (u + g), top))
+        perp = [r for n, r, _, _ in specimens() if n == name][0]['perp']
+        label(d, g + i * (u + g) + u // 2, top + u - px(6), what, f'λ⊥ = {perp:.3f}', s)
+    p, w, _ = C.mountain_pass('A4', (0, 1), 12)
+    X, F = C.assemble(p.points(w)[0], p.F, C.rim(p.shape), C.group('A4'))
+    j = jacobi(X, F, 20)
+    P = stereo(X @ frame_to(unit(p.V[3])).T)
+    sig, seen = j['sigma'], []
+    for k, v in enumerate(sig):
+        if not seen or v > sig[seen[-1]] * 1.02 + .01:
+            seen.append(k)
+    y = top + u + foot
+    for i, k in enumerate(seen[:len(pick)]):
+        m = int((abs(sig - sig[k]) < .01 * (1 + sig[k])).sum())
+        im.paste(shot([(solid(P, F, signed_color(j['modes'][:, k])), {})], (u, u), 1.3,
+                      box=np.abs(P).max()), (g + i * (u + g), y))
+        label(d, g + i * (u + g) + u // 2, y + u - px(6), f'unstable direction, σ = {sig[k]:.2f}',
+              f'multiplicity {m}; unstable means σ < 2', s)
+    write(im, '08_modes.png')
+
+
+def immersed():
+    pick = [(3, 1), (5, 1), (7, 1), (5, 3), (7, 3), (7, 5)]
+    res = {(r['m'], r['k']): r for r in read('controls')}
+    u, g, top, foot, s = px(900), px(20), px(230), px(120), px(1000) / 1000
+    im, d = canvas(3 * (u + g) + g, top + 2 * (u + foot) + g, 'Control: surfaces that cross '
+                   'themselves do break the bound',
+                   ['Lawson’s immersed minimal tori τ(m,k), cut open and coloured by their lowest '
+                    'nonconstant eigenfunction.', 'The same code finds every eigenvalue below 2 '
+                    'that Penskoi’s formula predicts.'], s)
+    for i, key in enumerate(pick):
+        X, F, f = load('control_{}_{}'.format(*key))
+        P = stereo(X @ frame_to(void(X)).T)
+        R = min(2.4, float(np.quantile(np.linalg.norm(P, axis=1), .965)))
+        x, y, r = g + (i % 3) * (u + g), top + (i // 3) * (u + foot), res[key]
+        im.paste(shot([(solid(P, F, signed_color(f), R, .1 * R), {})], (u, u), 1.45, box=R),
+                 (x, y))
+        label(d, x + u // 2, y + u - px(6), f'τ({key[0]},{key[1]}):  λ₁ = {r["lowest"][0]:.3f}',
+              f'{r["below_two"]} eigenvalues below 2, formula {r["penskoi"]}', s)
+    write(im, '09_immersed_controls.png')
+
+
+# ---------------------------------------------------------------- tiles for the charts
+
+def climb_states(case=0):
+    q = read('passes')[case]
+    p = C.mountain_pass(q['group'], tuple(q['separates']), q['n'])[0]
+    return q, p, C.group(q['group'])
+
+
+def climb_view(p, G, w, size, pole=3, zoom=1.28, box=2.3, turn=0.0):
+    X, F = C.assemble(p.points(np.asarray(w))[0], p.F, C.rim(p.shape), G)
+    P = spin(stereo(X @ frame_to(unit(p.V[pole])).T), turn)
+    r = np.linalg.norm(P, axis=1)
+    c = L.ramp(STOPS, np.clip((np.log(r) + 1.2) / 2.3, 0, 1) * .93).astype(float)
+    return shot([(solid(P, F, c, 2.6 * box, None), {})], (size, size), zoom, box=box)
+
+
+def climb_tiles():
+    q, p, G = climb_states()
+    V = np.array([r['volume'] for r in q['path']])
+    for i, v in enumerate(np.linspace(V[0], V[-1], 7)):
+        r = q['path'][int(abs(V - v).argmin())]
+        climb_view(p, G, r['w'], px(640)).save(MESH / f'tile_climb_{i}.png')
+    print('climb tiles')
+
+
+def necks(size, targets=(2.0, 1.5, 1.0), name='B3xA1', j=2, n=14, zoom=1.35):
+    """The doubled sphere with six necks, cut open: minimal, and at lower first eigenvalues."""
+    import doubling as D
+    d, shape = D.double(name, j, n)
+    lam, tau, N = D.odd_mode(d, shape)[0], D.waist(d, shape, j), len(D.sites(name, j))
+    G = C.group(name)
+    for t in targets:
+        if t < 2:
+            d, shape = D.start(name, j, tau * math.exp(-N * (2 - t) / (4 * t)), n)
+            D.cheapest(d, shape, t * lam / 2, len(G))
+        u = D.odd_mode(d, shape)[1]
+        X, F = C.assemble(d.X, d.F, C.rim(shape), G)
+        f = cKDTree(X).query(np.einsum('gij,vj->gvi', G, d.X).reshape(-1, 4))[1]
+        val = np.zeros(len(X))
+        val[f] = np.outer(np.sign(np.einsum('i,gij,j->g', d.V[3], G, d.V[3])), u).ravel()
+        P = stereo(X @ frame_to(unit(d.V[3])).T)
+        yield t, D.waist(d, shape, j), shot([(solid(P, F, signed_color(val), None, .02), {})],
+                                            (size, size), zoom, box=1.35, occlusion=.05)
+
+
+def neck_tiles():
+    for i, (t, tau, im) in enumerate(necks(px(900))):
+        im.save(MESH / f'tile_neck_{i}.png')
+        print('neck tile', t, round(tau, 5))
+
+
+# ---------------------------------------------------------------- animations
+
+def climb(size=620, frames=60):
+    q, p, G = climb_states()
+    V = np.array([r['volume'] for r in q['path']])
+    W = np.array([r['w'] for r in q['path']])
+    A, E = (np.array([r[k] for r in q['path']]) for k in ('area', 'first'))
+    s = .5 - .5 * np.cos(2 * PI * np.arange(frames) / frames)
+    out = []
+    for t in V[0] + s * (V[-1] - V[0]):
+        w = np.array([np.interp(t, V, W[:, k]) for k in range(W.shape[1])])
+        im = Image.new('RGB', (size + 380, size), BG)
+        im.paste(climb_view(p, G, w, size), (0, 0))
+        d = ImageDraw.Draw(im)
+        d.text((18, 14), 'Over the mountain pass', font=L.font(24, True), fill=INK)
+        for k, (y, name, col) in enumerate(((A, 'area', (51, 140, 237)),
+                                            (E, 'first eigenvalue λ₁', (231, 102, 36)))):
+            x0, y0, w_, h_ = size + 20, 70 + k * 280, 330, 190
+            lo, hi = y.min() - .06 * np.ptp(y), y.max() + .10 * np.ptp(y)
+            f = lambda a, b: (x0 + (a - V[0]) / np.ptp(V) * w_, y0 + h_ - (b - lo) / (hi - lo) * h_)
+            d.line([(x0, y0 + h_), (x0 + w_, y0 + h_)], fill=(70, 74, 98), width=1)
+            d.line([f(a, b) for a, b in zip(V, y)], fill=col, width=4, joint='curve')
+            cx, cy = f(t, np.interp(t, V, y))
+            d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=INK)
+            d.text((x0, y0 - 34), f'{name} = {np.interp(t, V, y):.3f}', font=L.font(20, True),
+                   fill=INK)
+        d.text((size + 20, size - 44), 'enclosed volume →', font=L.font(18), fill=SOFT)
+        out.append(im)
+    VIS.mkdir(parents=True, exist_ok=True)
+    L.gif(out, VIS / 'mountain_pass.gif', 80)
+    print('mountain_pass.gif', round((VIS / 'mountain_pass.gif').stat().st_size / 1e6, 1), 'MB')
+
+
+def flow_601(size=640, frames=36):
+    """A Clifford translation by 36 degrees maps the surface to itself, so the film is a loop."""
+    p, w, _ = C.mountain_pass('H4', (0, 1), 4)
+    G = C.group('H4')
+    X, F = C.assemble(p.points(w)[0], p.F, C.rim(p.shape), G)
+    c = math.cos(PI / 5)
+    g = next(g for g in G if abs(g + g.T - 2 * c * np.eye(4)).max() < 1e-9)
+    J = (g - c * np.eye(4)) / math.sin(PI / 5)
+    R, radius, out = frame_to(unit(p.V[3])), 1.6, []
+    for k in range(frames):
+        t = PI / 5 * k / frames
+        P = stereo(X @ (math.cos(t) * np.eye(4) + math.sin(t) * J).T @ R.T)
+        r = np.linalg.norm(P, axis=1)
+        keep = (r[F] < 1.3 * radius).all(1)
+        col = L.ramp(STOPS, np.clip((np.log(r) + 1.75) / 2.3, 0, 1)).astype(float)
+        out.append(shot([(solid(P, F[keep], col, radius, .12 * radius), {})], (size, size), 1.5,
+                        box=radius, occlusion=.09))
+    L.gif(out, VIS / 'flow_genus_601.gif', 70)
+    print('flow_genus_601.gif', round((VIS / 'flow_genus_601.gif').stat().st_size / 1e6, 1), 'MB')
+
+
+def flow_841(size=640, frames=30):
+    """The Hopf flow by the angle pi / 30 maps the surface to itself."""
+    X, F, _ = load('hopf_icosidodecahedron')
+    R, col, out = frame_to(void(X)), hopf_color(X), []
+    for k in range(frames):
+        t = PI / 30 * k / frames
+        z, w = (X[:, 0] + 1j * X[:, 1]) * np.exp(1j * t), (X[:, 2] + 1j * X[:, 3]) * np.exp(1j * t)
+        P = stereo(np.stack([z.real, z.imag, w.real, w.imag], 1) @ R.T)
+        out.append(shot([(solid(P, F, col, 2.0, .1), {})], (size, size), 1.55, box=2.0,
+                        occlusion=.06))
+    L.gif(out, VIS / 'flow_genus_841.gif', 70)
+    print('flow_genus_841.gif', round((VIS / 'flow_genus_841.gif').stat().st_size / 1e6, 1), 'MB')
+
+
+def pinch(size=600):
+    T = np.r_[2.0, np.arange(1.95, .59, -.05)]
+    fr = []
+    for t, tau, im in necks(size, T, n=10):
+        d = ImageDraw.Draw(im)
+        d.text((18, 14), f'λ₁ = {t:.2f}   neck radius {tau:.4f}', font=L.font(24, True), fill=INK)
+        d.text((18, 46), 'the closest to minimal at this λ₁' if t < 2 else 'minimal surface, genus 5',
+               font=L.font(19), fill=SOFT)
+        fr.append(im)
+    fr = [fr[0]] * 6 + fr + [fr[-1]] * 6 + fr[::-1]
+    L.gif(fr, VIS / 'pinching_necks.gif', 110)
+    print('pinching_necks.gif', round((VIS / 'pinching_necks.gif').stat().st_size / 1e6, 1), 'MB')
+
+
+# ---------------------------------------------------------------- models
+
+def models():
+    import trimesh
+
+    import hopf
+    out = VIS / 'models'
+    out.mkdir(parents=True, exist_ok=True)
+
+    def save(name, P, F, c, stl=False):
+        P = P / np.abs(P).max()
+        m = trimesh.Trimesh(P, F, vertex_colors=np.c_[np.clip(c, 0, 255), np.full(len(c), 255)]
+                            .astype(np.uint8), process=False)
+        m.export(out / f'{name}.glb')
+        if stl:
+            m.export(out / f'{name}.stl')
+        print(name, len(F), 'faces', 'watertight' if m.is_watertight else 'cut open', round(
+            (out / f'{name}.glb').stat().st_size / 1e6, 2), 'MB')
+
+    for (group, ab), n, pole in ((('A4', (0, 1)), 10, 3), (('A4', (0, 3)), 10, 1),
+                                 (('F4', (0, 1)), 4, 3)):
+        p, w, _ = C.mountain_pass(group, ab, n)
+        X, F = C.assemble(p.points(w)[0], p.F, C.rim(p.shape), C.group(group))
+        P = stereo(X @ frame_to(unit(p.V[pole])).T)
+        save(f'mirror_{group}_genus{C.topology(group, ab, len(C.group(group)))}', P, F,
+             shell_color(P), group == 'A4')
+    for (group, j), n in ((('A3xA1', 0), 6), (('B3xA1', 2), 4), (('B3xA1', 0), 4)):
+        X, F, o = hopf.surface(group, j, n)
+        P = stereo(X @ frame_to(void(X)).T)
+        save(f"hopf_{hopf.NAMES[group, j]}_genus{(o['N'] - 1) ** 2}", P, F, hopf_color(X),
+             group == 'A3xA1')
+
+    def cut(name, X, F, c, pole, radius):
+        P = stereo(X @ frame_to(pole).T)
+        m = solid(P, F, c(X, P), radius, .1 * radius).triangulate().clean()
+        save(name, np.asarray(m.points), m.faces.reshape(-1, 4)[:, 1:],
+             np.asarray(m['rgb']).astype(float))
+    p, w, _ = C.mountain_pass('H4', (0, 1), 2)
+    X, F = C.assemble(p.points(w)[0], p.F, C.rim(p.shape), C.group('H4'))
+    cut('geode_genus601', X, F, lambda X, P: shell_color(np.clip(P, -1.6, 1.6)), unit(p.V[3]), 1.6)
+    X, F, _ = hopf.surface('H3xA1', 1, 4)
+    cut('fan_genus841', X, F, lambda X, P: hopf_color(X), void(X), 2.0)
+
+
+PARTS = ['fans', 'geodes', 'cabinet', 'modes', 'immersed', 'climb_tiles', 'neck_tiles', 'climb',
+         'pinch', 'flow_601', 'flow_841', 'models']
+
+if __name__ == '__main__':
+    for part in [a for a in sys.argv[1:] if a[0] != '-'] or PARTS:
+        globals()[part]()

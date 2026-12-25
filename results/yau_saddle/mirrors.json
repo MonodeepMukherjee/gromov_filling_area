@@ -1,0 +1,407 @@
+[
+ {
+  "group": "A3xA1",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 3.892622301950189,
+  "genus": 3,
+  "vertices": 27644,
+  "area": 23.37867094575415,
+  "coord": 2.0005757207062063,
+  "perp": 3.889318261875014,
+  "violations": 0,
+  "first": 2.0000316722124145,
+  "index": 10,
+  "killing": 6,
+  "soft": -0.3795914815948076,
+  "crossings": 0,
+  "order": 48,
+  "predicted_genus": 3
+ },
+ {
+  "group": "A3xA1",
+  "separates": [
+   1,
+   3
+  ],
+  "perp_coarse": 3.914028277973226,
+  "genus": 5,
+  "vertices": 27640,
+  "area": 24.504167759539143,
+  "coord": 2.0019063686252307,
+  "perp": 3.904538236639304,
+  "violations": 0,
+  "first": 1.9997746095579603,
+  "index": 16,
+  "killing": 6,
+  "soft": -0.05396955535298309,
+  "crossings": 0,
+  "order": 48,
+  "predicted_genus": 5
+ },
+ {
+  "group": "B3xA1",
+  "separates": [
+   2,
+   3
+  ],
+  "perp_coarse": 3.8994718177214187,
+  "genus": 5,
+  "vertices": 55096,
+  "area": 24.504172145489846,
+  "coord": 2.0003584765554874,
+  "perp": 3.899384350132788,
+  "violations": 0,
+  "first": 2.0001979883744063,
+  "index": 16,
+  "killing": 6,
+  "soft": -0.06490832524409851,
+  "crossings": 0,
+  "neck": 0.16975423972773654,
+  "predicted_neck": 0.19914827347145578,
+  "order": 96,
+  "predicted_genus": 5
+ },
+ {
+  "group": "B3xA1",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 3.874275541317726,
+  "genus": 7,
+  "vertices": 48372,
+  "area": 24.887635931439274,
+  "coord": 2.000643759608466,
+  "perp": 3.875383830434672,
+  "violations": 0,
+  "first": 2.0001937316933267,
+  "index": 20,
+  "killing": 6,
+  "soft": 0.007711923871544624,
+  "crossings": 0,
+  "neck": 0.09427032796775531,
+  "predicted_neck": 0.10360889967990386,
+  "order": 96,
+  "predicted_genus": 7
+ },
+ {
+  "group": "B3xA1",
+  "separates": [
+   1,
+   3
+  ],
+  "perp_coarse": 3.919339574283651,
+  "genus": 11,
+  "vertices": 44332,
+  "area": 25.099736376538196,
+  "coord": 2.000991510733607,
+  "perp": 3.9206173153088932,
+  "violations": 0,
+  "first": 2.000362308597137,
+  "index": 33,
+  "killing": 6,
+  "soft": 0.0004225749628035125,
+  "crossings": 0,
+  "neck": 0.028843354261604632,
+  "predicted_neck": 0.029745026119996288,
+  "order": 96,
+  "predicted_genus": 11
+ },
+ {
+  "group": "H3xA1",
+  "separates": [
+   2,
+   3
+  ],
+  "perp_coarse": 3.9347711340315414,
+  "genus": 11,
+  "vertices": 114460,
+  "area": 25.101420204070433,
+  "coord": 2.000349335703803,
+  "perp": 3.934770586133782,
+  "violations": 0,
+  "first": 2.000199788322752,
+  "neck": 0.028360629312374493,
+  "predicted_neck": 0.029080620569363988,
+  "order": 240,
+  "predicted_genus": 11
+ },
+ {
+  "group": "H3xA1",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 3.961951885324346,
+  "genus": 19,
+  "vertices": 105804,
+  "area": 25.1274967885546,
+  "coord": 2.000758041230929,
+  "perp": 3.964765049336113,
+  "violations": 0,
+  "first": 1.9999877140234792,
+  "neck": 0.0030760260998855715,
+  "predicted_neck": 0.003124397690219372,
+  "order": 240,
+  "predicted_genus": 19
+ },
+ {
+  "group": "H3xA1",
+  "separates": [
+   1,
+   3
+  ],
+  "perp_coarse": 3.9791070436640776,
+  "genus": 29,
+  "vertices": 101464,
+  "area": 25.123761174525022,
+  "coord": 2.001070871047288,
+  "perp": 3.9834183338767315,
+  "violations": 0,
+  "first": 2.000180336462205,
+  "neck": 0.0001977811076674317,
+  "predicted_neck": 0.00020710030087464642,
+  "order": 240,
+  "predicted_genus": 29
+ },
+ {
+  "group": "A4",
+  "separates": [
+   0,
+   1
+  ],
+  "perp_coarse": 4.6711451982622085,
+  "genus": 6,
+  "vertices": 47990,
+  "area": 28.61612051395189,
+  "coord": 2.0002142336147726,
+  "perp": 4.670481352648883,
+  "violations": 0,
+  "first": 2.0001712712989694,
+  "index": 19,
+  "killing": 6,
+  "soft": -0.020982281451485063,
+  "crossings": 0,
+  "order": 120,
+  "predicted_genus": 6
+ },
+ {
+  "group": "A4",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 5.133249500422633,
+  "genus": 11,
+  "vertices": 47980,
+  "area": 34.548427132838,
+  "coord": 2.0002866845364484,
+  "perp": 5.131117329701294,
+  "violations": 0,
+  "first": 2.0002103532282223,
+  "index": 29,
+  "killing": 6,
+  "soft": 0.19725458997982814,
+  "crossings": 0,
+  "order": 120,
+  "predicted_genus": 11
+ },
+ {
+  "group": "A4",
+  "separates": [
+   0,
+   2
+  ],
+  "perp_coarse": 4.7235825598992465,
+  "genus": 16,
+  "vertices": 47970,
+  "area": 36.05465983952225,
+  "coord": 2.000309161673634,
+  "perp": 4.724013933718211,
+  "violations": 0,
+  "first": 2.000242097014768,
+  "index": 38,
+  "killing": 6,
+  "soft": 0.18557050294167965,
+  "crossings": 0,
+  "order": 120,
+  "predicted_genus": 16
+ },
+ {
+  "group": "D4",
+  "separates": [
+   0,
+   1
+  ],
+  "perp_coarse": 4.987797302112754,
+  "genus": 17,
+  "vertices": 62176,
+  "area": 37.60110113775433,
+  "coord": 2.000238672090372,
+  "perp": 4.986934393797578,
+  "violations": 0,
+  "first": 2.000199169738625,
+  "crossings": 0,
+  "order": 192,
+  "predicted_genus": 17
+ },
+ {
+  "group": "B4",
+  "separates": [
+   0,
+   1
+  ],
+  "perp_coarse": 4.987880656333017,
+  "genus": 17,
+  "vertices": 75232,
+  "area": 37.6011077366203,
+  "coord": 2.000195829424629,
+  "perp": 4.986981720727827,
+  "violations": 0,
+  "first": 2.0001626829177397,
+  "crossings": 0,
+  "order": 384,
+  "predicted_genus": 17
+ },
+ {
+  "group": "B4",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 4.991460624594946,
+  "genus": 41,
+  "vertices": 75184,
+  "area": 49.088900101198206,
+  "coord": 2.0003217134987485,
+  "perp": 4.993841236287736,
+  "violations": 0,
+  "first": 2.0001956580199187,
+  "crossings": 0,
+  "order": 384,
+  "predicted_genus": 41
+ },
+ {
+  "group": "B4",
+  "separates": [
+   0,
+   2
+  ],
+  "perp_coarse": 4.891446837664293,
+  "genus": 57,
+  "vertices": 75152,
+  "area": 50.30654059212341,
+  "coord": 2.0003541424850284,
+  "perp": 4.894448362957187,
+  "violations": 0,
+  "first": 2.0002275854194855,
+  "crossings": 0,
+  "order": 384,
+  "predicted_genus": 57
+ },
+ {
+  "group": "F4",
+  "separates": [
+   0,
+   1
+  ],
+  "perp_coarse": 5.269549623268309,
+  "genus": 73,
+  "vertices": 93168,
+  "area": 56.09589616956375,
+  "coord": 2.0002619500005094,
+  "perp": 5.268491588089037,
+  "violations": 0,
+  "first": 2.000197118380793,
+  "order": 1152,
+  "predicted_genus": 73
+ },
+ {
+  "group": "F4",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 5.29892610197082,
+  "genus": 97,
+  "vertices": 93120,
+  "area": 65.33272421743172,
+  "coord": 2.0003446367127413,
+  "perp": 5.297704853119722,
+  "violations": 0,
+  "first": 2.000255564637905,
+  "order": 1152,
+  "predicted_genus": 97
+ },
+ {
+  "group": "F4",
+  "separates": [
+   0,
+   2
+  ],
+  "perp_coarse": 5.273212659269156,
+  "genus": 169,
+  "vertices": 92976,
+  "area": 67.91558823151932,
+  "coord": 2.000386183954374,
+  "perp": 5.273519823669369,
+  "violations": 0,
+  "first": 2.000247417924565,
+  "order": 1152,
+  "predicted_genus": 169
+ },
+ {
+  "group": "H4",
+  "separates": [
+   0,
+   1
+  ],
+  "perp_coarse": 5.317620363472451,
+  "genus": 601,
+  "vertices": 358800,
+  "area": 110.80098862909345,
+  "coord": 2.0001612755237006,
+  "perp": 5.317756175508333,
+  "violations": 0,
+  "first": 2.0000739585551264,
+  "order": 14400,
+  "predicted_genus": 601
+ },
+ {
+  "group": "H4",
+  "separates": [
+   0,
+   3
+  ],
+  "perp_coarse": 5.283172526218977,
+  "genus": 1681,
+  "vertices": 356640,
+  "area": 148.52996888968113,
+  "coord": 2.000319007804491,
+  "perp": 5.30995025099158,
+  "violations": 0,
+  "first": 1.9970108881006416,
+  "order": 14400,
+  "predicted_genus": 1681
+ },
+ {
+  "group": "H4",
+  "separates": [
+   0,
+   2
+  ],
+  "perp_coarse": 5.294400981680938,
+  "genus": 2281,
+  "vertices": 355440,
+  "area": 151.07734032627232,
+  "coord": 2.0003293554051798,
+  "perp": 5.298805500459379,
+  "violations": 0,
+  "first": 1.9940001853477847,
+  "order": 14400,
+  "predicted_genus": 2281
+ }
+]

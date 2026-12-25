@@ -13,6 +13,11 @@ import numpy as np
 from scipy.sparse import bmat, coo_matrix, csc_matrix, diags
 from scipy.sparse.linalg import LinearOperator, eigsh, splu
 
+try:
+    from sksparse.cholmod import ldl_factor
+except ImportError:
+    ldl_factor = None
+
 PI = math.pi
 KILLING = [(i, j) for i in range(4) for j in range(i + 1, 4)]
 
@@ -245,20 +250,31 @@ def squared_gradient(X, F, iters=12, target=.25, damp=.02):
 
 # ---------------------------------------------------------------- spectra
 
-def inertia(S):
-    """Number of negative eigenvalues of a symmetric sparse matrix, from an LDL^T factorization."""
-    lu = splu(S.tocsc(), permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0,
-              options=dict(SymmetricMode=True))
-    if not np.array_equal(lu.perm_r, lu.perm_c):
-        raise ArithmeticError('row pivoting occurred: the inertia count is not valid')
-    return int((lu.U.diagonal().real < 0).sum())
+class Factor:
+    """LDL^T factorization of a symmetric sparse matrix without pivoting: by CHOLMOD when
+    scikit-sparse is installed, otherwise by SuperLU. `negative` counts the negative pivots, which
+    by Sylvester's law is the number of negative eigenvalues."""
+
+    def __init__(self, S, definite=False):
+        S = S.tocsc()
+        if ldl_factor is not None:
+            f = ldl_factor(S, order='metis', supernodal_mode='auto' if definite else 'simplicial')
+            self.solve, d = f.solve, None if definite else f.D.diagonal()
+        else:
+            f = splu(S, permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0,
+                     options=dict(SymmetricMode=True))
+            if not np.array_equal(f.perm_r, f.perm_c):
+                raise ArithmeticError('row pivoting occurred: the inertia count is not valid')
+            self.solve, d = f.solve, f.U.diagonal()
+        self.negative = None if d is None else int((d < 0).sum())
+        b = np.random.default_rng(0).normal(size=S.shape[0])
+        if abs(S @ self.solve(b) - b).max() > 1e-6:
+            raise ArithmeticError('the factorization is inaccurate')
 
 
 def spectrum(L, M, k, sigma=-.3):
-    lu = splu((L - sigma * M).tocsc(), permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0,
-              options=dict(SymmetricMode=True))
-    n = L.shape[0]
-    op = LinearOperator((n, n), matvec=lu.solve, dtype=L.dtype)
+    f, n = Factor(L - sigma * M, definite=True), L.shape[0]
+    op = LinearOperator((n, n), matvec=f.solve, dtype=L.dtype)
     lam, U = eigsh(L, k, M, sigma=sigma, OPinv=op, which='LM', tol=1e-11)
     o = np.argsort(lam)
     return lam[o], U[:, o]
@@ -269,13 +285,9 @@ def inertia_perp(S, C):
 
     The bordered matrix [[S, C], [C^T, 0]] has exactly rank(C) more negative eigenvalues than that,
     and its inertia is the inertia of S plus that of the Schur complement -C^T S^-1 C."""
-    lu = splu(S.tocsc(), permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0,
-              options=dict(SymmetricMode=True))
-    if not np.array_equal(lu.perm_r, lu.perm_c):
-        raise ArithmeticError('row pivoting occurred: the inertia count is not valid')
-    schur = -C.T @ lu.solve(C)
-    return int((lu.U.diagonal() < 0).sum() + (np.linalg.eigvalsh(schur + schur.T) < 0).sum()
-               - C.shape[1])
+    f = Factor(S)
+    schur = -C.T @ f.solve(C)
+    return int(f.negative + (np.linalg.eigvalsh(schur + schur.T) < 0).sum() - C.shape[1])
 
 
 def laplace(X, F, k=12):
@@ -286,6 +298,7 @@ def laplace(X, F, k=12):
     perp       lowest eigenvalue on the complement of 1, x1..x4, rescaled so that coord = 2
     violations number of directions orthogonal to 1, x1..x4 with Rayleigh quotient below 2. Yau's
                conjecture says 0. This is an exact inertia count for the mesh, with no tolerance.
+               It means this only on minimal surfaces, where x1..x4 are eigenfunctions.
     """
     L, M = stiffness(X, F), mass(X, F)
     lam, U = spectrum(L, M, k)
@@ -331,11 +344,9 @@ def jacobi(X, F, k=0):
 
 def near(L, M, k, s):
     """The k eigenpairs of L u = lam M u closest to s."""
-    lu = splu((L - s * M).tocsc(), permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.0,
-              options=dict(SymmetricMode=True))
-    n = L.shape[0]
+    f, n = Factor(L - s * M), L.shape[0]
     return eigsh(L, k, M, sigma=s, which='LM', tol=1e-10,
-                 OPinv=LinearOperator((n, n), matvec=lu.solve, dtype=float))
+                 OPinv=LinearOperator((n, n), matvec=f.solve, dtype=float))
 
 
 # ---------------------------------------------------------------- topology
@@ -346,3 +357,40 @@ def genus(F):
     assert (e[1] == 2).all(), 'the mesh is not a closed surface'
     chi = len(np.unique(F)) - len(e[0]) + len(F)
     return (2 - chi) // 2
+
+
+def crossings(X, F):
+    """Number of (edge, triangle) crossings of the surface with itself; 0 means embedded.
+
+    An edge pq meets a triangle abc in S^3 when a positive combination of p and q is a positive
+    combination of a, b, c. Pairs that share a vertex are skipped."""
+    from scipy.spatial import cKDTree
+    E = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1), axis=0)
+    p, q = X[E[:, 0]], X[E[:, 1]]
+    mid, half = (p + q) / 2, np.linalg.norm(p - q, axis=1) / 2
+    cen = X[F].mean(1)
+    rad = np.linalg.norm(X[F] - cen[:, None], axis=2).max(1)
+    total = 0
+    level = np.floor(np.log2(rad)).astype(int)
+    for c in np.unique(level):                             # triangles of similar size together
+        T = np.flatnonzero(level == c)
+        tree, r = cKDTree(cen[T]), rad[T].max()
+        for block in np.array_split(np.arange(len(E)), max(1, len(E) // 40000)):
+            near_ = tree.query_ball_point(mid[block], half[block] + r)
+            k = np.fromiter(map(len, near_), int, len(block))
+            if not k.sum():
+                continue
+            e, t = np.repeat(block, k), T[np.concatenate([x for x in near_ if x]).astype(int)]
+            f = F[t]
+            ok = ((f != E[e, 0][:, None]) & (f != E[e, 1][:, None])).all(1)
+            e, f = e[ok], f[ok]
+            a, b, d = X[f[:, 0]], X[f[:, 1]], X[f[:, 2]]
+            nu = cross4(a, b, d)
+            s, u = (p[e] * nu).sum(1), (q[e] * nu).sum(1)
+            ok = s * u < 0
+            e, a, b, d, nu, s, u = (z[ok] for z in (e, a, b, d, nu, s, u))
+            x = p[e] * abs(u)[:, None] + q[e] * abs(s)[:, None]
+            w = [(cross4(x, b, d) * nu).sum(1), (cross4(a, x, d) * nu).sum(1),
+                 (cross4(a, b, x) * nu).sum(1)]
+            total += int(((w[0] > 0) & (w[1] > 0) & (w[2] > 0)).sum())
+    return total
