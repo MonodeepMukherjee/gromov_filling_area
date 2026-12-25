@@ -168,7 +168,10 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 - **Side study: no counterexample to Yau's eigenvalue conjecture.** Saddle point search produced 105
   closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. No violation of $\lambda_1 = 2$ was
   found. This is numerical evidence, not a proof, and it does not bear on the filling area
-  conjecture. See
+  conjecture. Lean proves $\lambda_1 = 2$ for the Clifford torus
+  ([`YauClifford`](GromovFillingArea/YauClifford.lean)) and that embeddedness is needed: every torus
+  $\tau(m,k)$, $m > k \ge 1$, of Lawson's immersed family violates the bound
+  ([`YauLawsonTori`](GromovFillingArea/YauLawsonTori.lean)). See
   [visualizations/yau_saddle](visualizations/yau_saddle/README.md).
 
   ![Minimal surfaces over seven polyhedra](visualizations/yau_saddle/01_hopf_fans.png)

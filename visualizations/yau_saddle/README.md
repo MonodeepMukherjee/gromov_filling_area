@@ -127,6 +127,30 @@ The formula is again heuristic; computed values are 0.89 to 0.99 of it.
 
 ![Immersed controls](09_immersed_controls.png)
 
+## What is proved in Lean
+
+The numerical census cannot be turned into a proof by formalising it. These statements around it are
+proved in Lean 4, with only the three standard axioms:
+
+| Statement | Lean |
+| :--- | :--- |
+| The Clifford torus is embedded, minimal, and its first eigenvalue is exactly 2 | [`YauClifford`](../../GromovFillingArea/YauClifford.lean) `clifford_isFirstEigenvalue` |
+| Embeddedness is needed: for all m > k ≥ 1 Lawson's torus τ(m, k) is minimal, crosses itself transversally, and has an eigenvalue below 2 | [`YauLawsonTori`](../../GromovFillingArea/YauLawsonTori.lean) `yau_needs_embeddedness` |
+| The correction in the tower formula is positive for every k ≥ 2: S₂ − S₁ ≥ k/4, and = ln 2 for k = 2 | [`YauTowerMargin`](../../GromovFillingArea/YauTowerMargin.lean) `towerSum_gap` |
+| A Hopf circle meets {Re f = 0} in exactly 2N points or lies inside it | [`YauHopfSurface`](../../GromovFillingArea/YauHopfSurface.lean) `fibre_ncard` |
+| One negative direction of L − 2M implies λ₁ ≥ 2 for the mesh | [`YauHopfSurface`](../../GromovFillingArea/YauHopfSurface.lean) `nonneg_of_one_negative_direction` |
+
+Limits of these proofs:
+
+- "Minimal" means: on the unit sphere with ΔX = −2X. That this is minimality is Takahashi's theorem,
+  which is not formalised.
+- The first eigenvalue is defined as the minimum of energy over mass among C¹ functions with mean zero.
+- The tower formula itself stays heuristic. Only the sign of its correction is proved.
+- The genus (N − 1)² follows from the 2N points if Euler characteristics add up. Lean takes that
+  additivity as a hypothesis.
+- Not formalised: the existence, area, λ⊥ and Morse index of the 105 surfaces, the index observation of
+  section 2, and the price formula of section 4.
+
 ## What failed or is open
 
 - No minimal surface was found for one configuration with N = 7 and three with N = 8. Two of these
