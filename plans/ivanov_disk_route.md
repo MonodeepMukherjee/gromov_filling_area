@@ -228,3 +228,13 @@ hemisphere computation (step 9) are NOT needed.
   unit-speed decrease of d(pᵢ,·) along them, the local frame-Lipschitz bound, and choosing
   pᵢ = e^{iθᵢ} so `f n i = d(pᵢ,·)` has the circle-distance boundary values (needs the
   isometric-boundary hypothesis of the filling).
+- 2026-12-25 (paper argument, not in Lean): **minimisers do not satisfy the fan hypotheses in
+  general.** Take the spherical cap of angular radius ρ ∈ (π/2, π) on the sphere of radius 1/sin ρ.
+  It is an isometric filling: between antipodal rim points the only candidates are the rim (length π)
+  and the meridian (2ρ/sin ρ > π). From z near the rim, the short great circle to a far rim point
+  leaves the cap and the long one is longer than π, so the minimiser reaches the rim and follows it.
+  For n ≥ 5 two targets then share a segment, so `disjoint` and `inside` both fail. The theorems
+  stand: `ShortestFan` / `GeodesicFan` only ask for unit-rate decrease of `f` (near z for
+  `ShortestFan`), so other arcs may work. Easier: relax the fan. (a) `dir_order_at` without `hin`
+  (arcs may run along the rim; shrink by 1/(1+ε) and add radial ends). (b) `disjoint` only between
+  arcs with different initial velocities. Do these before building minimisers.
