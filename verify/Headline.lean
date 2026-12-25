@@ -26,6 +26,7 @@ import GromovFillingArea.RiemannianCellPrice
 import GromovFillingArea.RhombusDisk
 import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
+import GromovFillingArea.YauLawsonTori
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -244,6 +245,74 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F : Isomet
 
 #print axioms SphericalFilling.eight_le_muH_of_sphere_map
 #print axioms SphericalFilling.eight_le_muH_of_mem_squares
+
+/-! ### Yau's first eigenvalue conjecture (side study, not about fillings)
+
+Yau conjectured that a closed embedded minimal surface in the round `S³` has first eigenvalue `2`.
+The theorems below settle single families, not the conjecture. First, what the terms mean, for a
+doubly `2π`-periodic map `X : Fin 4 → ℝ → ℝ → ℝ` into `ℝ⁴`. Each line fails if a definition in
+`GromovFillingArea/YauClifford.lean` changes. -/
+
+section Yau
+
+open Yau Function Real
+
+variable (X : Fin 4 → ℝ → ℝ → ℝ) (f : ℝ → ℝ → ℝ) (x y : ℝ)
+
+/-- Partial derivatives. -/
+example : px f x y = deriv (fun s => f s y) x ∧ py f x y = deriv (fun t => f x t) y := ⟨rfl, rfl⟩
+
+/-- The induced metric `E, F, G` and its area element. -/
+example : gE X x y = ∑ i, px (X i) x y ^ 2 ∧ gF X x y = ∑ i, px (X i) x y * py (X i) x y ∧
+    gG X x y = ∑ i, py (X i) x y ^ 2 ∧
+    areaDensity X x y = √(gE X x y * gG X x y - gF X x y ^ 2) := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Mass `∫ f²` and Dirichlet energy `∫ |∇f|²`, both with respect to area. -/
+example : mass X f =
+      (∫ y in (0 : ℝ)..2 * π, ∫ x in (0 : ℝ)..2 * π, f x y ^ 2 * areaDensity X x y) ∧
+    energy X f = ∫ y in (0 : ℝ)..2 * π, ∫ x in (0 : ℝ)..2 * π,
+      (gG X x y * px f x y ^ 2 - 2 * gF X x y * (px f x y * py f x y) + gE X x y * py f x y ^ 2) /
+        areaDensity X x y ^ 2 * areaDensity X x y := ⟨rfl, rfl⟩
+
+/-- Test functions: `C¹`, doubly periodic, integral zero. -/
+example : IsTest X f ↔ ContDiff ℝ 1 (uncurry f) ∧ (∀ x y, f (x + 2 * π) y = f x y) ∧
+    (∀ x y, f x (y + 2 * π) = f x y) ∧
+    ∫ y in (0 : ℝ)..2 * π, ∫ x in (0 : ℝ)..2 * π, f x y * areaDensity X x y = 0 :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
+
+/-- The first eigenvalue is the minimum of energy over mass among test functions. -/
+example (c : ℝ) : IsFirstEigenvalue X c ↔ (∀ f, IsTest X f → c * mass X f ≤ energy X f) ∧
+    ∃ f, IsTest X f ∧ 0 < mass X f ∧ energy X f = c * mass X f := Iff.rfl
+
+/-- The Laplace–Beltrami operator. -/
+example : laplacian X f x y =
+    (deriv (fun s => (gG X s y * px f s y - gF X s y * py f s y) / areaDensity X s y) x +
+      deriv (fun t => (gE X x t * py f x t - gF X x t * px f x t) / areaDensity X x t) y) /
+        areaDensity X x y := rfl
+
+/-- Minimality in `S³`: on the unit sphere, immersed, and `Δ X = -2 X` (Takahashi's criterion). -/
+example : IsMinimalInSphere X ↔ (∀ x y, ∑ i, X i x y ^ 2 = 1) ∧ (∀ x y, 0 < areaDensity X x y) ∧
+    ∀ i x y, laplacian X (X i) x y = -2 * X i x y := Iff.rfl
+
+/-- **The Clifford torus has first eigenvalue exactly `2`**, as Yau's conjecture says. -/
+example : IsFirstEigenvalue ![fun x _ => cos x / √2, fun x _ => sin x / √2,
+    fun _ y => cos y / √2, fun _ y => sin y / √2] 2 :=
+  clifford_isFirstEigenvalue
+
+/-- **Embeddedness is needed in Yau's conjecture.** For all `m > k ≥ 1` Lawson's torus `τ(m, k)` is
+minimal in `S³`, takes the same value at `(0, 0)` and `(π / m, π)`, and its first eigenvalue is
+not `2`. -/
+example {m k : ℕ} (hk : 1 ≤ k) (hkm : k < m) (T : Fin 4 → ℝ → ℝ → ℝ)
+    (hT : T = ![fun x y => cos (m * x) * cos y, fun x y => sin (m * x) * cos y,
+      fun x y => cos (k * x) * sin y, fun x y => sin (k * x) * sin y]) :
+    IsMinimalInSphere T ∧ (∀ i, T i 0 0 = T i (π / m) π) ∧ ¬ IsFirstEigenvalue T 2 := by
+  subst hT
+  exact yau_needs_embeddedness hk hkm
+
+end Yau
+
+#print axioms Yau.clifford_isFirstEigenvalue
+#print axioms Yau.yau_needs_embeddedness
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 

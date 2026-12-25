@@ -35,8 +35,7 @@ all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (169 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (208 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (339 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
 | 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. |
 | 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
 | 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
@@ -164,6 +163,17 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   [visualizations/li_yau_hypersphere](visualizations/li_yau_hypersphere/README.md).
 
   ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
+
+- **Side study: no counterexample to Yau's eigenvalue conjecture.** Saddle point search produced 105
+  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. No violation of $\lambda_1 = 2$ was
+  found. This is numerical evidence, not a proof, and it does not bear on the filling area
+  conjecture. Lean proves $\lambda_1 = 2$ for the Clifford torus
+  ([`YauClifford`](GromovFillingArea/YauClifford.lean)) and that embeddedness is needed: every torus
+  $\tau(m,k)$, $m > k \ge 1$, of Lawson's immersed family violates the bound
+  ([`YauLawsonTori`](GromovFillingArea/YauLawsonTori.lean)). See
+  [visualizations/yau_saddle](visualizations/yau_saddle/README.md).
+
+  ![Minimal surfaces over seven polyhedra](visualizations/yau_saddle/01_hopf_fans.png)
 
 - **Calabi–Yau calibrations: they certify the hemisphere, but cannot cover every filling.** In the
   Ricci-flat Eguchi–Hanson space the hemisphere is a complex curve, and the Kähler form gives area

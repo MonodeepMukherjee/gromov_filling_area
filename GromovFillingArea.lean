@@ -400,6 +400,10 @@ public import GromovFillingArea.ZustBridge
 public import GromovFillingArea.PolyhedralCap
 public import GromovFillingArea.TorusCellRim
 public import GromovFillingArea.SphericalFilling
+public import GromovFillingArea.YauClifford
+public import GromovFillingArea.YauLawsonTori
+public import GromovFillingArea.YauTowerMargin
+public import GromovFillingArea.YauHopfSurface
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
