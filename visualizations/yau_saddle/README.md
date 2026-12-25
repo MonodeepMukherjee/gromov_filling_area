@@ -7,7 +7,7 @@ saddles as possible, and look for one with λ₁ < 2.
 **Answer.**
 
 - **No counterexample.** All 105 embedded minimal surfaces computed here, of genus 3 to 5115, have
-  no eigenvalue below 2 except the constant's 0.
+  λ⊥ > 2, as the conjecture asks (for 40 of them only the critical symmetry class was checked).
 - **This proves nothing.** It is numerical evidence on finite meshes, and the conjecture is about
   all surfaces. For reflection surfaces like many of those in section 1, the search results attribute
   λ₁ = 2 to a theorem of Choe and Soret, so they mostly test the code.
@@ -31,6 +31,10 @@ lowest eigenvalue orthogonal to them and to the constants. The conjecture says �
 
 ![Census](05_census.png)
 ![All surfaces](03_cabinet.png)
+
+The cabinet shows 65 surfaces. The other 40 are Lawson's towers of section 3. For those, only the
+eigenvalue in the symmetry class that approaches 2 was computed, on one symmetry piece, so for them
+this is not a full count of the spectrum.
 
 ## 1. Mountain passes between mirrors
 

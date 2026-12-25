@@ -166,7 +166,7 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
 
 - **Side study: no counterexample to Yau's eigenvalue conjecture.** Saddle point search produced 105
-  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. None has $\lambda_1 < 2$. This is
+  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. No violation of $\lambda_1 = 2$ was found. This is
   numerical evidence, not a proof, and it does not bear on the filling area conjecture. See
   [visualizations/yau_saddle](visualizations/yau_saddle/README.md).
 

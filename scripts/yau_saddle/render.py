@@ -533,6 +533,14 @@ def neck_tiles():
 
 # ---------------------------------------------------------------- animations
 
+def gif(name, count, width):
+    """The first `count` frames of a video as a GIF, with one palette made from all of them."""
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(VIS / f'{name}.mp4'),
+                    '-frames:v', str(count), '-vf', f'trim=end_frame={count},scale={width}:-1:'
+                    'flags=lanczos,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse='
+                    'dither=sierra2_4a', str(VIS / f'{name}.gif')], check=True)
+
+
 def film(frames, name, ms, width, repeat=1):
     """Write the frames as a video at full size and as a GIF of the given width."""
     VIS.mkdir(parents=True, exist_ok=True)
@@ -543,8 +551,7 @@ def film(frames, name, ms, width, repeat=1):
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as p:
         for f in frames * repeat:
             p.stdin.write(f.tobytes())
-    small = [f.resize((width, h * width // w), Image.LANCZOS) for f in frames]
-    L.gif(small, VIS / f'{name}.gif', ms)
+    gif(name, len(frames), width)
     for e in ('mp4', 'gif'):
         print(f'{name}.{e}', f'{(VIS / f"{name}.{e}").stat().st_size / 1e6:.1f} MB', flush=True)
 
@@ -558,7 +565,7 @@ def climb(size=1080, frames=60):
     out = []
     for t in V[0] + s * (V[-1] - V[0]):
         w = np.array([np.interp(t, V, W[:, k]) for k in range(W.shape[1])])
-        im = Image.new('RGB', (2 * int(size + 380 * u) // 2, size), BG)
+        im = Image.new('RGB', (int(size + 380 * u) // 2 * 2, size), BG)
         im.paste(climb_view(p, G, w, size), (0, 0))
         d = ImageDraw.Draw(im)
         text = lambda x, y, a, n, bold=False, c=INK: d.text((x * u, y * u), a, fill=c,
