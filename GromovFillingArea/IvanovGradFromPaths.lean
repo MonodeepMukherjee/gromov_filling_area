@@ -126,7 +126,8 @@ theorem hgrad_at {n : ℕ} (A : ℂ ≃L[ℝ] ℂ) (f : ℕ → ℂ → ℝ) {z 
     (fun i t => γ i (L i * t)) θ (fun i => arg (v i)) hc hbdd hne
     (fun i hi => tendsto_dir_rescaled (hL i hi) (hv0 i hi) (hγ0 i hi) (hγ i hi))
     (fun i hi => tendsto_rescaled (hL i hi) (hγ0 i hi) (hγ i hi)) hin
-    (fun i hi => by simpa using hend i hi) hinj hθ hθw
+    (fun i hi => by simpa using hend i hi)
+    (fun i hi j hj hij s hs t ht h => hij (by rw [(hinj i hi j hj s hs t ht h).1])) hθ hθw
   refine ⟨ψ', hmono, hwrap, fun i hi u => ?_⟩
   have hvψ : v i = (‖v i‖ : ℂ) * exp (ψ' i * I) := by
     rw [hexp i hi, norm_mul_exp_arg_mul_I]

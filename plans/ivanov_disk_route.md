@@ -241,4 +241,11 @@ hemisphere computation (step 9) are NOT needed.
 - 2026-12-25: (a) done: `PlanarMobius.dir_order_at_closed` (`PlanarMobiusRim`) is `dir_order_at`
   without `hin`. `IvanovGeodesicFan.hgrad_of_fan` uses it: `GeodesicFan.inside` is now `‖γ‖ ≤ 1`
   and `‖z‖ < 1` is the field `mem_ball`, so `two_pi_le_area_of_geodesics` allows paths along the
-  rim. Still open-disk only: `ShortestFan` / `hgrad_at` (headline (4)). (b) is open.
+  rim. Still open-disk only: `ShortestFan` / `hgrad_at` (headline (4)).
+- 2026-12-25: (b) done: `dir_order`, `dir_order_at` and `dir_order_at_closed` ask only arcs with
+  different initial directions to be disjoint; arcs with the same direction are ordered by comparing
+  both with a third one (`PlanarDirOrder.order_of_dir_ne`). `GeodesicFan.disjoint` now only concerns
+  `v i ≠ v j`. For minimisers it is automatic where the `fᵢ` are differentiable: if every `fᵢ` changes
+  at most at unit rate along every `γⱼ`, paths `i` and `j` meet at equal parameters, so `fᵢ` drops at
+  unit rate along `γⱼ` too and `fderiv_eq_frame` gives `v i = v j` (checked in Lean, not in the
+  library yet).

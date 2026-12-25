@@ -115,7 +115,8 @@ theorem cyclic_of_pointData {n : ℕ} (hn : 1 ≤ n) {ρ : ℝ × ℝ → ℝ} {
   obtain ⟨a, b, c, d, β, γ, θ, ψ, hρ, hdet, hc, h0, hdir, hγ0, hin, hend, hinj, hθ, hθw,
     hf, hfn⟩ := h
   obtain ⟨ψ', hψe, hs, hw⟩ :=
-    PlanarDirOrder.dir_order γ θ ψ hc h0 hdir hγ0 hin hend hinj hθ hθw
+    PlanarDirOrder.dir_order γ θ ψ hc h0 hdir hγ0 hin hend
+      (fun i hi j hj hij s hs t ht h => hij (by rw [(hinj i hi j hj s hs t ht h).1])) hθ hθw
   obtain ⟨α, h0α, h2π, hα0, hαn, hord, hsum⟩ := exists_alpha ψ' hs hw
   refine ⟨a, b, c, d, ψ' 0 + β, α, hρ, hdet, h0α, h2π, hα0, hαn, hord, fun i hi => ?_⟩
   rcases hi.lt_or_eq with hi | rfl

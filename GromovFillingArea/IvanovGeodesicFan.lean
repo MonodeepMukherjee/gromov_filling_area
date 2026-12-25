@@ -22,8 +22,9 @@ At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of cur
   for `fᵢ = d(pᵢ, ·)`;
 * a right derivative `vᵢ` at `0` of `g`-length one, `‖A vᵢ‖ = 1`;
 * `γᵢ` stays in the closed disk, so it may run along the circle, and reaches `pᵢ` at time `Tᵢ`;
-* the `γᵢ` are pairwise disjoint after the start (`IvanovSplice.meet_only_at_start` is the
-  metric argument for this);
+* if `vᵢ ≠ vⱼ`, then `γᵢ` and `γⱼ` are disjoint after the start
+  (`IvanovSplice.meet_only_at_start` is the metric argument for this); paths with the same
+  initial velocity may share a segment;
 * `fᵢ` has dual `g`-norm at most one at `z` (it is `1`-Lipschitz for the metric).
 
 * `tendsto_dir`: a curve with right derivative `v ≠ 0` leaves its start in direction
@@ -64,7 +65,10 @@ structure GeodesicFan (n : ℕ) (A : ℂ ≃L[ℝ] ℂ) (f : ℕ → ℂ → ℝ
   /-- The paths stay in the closed disk: they may run along the circle. -/
   inside : ∀ i < n, ∀ t ∈ Ico 0 (T i), ‖γ i t‖ ≤ 1
   finish : ∀ i < n, γ i (T i) = exp ((((i : ℝ) * (2 * π / n) : ℝ) : ℂ) * I)
-  disjoint : ∀ i < n, ∀ j < n, i ≠ j → ∀ s ∈ Ioc 0 (T i), ∀ t ∈ Ioc 0 (T j), γ i s ≠ γ j t
+  /-- Paths with different initial velocities meet only at `z`. Paths with the same initial
+  velocity may share a segment. -/
+  disjoint : ∀ i < n, ∀ j < n, v i ≠ v j →
+    ∀ s ∈ Ioc 0 (T i), ∀ t ∈ Ioc 0 (T j), γ i s ≠ γ j t
   dual : ∀ i < n, ‖(fderiv ℝ (f i) z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1
 
 theorem Ici_diff_zero : Ici (0 : ℝ) \ {0} = Ioi 0 := by
@@ -149,18 +153,9 @@ theorem hgrad_of_fan {n : ℕ} (hn : 0 < n) {A : ℂ ≃L[ℝ] ℂ} {f : ℕ →
       exact hc.comp ((tendsto_mul_nhdsGT (F.T_pos i hi)).mono_right
         (nhdsWithin_mono _ Ioi_subset_Ici_self)))
     (fun i hi => by simp only [α, mul_one, θ]; exact F.finish i hi)
-    (fun i hi j hj s hs t ht h => by
-      by_cases hij : i = j
-      · subst hij
-        refine ⟨rfl, ?_⟩
-        have h1 := F.dec i hi _ (Ioc_subset_Icc_self (hmem i hi s hs))
-        have h2 := F.dec i hi _ (Ioc_subset_Icc_self (hmem i hi t ht))
-        simp only [α] at h
-        rw [h] at h1
-        have hT := F.T_pos i hi
-        have : F.T i * s = F.T i * t := by linarith
-        exact mul_left_cancel₀ hT.ne' this
-      · exact absurd h (F.disjoint i hi j hj hij _ (hmem i hi s hs) _ (hmem j hj t ht)))
+    (fun i hi j hj hij s hs t ht =>
+      F.disjoint i hi j hj (fun h => hij (congrArg (fun w => exp (arg w * I)) h))
+        _ (hmem i hi s hs) _ (hmem j hj t ht))
     (fun i j hij _ => by
       simp only [θ]
       exact mul_lt_mul_of_pos_right (by exact_mod_cast hij) hstep)

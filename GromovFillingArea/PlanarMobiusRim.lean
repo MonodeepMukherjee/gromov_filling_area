@@ -15,8 +15,9 @@ hypothesis is dropped: the arcs stay in the closed disk, so they may run along t
 
 Each arc is shrunk by half and then continued radially to its old end point:
 `pushIn γ t = γ (2t) / 2` for `t ≤ 1/2` and `pushIn γ t = t γ 1` for `t ≥ 1/2`.
-The new arcs stay in the open disk before time `1`, are still disjoint, keep the initial
-directions and the end points, and start at `x / 2`. So `dir_order_at` applies to them at `x / 2`.
+The new arcs stay in the open disk before time `1`, meet only where the old arcs meet, keep the
+initial directions and the end points, and start at `x / 2`. So `dir_order_at` applies to them at
+`x / 2`.
 
 * `pushIn`: the modified arc.
 * `exists_meet_of_pushIn_eq`: modified arcs meet only where the original arcs meet.
@@ -62,15 +63,14 @@ theorem norm_pushIn_radial {γ : ℝ → ℂ} (h1 : ‖γ 1‖ = 1) {t : ℝ} (h
     ‖pushIn γ t‖ = t := by
   rw [pushIn_of_ge γ ht, norm_mul, norm_real, Real.norm_of_nonneg (by linarith), h1, mul_one]
 
-/-- A meeting of two modified arcs comes from a meeting of the original arcs, at times that are
-equal only if the two given times are. -/
+/-- A meeting of two modified arcs comes from a meeting of the original arcs. -/
 theorem exists_meet_of_pushIn_eq {α β : ℝ → ℂ} (hα : ∀ t ∈ Ioc (0 : ℝ) 1, ‖α t‖ ≤ 1)
     (hβ : ∀ t ∈ Ioc (0 : ℝ) 1, ‖β t‖ ≤ 1) (hα1 : ‖α 1‖ = 1) (hβ1 : ‖β 1‖ = 1) {s t : ℝ}
     (hs : s ∈ Ioc (0 : ℝ) 1) (ht : t ∈ Ioc (0 : ℝ) 1) (h : pushIn α s = pushIn β t) :
-    ∃ s' ∈ Ioc (0 : ℝ) 1, ∃ t' ∈ Ioc (0 : ℝ) 1, α s' = β t' ∧ (s' = t' → s = t) := by
+    ∃ s' ∈ Ioc (0 : ℝ) 1, ∃ t' ∈ Ioc (0 : ℝ) 1, α s' = β t' := by
   rcases le_or_gt s (1 / 2) with hs2 | hs2 <;> rcases le_or_gt t (1 / 2) with ht2 | ht2
   · refine ⟨2 * s, ⟨by linarith [hs.1], by linarith⟩, 2 * t,
-      ⟨by linarith [ht.1], by linarith⟩, ?_, fun _ => by linarith⟩
+      ⟨by linarith [ht.1], by linarith⟩, ?_⟩
     rw [pushIn_of_le α hs2, pushIn_of_le β ht2] at h
     exact (div_left_inj₀ two_ne_zero).1 h
   · have h' := norm_pushIn_le_half hα hs.1 hs2
@@ -82,7 +82,7 @@ theorem exists_meet_of_pushIn_eq {α β : ℝ → ℂ} (hα : ∀ t ∈ Ioc (0 :
   · have hst : s = t := by
       have := congrArg (‖·‖) h
       rwa [norm_pushIn_radial hα1 hs2.le, norm_pushIn_radial hβ1 ht2.le] at this
-    refine ⟨1, ⟨one_pos, le_rfl⟩, 1, ⟨one_pos, le_rfl⟩, ?_, fun _ => hst⟩
+    refine ⟨1, ⟨one_pos, le_rfl⟩, 1, ⟨one_pos, le_rfl⟩, ?_⟩
     rw [pushIn_of_ge α hs2.le, pushIn_of_ge β ht2.le, hst] at h
     exact mul_left_cancel₀ (by exact_mod_cast ht.1.ne') h
 
@@ -93,7 +93,8 @@ theorem pushIn_eventuallyEq (γ : ℝ → ℂ) : pushIn γ =ᶠ[𝓝[>] 0] fun t
   exact pushIn_of_le γ ht
 
 /-- **Direction order from boundary order** at any interior point, for arcs in the closed disk.
-This is `dir_order_at` without the hypothesis that the arcs avoid the circle before time `1`. -/
+This is `dir_order_at` without the hypothesis that the arcs avoid the circle before time `1`.
+Only arcs with different initial directions have to be disjoint. -/
 theorem dir_order_at_closed {n : ℕ} {x : ℂ} (hx : ‖x‖ < 1) (γ : ℕ → ℝ → ℂ) (θ ψ : ℕ → ℝ)
     (hc : ∀ i < n, ContinuousOn (γ i) (Ioc 0 1))
     (hbdd : ∀ i < n, ∀ t ∈ Ioc (0 : ℝ) 1, ‖γ i t‖ ≤ 1)
@@ -102,8 +103,8 @@ theorem dir_order_at_closed {n : ℕ} {x : ℂ} (hx : ‖x‖ < 1) (γ : ℕ →
       Tendsto (fun t => (γ i t - x) / (‖γ i t - x‖ : ℂ)) (𝓝[>] 0) (𝓝 (exp (ψ i * I))))
     (hγx : ∀ i < n, Tendsto (γ i) (𝓝[>] 0) (𝓝 x))
     (hend : ∀ i < n, γ i 1 = exp (θ i * I))
-    (hinj : ∀ i < n, ∀ j < n, ∀ s ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Ioc (0 : ℝ) 1,
-      γ i s = γ j t → i = j ∧ s = t)
+    (hdisj : ∀ i < n, ∀ j < n, exp (ψ i * I) ≠ exp (ψ j * I) →
+      ∀ s ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Ioc (0 : ℝ) 1, γ i s ≠ γ j t)
     (hθ : ∀ i j, i < j → j < n → θ i < θ j) (hθw : ∀ i < n, θ i < θ 0 + 2 * π) :
     ∃ ψ' : ℕ → ℝ, (∀ i < n, exp (ψ' i * I) = exp (ψ i * I)) ∧
       (∀ i j, i < j → j < n → ψ' i ≤ ψ' j) ∧ ∀ i < n, ψ' i ≤ ψ' 0 + 2 * π := by
@@ -147,10 +148,9 @@ theorem dir_order_at_closed {n : ℕ} {x : ℂ} (hx : ‖x‖ < 1) (γ : ℕ →
   · -- same end points
     rw [pushIn_of_ge (γ i) (show (1 / 2 : ℝ) ≤ 1 by norm_num), hend i hi, ofReal_one, one_mul]
   · -- disjointness
-    intro i hi j hj s hs t ht h
-    obtain ⟨s', hs', t', ht', hmeet, hst⟩ :=
+    intro i hi j hj hij s hs t ht h
+    obtain ⟨s', hs', t', ht', hmeet⟩ :=
       exists_meet_of_pushIn_eq (hbdd i hi) (hbdd j hj) (h1 i hi) (h1 j hj) hs ht h
-    obtain ⟨hij, hst'⟩ := hinj i hi j hj s' hs' t' ht' hmeet
-    exact ⟨hij, hst hst'⟩
+    exact hdisj i hi j hj hij s' hs' t' ht' hmeet
 
 end PlanarMobius

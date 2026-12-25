@@ -220,7 +220,8 @@ theorem bdry_strictMono {x : ℂ} (hx : ‖x‖ < 1) : StrictMono (bdry x) := by
   push_cast at h1
   linarith [Real.pi_pos]
 
-/-- **Direction order from boundary order at any interior point.** -/
+/-- **Direction order from boundary order at any interior point.** Only arcs with different
+initial directions have to be disjoint. -/
 theorem dir_order_at {n : ℕ} {x : ℂ} (hx : ‖x‖ < 1) (γ : ℕ → ℝ → ℂ) (θ ψ : ℕ → ℝ)
     (hc : ∀ i < n, ContinuousOn (γ i) (Ioc 0 1))
     (hbdd : ∀ i < n, ∀ t ∈ Ioc (0 : ℝ) 1, ‖γ i t‖ ≤ 1)
@@ -230,8 +231,8 @@ theorem dir_order_at {n : ℕ} {x : ℂ} (hx : ‖x‖ < 1) (γ : ℕ → ℝ �
     (hγx : ∀ i < n, Tendsto (γ i) (𝓝[>] 0) (𝓝 x))
     (hin : ∀ i < n, ∀ t ∈ Ioo (0 : ℝ) 1, ‖γ i t‖ < 1)
     (hend : ∀ i < n, γ i 1 = exp (θ i * I))
-    (hinj : ∀ i < n, ∀ j < n, ∀ s ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Ioc (0 : ℝ) 1,
-      γ i s = γ j t → i = j ∧ s = t)
+    (hdisj : ∀ i < n, ∀ j < n, exp (ψ i * I) ≠ exp (ψ j * I) →
+      ∀ s ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Ioc (0 : ℝ) 1, γ i s ≠ γ j t)
     (hθ : ∀ i j, i < j → j < n → θ i < θ j) (hθw : ∀ i < n, θ i < θ 0 + 2 * π) :
     ∃ ψ' : ℕ → ℝ, (∀ i < n, exp (ψ' i * I) = exp (ψ i * I)) ∧
       (∀ i j, i < j → j < n → ψ' i ≤ ψ' j) ∧ ∀ i < n, ψ' i ≤ ψ' 0 + 2 * π := by
@@ -248,7 +249,7 @@ theorem dir_order_at {n : ℕ} {x : ℂ} (hx : ‖x‖ < 1) (γ : ℕ → ℝ �
       have := hmob.tendsto.comp (hγx i hi); rw [mob_self] at this; exact this)
     (fun i hi t ht => norm_mob_lt hx (hin i hi t ht))
     (fun i hi => by rw [hend i hi, mob_exp hx])
-    (fun i hi j hj s hs t ht h => hinj i hi j hj s hs t ht
+    (fun i hi j hj hij s hs t ht h => hdisj i hi j hj hij s hs t ht
       (mob_injective hx (hbdd i hi s hs) (hbdd j hj t ht) h))
     (fun i j hij hj => bdry_strictMono hx (hθ i j hij hj))
     (fun i hi => ?_)
