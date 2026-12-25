@@ -258,6 +258,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Triangulated fillings](visualizations/regge/01_surfaces.png)
 
+- **A Tate–Shafarevich group for fillings: a new area term, but no better universal bound.** Functions that are
+  single-valued on every small disc but not round the handles add a pairing term to the area bound π²/2. On
+  16 test fillings of genus 1–5 the gain is 0.14 to 15.98. It tends to 0 for thin handles, so it cannot settle the conjecture.
+  The Lean file also proves that the boundary loop of a surface with handles is never a square in π₁
+  ([`TateShafarevich`](GromovFillingArea/TateShafarevich.lean)). See
+  [visualizations/tate_shafarevich](visualizations/tate_shafarevich/README.md).
+
+  ![Multi-valued functions on fillings](visualizations/tate_shafarevich/01_multivalued_functions.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).

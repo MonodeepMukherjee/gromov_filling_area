@@ -126,18 +126,18 @@ def bounds():
     for y, l in ((BASE, "same bound, no twist: π²/2"), (6.0289, "best bound, every genus: 6.029"),
                  (2 * PI, "conjecture: 2π")):
         ax.axhline(y, color=SUB, lw=1.2, ls=(0, (4, 3)))
-        ax.text(s[-1], y + (.14 if y != 6.0289 else -.5), l, ha="right", fontsize=9.5, color=INK)
-    ax.set(title="Thicker handle, stronger bound", xlabel="side of the glued torus", ylabel="area")
+        ax.text(s[-1], y + (.14 if y > 6.1 else -.5), l, ha="right", fontsize=9.5, color=INK)
+    ax.set(title="Thicker handle, stronger bound", ylim=(4.1, 18.4), xlabel="side of the glued torus", ylabel="area")
     ax = axs[1]
     x = np.linspace(.4, 4.2, 100)
     ax.fill_between(x, 2 * x ** 2, 100, color=ORANGE, alpha=.16, lw=0)
     ax.plot(x, 2 * x ** 2, color=SUB, lw=1.4)
     ax.plot(s, G.max(1), "-o", color=ORANGE, ms=8, mec=BG)
     ax.axhline(2 * PI - BASE, color=BLUE, lw=1.6)
-    ax.text(4.1, (2 * PI - BASE) * 1.1, "2π − π²/2 = 1.348: a filling\nabove this line has area > 2π",
-            fontsize=9.5, ha="right")
+    ax.text(4.1, (2 * PI - BASE) * .92, "2π − π²/2 = 1.348: a filling\nabove this line has area > 2π",
+            fontsize=9.5, ha="right", va="top")
     ax.text(.62, 9, "impossible:\ngain ≤ 2 × side²", fontsize=10.5)
-    ax.text(1.35, .5, "computed gain", fontsize=10.5)
+    ax.text(1.2, .34, "computed gain", fontsize=10.5)
     ax.set(xscale="log", yscale="log", xlim=(.45, 4.3), ylim=(.08, 40), title="Thin handle, no gain",
            xlabel="side of the glued torus (log)", ylabel="gain ⟨a, b⟩ (log)")
     ax.set_xticks([.5, 1, 2, 4], ["0.5", "1", "2", "4"]); ax.minorticks_off()
@@ -149,9 +149,9 @@ def bounds():
     ax.bar(gs, [gains(r).max() - .06 for r in R], bottom=BASE + .06, color=ORANGE, width=.62)
     ax.plot(gs, [r["area"] for r in R], "o", color=AQUA, ms=11, mec=BG, mew=2)
     for r in R:
-        ax.text(r["g"], BASE + gains(r).max() + .15, f"+{gains(r).max():.2f}", ha="center")
+        ax.text(r["g"], BASE + gains(r).max() + (.45 if r["g"] == 1 else .15), f"+{gains(r).max():.2f}", ha="center")
     ax.axhline(2 * PI, color=SUB, lw=1.2, ls=(0, (4, 3)))
-    ax.text(.55, 2 * PI + .12, "2π", fontsize=10)
+    ax.text(.42, 2 * PI + .15, "2π", fontsize=10)
     h = [plt.Rectangle((0, 0), 1, 1, fc=BLUE), plt.Rectangle((0, 0), 1, 1, fc=ORANGE),
          plt.Line2D([], [], marker="o", ls="", color=AQUA, ms=9)]
     ax.legend(h, ["without twist", "gain from Ш", "actual area"], loc="upper left", labelcolor=INK)

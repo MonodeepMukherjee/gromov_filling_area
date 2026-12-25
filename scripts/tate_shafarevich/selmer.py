@@ -44,6 +44,7 @@ class Body:
         self.cones = [clarabel.SecondOrderConeT(3)] * F
         self.set = clarabel.DefaultSettings(); self.set.verbose = False
         self.set.max_threads = 1
+        self.set.max_iter = 60
 
     def solve(self, c):
         """Maximise <c, periods>.  Returns (periods, vertex values, max gradient norm).
