@@ -1,6 +1,6 @@
 """3D renders, an animation and models for the Calabi-Yau study.
 
-    .venv/bin/python3 scripts/calabi_yau/render.py [slice|curvature|filling|eh|gif|models]
+    .venv/bin/python3 scripts/calabi_yau/render.py [slice_gallery|curvature|filling|eh|...]
 
 The genus-3 curve C = K3 cap {z3 = 0} is drawn as Hanson draws Calabi-Yau slices: in the chart
 z0 = 1 with X, Y = e^(i pi/4) (z1, z2), so that X^4 + Y^4 = 1, the point goes to
@@ -43,17 +43,21 @@ def ramp(stops, t):
                     -1).astype(np.uint8)
 
 
-def font(size, bold=False):
+def font_path(bold=False):
     import matplotlib
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts/ttf" / name), size)
+    return str(Path(matplotlib.get_data_path()) / "fonts/ttf" / name)
+
+
+def font(size, bold=False):
+    return ImageFont.truetype(font_path(bold), size)
 
 
 def poly(P, F):
     return pv.PolyData(P, np.hstack([np.full((len(F), 1), 3), F]).ravel())
 
 
-def shot(items, size, cam, zoom=1.0, scale=2, up=(0, 0, 1)):
+def shot(items, size, cam, zoom=1.0, scale=2, up=(0, 0, 1), labels=()):
     p = pv.Plotter(off_screen=True, window_size=(size[0] * scale, size[1] * scale),
                    lighting="none")
     p.set_background(tuple(c / 255 for c in BG))
@@ -65,6 +69,10 @@ def shot(items, size, cam, zoom=1.0, scale=2, up=(0, 0, 1)):
         o = dict(smooth_shading=True, specular=0.5, specular_power=30, ambient=0.2,
                  diffuse=0.85) | o
         p.add_mesh(m, **o)
+    for xyz, text, color in labels:
+        p.add_point_labels(np.array([xyz], float), [text], font_size=15 * scale,
+                           font_file=font_path(True), text_color=color, shape=None,
+                           show_points=False, always_visible=True)
     p.camera_position = [cam, (0, 0, 0), up]
     p.reset_camera()
     p.camera.zoom(zoom)
@@ -311,6 +319,67 @@ def eh():
     im.save(VIS / "11_eguchi_hanson.png", optimize=True)
 
 
+def obstruction():
+    """A filling with no 1-Lipschitz map to a round sphere: six domes on a wheel."""
+    eps = math.pi / 7
+    hues = [colorsys.hsv_to_rgb(k / 6, 0.85, 1.0) for k in range(6)]
+    # left: the filling. Six tall domes over the sectors between x and the marked points
+    nr, nt = 60, 60
+    items, labels = [], []
+    r, t = np.meshgrid(np.linspace(0, 1, nr), np.linspace(0, 1, nt), indexing="ij")
+    wall = (np.clip(4 * r * (1 - r), 0, 1) * np.clip(4 * t * (1 - t), 0, 1)) ** 0.35
+    for k in range(6):
+        th = (k + t) * math.pi / 3
+        g = pv.StructuredGrid(r * np.cos(th), r * np.sin(th), 0.62 * wall * r ** 0.3)
+        items.append((g.extract_surface(algorithm="dataset_surface"),
+                      dict(color=hues[k], opacity=0.62)))
+    ang = np.arange(6) * math.pi / 3
+    rim = np.linspace(0, 2 * math.pi, 240)[:-1]
+    items.append((tube(np.c_[np.cos(rim), np.sin(rim), 0 * rim], 0.014), dict(color="white")))
+    names = ["90°", "90° − ε", "90°", "90°", "90° + ε", "90°"]
+    for k, a in enumerate(ang):
+        line = np.linspace(0, 1, 12)[:, None] * [[math.cos(a), math.sin(a), 0]]
+        items.append((tube(line, 0.014, closed=False),
+                      dict(color="#ffe14a" if k in (1, 4) else "white")))
+        items.append((pv.Sphere(radius=0.035, center=(math.cos(a), math.sin(a), 0)), dict(color="white")))
+        labels.append(((1.24 * math.cos(a) - 0.06, 1.24 * math.sin(a), 0), names[k],
+                       "#ffe14a" if k in (1, 4) else "white"))
+    items.append((pv.Sphere(radius=0.05, center=(0, 0, 0)), dict(color="#ff3d7f")))
+    left = shot(items, (980, 760), (1.5, -2.6, 3.6), zoom=1.16, labels=labels)
+    # right: where the image y of x would have to be
+    sph = pv.Sphere(radius=1, theta_resolution=240, phi_resolution=160)
+    P = np.asarray(sph.points)
+    p1 = np.array([math.cos(math.pi / 3), math.sin(math.pi / 3), 0])
+    sph.point_data["ang"] = np.arccos(np.clip(P @ p1, -1, 1))
+    lim = math.pi / 2 - eps
+    items = [(sph.clip_scalar(scalars="ang", value=lim, invert=True),
+              dict(color="#ffc428", scalars=None)),
+             (sph.clip_scalar(scalars="ang", value=lim, invert=False),
+              dict(color="#3f4a96", scalars=None))]
+    labels = []
+    items.append((tube(np.c_[np.cos(rim), np.sin(rim), 0 * rim], 0.012), dict(color="white")))
+    for k, col in ((0, "#22e0ff"), (2, "#ff4fd8")):
+        # points at 90 degrees from p_k: the great circle through the pole normal to p_k
+        n = np.array([-math.sin(ang[k]), math.cos(ang[k]), 0])
+        circ = 1.004 * (np.cos(rim)[:, None] * n + np.sin(rim)[:, None] * [[0, 0, 1]])
+        items.append((tube(circ, 0.014), dict(color=col)))
+    for k, a in enumerate(ang):
+        q = np.array([math.cos(a), math.sin(a), 0])
+        items.append((pv.Sphere(radius=0.04, center=1.01 * q), dict(color="white")))
+        labels.append((1.17 * q, f"p{'₀₁₂₃₄₅'[k]}", "#ffe14a" if k == 1 else "white"))
+    items.append((pv.Sphere(radius=0.06, center=(0, 0, 1.01)), dict(color="#ff3d7f")))
+    labels.append(((0, 0, 1.2), "pole", "#ff8fb4"))
+    right = shot(items, (980, 760), (1.9, 3.0, 2.3), zoom=1.3, labels=labels)
+    im = sheet([left, right], 2, "Some fillings have no map to a round sphere",
+               "If a map to the sphere does not stretch distances and wraps the boundary round a "
+               "great circle, it also has to place the point x (pink).",
+               [("A filling: six tall domes on a wheel",
+                 "Distances from x to six boundary points. No path beats the boundary circle."),
+                ("The image of x has nowhere to go",
+                 "Cyan: 90° from p₀, p₃. Magenta: 90° from p₂, p₅. Yellow: near enough to p₁.")])
+    im.save(VIS / "14_no_map_obstruction.png", optimize=True)
+
+
 def gif():
     m = mesh(32)
     col = patch_colors(m)
@@ -368,7 +437,8 @@ def models():
 
 if __name__ == "__main__":
     VIS.mkdir(parents=True, exist_ok=True)
-    todo = sys.argv[1:] or ["slice_gallery", "curvature", "filling", "eh", "gif", "models"]
+    todo = sys.argv[1:] or ["slice_gallery", "curvature", "filling", "eh", "obstruction", "gif",
+                            "models"]
     for f in todo:
         globals()[f]()
         print("done", f, flush=True)

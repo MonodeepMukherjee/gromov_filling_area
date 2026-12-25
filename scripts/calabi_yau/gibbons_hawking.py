@@ -8,8 +8,9 @@ Writes results/calabi_yau/gibbons_hawking.json.
    Check the Monge-Ampere equation det(d dbar phi) = 1 by finite differences, and that the
    projection to the exceptional sphere is 1-Lipschitz.
 2. Gibbons-Hawking form: V = eps + sum 1/(2|x - p_i|), fibre period 2 pi. Fibres over a segment
-   on the axis form holomorphic disks. Their validity as fillings is decided exactly by Clairaut
-   geodesics; their normalised area R is computed in closed form.
+   on the axis form holomorphic disks. A disk is a valid filling when its boundary does not curve
+   towards it (exact, from V') and no Clairaut geodesic beats the boundary (numerical). Their
+   normalised area R is computed in closed form.
 3. Calibration landscape: for the fibre over x, every surface bounded by it once has area at
    least 2 pi max_n min_c |n.(c - x)| over the relative periods c; normalised, Q(x).
 4. Wirtinger: Kaehler angles of random real 2-planes in C^n.
@@ -125,6 +126,17 @@ def clairaut_valid(rho, r, n_c=400, nu=3000):
             "monotone_profile": bool(np.all(np.diff(r) > -1e-12))}
 
 
+def curves_inward(z0, z1, centres, eps):
+    """Does the boundary fibre over z1 curve towards the disk, i.e. is r = V^(-1/2) increasing?
+
+    Then nearby boundary points have a chord shorter than their arc. The gain is cubic in the
+    arc, so the ratio S sees it only as 1 + tiny; this test decides it exactly.
+    """
+    out = math.copysign(1.0, z1 - z0)
+    dV = sum(-math.copysign(1.0, z1 - c) / (2 * (z1 - c) ** 2) for c in centres) * out
+    return dV < -1e-9
+
+
 def axis_family(eps=0.0, d=2.0, n=41):
     """Disks from the centre p1 = -d/2 to x on the axis, x from p1 to beyond p2 = +d/2."""
     centres = [-d / 2, d / 2]
@@ -134,8 +146,9 @@ def axis_family(eps=0.0, d=2.0, n=41):
         L = 2 * PI * r[-1]
         R = 2 * PI * area / L ** 2
         cv = clairaut_valid(rho, r)
+        inward = curves_inward(-d / 2, x, centres, eps)
         rows.append({"x": float(x), "L": float(L), "area": float(area), "R": float(R),
-                     "S": cv["S"], "valid": cv["S"] <= 1 + 2e-3,
+                     "S": cv["S"], "valid": cv["S"] <= 1 + 2e-3 and not inward,
                      "monotone": cv["monotone_profile"]})
     return rows
 
@@ -149,7 +162,8 @@ def outward_family(eps=0.0, d=2.0, n=24):
         L = 2 * PI * r[-1]
         cv = clairaut_valid(rho, r)
         rows.append({"x": float(x), "R": float(2 * PI * area / L ** 2), "S": cv["S"],
-                     "valid": cv["S"] <= 1 + 2e-3})
+                     "valid": cv["S"] <= 1 + 2e-3
+                     and not curves_inward(d / 2, x, centres, eps)})
     return rows
 
 

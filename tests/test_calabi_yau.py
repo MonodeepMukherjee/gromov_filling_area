@@ -95,6 +95,14 @@ def test_eguchi_hanson_disks_are_round_caps(x):
     assert (S <= 1 + 2e-3) == (x >= 0)
 
 
+@pytest.mark.parametrize("eps", [0.0, 0.25, 1.0])
+def test_valid_disks_are_exactly_those_reaching_the_midpoint(eps):
+    """Before the midpoint the boundary curves inward, which is a shortcut even if S = 1 + tiny."""
+    rows = load("gibbons_hawking")["axis_disks"][str(eps)]
+    assert all(r["valid"] == (r["x"] > -1e-9) for r in rows)
+    assert min(r["R"] for r in rows if r["valid"]) == pytest.approx(1 + eps)
+
+
 def test_landscape_is_symmetric_and_attained_at_the_hemisphere():
     L = gh.landscape(eps=0.0, n=13)
     Q = np.array(L["Q"], float)

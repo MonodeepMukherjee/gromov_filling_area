@@ -227,8 +227,8 @@ def eh_disks():
     fig, ax = plt.subplots(1, 2, figsize=(14, 6.2))
     fig.subplots_adjust(top=0.80, bottom=0.12, left=0.06, right=0.98, wspace=0.2)
     title(fig, "Holomorphic disks in Eguchi–Hanson and Taub–NUT spaces",
-          "Fibres over the axis from a centre to x: calibrated disks. Validity decided by "
-          "Clairaut geodesics; ε = 0 is Eguchi–Hanson, ε > 0 multi-Taub–NUT.")
+          "Fibres over the axis from a centre to x: calibrated disks. Valid exactly for x ≥ 0, "
+          "with least R = 1 + ε at x = 0. ε = 0: Eguchi–Hanson; ε > 0: Taub–NUT.")
     a, b = ax
     for (e, rows), c in zip(G["axis_disks"].items(), (BLUE, ORANGE, AQUA)):
         x = np.array([r["x"] for r in rows])
@@ -250,7 +250,7 @@ def eh_disks():
     a.grid(alpha=0.5)
     b.axhline(1, color=INK, lw=1)
     b.set_xlabel("x (centres at ∓1)")
-    b.set_ylabel("shortcut ratio S (valid iff S ≤ 1)")
+    b.set_ylabel("shortcut ratio S (valid needs S ≤ 1)")
     b.set_title("Worst boundary pair: arc / path through the disk")
     b.grid(alpha=0.5)
     fig.savefig(VIS / "09_eguchi_hanson_disks.png")
