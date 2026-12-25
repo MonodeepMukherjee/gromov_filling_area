@@ -155,6 +155,14 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   hypothesis never holds for collar tubes. Each of these closed off a route that would otherwise
   have taken weeks.
 
+- **Fillings inside a round hypersphere satisfy the conjecture.** A surface of any genus in $S^n$ that
+  spans a great circle has area at least $2\pi$ (short Crofton proof, standard, not in Lean). 42
+  descents in $S^3$, $S^4$ and $S^6$ agree. General fillings need not embed this way. The same study
+  computes Li–Yau conformal volumes of Lawson surfaces and flat tori, with 3D models. See
+  [visualizations/li_yau_hypersphere](visualizations/li_yau_hypersphere/README.md).
+
+  ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
+
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
   77.6%. Surfaces whose rim runs several times round the circle need only 93.4% of $2\pi$ per turn,
