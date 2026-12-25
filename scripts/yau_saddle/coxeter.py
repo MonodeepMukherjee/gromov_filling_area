@@ -13,10 +13,9 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.sparse import diags
 from scipy.sparse.linalg import splu
 
-from s3 import area_gradient, flat_areas, lumped, second_variation, unit
+from s3 import area_gradient, flat_areas, lumped, normals, second_variation, unit
 
 PI = math.pi
 DIAGRAM = {'A3xA1': {(0, 1): 3, (1, 2): 3}, 'B3xA1': {(0, 1): 4, (1, 2): 3},
@@ -121,7 +120,6 @@ class Patch:
         """Force on the arcs, its L2 norm |2H| and the matching mass."""
         X, D = self.points(w)
         G = area_gradient(X, self.F)[1]
-        from s3 import normals
         N = normals(X, self.F)
         c = (N * D).sum(1)
         r = (G * D).sum(1)
@@ -151,130 +149,106 @@ class Patch:
             raise FloatingPointError(f'no pass found, residual {res:.1e}')
         return w, res
 
-    def level(self, w, mean, c, iters=40, tol=1e-9):
-        """Least area disk with the given weighted mean height c.w: a member of the sweepout.
-        Returns (w, force on the constraint); the pass is where that force vanishes."""
-        w = w + (mean - c @ w)
-        w = np.clip(w, 1e-4, 1 - 1e-4)
-        f = 0.0
+    def level(self, w, value, c, iters=60, tol=1e-10):
+        """The critical point of area among disks with c.w = value: a member of a sweepout.
+        Returns (w, f): f is the force that the constraint exerts, zero exactly at the pass."""
         for _ in range(iters):
             X, D, G, r, m, res = self.gradient(w)
-            S = splu(second_variation(X, self.F, D, G) + 0 * diags(m))
-            r, b = r * self.len, c / self.len
-            y, z = S.solve(r / self.len), S.solve(b)
-            f = (mean - c @ w + b @ y) / (b @ z)
+            S = splu(second_variation(X, self.F, D, G))
+            y, z = S.solve(r), S.solve(c / self.len)
+            f = (value - c @ w + (c / self.len) @ y) / ((c / self.len) @ z)
             d = (f * z - y) / self.len
-            if abs(d).max() < tol:
-                return w, f
             room = np.where(d > 0, 1 - w, w)
-            w = w + min(1.0, .4 / max((abs(d) / room).max(), 1e-300)) * d
+            t = min(1.0, .6 / max((abs(d) / room).max(), 1e-300))
+            w = w + t * d
+            if t == 1 and (abs(d) / room).max() < tol:
+                return w, f
+            if not np.isfinite(w).all():
+                break
         raise FloatingPointError('no constrained surface')
 
-    def sweep(self, n=41):
-        """Areas of the crude sweepout w = const, and its highest member."""
-        ws = np.linspace(.03, .97, n)
-        a = [self.area(np.full(len(self.P), x)) for x in ws]
-        return np.full(len(self.P), ws[int(np.argmax(a))])
+    def balanced(self):
+        """The disk of all points equally far from the arcs ab and cd: a good starting surface."""
+        c, d = [i for i in range(4) if i not in self.ab]
+        lo, hi = np.zeros(len(self.P)), np.ones(len(self.P))
+        for _ in range(45):
+            w = (lo + hi) / 2
+            X = self.points(w)[0]
+            f = (distance(X, self.V[self.ab[0]], self.V[self.ab[1]])
+                 - distance(X, self.V[c], self.V[d]))
+            lo, hi = np.where(f < 0, w, lo), np.where(f < 0, hi, w)
+        return w
 
 
-def uniform(name, ab, n=20):
+def distance(X, a, b):
+    """Distance in S^3 from the points X to the great circle arc ab."""
+    e = unit(b - (a @ b) * a)
+    t = np.clip(np.arctan2(X @ e, X @ a), 0, math.acos(a @ b))
+    return np.arccos(np.clip(np.cos(t) * (X @ a) + np.sin(t) * (X @ e), -1, 1))
+
+
+def mountain_pass(name, ab, n=16):
+    """The minimal disk in T separating ab from the opposite edge: (patch, w, residual)."""
     u = np.linspace(0, 1, n + 1)
     p = Patch(name, ab, u, u)
-    return p, p.sweep()
+    return (p, *p.solve(p.balanced()))
 
 
-def legendre_q1(t):
-    return t * np.arctanh(np.clip(t, -1 + 1e-15, 1 - 1e-15)) - 1
+class Disk:
+    """A disk in T whose sides lie on mirrors, moved along its normals inside those mirrors."""
+
+    def __init__(self, name, X, F, walls):
+        self.name, self.X, self.F, self.walls = name, X, F, walls
+        self.R, self.V = tetrahedron(name)
+        self.corner = [(i, np.linalg.qr(self.R[walls[i]].T)[0]) for i in
+                       np.flatnonzero(walls.sum(1) > 1)]
+
+    def directions(self, X):
+        N = normals(X, self.F)
+        for k in range(4):
+            on = self.walls[:, k]
+            N[on] -= np.outer(N[on] @ self.R[k], self.R[k])
+        for i, Q in self.corner:
+            N[i] -= Q @ (Q.T @ N[i])
+        return unit(N)
+
+    def area(self, X=None):
+        return flat_areas(self.X if X is None else X, self.F).sum()
+
+    def solve(self, constraint=None, iters=40, tol=1e-10):
+        """Newton's method for a minimal disk, or for a critical point of area under one
+        constraint, a function X, D -> (missing value, derivatives). Returns (|2H|, multiplier)."""
+        X, f, last = self.X, 0.0, math.inf
+        for _ in range(iters):
+            D = self.directions(X)
+            G = area_gradient(X, self.F)[1]
+            r, m = (G * D).sum(1), lumped(X, self.F)
+            S = splu(second_variation(X, self.F, D, G))
+            y = S.solve(r)
+            e, c = constraint(X, D) if constraint else (0.0, None)
+            if c is not None:
+                z = S.solve(c)
+                f = (c @ y + e) / (c @ z)
+                y = y - f * z
+                r = r - f * c
+            res = math.sqrt((r * r / m).sum())
+            if res < tol or .1 * last < res < 1e-7:        # converged, or down to rounding
+                self.X = X
+                return res, f
+            last = res
+            size = np.sqrt(m)                              # no vertex moves far in its own scale
+            X = unit(X - min(1.0, .7 / max((abs(y) / size).max(), 1e-300)) * y[:, None] * D)
+            if not np.isfinite(X).all():
+                break
+        raise FloatingPointError(f'no minimal disk found (residual {res:.1e})')
 
 
-def neck_sites(name, j):
-    """The orbit of vertex j on the sphere x4 = 0, one point from each antipodal pair."""
-    V = tetrahedron(name)[1][j]
-    P = np.einsum('gij,j->gi', group(name), V)
-    P = P[np.unique(np.round(P @ [1, .37, .0713, .5], 6), return_index=True)[1]]
-    keep = []
-    for x in P:
-        if all(abs(x @ y) < 1 - 1e-9 for y in keep):
-            keep.append(x)
-    return np.array(keep), len(P)
-
-
-def predicted_neck(sites, V):
-    """Neck radius from matching a catenoid to the solution h of (Laplacian + 2) h = 0 on S^2 with
-    logarithmic poles at the necks: log(2 / tau) is the constant term of h at a neck."""
-    c = np.abs(sites @ V)
-    return 2 * math.exp(-(1 - math.log(2) - legendre_q1(c[c < 1 - 1e-9]).sum()))
-
-
-def doubled_sphere(name, j, tau, n=12):
-    """Two copies of the sphere x4 = 0 joined by catenoidal necks of radius tau at the orbit of
-    vertex j. Vertex 3 is the north pole of a group of the form H x A1."""
-    M = diagram(name)
-    V = tetrahedron(name)[1]
-    k, l = [i for i in range(3) if i != j]
-    sites = neck_sites(name, j)[0]
-    c = 1 - math.log(2) - legendre_q1(np.abs(sites @ V[j])[np.abs(sites @ V[j]) < 1 - 1e-9]).sum()
-
-    def height(d, y):
-        d = np.maximum(d, tau)
-        reg = -legendre_q1(np.abs(y @ sites.T)).sum(1) - np.log(d) - c
-        return tau * (np.arccosh(d / tau) + reg * np.minimum(d / (3 * tau), 1))
-
-    far = np.arccos(np.clip(arc(V[k], V[l], np.linspace(0, 1, 9)) @ V[j], -1, 1))
-    corner = V[k] if V[k] @ V[j] < V[l] @ V[j] else V[l]
-    ratio = PI / M[k, l] / n
-    D = far.max()
-    m = max(8, int(round(math.acosh(.93 * D / tau) / ratio)))
-    d = np.r_[tau * np.cosh(np.linspace(0, math.acosh(.93 * D / tau), m)), .97 * D]
-    h = height(d, np.sin(D - d)[:, None] * V[j] / math.sin(D) + np.sin(d)[:, None] * corner
-               / math.sin(D))
-    H = np.maximum(h, 0) / (1 - d / D)
-    a = np.arcsin(H[: np.argmax(H > .8)] if (H > .8).any() else H) * 2 / PI
-    a[0] = 0.0                                             # the waist lies on the mirror x4 = 0
-    a = a[np.r_[True, np.diff(a) > 1e-7]]
-    gap = max(2, int(math.ceil((1 - a[-1]) / max(a[-1] - a[-2], .04))))
-    a = np.r_[a, a[-1] + (1 - a[-1]) * np.arange(1, gap + 1) / gap]
-    p = Patch(name, (3, j), (1 - a)[::-1], np.linspace(0, 1, n + 1))
-    lo, hi = np.zeros(len(p.P)), np.ones(len(p.P))
-    for _ in range(50):                                    # where does the arc meet the surface?
-        w = (lo + hi) / 2
-        X = p.points(w)[0]
-        z = X @ V[3]
-        y = unit(X - np.outer(z, V[3]) + 1e-12 * V[j])
-        r = np.arccos(np.clip(y @ V[j], -1, 1))
-        above = (np.arcsin(np.clip(z, -1, 1)) > height(r, y)) | (r < tau)
-        lo, hi = np.where(above, w, lo), np.where(above, hi, w)
-    return p, np.clip((lo + hi) / 2, 1e-7, 1 - 1e-7)
-
-
-def neck(p, w, j):
-    """Mean radius of the neck around vertex j."""
-    X = p.points(w)[0].reshape(p.shape + (4,))[-1]
-    return float(np.arccos(np.clip(X @ p.V[j], -1, 1)).mean())
-
-
-def double(name, j, n=12):
-    """The minimal doubling of the great sphere with necks at the orbit of vertex j.
-
-    A neck that shrinks below the grid spacing is pinned by the grid and gives a false critical
-    point. So a solution only counts when its neck has the radius its grid was built for; the grid
-    is rebuilt until the two agree within 3%."""
-    V = tetrahedron(name)[1]
-    guess = predicted_neck(neck_sites(name, j)[0], V[j])
-    for tau in guess * np.array([1, .9, 1.1, .8, 1.25]):
-        try:
-            for _ in range(8):
-                p, w = doubled_sphere(name, j, tau, n)
-                w, res = p.solve(w)
-                new = neck(p, w, j)
-                if not .5 < new / tau < 2:
-                    raise FloatingPointError('the neck left its grid')
-                if abs(new / tau - 1) < .03:
-                    return p, w, res
-                tau = new
-        except (FloatingPointError, ValueError, RuntimeError):
-            continue
-    raise FloatingPointError('no doubling found')
+def walls(ab, shape):
+    """Which mirrors contain the vertices of a grid whose sides are s = 0, 1 and t = 0, 1."""
+    c, d = [i for i in range(4) if i not in ab]
+    w = np.zeros(shape + (4,), bool)
+    w[0, :, ab[1]] = w[-1, :, ab[0]] = w[:, 0, d] = w[:, -1, c] = True
+    return w.reshape(-1, 4)
 
 
 def assemble(p, X, G):
