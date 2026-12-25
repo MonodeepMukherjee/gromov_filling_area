@@ -208,6 +208,7 @@ public import GromovFillingArea.IvanovDistanceGradient
 public import GromovFillingArea.IvanovFrameGradient
 public import GromovFillingArea.IvanovGradFromPaths
 public import GromovFillingArea.IvanovGeodesicFan
+public import GromovFillingArea.IvanovHemisphere
 public import GromovFillingArea.IvanovFrameOrder
 public import GromovFillingArea.IvanovPeriodicBoundary
 public import GromovFillingArea.IvanovPolarAssembly

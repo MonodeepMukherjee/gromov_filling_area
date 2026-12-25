@@ -253,3 +253,9 @@ hemisphere computation (step 9) are NOT needed.
   `two_pi_le_area_of_paths` (`ShortestFan`) stays in the library. Left for a Riemannian disk: build
   the `GeodesicFan` a.e., i.e. existence of shortest paths to the `pᵢ` with a unit initial velocity,
   and `fᵢ = d(pᵢ, ·)` with its circle-distance boundary values.
+- 2026-12-25: first example for headline (4): `IvanovHemisphere`. The round hemisphere in the
+  stereographic chart (`frame z = 2/(1+|z|²)·id`, `f n i` = great-circle distance to `pᵢ`, paths =
+  great-circle arcs) meets every hypothesis at every point of the open disk, and its area integral is
+  exactly `2π` (`two_pi_attained`). `disjoint` comes from `disjoint_of_rate`, whose rate condition is
+  the triangle inequality for angles (`rate_arc`). It says nothing about other metrics: the fan of a
+  general Riemannian disk is still to be built.

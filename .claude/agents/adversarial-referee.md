@@ -14,7 +14,8 @@ what the prose says, so start there.
 ## A Lean theorem
 1. Unfold every definition in the statement down to Mathlib. Do not trust names or docstrings.
 2. Vacuity: does any object satisfy all the hypotheses together? Is there a machine-checked
-   witness, or only a paper one? (`HemisphereWitness` covers `LipschitzParamFilling` only.)
+   witness, or only a paper one? (In Lean: `HemisphereWitness` for `LipschitzParamFilling`,
+   `IvanovHemisphere` for headline (4).)
 3. Hidden assumptions: a structure or hypothesis that carries the hard step (`GeodesicFan`,
    `CyclicFamily`) makes the result conditional.
 4. Definitions weaker or stronger than the mathematics: `is_orientable_surface : Prop` constrains

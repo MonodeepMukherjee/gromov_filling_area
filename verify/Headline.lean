@@ -15,6 +15,7 @@ import GromovFillingArea.PuCrofton
 import GromovFillingArea.CLZUnconditional
 import GromovFillingArea.IvanovPolarDisk
 import GromovFillingArea.IvanovGeodesicFan
+import GromovFillingArea.IvanovHemisphere
 import GromovFillingArea.FinslerPLFilling
 import GromovFillingArea.SquareHemisphere
 import GromovFillingArea.CalibrationGapN7
@@ -91,7 +92,31 @@ example (A : ℂ → (ℂ ≃L[ℝ] ℂ))
       IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ) * (1 - x.2) :=
   IvanovGeodesicFan.two_pi_le_area_of_geodesics A hA f hL hb hfn hfan hρ
 
+/-- **The hypotheses of (4) can all hold at once, and its bound can be an equality.** The example
+is the round hemisphere in the stereographic chart: `A z` is multiplication by `2 / (1 + |z|²)`,
+`f n i` is the great-circle distance to `pᵢ` (`IvanovHemisphere.distTo_eq_dist`), and the paths
+are great-circle arcs. -/
+example : ∃ (A : ℂ → (ℂ ≃L[ℝ] ℂ)) (K : NNReal) (f : ℕ → ℕ → ℂ → ℝ),
+    (∀ᵐ x ∂(volume.restrict IvanovPolar.box),
+      IvanovFrameOrder.IsPositive (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ)) ∧
+    (∀ n, 2 ≤ n → ∀ i ≤ n, LipschitzWith K (f n i)) ∧
+    (∀ n, 2 ≤ n → ∀ i ≤ n, ∀ θ ∈ Icc 0 (2 * Real.pi),
+      f n i (Complex.exp (θ * Complex.I)) =
+        IvanovPeriodic.cdist (θ - i * (2 * Real.pi / n))) ∧
+    (∀ n, 2 ≤ n → f n n = f n 0) ∧
+    (∀ n, 2 ≤ n → ∀ᵐ x ∂(volume.restrict IvanovPolar.box), x.2 ∈ Ioo (0 : ℝ) 1 →
+      Nonempty (IvanovGeodesicFan.GeodesicFan n (A (IvanovPolarChart.chart x)) (f n)
+        (IvanovPolarChart.chart x))) ∧
+    IntegrableOn (fun x : ℝ × ℝ =>
+      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ) * (1 - x.2))
+      IvanovPolar.box ∧
+    ∫ x in IvanovPolar.box,
+      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ) * (1 - x.2) =
+        2 * Real.pi :=
+  IvanovHemisphere.two_pi_attained
+
 #print axioms IvanovGeodesicFan.two_pi_le_area_of_geodesics
+#print axioms IvanovHemisphere.two_pi_attained
 
 /-! ### Finsler metrics and square-celled surfaces, in every genus
 

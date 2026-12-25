@@ -1318,6 +1318,12 @@ along the boundary circle. Only paths with different initial velocities have to 
 rate along every path, as distance functions do. The former analytic hypothesis `hgrad` is
 derived from the fan (`hgrad_of_fan`).
 
+The round hemisphere meets all of these hypotheses, with area exactly `2π`
+(`IvanovHemisphere.two_pi_attained`, 2026-12-25, standard axioms only), so they are consistent
+and the bound is attained. In the stereographic chart the frame is `2/(1 + |z|²) · id`, the
+`f n i` are great-circle distances (`distTo_eq_dist` identifies them with the metric of
+`Hemisphere.Hemi`), and the paths are great-circle arcs (`hemisphere_fan`).
+
 This is conditional: constructing the fan for an actual Riemannian disk (existence of shortest
 paths with unit initial velocity, boundary values from the isometric boundary) is not formalized.
 The statement for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure,
