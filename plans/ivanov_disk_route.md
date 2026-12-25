@@ -1,8 +1,8 @@
 # Route F: the disk case `2π ≤ Area` via distance-function 1-forms (Ivanov)
 
-Status (2026-12-25): `2π ≤ ∫ det A` is proved in Lean for every metric that is continuous on the
-closed disk (`IvanovShortestPaths.two_pi_le_area`); see the last entries of the log below. Listed as
-route F in `breakthrough_routes_2026-12.md`.
+Status (2026-12-25): done. `8 ≤ μH[2]` is proved in Lean for every metric that is continuous on the
+closed disk (`IvanovDiskHausdorff.DiskSpace.eight_le_muH`); see the last entries of the log below.
+Listed as route F in `breakthrough_routes_2026-12.md`.
 
 Status (2026-12-13): PDF checked in full (see "PDF check" below); step 8 done in Lean.
 
@@ -322,3 +322,20 @@ hemisphere computation (step 9) are NOT needed.
   Not done: headline (4) is still the version with fans; the area as an ordinary integral
   `∫ z in ball 0 1, det A(z)`; the statement `8 ≤ μH[2]` for an `IsometricFilling` that is a
   Riemannian disk (needs the area formula for a continuous metric in the plane).
+- 2026-12-25: **`8 ≤ μH[2]` for disks** (`IvanovDiskHausdorff`, new module).
+  `det_mul_volume_le_muH`: if a linear map `L` satisfies `‖L (w₁ - w₂)‖ ≤ K d(Φ w₁, Φ w₂)` on `T`, then
+  `(4/π) |det L| vol(T) ≤ K² μH[2](Φ T)`, because `L ∘ Φ⁻¹` is `K`-Lipschitz and `μH[2] = (4/π) vol` on
+  `ℂ`. `lintegral_det_le_muH`: hence `(4/π) ∫_U |det A| ≤ μH[2](Φ U)`, with `K = 1 + ε` on small pieces
+  and a countable disjoint cover. `lintegral_box`: the integral over `[0, 2π] × [0, 1]` with weight
+  `1 - r` is the ordinary integral over the disk. `exists_positive_frame`: a continuous frame can be
+  made positive by rotations and a reflection, so `two_pi_le_lintegral_det` no longer asks for
+  `IsPositive`. `IsDiskChart A Φ`: the distance of `M` is `‖A(z) ·‖` to first order at every `z` of the
+  closed disk, for two points near `z`. `eight_le_muH_of_isometricFilling`: an `IsometricFilling` with
+  such a chart and `Φ (e^{iθ}) = ι θ` has `8 ≤ μH[2]`. `DiskSpace`: the disk with the distance
+  `diskDist A` is an example (`DiskSpace.filling`, `DiskSpace.eight_le_muH`), and so is the round
+  hemisphere (`hemi_isDiskChart`). Tested in a scratch file on a stretched hemisphere that is not
+  conformal.
+  Not done: a chart that runs along the boundary at another speed. On paper, let `s ↦ s + m(s)` be the
+  angle after arc length `s`. Then `H(w) = w exp(i |w|² m(arg w))` is a `C¹` diffeomorphism of the
+  closed disk (its angular derivative is `1 + r² m' > 0`), and `Φ ∘ H` runs along the boundary by arc
+  length. Headline (4) is still the version with fans.

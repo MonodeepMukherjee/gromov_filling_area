@@ -21,8 +21,8 @@ unit disk. So the bound holds without that hypothesis.
 * `exists_limit_curve`: let `d` be the distance from `p` to `q`. Curves whose lengths tend to `d`,
   parametrised by length, have a pointwise limit along an ultrafilter. The limit runs from `p` to
   `q` in the time `d`, and its points at the times `s` and `t` have distance at most `|s - t|`.
-* `eventually_norm_le_diskDist`: for `w` near `z`, the norm `‖A z (w - z)‖` is at most `1 + ε`
-  times the distance from `z` to `w`.
+* `exists_norm_le_diskDist`: for `w₁, w₂` near `z`, the norm `‖A z (w₂ - w₁)‖` is at most `1 + ε`
+  times the distance from `w₁` to `w₂`.
 * `speed_le_one`: hence the limit curve has speed at most one.
 * `exists_shortest_path`: **shortest paths exist**, parametrised by length.
   `exists_len_eq_diskDist`: the infimum in the definition of `diskDist` is attained.
@@ -173,24 +173,40 @@ theorem abs_sub_le_diskDist (hA : ContinuousOn (fun w => (A w : ℂ →L[ℝ] �
     |f q - f p| ≤ diskDist A p q :=
   le_diskDist hp hq fun _ _ _ h => h.abs_sub_le_len hA hf hrate
 
-/-- **The metric is the first-order part of the distance.** Near a point `z` of the closed disk,
-the norm `‖A z (w - z)‖` is at most `1 + ε` times the distance from `z` to `w`.
+/-- **The metric is the first-order part of the distance.** For points `w₁, w₂` near a point `z` of
+the closed disk, the norm `‖A z (w₂ - w₁)‖` is at most `1 + ε` times their distance.
 
-The function `w ↦ ‖A z (w - z)‖`, cut off at a small height, changes at rate at most `1 + ε`: near
+The function `x ↦ ‖A z (x - w₁)‖`, cut off at a small height, changes at rate at most `1 + ε`: near
 `z` because the metric is continuous, and away from `z` because it is constant there. -/
-theorem eventually_norm_le_diskDist
+theorem exists_norm_le_diskDist
     (hA : ContinuousOn (fun w => (A w : ℂ →L[ℝ] ℂ)) (closedBall 0 1)) (hz : ‖z‖ ≤ 1) {ε : ℝ}
     (hε : 0 < ε) :
-    ∀ᶠ w in 𝓝[closedBall 0 1] z, ‖A z (w - z)‖ ≤ (1 + ε) * diskDist A z w := by
+    ∃ δ > 0, ∀ w₁ ∈ closedBall (0 : ℂ) 1 ∩ ball z δ, ∀ w₂ ∈ closedBall (0 : ℂ) 1 ∩ ball z δ,
+      ‖A z (w₂ - w₁)‖ ≤ (1 + ε) * diskDist A w₁ w₂ := by
   obtain ⟨c, hc, hcA⟩ := exists_mul_norm_le hA
   have hzD : z ∈ closedBall (0 : ℂ) 1 := mem_closedBall_zero_iff.2 hz
   obtain ⟨r, hr, hnear⟩ := Metric.continuousWithinAt_iff.1 (hA z hzD) (ε * c) (by positivity)
-  set N : ℂ → ℝ := fun x => ‖A z (x - z)‖ with hN
-  set ρ := c * r / 2 with hρ
+  set ρ := c * r / 4 with hρ
+  set m := ‖(A z : ℂ →L[ℝ] ℂ)‖ with hm
+  have hm0 : 0 ≤ m := norm_nonneg _
   have hρ0 : 0 < ρ := by positivity
   have hε1 : 0 < 1 + ε := by linarith
+  refine ⟨min (r / 2) (ρ / (2 * (m + 1))), by positivity, fun w₁ h₁ w₂ h₂ => ?_⟩
+  have h1r : dist w₁ z < r / 2 := (mem_ball.1 h₁.2).trans_le (min_le_left _ _)
+  set N : ℂ → ℝ := fun x => ‖A z (x - w₁)‖ with hN
   have hNc : Continuous N := ((A z).continuous.comp (continuous_id.sub continuous_const)).norm
-  have hNz : N z = 0 := by simp [hN]
+  have hN1 : N w₁ = 0 := by simp [hN]
+  have hN2 : N w₂ ≤ ρ := by
+    have h3 : ‖w₂ - w₁‖ ≤ ρ / (m + 1) := by
+      rw [← dist_eq_norm]
+      have h4 := (mem_ball.1 h₁.2).trans_le (min_le_right (r / 2) _)
+      have h5 := (mem_ball.1 h₂.2).trans_le (min_le_right (r / 2) _)
+      have h6 : ρ / (m + 1) = ρ / (2 * (m + 1)) + ρ / (2 * (m + 1)) := by field_simp; ring
+      rw [h6]
+      exact (dist_triangle_right w₂ w₁ z).trans (add_le_add h5.le h4.le)
+    calc N w₂ ≤ m * ‖w₂ - w₁‖ := (A z : ℂ →L[ℝ] ℂ).le_opNorm _
+      _ ≤ m * (ρ / (m + 1)) := by gcongr
+      _ ≤ ρ := by rw [← mul_div_assoc, div_le_iff₀ (by positivity)]; nlinarith
   have hNdiff : ∀ x y, |min (N y) ρ - min (N x) ρ| ≤ ‖A z (y - x)‖ := fun x y => by
     refine (abs_min_sub_min_le_max _ _ _ _).trans ?_
     rw [sub_self, abs_zero, max_eq_left (abs_nonneg _)]
@@ -227,22 +243,33 @@ theorem eventually_norm_le_diskDist
       exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_left (norm_nonneg _) (by linarith))
         hε1.le
     · have hx1 : ρ < N x := by
-        rw [dist_eq_norm] at hxr
-        have := hcA z hzD (x - z)
-        have h3 : c * r ≤ c * ‖x - z‖ := by gcongr
-        have h4 : 0 < c * r := by positivity
-        change c * r / 2 < ‖A z (x - z)‖
+        have h3 : r / 2 ≤ ‖x - w₁‖ := by
+          rw [← dist_eq_norm]
+          linarith [dist_triangle_right x z w₁, dist_comm z w₁]
+        have h4 := hcA z hzD (x - w₁)
+        have h5 : c * (r / 2) ≤ c * ‖x - w₁‖ := by gcongr
+        have h6 : 0 < c * r := by positivity
+        change c * r / 4 < ‖A z (x - w₁)‖
         linarith
       filter_upwards [nhdsWithin_le_nhds (hNc.continuousAt.eventually (lt_mem_nhds hx1))] with y hy
       rw [hfsub, min_eq_right hy.le, min_eq_right hx1.le, sub_self, abs_zero, zero_div]
       positivity
-  have hsmall : ∀ᶠ w in 𝓝 z, N w < ρ :=
-    hNc.continuousAt.eventually (gt_mem_nhds (by rw [hNz]; exact hρ0))
-  filter_upwards [nhdsWithin_le_nhds hsmall, self_mem_nhdsWithin] with w hw hwD
-  have h := abs_sub_le_diskDist hA hlip.lipschitzOnWith hrate hz (mem_closedBall_zero_iff.1 hwD)
-  rw [hfsub, hNz, min_eq_left hw.le, min_eq_left hρ0.le, sub_zero, abs_of_nonneg (norm_nonneg _),
+  have h := abs_sub_le_diskDist hA hlip.lipschitzOnWith hrate
+    (mem_closedBall_zero_iff.1 h₁.1) (mem_closedBall_zero_iff.1 h₂.1)
+  rw [hfsub, hN1, min_eq_left hN2, min_eq_left hρ0.le, sub_zero, abs_of_nonneg (norm_nonneg _),
     div_le_iff₀ hε1, mul_comm] at h
   exact h
+
+/-- For `w` near `z`, the norm `‖A z (w - z)‖` is at most `1 + ε` times the distance from `z` to
+`w`. -/
+theorem eventually_norm_le_diskDist
+    (hA : ContinuousOn (fun w => (A w : ℂ →L[ℝ] ℂ)) (closedBall 0 1)) (hz : ‖z‖ ≤ 1) {ε : ℝ}
+    (hε : 0 < ε) :
+    ∀ᶠ w in 𝓝[closedBall 0 1] z, ‖A z (w - z)‖ ≤ (1 + ε) * diskDist A z w := by
+  obtain ⟨δ, hδ, h⟩ := exists_norm_le_diskDist hA hz hε
+  filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (ball_mem_nhds z hδ)]
+    with w hw hwδ
+  exact h z ⟨mem_closedBall_zero_iff.2 hz, mem_ball_self hδ⟩ w ⟨hw, hwδ⟩
 
 /-- **Speed.** A curve in the closed disk on which the points at the times `s` and `u` have
 distance at most `|s - u|` has speed at most one. -/

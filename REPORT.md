@@ -695,9 +695,11 @@ doubled the resolution of both searches. A shorter baseline run
 - Pu's inequality for conformal metrics on `RP²`, and the **sharp** conjectured area `2π` for
   every conformal metric on the round hemisphere whose antipodal boundary points are at distance
   `π`, with stability and rigidity (§3.20). These concern the real conformal area, not `μH[2]`.
-- The sharp area `2π` for every metric that is continuous on the closed unit disk, with boundary
-  speed at most one and antipodal boundary points at least `π` apart, conformal or not
-  (`IvanovShortestPaths.two_pi_le_area`). This concerns the area integral, not `μH[2]`.
+- The **sharp** bound `8 ≤ μH[2]` for the closed unit disk with any continuous metric, conformal
+  or not, whose boundary has speed at most one and whose antipodal boundary points are at least
+  `π` apart (`IvanovDiskHausdorff.DiskSpace.eight_le_muH`). The same for every isometric filling
+  with a disk chart in which the metric is continuous, if the chart runs along the boundary by arc
+  length (`IvanovDiskHausdorff.eight_le_muH_of_isometricFilling`).
 - The planar isodiametric inequality, i.e. `PlanarIsodiametricInequality` (§3.21).
 
 **Established conditionally (hypothesis stated in the theorem):**
@@ -734,8 +736,8 @@ doubled the resolution of both searches. A shorter baseline run
      `≥ (1 − ε) ρ ·` round distance locally, plus the isodiametric inequality. This turns the
      conformal `2π` into `8 ≤ μH[2]` for the induced metric space.
    - On this route the general disk case needs uniformization of `RP²`. The Ivanov route proves
-     the area bound for every continuous metric on the closed disk without it
-     (`IvanovShortestPaths.two_pi_le_area`).
+     the disk case without it, as `8 ≤ μH[2]`, for every metric that is continuous on the closed
+     disk (`IvanovDiskHausdorff`).
 4. **Core covering.** Proving the `f̂(3)` covering condition of §3.5 would give the first
    unconditional improvement of the Fourier-mode route.
 5. **Numerics.** Run finer `L^∞_n` meshes to convergence to pin the limit at `8`. Give
@@ -1359,12 +1361,26 @@ boundary speed at most one and antipodal boundary points at least `π` apart, ha
 round hemisphere meets the hypotheses, with equality (checked in a scratch file, not in the
 library).
 
+The bound also holds in the form of the conjecture, for the Hausdorff measure
+(`IvanovDiskHausdorff`, 2026-12-25, standard axioms only). `DiskSpace A hA` is the closed unit disk
+with the distance `diskDist A`. With the same conditions on the boundary it is an
+`IsometricFilling` (`DiskSpace.filling`), and `DiskSpace.eight_le_muH` says that **every such disk
+has `8 ≤ μH[2]`**. More generally, `eight_le_muH_of_isometricFilling` proves `8 ≤ μH[2](M)` for
+every isometric filling `M` with a chart by the closed unit disk in which the distance is, to first
+order, a continuous metric, if the chart runs along the boundary by arc length. The round
+hemisphere has such a chart (`hemi_isDiskChart`). The area is compared with the Hausdorff measure
+by `(4/π) ∫ |det A| ≤ μH[2]` (`lintegral_det_le_muH`): on small pieces the inverse of the chart,
+followed by `A(z)`, is `(1 + ε)`-Lipschitz. The frame `A` need not be positive, because rotations
+and a reflection make it positive without changing lengths (`exists_positive_frame`).
+
 This is a known theorem: Gromov derived it from Pu's inequality, and the proof here follows Ivanov.
 So it is formal infrastructure, not a new result. The metric is given in a chart of the closed
-disk by a continuous positive frame, `|u| = ‖A(w) u‖`, for example the positive square root of the
-metric tensor. The area is the integral of `det A`, not `μH[2]` of the metric space. Fillings of
-higher genus are not covered. Headline (4) is still the version with the fans as a hypothesis; the
-new theorem is in the audited list of milestones in `verify/Headline.lean`.
+disk by a continuous frame, `|u| = ‖A(w) u‖`, for example the positive square root of the metric
+tensor. That the chart runs along the boundary by arc length is a condition on the chart, not on
+the disk: on paper every chart that is `C¹` up to the boundary can be changed into such a chart,
+but this is not in Lean. Fillings of higher genus are not covered. Headline (4) is still the
+version with the fans as a hypothesis; the new theorems are in the audited list of milestones in
+`verify/Headline.lean`.
 
 The first version of headline (4), `IvanovAreaFromPaths.two_pi_le_area_of_paths`, is still in the
 library. It asks for the unit-speed drop only near the point, but its `ShortestFan` needs fully

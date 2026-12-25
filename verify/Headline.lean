@@ -17,6 +17,7 @@ import GromovFillingArea.IvanovPolarDisk
 import GromovFillingArea.IvanovGeodesicFan
 import GromovFillingArea.IvanovHemisphere
 import GromovFillingArea.IvanovShortestPaths
+import GromovFillingArea.IvanovDiskHausdorff
 import GromovFillingArea.FinslerPLFilling
 import GromovFillingArea.SquareHemisphere
 import GromovFillingArea.CalibrationGapN7
@@ -272,6 +273,8 @@ example {V : Type*} {S : RiemannianCell.OrientedSurface V} (m : RiemannianCell.F
 #check @FourierJordan.clz_hausdorff_bound
 #check @IvanovPolarDisk.two_pi_le_area
 #check @IvanovShortestPaths.two_pi_le_area
+#check @IvanovDiskHausdorff.eight_le_muH_of_isometricFilling
+#check @IvanovDiskHausdorff.DiskSpace.eight_le_muH
 #check @FinslerAreaComparison.busemannArea_ge
 #check @FinslerAreaComparison.massArea_ge
 #check @RiemannianCell.abs_polyArea_le_area
@@ -284,6 +287,8 @@ example {V : Type*} {S : RiemannianCell.OrientedSurface V} (m : RiemannianCell.F
 #print axioms FourierJordan.clz_hausdorff_bound
 #print axioms IvanovPolarDisk.two_pi_le_area
 #print axioms IvanovShortestPaths.two_pi_le_area
+#print axioms IvanovDiskHausdorff.eight_le_muH_of_isometricFilling
+#print axioms IvanovDiskHausdorff.DiskSpace.eight_le_muH
 #print axioms FinslerAreaComparison.busemannArea_ge
 #print axioms FinslerAreaComparison.massArea_ge
 #print axioms RiemannianCell.abs_polyArea_le_area

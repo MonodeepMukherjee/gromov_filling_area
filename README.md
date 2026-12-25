@@ -112,7 +112,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M6 | **Pu via Crofton: sharp** | $8$ (100%), with stability and rigidity | conformal to the round hemisphere | [`PuCrofton`](GromovFillingArea/PuCrofton.lean), [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) `eight_le_muH_of_conformal_hemisphere` |
 | M7 | Planar isodiametric inequality | removes a hypothesis from the $2\pi \to \mu H^2 \ge 8$ bridge | — | [`IsodiametricPlane`](GromovFillingArea/IsodiametricPlane.lean) |
 | M8 | Area-deficit conservation law | exact identity | — | [`CapDeficitIdentity`](GromovFillingArea/CapDeficitIdentity.lean) |
-| M9 | **Ivanov's route: sharp $2\pi$ for disks** | area $2\pi$ (100%) | any metric continuous on the closed disk, conformal or not; boundary speed ≤ 1, antipodal boundary points at least $\pi$ apart | [`IvanovShortestPaths`](GromovFillingArea/IvanovShortestPaths.lean) `two_pi_le_area` |
+| M9 | **Ivanov's route: sharp for disks** | $8$ (100%) | any metric continuous on the closed disk, conformal or not; boundary speed ≤ 1, antipodal boundary points at least $\pi$ apart | [`IvanovDiskHausdorff`](GromovFillingArea/IvanovDiskHausdorff.lean) `DiskSpace.eight_le_muH` |
 | M10 | Four-anchor bound for Finsler metrics | $3\pi/2$ of Holmes–Thompson area, conjectured value $2\pi$ (75%) | oriented PL surface of any genus, any reversible Finsler metric; the four distance functions are affine on faces | [`FinslerPLFilling`](GromovFillingArea/FinslerPLFilling.lean) `htArea_ge` |
 | M11 | Discrete filling area of short cycles, **sharp in every genus** | exactly $n(n-1)/2$ squares for the cycle of length $2n$, $n \le 7$ | oriented square-celled surface with bipartite edge graph, no shortcuts | [`SquareHemisphere`](GromovFillingArea/SquareHemisphere.lean) `isLeast_card` |
 | M12 | Blaschke–Santaló in the plane | $\lvert B\rvert\,\lvert B^\circ\rvert \le \pi^2$, sharp | **none**: every planar set | [`PlanarSantalo`](GromovFillingArea/PlanarSantalo.lean) `santalo` |
@@ -239,7 +239,7 @@ restates the headline theorems with every hypothesis visible, and closes each re
 the library theorem. It also `#check`s and `#print axioms` every milestone.
 [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails the build unless each
 milestone depends only on Lean's three standard axioms. Gaps are stated openly. For example,
-M9 bounds the area integral in a chart, not $\mu H^2$, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a square in π₁.
+M9 needs a chart that runs along the boundary by arc length, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a square in π₁.
 
 ## 4. How the prover fails and recovers
 
@@ -402,7 +402,7 @@ The conjecture **is not proved** here for genus ≥ 2. This repository contains:
 - machine-checked partial bounds: 62% unconditionally, and 82–85% for
   parametrized fillings;
 - the sharp constant on the conformal class of the hemisphere;
-- the sharp area $2\pi$ for fillings by a disk with any continuous metric (a known theorem);
+- the sharp constant for fillings by a disk with any continuous metric (a known theorem);
 - a record of which methods cannot work.
 
 Every claim above is a `theorem` that the Lean kernel accepts.
