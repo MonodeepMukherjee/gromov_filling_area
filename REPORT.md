@@ -1324,8 +1324,14 @@ and the bound is attained. In the stereographic chart the frame is `2/(1 + |z|²
 `f n i` are great-circle distances (`distTo_eq_dist` identifies them with the metric of
 `Hemisphere.Hemi`), and the paths are great-circle arcs (`hemisphere_fan`).
 
+The initial velocities of the paths need not be assumed. Where the metric is continuous and
+`f n i` is differentiable with dual norm `≤ 1`, a Lipschitz path of speed at most one along which
+`f n i` drops at unit rate has a right derivative at its start, of length one
+(`exists_velocity_of_continuousAt`). `fan_of_speed` builds the fan from paths without velocities
+or disjointness.
+
 This is conditional: constructing the fan for an actual Riemannian disk (existence of shortest
-paths with unit initial velocity, boundary values from the isometric boundary) is not formalized.
+paths, boundary values from the isometric boundary) is not formalized.
 The statement for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure,
 not a new result.
 

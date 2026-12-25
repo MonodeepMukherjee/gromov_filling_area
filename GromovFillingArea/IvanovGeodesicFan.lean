@@ -9,6 +9,7 @@ public import GromovFillingArea.IvanovCyclicAE
 public import GromovFillingArea.IvanovFrameGradient
 public import GromovFillingArea.PlanarMobiusRim
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
 # The gradient hypothesis `hgrad` from shortest paths
@@ -29,6 +30,12 @@ At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of cur
 * `disjoint_of_rate`: the disjointness follows from the other conditions if the `fᵢ` are
   differentiable at `z` and change at most at unit rate along every `γⱼ`, as distance functions
   do (`IvanovSplice.meet_only_at_start` is the same argument in a metric space).
+* `exists_velocity`: the initial velocity need not be assumed. If `f` is differentiable at `z`
+  with dual norm at most one and drops at unit rate along a curve that leaves `z` at most at unit
+  speed, the curve has a right derivative at its start, of `g`-length one.
+  `exists_velocity_of_continuousAt` is the version for a metric that is continuous at `z` and a
+  Lipschitz curve of speed at most one a.e. (`speed_of_continuousAt` gives the speed bound).
+* `fan_of_speed`: hence a fan from paths without velocities or disjointness.
 * `tendsto_dir`: a curve with right derivative `v ≠ 0` leaves its start in direction
   `e^{i arg v}`.
 * `hgrad_of_fan`: a fan gives the `hgrad` conclusion at `z`. The arcs `t ↦ γᵢ (Tᵢ t)` feed
@@ -40,7 +47,7 @@ At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of cur
 -/
 
 open Set Filter Topology Complex Real MeasureTheory IvanovPolarDisk IvanovPolarChart
-  IvanovFrameOrder IvanovCyclicAssembly IvanovCyclicAE
+  IvanovFrameOrder IvanovCyclicAssembly IvanovCyclicAE Asymptotics
 
 @[expose] public section
 
@@ -137,6 +144,205 @@ theorem Ici_diff_zero : Ici (0 : ℝ) \ {0} = Ioi 0 := by
   ext t
   simp only [Set.mem_sdiff, mem_Ici, mem_singleton_iff, mem_Ioi]
   exact ⟨fun h => lt_of_le_of_ne h.1 (Ne.symm h.2), fun h => ⟨h.le, h.ne'⟩⟩
+
+/-! ### The initial velocity of a shortest path -/
+
+/-- **Strict convexity.** If `‖g‖ ≤ 1`, vectors of norm at most `1 + o(1)` on which `⟪g, ·⟫`
+tends to `1` converge to `g`. -/
+theorem tendsto_of_inner {ι : Type*} {l : Filter ι} {w : ι → ℂ} {g : ℂ} (hg : ‖g‖ ≤ 1)
+    (hw : ∀ ε > 0, ∀ᶠ t in l, ‖w t‖ ≤ 1 + ε)
+    (h : Tendsto (fun t => inner ℝ g (w t)) l (𝓝 1)) : Tendsto w l (𝓝 g) := by
+  rw [Metric.tendsto_nhds]
+  intro η hη
+  have hε : 0 < min 1 (η ^ 2 / 6) := lt_min one_pos (by positivity)
+  filter_upwards [hw _ hε, h.eventually (lt_mem_nhds (sub_lt_self 1 hε))] with t h1 h2
+  have e1 : min 1 (η ^ 2 / 6) ≤ 1 := min_le_left _ _
+  have e2 : min 1 (η ^ 2 / 6) ≤ η ^ 2 / 6 := min_le_right _ _
+  rw [dist_eq_norm]
+  refine lt_of_pow_lt_pow_left₀ 2 hη.le ?_
+  rw [norm_sub_sq_real, real_inner_comm]
+  set ε := min 1 (η ^ 2 / 6)
+  have h3 : ‖w t‖ ^ 2 ≤ (1 + ε) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+  have h4 : ‖g‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) hg
+  nlinarith
+
+/-- If `f` drops at unit rate along a curve that leaves `z` at finite speed, then `d_z f` tends to
+`-1` on the difference quotients of the curve. -/
+theorem tendsto_fderiv_slope {f : ℂ → ℝ} {z : ℂ} {γ : ℝ → ℂ} (hf : DifferentiableAt ℝ f z)
+    (hO : (fun t => γ t - z) =O[𝓝[>] 0] fun t : ℝ => t)
+    (hdec : ∀ᶠ t in 𝓝[>] (0 : ℝ), f (γ t) = f z - t) :
+    Tendsto (fun t => t⁻¹ * fderiv ℝ f z (γ t - z)) (𝓝[>] 0) (𝓝 (-1)) := by
+  have hid : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) :=
+    tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
+  have hγ : Tendsto γ (𝓝[>] 0) (𝓝 z) := by
+    simpa using (hO.trans_tendsto hid).add_const z
+  have ho := (hf.hasFDerivAt.isLittleO.comp_tendsto hγ).trans_isBigO hO
+  have h1 := ho.tendsto_div_nhds_zero.const_sub (-1)
+  rw [sub_zero] at h1
+  refine h1.congr' ?_
+  filter_upwards [hdec, self_mem_nhdsWithin] with t ht (ht0 : 0 < t)
+  simp only [Function.comp_apply, ht]
+  field_simp
+  ring
+
+/-- **A shortest path has an initial velocity.** Let `f` be differentiable at `z`, with dual norm
+at most one for the frame `A`. If a curve leaves `z` at most at unit speed for `A`, to first
+order, and `f` drops at unit rate along it, then the curve has a right derivative `v` at its
+start, and `‖A v‖ = 1`.
+
+In the frame, the difference quotients of the curve have norm at most `1 + o(1)`, and a
+functional of norm at most one tends to its extreme value on them. So they converge. -/
+theorem exists_velocity {A : ℂ ≃L[ℝ] ℂ} {f : ℂ → ℝ} {z : ℂ} {γ : ℝ → ℂ}
+    (hf : DifferentiableAt ℝ f z)
+    (hdual : ‖(fderiv ℝ f z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1) (hγ0 : γ 0 = z)
+    (hspeed : ∀ ε > 0, ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖A (γ t - z)‖ ≤ (1 + ε) * t)
+    (hdec : ∀ᶠ t in 𝓝[>] (0 : ℝ), f (γ t) = f z - t) :
+    ∃ v, HasDerivWithinAt γ v (Ici 0) 0 ∧ ‖A v‖ = 1 := by
+  set L : ℂ →L[ℝ] ℝ := (fderiv ℝ f z).comp (A.symm : ℂ →L[ℝ] ℂ) with hL
+  set g : ℂ := -(InnerProductSpace.toDual ℝ ℂ).symm L with hg
+  have hgL : ∀ x, inner ℝ g x = -L x := fun x => by
+    rw [hg, inner_neg_left, InnerProductSpace.toDual_symm_apply]
+  have hgn : ‖g‖ ≤ 1 := by
+    rw [hg, norm_neg, LinearIsometryEquiv.norm_map]
+    exact hdual
+  have hO : (fun t => γ t - z) =O[𝓝[>] 0] fun t : ℝ => t := by
+    refine IsBigO.of_bound (‖(A.symm : ℂ →L[ℝ] ℂ)‖ * 2) ?_
+    filter_upwards [hspeed 1 one_pos, self_mem_nhdsWithin] with t ht (ht0 : 0 < t)
+    have h1 := (A.symm : ℂ →L[ℝ] ℂ).le_opNorm (A (γ t - z))
+    rw [ContinuousLinearEquiv.coe_coe, A.symm_apply_apply] at h1
+    rw [Real.norm_of_nonneg ht0.le, mul_assoc]
+    exact h1.trans (mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _))
+  set w : ℝ → ℂ := fun t => t⁻¹ • A (γ t - z) with hw
+  have hAw : ∀ t, A.symm (w t) = t⁻¹ • (γ t - z) := fun t => by
+    rw [hw, map_smul, A.symm_apply_apply]
+  have h1 : Tendsto (fun t => inner ℝ g (w t)) (𝓝[>] 0) (𝓝 1) := by
+    have h := (tendsto_fderiv_slope hf hO hdec).neg
+    rw [neg_neg] at h
+    refine h.congr fun t => ?_
+    rw [hgL, hL, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, hAw, map_smul,
+      smul_eq_mul]
+  have hwg : Tendsto w (𝓝[>] 0) (𝓝 g) := by
+    refine tendsto_of_inner hgn (fun ε hε => ?_) h1
+    filter_upwards [hspeed ε hε, self_mem_nhdsWithin] with t ht (ht0 : 0 < t)
+    rw [hw, norm_smul, Real.norm_of_nonneg (inv_nonneg.2 ht0.le), inv_mul_le_iff₀ ht0, mul_comm t]
+    exact ht
+  have hg1 : ‖g‖ = 1 := by
+    have h2 : Tendsto (fun t => inner ℝ g (w t)) (𝓝[>] 0) (𝓝 (inner ℝ g g)) :=
+      tendsto_const_nhds.inner hwg
+    have h3 := tendsto_nhds_unique h2 h1
+    rw [real_inner_self_eq_norm_sq] at h3
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h3
+  refine ⟨A.symm g, ?_, by rw [A.apply_symm_apply, hg1]⟩
+  rw [hasDerivWithinAt_iff_tendsto_slope, Ici_diff_zero]
+  refine ((A.symm.continuous.tendsto g).comp hwg).congr fun t => ?_
+  rw [Function.comp_apply, hAw, slope_def_module, sub_zero, hγ0]
+
+/-- Along a Lipschitz curve, a linear functional grows at most at the a.e. rate of its
+derivative. -/
+theorem clm_sub_le {γ : ℝ → ℂ} {C : NNReal} {t M : ℝ} (ht : 0 ≤ t)
+    (hγ : LipschitzOnWith C γ (Icc 0 t)) (L : ℂ →L[ℝ] ℝ)
+    (h : ∀ᵐ s ∂(volume.restrict (Ioo 0 t)), L (deriv γ s) ≤ M) : L (γ t - γ 0) ≤ M * t := by
+  have hφ : LipschitzOnWith (‖L‖₊ * C) (fun s => L (γ s)) (uIcc 0 t) := by
+    rw [uIcc_of_le ht]
+    exact L.lipschitzWith.comp_lipschitzOnWith hγ
+  have hac := hφ.absolutelyContinuousOnInterval
+  have hd : ∀ᵐ s ∂(volume.restrict (Icc 0 t)), deriv (fun s => L (γ s)) s ≤ M := by
+    rw [← Measure.restrict_congr_set (Ioo_ae_eq_Icc (μ := volume))]
+    have hdiff := ae_restrict_of_ae_restrict_of_subset Ioo_subset_Icc_self
+      (hγ.ae_differentiableWithinAt_real measurableSet_Icc)
+    filter_upwards [h, hdiff, ae_restrict_mem measurableSet_Ioo] with s hs hsd hsm
+    have hs' := (hsd.differentiableAt (Icc_mem_nhds hsm.1 hsm.2)).hasDerivAt
+    exact (L.hasFDerivAt.comp_hasDerivAt s hs').deriv.trans_le hs
+  calc L (γ t - γ 0) = ∫ s in (0 : ℝ)..t, deriv (fun s => L (γ s)) s := by
+        rw [hac.integral_deriv_eq_sub, map_sub]
+    _ ≤ ∫ _ in (0 : ℝ)..t, M := intervalIntegral.integral_mono_ae_restrict ht
+        hac.intervalIntegrable_deriv intervalIntegrable_const hd
+    _ = M * t := by rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_comm]
+
+/-- **Speed at the start.** If the metric `‖B(w) ·‖` is continuous at `z`, a Lipschitz curve from
+`z` whose speed is at most one a.e. leaves `z` at most at unit speed for `B z`, to first order. -/
+theorem speed_of_continuousAt {B : ℂ → ℂ →L[ℝ] ℂ} {z : ℂ} {γ : ℝ → ℂ} {C : NNReal} {T : ℝ}
+    (hB : ContinuousAt B z) (hT : 0 < T) (hγ0 : γ 0 = z) (hγ : LipschitzOnWith C γ (Icc 0 T))
+    (hunit : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), ‖B (γ t) (deriv γ t)‖ ≤ 1) :
+    ∀ ε > 0, ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖B z (γ t - z)‖ ≤ (1 + ε) * t := by
+  intro ε hε
+  have hC : 0 < (C : ℝ) + 1 := by positivity
+  have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.le⟩
+  have hc : ContinuousWithinAt (fun s => B (γ s)) (Icc 0 T) 0 :=
+    ContinuousAt.comp_continuousWithinAt (by rwa [hγ0]) (hγ.continuousOn 0 h0)
+  obtain ⟨r, hr, hnear⟩ := Metric.continuousWithinAt_iff.1 hc (ε / (C + 1)) (div_pos hε hC)
+  filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
+    (eventually_lt_nhds (lt_min hr hT))] with t (ht0 : 0 < t) ht
+  have htr := ht.trans_le (min_le_left _ _)
+  have htT := ht.trans_le (min_le_right _ _)
+  set u := B z (γ t - z) with hu
+  have key : ((innerSL ℝ u).comp (B z)) (γ t - γ 0) ≤ ‖u‖ * (1 + ε) * t := by
+    refine clm_sub_le ht0.le (hγ.mono (Icc_subset_Icc_right htT.le)) _ ?_
+    filter_upwards [ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioo_right htT.le) hunit,
+      ae_restrict_mem measurableSet_Ioo] with s hs hsm
+    have hsT := hsm.2.trans htT
+    have h1 : ‖B (γ s) - B z‖ ≤ ε / (C + 1) := by
+      have := hnear ⟨hsm.1.le, hsT.le⟩ (by
+        rw [Real.dist_eq, sub_zero, abs_of_pos hsm.1]; exact hsm.2.trans htr)
+      rw [dist_eq_norm, hγ0] at this
+      exact this.le
+    have h2 : ‖deriv γ s‖ ≤ C := norm_deriv_le_of_lipschitzOn (Icc_mem_nhds hsm.1 hsT) hγ
+    have h3 : ‖B z (deriv γ s)‖ ≤ 1 + ε :=
+      calc ‖B z (deriv γ s)‖ = ‖B (γ s) (deriv γ s) - (B (γ s) - B z) (deriv γ s)‖ := by simp
+        _ ≤ ‖B (γ s) (deriv γ s)‖ + ‖(B (γ s) - B z) (deriv γ s)‖ := norm_sub_le _ _
+        _ ≤ 1 + ε / (C + 1) * C := add_le_add hs ((ContinuousLinearMap.le_opNorm _ _).trans
+            (mul_le_mul h1 h2 (norm_nonneg _) (by positivity)))
+        _ ≤ 1 + ε / (C + 1) * (C + 1) := by gcongr; linarith
+        _ = 1 + ε := by rw [div_mul_cancel₀ _ hC.ne']
+    exact (real_inner_le_norm u _).trans (mul_le_mul_of_nonneg_left h3 (norm_nonneg _))
+  have h4 : ((innerSL ℝ u).comp (B z)) (γ t - γ 0) = ‖u‖ * ‖u‖ := by
+    rw [hγ0, ContinuousLinearMap.comp_apply, ← hu, innerSL_apply_apply,
+      real_inner_self_eq_norm_mul_norm]
+  rcases (norm_nonneg u).eq_or_lt with h | h
+  · rw [← h]; positivity
+  · rw [h4, mul_assoc] at key
+    exact le_of_mul_le_mul_left key h
+
+/-- **Initial velocity in a continuous metric.** `exists_velocity` for a metric `‖A(w) ·‖` that is
+continuous at the starting point, and a Lipschitz curve whose speed is at most one a.e. -/
+theorem exists_velocity_of_continuousAt {A : ℂ → (ℂ ≃L[ℝ] ℂ)} {f : ℂ → ℝ} {z : ℂ}
+    {γ : ℝ → ℂ} {C : NNReal} {T : ℝ}
+    (hA : ContinuousAt (fun w => (A w : ℂ →L[ℝ] ℂ)) z) (hf : DifferentiableAt ℝ f z)
+    (hdual : ‖(fderiv ℝ f z).comp ((A z).symm : ℂ →L[ℝ] ℂ)‖ ≤ 1)
+    (hT : 0 < T) (hγ0 : γ 0 = z) (hγ : LipschitzOnWith C γ (Icc 0 T))
+    (hunit : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), ‖A (γ t) (deriv γ t)‖ ≤ 1)
+    (hdec : ∀ t ∈ Icc 0 T, f (γ t) = f z - t) :
+    ∃ v, HasDerivWithinAt γ v (Ici 0) 0 ∧ ‖A z v‖ = 1 :=
+  exists_velocity hf hdual hγ0 (speed_of_continuousAt hA hT hγ0 hγ hunit) (by
+    filter_upwards [Ioo_mem_nhdsGT hT] with t ht using hdec t ⟨ht.1.le, ht.2.le⟩)
+
+/-- **A fan from paths without assumed velocities.** The fields `v`, `hasDeriv`, `unit` and
+`disjoint` of a `GeodesicFan` follow from the others if the `f i` are differentiable at `z`, the
+paths leave `z` at most at unit speed to first order (see `speed_of_continuousAt`), and every
+`f i` changes at most at unit rate along every path. -/
+theorem fan_of_speed {n : ℕ} {A : ℂ ≃L[ℝ] ℂ} {f : ℕ → ℂ → ℝ} {z : ℂ} {T : ℕ → ℝ}
+    {γ : ℕ → ℝ → ℂ} (hf : ∀ i < n, DifferentiableAt ℝ (f i) z)
+    (T_pos : ∀ i < n, 0 < T i) (start : ∀ i < n, γ i 0 = z)
+    (speed : ∀ i < n, ∀ ε > 0, ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖A (γ i t - z)‖ ≤ (1 + ε) * t)
+    (dec : ∀ i < n, ∀ t ∈ Icc 0 (T i), f i (γ i t) = f i z - t)
+    (rate : ∀ i < n, ∀ j < n, ∀ a ∈ Icc 0 (T j), ∀ b ∈ Icc 0 (T j),
+      |f i (γ j a) - f i (γ j b)| ≤ |a - b|)
+    (cont : ∀ i < n, ContinuousOn (γ i) (Icc 0 (T i))) (mem_ball : ‖z‖ < 1)
+    (inside : ∀ i < n, ∀ t ∈ Ico 0 (T i), ‖γ i t‖ ≤ 1)
+    (finish : ∀ i < n, γ i (T i) = exp ((((i : ℝ) * (2 * π / n) : ℝ) : ℂ) * I))
+    (dual : ∀ i < n, ‖(fderiv ℝ (f i) z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1) :
+    Nonempty (GeodesicFan n A f z) := by
+  choose! v hv using fun i (hi : i < n) => exists_velocity (hf i hi) (dual i hi) (start i hi)
+    (speed i hi) (by
+      filter_upwards [Ioo_mem_nhdsGT (T_pos i hi)] with t ht using
+        dec i hi t ⟨ht.1.le, ht.2.le⟩)
+  exact ⟨{ T, γ, v, T_pos, start, dec, cont, mem_ball, inside, finish, dual
+           hasDeriv := fun i hi => (hv i hi).1
+           unit := fun i hi => (hv i hi).2
+           disjoint := disjoint_of_rate hf start (fun i hi => (hv i hi).1)
+             (fun i hi => (hv i hi).2) dec dual rate }⟩
+
+/-! ### From a fan to the gradients -/
 
 /-- **Initial direction.** A curve with right derivative `v ≠ 0` at its start `z` leaves `z`
 in the direction `e^{i arg v}`. -/

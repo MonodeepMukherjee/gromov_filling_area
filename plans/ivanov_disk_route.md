@@ -259,3 +259,15 @@ hemisphere computation (step 9) are NOT needed.
   exactly `2π` (`two_pi_attained`). `disjoint` comes from `disjoint_of_rate`, whose rate condition is
   the triangle inequality for angles (`rate_arc`). It says nothing about other metrics: the fan of a
   general Riemannian disk is still to be built.
+- 2026-12-25: **initial velocities are automatic** (`IvanovGeodesicFan`, new section). `exists_velocity`:
+  if `f` is differentiable at `z` with dual norm `≤ 1` and drops at unit rate along a curve with
+  `‖A (γ t - z)‖ ≤ (1 + o(1)) t`, the curve has a right derivative `v` at its start and `‖A v‖ = 1`.
+  (The difference quotients nearly maximise a functional of norm `≤ 1`, so they converge by strict
+  convexity.) `speed_of_continuousAt`: a Lipschitz curve with `‖A(γ t) γ'(t)‖ ≤ 1` a.e. satisfies the
+  speed bound where `A` is continuous (FTC for Lipschitz functions). `fan_of_speed`: a `GeodesicFan`
+  without `v`, `hasDeriv`, `unit`, `disjoint`. Tested on the flat disk and on a great circle of the
+  hemisphere (scratch files, not in the library).
+  Left for a Riemannian disk: (a) existence of shortest paths to the `pᵢ` in the closed disk;
+  (b) `fᵢ = d(pᵢ, ·)` with its circle-distance boundary values; (c) `dual` for a metric that varies:
+  `norm_fderiv_comp_symm_le` needs an exact `1`-Lipschitz bound in the frame of `z`, a distance
+  function only has `|f w - f z| ≤ (1 + o(1)) ‖A (w - z)‖`.
