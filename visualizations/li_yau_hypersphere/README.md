@@ -7,7 +7,7 @@ Gromov's filling area conjecture?
 **Answer.**
 
 - Every filling that lies in a round Sⁿ with a great circle as boundary has area ≥ 2π, **for every
-  genus and every n**. The proof is short (section 1), and 42 descents agree with it.
+  genus and every n**. This is proved in Lean 4 (section 1), and 42 descents agree with it.
 - This does **not** settle the conjecture: a general filling need not map to a sphere this way.
 - For the conformal classes of the Lawson surfaces, the Li–Yau bound on λ₁ · area is below 16π,
   while the bound for a general surface grows linearly with the genus.
@@ -23,18 +23,33 @@ M → Sⁿ, whose boundary goes once around a great circle C. Then area(M) ≥ 2
 Such an M in Sⁿ is one of Gromov's fillings: distances in M are at least distances in Sⁿ, and those
 equal arc length along C. So the boundary has no shortcut.
 
-**Proof.**
+**Proof.** Write a point of Sⁿ as (u, w), with u in the plane of C and w orthogonal to it.
 
-1. Let G be a random great (n−2)-sphere, and let L be its orthogonal 2-plane. Almost surely G misses
-   C, and projection to L maps C onto a loop of winding number ±1 around 0.
-2. If M missed G, projecting M to L and normalising would give a map M → S¹ of degree ±1 on ∂M. This
-   is impossible, also mod 2 when M is not orientable. So M meets G. In general position the
-   number of points is odd.
-3. By the Crofton formula, area(M) = 2π · E[number of points of M ∩ G]. The constant follows from the
-   hemisphere, which G meets exactly once. Hence area(M) ≥ 2π. A 1-Lipschitz map does not increase
-   area, which covers the general case. ∎
+1. The folding map (u, w) ↦ (u, |w|) goes to the upper hemisphere of S². It is 1-Lipschitz because
+   ||w| − |w′|| ≤ |w − w′|, and it fixes C.
+2. M cannot be retracted to its boundary, so the image of M must cover the whole hemisphere. If a
+   point were missing, pushing away from it would give a retraction.
+3. 1-Lipschitz maps do not increase area, and the hemisphere has area 2π. ∎
 
-This is standard integral geometry and I make no claim of novelty. It is **not** formalised in Lean.
+**Lean.** The statement and this proof are formalised in
+[`SphericalFilling.lean`](../../GromovFillingArea/SphericalFilling.lean), with only the three
+standard axioms.
+
+| Theorem | Content |
+| :--- | :--- |
+| `eight_le_muH_of_sphere_map` | `8 ≤ μH[2] M` (area ≥ 2π) for a filling with such a map to the unit sphere of any real inner product space, infinite dimension included |
+| `ofSphereMap` | surfaces in a sphere spanning a great circle are fillings: no boundary shortcut |
+| `eight_le_muH_of_mem_squares` | the bound when ∂M is a product of squares in π₁(M), the relation satisfied by compact surfaces of every genus |
+| `eight_le_muH_hemi` | the bound for the round hemisphere itself |
+
+The Lean theorems assume that relation (or the absence of a retraction) as a hypothesis; they do not
+derive it from the classification of surfaces.
+
+**Crofton view.** The picture and the crossing counts below use a second argument, not formalised: a
+random great (n−2)-sphere G almost surely links C, so it meets M an odd number of times, and
+area(M) = 2π · E[number of points of M ∩ G] ≥ 2π.
+
+I make no claim of novelty for the statement.
 
 **Experiment.** Hemispheres with 0 to 6 handles, randomly deformed in S³, S⁴ and S⁶, then area
 descent with the boundary fixed. All triangles are geodesic, so each step is an exact filling.

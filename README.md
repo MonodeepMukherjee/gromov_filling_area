@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`457 Lean modules` · `112,000+ lines` · `5,500+ theorems` · `0 sorry` · `0 axiom` ·
+`458 Lean modules` · `112,000+ lines` · `5,500+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 457 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 458 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -118,6 +118,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M12 | Blaschke–Santaló in the plane | $\lvert B\rvert\,\lvert B^\circ\rvert \le \pi^2$, sharp | **none**: every planar set | [`PlanarSantalo`](GromovFillingArea/PlanarSantalo.lean) `santalo` |
 | M13 | Other Finsler areas **break** the conjecture on disks | Busemann area → 0 (one-way metrics); Gromov mass → $\pi^2/2$ (reversible) | explicit families of disks | [`RandersBusemannCollapse`](GromovFillingArea/RandersBusemannCollapse.lean), [`RhombusDisk`](GromovFillingArea/RhombusDisk.lean) |
 | M14 | Handles do not make a Riemannian copy of a normed cell cheaper | sharp; twice the area for $\ell^1$ | piecewise flat surface of any genus, 1-Lipschitz extensions affine on faces | [`RiemannianCellPrice`](GromovFillingArea/RiemannianCellPrice.lean) |
+| M15 | Fillings inside a round hypersphere: **sharp, every genus** | $8$ (100%) | a 1-Lipschitz map to the unit sphere of an inner product space, boundary to a great circle | [`SphericalFilling`](GromovFillingArea/SphericalFilling.lean) `eight_le_muH_of_sphere_map` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -156,8 +157,9 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   have taken weeks.
 
 - **Fillings inside a round hypersphere satisfy the conjecture.** A surface of any genus in $S^n$ that
-  spans a great circle has area at least $2\pi$ (short Crofton proof, standard, not in Lean). 42
-  descents in $S^3$, $S^4$ and $S^6$ agree. General fillings need not embed this way. The same study
+  spans a great circle has area at least $2\pi$. Proved in Lean 4 for every $n$
+  ([`SphericalFilling`](GromovFillingArea/SphericalFilling.lean)). 42 descents in $S^3$, $S^4$ and
+  $S^6$ agree. General fillings need not embed this way. The same study
   computes Li–Yau conformal volumes of Lawson surfaces and flat tori, with 3D models. See
   [visualizations/li_yau_hypersphere](visualizations/li_yau_hypersphere/README.md).
 
@@ -274,7 +276,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **457** (112,529 lines, ~5,800 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **458** (112971 lines, ~5,800 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -395,7 +397,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (457 modules) |
+| `GromovFillingArea/` | the Lean 4 library (458 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

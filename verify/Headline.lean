@@ -25,6 +25,7 @@ import GromovFillingArea.PlanarSantalo
 import GromovFillingArea.RiemannianCellPrice
 import GromovFillingArea.RhombusDisk
 import GromovFillingArea.RandersBusemannCollapse
+import GromovFillingArea.SphericalFilling
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -230,6 +231,19 @@ example {V : Type*} {S : RiemannianCell.OrientedSurface V} (m : RiemannianCell.F
 #print axioms RhombusDisk.massArea_lt_two_pi
 #print axioms RhombusDisk.arc_le_of_path
 #print axioms RiemannianCell.two_mul_abs_polyArea_le_area
+
+/-- **Sharp bound for fillings inside a round hypersphere, any genus and any dimension:** a filling
+with a `1`-Lipschitz map to the unit sphere of a real inner product space `E` that takes the
+boundary to the great circle through the orthonormal vectors `e₁, e₂` has `8 ≤ μH[2](M)`. -/
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F : IsometricFilling M)
+    {e₁ e₂ : E} (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0) {f : M → E}
+    (hf : LipschitzWith 1 f) (hS : ∀ x, ‖f x‖ = 1)
+    (hbd : ∀ t : ℝ, f (F.ι (t : Circle2Pi)) = Real.cos t • e₁ + Real.sin t • e₂) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  SphericalFilling.eight_le_muH_of_sphere_map F h₁ h₂ h hf hS hbd
+
+#print axioms SphericalFilling.eight_le_muH_of_sphere_map
+#print axioms SphericalFilling.eight_le_muH_of_mem_squares
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 
