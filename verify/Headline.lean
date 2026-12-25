@@ -14,7 +14,7 @@ import GromovFillingArea.IsodiametricPlane
 import GromovFillingArea.PuCrofton
 import GromovFillingArea.CLZUnconditional
 import GromovFillingArea.IvanovPolarDisk
-import GromovFillingArea.IvanovAreaFromPaths
+import GromovFillingArea.IvanovGeodesicFan
 import GromovFillingArea.FinslerPLFilling
 import GromovFillingArea.SquareHemisphere
 import GromovFillingArea.CalibrationGapN7
@@ -65,12 +65,16 @@ example (F : IsometricFilling M) (Φ : ℂ → M) (lam : ℂ → ℝ)
 
 /-- **(4) Ivanov's sharp bound for disk models, conditional on shortest-path fans.** A metric
 `‖A(z) ·‖` on the unit disk in polar box coordinates `chart (θ, r) = (1 - r) e^{iθ}`: if the
-Lipschitz functions `f n i` take circle-distance boundary values and at a.e. point admit a
-`ShortestFan` (disjoint unit-speed shortest arcs to `n` boundary points in cyclic order), then
-the area `∫ det A · (1 - r)` is at least `2π`. The fan is a hypothesis, not proved. -/
-example (A : ℂ → (ℂ →L[ℝ] ℂ))
+Lipschitz functions `f n i` take circle-distance boundary values and at a.e. point `z` admit a
+`GeodesicFan`, then the area `∫ det A · (1 - r)` is at least `2π`.
+
+The fan is a hypothesis, not proved. It consists of a path from `z` to each of `n` equally spaced
+boundary points `pᵢ`, in the closed disk, with initial velocity `vᵢ` of length `‖A(z) vᵢ‖ = 1`,
+along which `f n i` drops at unit rate. Paths with `vᵢ ≠ vⱼ` meet only at `z`, and `f n i` has
+dual norm at most one at `z`. -/
+example (A : ℂ → (ℂ ≃L[ℝ] ℂ))
     (hA : ∀ᵐ x ∂(volume.restrict IvanovPolar.box),
-      IvanovFrameOrder.IsPositive (A (IvanovPolarChart.chart x)))
+      IvanovFrameOrder.IsPositive (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ))
     {K : NNReal} (f : ℕ → ℕ → ℂ → ℝ)
     (hL : ∀ n, 2 ≤ n → ∀ i ≤ n, LipschitzWith K (f n i))
     (hb : ∀ n, 2 ≤ n → ∀ i ≤ n, ∀ θ ∈ Icc 0 (2 * Real.pi),
@@ -78,15 +82,16 @@ example (A : ℂ → (ℂ →L[ℝ] ℂ))
         IvanovPeriodic.cdist (θ - i * (2 * Real.pi / n)))
     (hfn : ∀ n, 2 ≤ n → f n n = f n 0)
     (hfan : ∀ n, 2 ≤ n → ∀ᵐ x ∂(volume.restrict IvanovPolar.box), x.2 ∈ Ioo (0 : ℝ) 1 →
-      ∃ Ae : ℂ ≃L[ℝ] ℂ, (Ae : ℂ →L[ℝ] ℂ) = A (IvanovPolarChart.chart x) ∧
-        IvanovAreaFromPaths.ShortestFan n Ae (f n) (IvanovPolarChart.chart x))
+      Nonempty (IvanovGeodesicFan.GeodesicFan n (A (IvanovPolarChart.chart x)) (f n)
+        (IvanovPolarChart.chart x)))
     (hρ : IntegrableOn (fun x : ℝ × ℝ =>
-      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x)) * (1 - x.2)) IvanovPolar.box) :
+      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ) * (1 - x.2))
+      IvanovPolar.box) :
     2 * Real.pi ≤ ∫ x in IvanovPolar.box,
-      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x)) * (1 - x.2) :=
-  IvanovAreaFromPaths.two_pi_le_area_of_paths A hA f hL hb hfn hfan hρ
+      IvanovCyclicAssembly.detC (A (IvanovPolarChart.chart x) : ℂ →L[ℝ] ℂ) * (1 - x.2) :=
+  IvanovGeodesicFan.two_pi_le_area_of_geodesics A hA f hL hb hfn hfan hρ
 
-#print axioms IvanovAreaFromPaths.two_pi_le_area_of_paths
+#print axioms IvanovGeodesicFan.two_pi_le_area_of_geodesics
 
 /-! ### Finsler metrics and square-celled surfaces, in every genus
 

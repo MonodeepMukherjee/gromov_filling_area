@@ -241,7 +241,7 @@ hemisphere computation (step 9) are NOT needed.
 - 2026-12-25: (a) done: `PlanarMobius.dir_order_at_closed` (`PlanarMobiusRim`) is `dir_order_at`
   without `hin`. `IvanovGeodesicFan.hgrad_of_fan` uses it: `GeodesicFan.inside` is now `‖γ‖ ≤ 1`
   and `‖z‖ < 1` is the field `mem_ball`, so `two_pi_le_area_of_geodesics` allows paths along the
-  rim. Still open-disk only: `ShortestFan` / `hgrad_at` (headline (4)).
+  rim. Still open-disk only: `ShortestFan` / `hgrad_at`.
 - 2026-12-25: (b) done: `dir_order`, `dir_order_at` and `dir_order_at_closed` ask only arcs with
   different initial directions to be disjoint; arcs with the same direction are ordered by comparing
   both with a third one (`PlanarDirOrder.order_of_dir_ne`). `GeodesicFan.disjoint` now only concerns
@@ -249,3 +249,7 @@ hemisphere computation (step 9) are NOT needed.
   at most at unit rate along every `γⱼ`, paths `i` and `j` meet at equal parameters, so `fᵢ` drops at
   unit rate along `γⱼ` too and `fderiv_eq_frame` gives `v i = v j`
   (`IvanovGeodesicFan.disjoint_of_rate`).
+- 2026-12-25: headline (4) is now `IvanovGeodesicFan.two_pi_le_area_of_geodesics`;
+  `two_pi_le_area_of_paths` (`ShortestFan`) stays in the library. Left for a Riemannian disk: build
+  the `GeodesicFan` a.e., i.e. existence of shortest paths to the `pᵢ` with a unit initial velocity,
+  and `fᵢ = d(pᵢ, ·)` with its circle-distance boundary values.

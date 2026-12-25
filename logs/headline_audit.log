@@ -3,7 +3,7 @@
 'ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'IvanovAreaFromPaths.two_pi_le_area_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IvanovGeodesicFan.two_pi_le_area_of_geodesics' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinslerPL.htArea_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareHemisphere.isLeast_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CalibrationGapN7.calibration_le' depends on axioms: [propext, Classical.choice, Quot.sound]

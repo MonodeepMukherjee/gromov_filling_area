@@ -1308,13 +1308,22 @@ and `ρ = K(1−λ)/K(λ)`, where `λ` is the cross-ratio of the branch points' 
 
 ## Ivanov disk route: sharp `2π` for disk models from shortest-path fans (2026-12-22)
 
-`IvanovAreaFromPaths.two_pi_le_area_of_paths` (headline (4), standard axioms only): for a
-metric `‖A(z)·‖` on the unit disk with positive invertible frame a.e., Lipschitz functions
-`f n i` with circle-distance boundary values, and a.e. a `ShortestFan` (disjoint unit-speed
-shortest arcs from the point to `n` boundary points in cyclic order, along which `f n i`
-drops at unit speed, with dual norm `≤ 1`), the area `∫ det A · (1 - r) ≥ 2π`. The former
-analytic hypothesis `hgrad` is now derived (`IvanovGradFromPaths.hgrad_at`). This is
-conditional: constructing the fan for an actual Riemannian disk (shortest paths, their
-non-crossing, boundary values from the isometric boundary) is not formalized. The statement
-for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure, not a new
-result.
+`IvanovGeodesicFan.two_pi_le_area_of_geodesics` (headline (4) since 2026-12-25, standard axioms
+only): for a metric `‖A(z)·‖` on the unit disk with invertible frame, positive a.e., Lipschitz
+functions `f n i` with circle-distance boundary values, and a.e. a `GeodesicFan` (paths from the
+point to `n` equally spaced boundary points, with unit initial velocity, along which `f n i`
+drops at unit speed, with dual norm `≤ 1`), the area `∫ det A · (1 - r) ≥ 2π`. The paths may run
+along the boundary circle. Only paths with different initial velocities have to be disjoint, and
+`disjoint_of_rate` proves this where the `f n i` are differentiable and change at most at unit
+rate along every path, as distance functions do. The former analytic hypothesis `hgrad` is
+derived from the fan (`hgrad_of_fan`).
+
+This is conditional: constructing the fan for an actual Riemannian disk (existence of shortest
+paths with unit initial velocity, boundary values from the isometric boundary) is not formalized.
+The statement for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure,
+not a new result.
+
+The first version of headline (4), `IvanovAreaFromPaths.two_pi_le_area_of_paths`, is still in the
+library. It asks for the unit-speed drop only near the point, but its `ShortestFan` needs fully
+disjoint arcs inside the open disk. Shortest paths can violate that, for example on a spherical
+cap larger than a hemisphere (paper argument in `plans/ivanov_disk_route.md`).
