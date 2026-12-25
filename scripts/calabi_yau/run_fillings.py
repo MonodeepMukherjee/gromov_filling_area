@@ -337,8 +337,26 @@ def merge():
         p.with_suffix(".npz").unlink()
 
 
+def largest_valid(S, g, tol, lo, hi, steps=9):
+    """The filling with the largest c in [lo, hi] whose shortcut ratio stays within tol."""
+    def at(c):
+        r = S.filling(g, c, n_src=60)
+        good = r.get("chi_D") == 1 and r.get("n_loops") == 1 and r.get("S", 9) <= tol
+        return r if good else None
+
+    best = at(lo)
+    for _ in range(steps if best else 0):
+        mid = 0.5 * (lo + hi)
+        r = at(mid)
+        if r:
+            lo, best = mid, r
+        else:
+            hi = mid
+    return best
+
+
 def refine():
-    """Re-measure the best disks on other meshes (centres moved to the nearest vertex)."""
+    """Re-measure the best disks on other meshes, and with stricter shortcut tolerances."""
     from scipy.spatial import cKDTree
     base = curve.Mesh(NMESH)
     rows = []
@@ -355,7 +373,17 @@ def refine():
             rows.append({"n": n, "metric": metric, "R": r["R"], "S": r["S"], "L": r["L"],
                          "area": r["area"], "chi_D": r["chi_D"]})
             print(rows[-1], flush=True)
-    (OUT / "refinement.json").write_text(json.dumps(rows, indent=1))
+    tols = []
+    for metric, (foci, c) in disks.items():
+        S, _ = surface_for(base, metric)
+        g = disk_function(S.dist_from, foci, 0.0)
+        for tol in (1.002, 1.005, TOL):
+            best = largest_valid(S, g, tol, c - 0.4, c + 0.02)
+            tols.append({"metric": metric, "tol": tol, "R": best and best["R"],
+                         "S": best and best["S"], "L": best and best["L"]})
+            print(tols[-1], flush=True)
+    (OUT / "refinement.json").write_text(json.dumps({"meshes": rows, "tolerance": tols},
+                                                    indent=1))
 
 
 def main():
