@@ -152,31 +152,39 @@ def balls():
         pr = Fd[met]["best_ball_profile"]
         r = np.array([p["r"] for p in pr])
         R = np.array([p["R"] if p["R"] is not None else np.nan for p in pr])
-        v = np.array([p["valid"] for p in pr])
-        a.plot(r, R, ":", color=c, lw=1.5)
-        a.plot(np.where(v, r, np.nan), np.where(v, R, np.nan), "-", color=c, lw=2.6)
-        last = np.flatnonzero(v).max()
+        # the scan's bisection gives the largest valid radius more finely than this profile
+        b0 = min(Fd[met]["balls"], key=lambda q: q["R"])
+        ok = r < b0["r_star"]
         name = "Fubini–Study" if met == "FS" else "Ricci-flat K3"
-        a.annotate(f"{name}: last valid R = {R[last]:.2f}", (r[last], R[last]),
-                   xytext=(8, 14), textcoords="offset points", color=INK, fontsize=10)
+        a.plot(np.r_[b0["r_star"], r[~ok]], np.r_[b0["R"], R[~ok]], ":", color=c, lw=1.8)
+        a.plot(np.r_[r[ok], b0["r_star"]], np.r_[R[ok], b0["R"]], "-", color=c, lw=2.6,
+               label=name)
+        a.plot(b0["r_star"], b0["R"], "o", color=c, ms=10, mec=INK, mew=1.5, zorder=5)
+        a.annotate(f"r = {b0['r_star']:.2f}, R = {b0['R']:.2f}", (b0["r_star"], b0["R"]),
+                   xytext=(16, 16) if met == "FS" else (-12, -20), textcoords="offset points",
+                   color=INK, fontsize=10, ha="left" if met == "FS" else "right")
     a.axhline(1, color=INK, lw=1)
     a.text(0.12, 1.08, "hemisphere: R = 1", color=MUTED, fontsize=9.5)
     a.set_yscale("log")
     a.set_xlabel("radius r of the removed disk")
     a.set_ylabel("R (log scale)")
     a.set_title("Best centre: solid = valid filling, dotted = has a shortcut")
+    a.legend(loc="upper right")
     a.grid(alpha=0.5, which="both")
     b = ax[1]
     data = [[x["R"] for x in Fd[m]["balls"]] for m in ("FS", "CY")]
     for i, (d, c) in enumerate(zip(data, (BLUE, ORANGE))):
         y = np.random.default_rng(i).uniform(-0.18, 0.18, len(d)) + i
         b.scatter(d, y, s=40, color=c, edgecolor=BG, lw=1, zorder=3)
-        b.text(min(d), i + 0.28, f"min {min(d):.2f}", color=INK, fontsize=10)
+        q = int(np.argmin(d))
+        b.annotate(f"min {d[q]:.2f}", (d[q], y[q]), xytext=(-10, 0),
+                   textcoords="offset points", color=INK, fontsize=10, ha="right", va="center")
     b.set_yticks([0, 1], ["Fubini–Study", "Ricci-flat K3"])
     b.axvline(1, color=INK, lw=1)
     b.set_xlim(0, None)
     b.set_xlabel("R at the largest valid radius")
     b.set_title("All 36 centres")
+    b.set_ylim(-0.45, 1.45)
     b.grid(alpha=0.5, axis="x")
     fig.savefig(VIS / "06_ball_fillings.png")
     plt.close(fig)
@@ -214,7 +222,7 @@ def search():
             b.text(v * 1.04, y, f"{v:.2f}", va="center", color=INK, fontsize=10)
     b.set_yticks(range(3), [k[1] for k in kinds])
     b.set_xscale("log")
-    b.set_xlim(1, 60)
+    b.set_xlim(1, 160)
     b.set_xlabel("best valid R (log scale from the conjectured floor, 1)")
     b.set_title("By shape of the removed disk")
     b.grid(alpha=0.5, axis="x")

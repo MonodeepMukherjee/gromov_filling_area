@@ -128,12 +128,10 @@ def hanson(m, a=math.pi / 4):
     return np.nan_to_num(pts, posinf=0, neginf=0), big
 
 
-def clipped(m, a=math.pi / 4, faces=None, cell=None, point=None, extra=None):
+def clipped(m, a=math.pi / 4, cell=None, point=None, extra=None):
     """The part max(|X|, |Y|) < CUT of the slice, cut along a smooth curve, with colours."""
     pts, big = hanson(m, a)
     fk = (big[m.F] < 1e2).all(1) & (big[m.F].min(1) < CUT)
-    if faces is not None:
-        fk &= faces
     pd = poly(pts, m.F[fk])
     pd.point_data["big"] = big
     if cell is not None:
@@ -423,7 +421,8 @@ def models():
     B, mb = np.load(RES / "fillings_best.npz"), mesh(36)
     f = disk_function(fl.Surface(mb, B["CY_el"]).dist_from, B["CY_disk"],
                       float(B["CY_disk_c"]))
-    tri_model(clipped(mb, faces=(f[mb.F] >= 0).all(1), point=ramp(HEAT, f / 1.8)),
+    body = clipped(mb, point=ramp(HEAT, f / 1.8), extra=f)
+    tri_model(body.clip_scalar(scalars="f", value=0.0, invert=False),
               out / "k3_best_filling.glb", True)
     sph = pv.Sphere(radius=1, theta_resolution=120, phi_resolution=80)
     P = np.asarray(sph.points)

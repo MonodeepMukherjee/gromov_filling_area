@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`522 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
+`523 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 522 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 523 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -165,6 +165,17 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
 
+- **Calabi–Yau calibrations: they certify the hemisphere, but cannot cover every filling.** In the
+  Ricci-flat Eguchi–Hanson space the hemisphere is a complex curve, and the Kähler form gives area
+  $\ge 2\pi$ for every oriented surface in it with the same boundary. Using this for a general filling needs
+  a map there that does not stretch distances and wraps the boundary round the equator. Some fillings of
+  every genus have no such map, to that space or to a round sphere; the key step is in Lean
+  ([`KahlerCalibration`](GromovFillingArea/KahlerCalibration.lean)). Inside a K3 surface with a
+  numerically optimised Ricci-flat metric, the cheapest genus-3 filling found has 3.54 times the
+  hemisphere's area. See [visualizations/calabi_yau](visualizations/calabi_yau/README.md).
+
+  ![A genus-3 complex curve in a K3 surface](visualizations/calabi_yau/01_k3_slice.png)
+
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
   77.6%. Surfaces whose rim runs several times round the circle need only 93.4% of $2\pi$ per turn,
@@ -276,7 +287,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **522** (128,285 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **523** (128,472 lines, ~6,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -397,7 +408,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (522 modules) |
+| `GromovFillingArea/` | the Lean 4 library (523 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

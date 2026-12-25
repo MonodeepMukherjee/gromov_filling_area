@@ -112,6 +112,27 @@ def test_landscape_is_symmetric_and_attained_at_the_hemisphere():
     assert np.nanmax(Q) == pytest.approx(1)
 
 
+@pytest.mark.parametrize("eps", [0.1, 0.5, PI / 3])
+def test_wheel_has_no_shortcut_and_no_place_on_the_sphere(eps):
+    """Section 5 of the write-up: a circle, a point x, and six edges of the lengths below."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    a = np.array([PI / 2, PI / 2 - eps, PI / 2, PI / 2, PI / 2 + eps, PI / 2])
+    n = 360                                                  # boundary points; node n is x
+    i = np.r_[np.arange(n), np.full(6, n)]
+    j = np.r_[(np.arange(n) + 1) % n, np.arange(6) * n // 6]
+    w = np.r_[np.full(n, 2 * PI / n), a]
+    D = dijkstra(coo_matrix((w, (i, j)), shape=(n + 1, n + 1)).tocsr(), directed=False)
+    k = np.abs(np.arange(n)[:, None] - np.arange(n)[None, :])
+    assert D[:n, :n] == pytest.approx(np.minimum(k, n - k) * 2 * PI / n, abs=1e-9)
+    assert D[n, np.arange(6) * n // 6] == pytest.approx(a)
+    # every point y of the unit sphere is too far from one of the six points
+    th, ph = np.meshgrid(np.linspace(0, 2 * PI, 721), np.linspace(-PI / 2, PI / 2, 361))
+    cos = np.cos(ph)[..., None] * np.cos(th[..., None] - np.arange(6) * PI / 3)
+    excess = (np.arccos(np.clip(cos, -1, 1)) - a).max(-1)
+    assert excess.min() > eps / 4
+
+
 def test_wirtinger_samples():
     for n in (1, 2, 4):
         assert gh.kahler_angles(n, 5000)["max_abs"] <= 1 + 1e-12
