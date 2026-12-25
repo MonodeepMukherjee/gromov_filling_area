@@ -284,3 +284,23 @@ hemisphere computation (step 9) are NOT needed.
   lengths should give the length bound directly, and its circle-distance boundary values are the
   hypothesis that the boundary has no shortcuts. (a) needs compactness (Arzelà–Ascoli) and lower
   semicontinuity of length.
+- 2026-12-25: (b) done: **distance functions and their boundary values** (`IvanovDiskDistance`, new
+  module). `diskDist A p q` is the infimum of `∫ ‖A(η) η'‖` over Lipschitz curves `η` from `p` to `q`
+  in the closed disk, for `A` continuous there. It is symmetric, satisfies the triangle inequality
+  (curves are reversed and joined) and lies between two multiples of the Euclidean distance.
+  `IsCurve.abs_diskDist_sub_le` is the length bound `hlen` of `fan_of_shortest`. `diskDist_circle`: if
+  the boundary has speed `≤ 1` and antipodal boundary points have distance `≥ π`, then
+  `d(e^{iα}, e^{iβ}) = cdist (β - α)`. `IsCurve.abs_sub_le_len`: a function that changes at unit rate
+  to first order at every point changes along a curve at most by its length; this is the way to bound
+  `diskDist` from below for a concrete metric. `two_pi_le_area_of_shortest_paths`:
+  `2π ≤ ∫ det A · (1 - r)` from these assumptions and the existence of shortest paths (`hshort`).
+  Tested in scratch files: `diskDist` is the Euclidean distance for the flat metric. On the hemisphere
+  it is the great-circle distance to the boundary points, and every hypothesis of
+  `two_pi_le_area_of_shortest_paths` holds.
+  Left for a metric that is continuous on the closed disk: only (a), the hypothesis `hshort`. Paper
+  argument, not in Lean: take curves from `z` to `p` of length at most `d + 1/k`, `d = d(p, z)`, and
+  parametrise them by length (for every `s`, choose a time at which the length so far is `s`). They
+  are `1`-Lipschitz for `diskDist`, hence uniformly Lipschitz for the Euclidean distance
+  (`exists_mul_norm_sub_le_diskDist`). Arzelà–Ascoli gives a limit curve on `[0, d]` from `z` to `p`
+  that is `1`-Lipschitz for `diskDist`. Its speed is `≤ 1` a.e., because
+  `‖A z (w - z)‖ ≤ (1 + o(1)) d(z, w)` as `w → z`.

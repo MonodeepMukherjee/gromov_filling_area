@@ -204,6 +204,7 @@ public import GromovFillingArea.IvanovAreaFromPaths
 public import GromovFillingArea.IvanovCyclicAE
 public import GromovFillingArea.IvanovCyclicAssembly
 public import GromovFillingArea.IvanovCyclicFromDistance
+public import GromovFillingArea.IvanovDiskDistance
 public import GromovFillingArea.IvanovDistanceGradient
 public import GromovFillingArea.IvanovFrameGradient
 public import GromovFillingArea.IvanovGradFromPaths

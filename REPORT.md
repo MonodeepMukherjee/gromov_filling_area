@@ -1336,10 +1336,18 @@ The dual-norm condition need not be assumed either. It holds where the metric is
 shortest paths to the boundary points and functions that change along every Lipschitz curve at
 most by its length, as distance functions do.
 
-This is conditional: constructing the fan for an actual Riemannian disk (existence of shortest
-paths, distance functions with the boundary values of an isometric boundary) is not formalized.
-The statement for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure,
-not a new result.
+The distance functions and their boundary values need not be assumed either.
+`IvanovDiskDistance` (2026-12-25, standard axioms only) defines the distance `diskDist A` of a
+metric that is continuous on the closed disk, as the infimum of the lengths of Lipschitz curves.
+It changes along every curve at most by the length of the curve (`IsCurve.abs_diskDist_sub_le`).
+If the boundary circle has speed at most one and antipodal boundary points are at least `π` apart,
+then any two boundary points are as far apart as on the circle (`diskDist_circle`). This gives
+`two_pi_le_area_of_shortest_paths`: the area of such a metric is at least `2π`, if every point of
+the open disk is joined to every boundary point by a shortest path in the closed disk.
+
+This is still conditional: the existence of these shortest paths is not formalized. The statement
+for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure, not a new
+result.
 
 The first version of headline (4), `IvanovAreaFromPaths.two_pi_le_area_of_paths`, is still in the
 library. It asks for the unit-speed drop only near the point, but its `ShortestFan` needs fully
