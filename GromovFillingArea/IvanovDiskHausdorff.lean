@@ -5,8 +5,11 @@ Authors: Monodeep
 -/
 module
 
-public import GromovFillingArea.ConformalHemisphereFilling
+public import GromovFillingArea.AntipodalRadius
+public import GromovFillingArea.BrouwerDiskFilling
+public import GromovFillingArea.ConformalEightBound
 public import GromovFillingArea.HausdorffNormalization
+public import GromovFillingArea.HemisphereWitness
 public import GromovFillingArea.IvanovHemisphere
 public import GromovFillingArea.IvanovShortestPaths
 public import GromovFillingArea.PuConformalEight
@@ -30,9 +33,10 @@ need not be conformal to the round one.
 * `exists_positive_frame`: a continuous frame can be made positive without changing lengths, by
   rotations and a reflection. So the bound does not need `IsPositive`.
 * `two_pi_le_lintegral_det`: Ivanov's bound `2π ≤ ∫ |det A|`, as an ordinary integral.
-* `eight_le_muH_of_isometricFilling`: **an isometric filling `M` of the circle with a disk chart
-  that runs along the boundary by arc length has `8 ≤ μH[2](M)`.** The conditions on the boundary
-  in `two_pi_le_lintegral_det` follow from the isometry of the boundary circle.
+* `IsDiskChart.eight_le_muH_of_arclength`: `8 ≤ μH[2](M)` if `M` contains an isometric circle of
+  length `2π` and the chart runs along it by arc length. The conditions on the boundary in
+  `two_pi_le_lintegral_det` follow from the isometry. `IvanovDiskBoundary` removes the condition on
+  the speed and proves the bound for isometric fillings of the circle.
 * `DiskSpace A hA`: the closed unit disk with the distance `diskDist A`, as a metric space.
   `DiskSpace.filling`: it is an isometric filling of the circle if the boundary has speed at most
   one and antipodal boundary points have distance at least `π`.
@@ -600,45 +604,26 @@ theorem of_dist_eq (hA : ContinuousOn (fun w => (A w : ℂ →L[ℝ] ℂ)) (clos
       neg_sub, norm_sub_rev w₁ w₂, abs_le]
     exact ⟨by linarith, by linarith⟩
 
-end IsDiskChart
-
-/-! ### Isometric fillings of the circle -/
-
-variable [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
-
-/-- **Gromov's bound for disks: `8 ≤ μH[2](M)`.** Let `M` be an isometric filling of the circle of
-length `2π`. Suppose that `M` has a chart `Φ` by the closed unit disk in which the distance is, to
-first order, a continuous metric `‖A(z) ·‖`, and that `Φ` runs along the boundary by arc length,
-`Φ (e^{iθ}) = ι θ`. Then `8 ≤ μH[2](M)`, that is, `M` has area at least `2π`.
-
-The metric need not be conformal to the round one, and nothing is assumed about shortest paths. -/
-theorem eight_le_muH_of_isometricFilling (F : IsometricFilling M) (h : IsDiskChart A Φ)
-    (hbdry : ∀ θ : ℝ, Φ (Circle.exp θ) = F.ι (θ : Circle2Pi)) :
+/-- **`8 ≤ μH[2]` if the chart runs along the boundary by arc length.** Let `ι` be an isometric
+circle of length `2π` in `M`, and let `Φ (e^{iθ}) = ι θ`. Then `8 ≤ μH[2](M)`. -/
+theorem eight_le_muH_of_arclength [MeasurableSpace M] [BorelSpace M] {ι : Circle2Pi → M}
+    (hι : Isometry ι) (h : IsDiskChart A Φ)
+    (hbdry : ∀ θ : ℝ, Φ (Circle.exp θ) = ι (θ : Circle2Pi)) :
     (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) := by
   refine h.eight_le_muH (fun s t => ?_) fun p hp => ?_
-  · rw [← Circle.coe_exp, ← Circle.coe_exp, hbdry, hbdry, F.isometry_ι.dist_eq, dist_eq_norm,
+  · rw [← Circle.coe_exp, ← Circle.coe_exp, hbdry, hbdry, hι.dist_eq, dist_eq_norm,
       ← AddCircle.coe_sub]
     exact QuotientAddGroup.norm_mk_le_norm
-  · have h1 := ConformalHemisphereFilling.dist_ι_antipodal F (arg p + π / 2)
-    have hp1 : ((Circle.exp (arg p + π / 2 - π / 2) : Circle) : ℂ) = p := by
-      have := norm_mul_exp_arg_mul_I p
-      rw [hp, ofReal_one, one_mul] at this
-      rw [Circle.coe_exp, add_sub_cancel_right, this]
-    have hp2 : ((Circle.exp (arg p + π / 2 + π / 2) : Circle) : ℂ) = -p := by
-      rw [show arg p + π / 2 + π / 2 = arg p + π / 2 - π / 2 + π by ring, Circle.exp_add,
-        Circle.coe_mul, hp1, Circle.coe_exp, exp_pi_mul_I, mul_neg_one]
-    rw [← hbdry, ← hbdry, hp1, hp2] at h1
+  · have hp1 : ((Circle.exp (arg p) : Circle) : ℂ) = p := by
+      have h1 := norm_mul_exp_arg_mul_I p
+      rwa [hp, ofReal_one, one_mul, ← Circle.coe_exp] at h1
+    have hp2 : ((Circle.exp (arg p + π) : Circle) : ℂ) = -p := by
+      rw [Circle.exp_add, Circle.coe_mul, hp1, Circle.coe_exp, exp_pi_mul_I, mul_neg_one]
+    have h1 := circle2Pi_dist_add_pi (arg p : Circle2Pi)
+    rw [← AddCircle.coe_add, ← hι.dist_eq, ← hbdry, ← hbdry, hp1, hp2] at h1
     exact h1.ge
 
-/-- **Gromov's bound for a disk with its own distance.** The same for a filling whose distance is
-the distance `diskDist A` of a continuous metric on the closed unit disk, the infimum of the
-lengths of the curves in the disk. -/
-theorem eight_le_muH_of_dist_eq (F : IsometricFilling M)
-    (hA : ContinuousOn (fun w => (A w : ℂ →L[ℝ] ℂ)) (closedBall 0 1))
-    (hΦ : ∀ z w : ℂ, ‖z‖ ≤ 1 → ‖w‖ ≤ 1 → dist (Φ z) (Φ w) = diskDist A z w)
-    (hbdry : ∀ θ : ℝ, Φ (Circle.exp θ) = F.ι (θ : Circle2Pi)) :
-    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
-  eight_le_muH_of_isometricFilling F (.of_dist_eq hA hΦ) hbdry
+end IsDiskChart
 
 end Chart
 
@@ -737,6 +722,16 @@ def filling (hunit : ∀ θ : ℝ, ‖A (exp (θ * I)) (exp (θ * I) * I)‖ ≤
       have h := norm_mul_exp_arg_mul_I z
       rwa [mem_sphere_zero_iff_norm.1 hz, ofReal_one, one_mul, ← Hemisphere.toCircle_coe] at h
 
+/-- The identity as a chart of the disk. Points outside the disk are sent to its centre. -/
+def chart (hA : ContinuousOn (fun w => (A w : ℂ →L[ℝ] ℂ)) (closedBall 0 1)) (w : ℂ) :
+    DiskSpace A hA :=
+  if h : ‖w‖ ≤ 1 then ⟨w, h⟩ else ⟨0, norm_zero.trans_le zero_le_one⟩
+
+theorem chart_of_norm_le {w : ℂ} (hw : ‖w‖ ≤ 1) : chart hA w = ⟨w, hw⟩ := dite_eq_left hw
+
+theorem isDiskChart_chart : IsDiskChart A (chart hA) :=
+  .of_dist_eq hA fun z w hz hw => by rw [chart_of_norm_le hz, chart_of_norm_le hw, dist_def]
+
 /-- **Gromov's bound for every continuous metric on the disk.** Let `‖A(w) ·‖` be a continuous
 metric on the closed unit disk. If the boundary circle has speed at most one, and antipodal
 boundary points have distance at least `π`, then the disk with the distance of this metric has
@@ -744,15 +739,9 @@ boundary points have distance at least `π`, then the disk with the distance of 
 `filling`. -/
 theorem eight_le_muH (hunit : ∀ θ : ℝ, ‖A (exp (θ * I)) (exp (θ * I) * I)‖ ≤ 1)
     (hanti : ∀ p : ℂ, ‖p‖ = 1 → π ≤ diskDist A p (-p)) :
-    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set (DiskSpace A hA)) := by
-  classical
-  set Φ : ℂ → DiskSpace A hA := fun w =>
-    if h : ‖w‖ ≤ 1 then ⟨w, h⟩ else ⟨0, norm_zero.trans_le zero_le_one⟩ with hΦ
-  have hval : ∀ w : ℂ, ∀ hw : ‖w‖ ≤ 1, Φ w = ⟨w, hw⟩ := fun w hw => dite_eq_left hw
-  refine eight_le_muH_of_dist_eq (Φ := Φ) (filling hunit hanti) hA (fun z w hz hw => ?_)
-    fun θ => ?_
-  · rw [hval z hz, hval w hw, dist_def]
-  · rw [hval _ (Circle.norm_coe _).le]
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set (DiskSpace A hA)) :=
+  isDiskChart_chart.eight_le_muH_of_arclength (isometry_rim hunit hanti) fun θ => by
+    rw [chart_of_norm_le (Circle.norm_coe _).le]
     exact DiskSpace.ext (Hemisphere.toCircle_coe θ).symm
 
 end DiskSpace
@@ -761,7 +750,7 @@ end DiskSpace
 
 /-- **The round hemisphere has a disk chart**, the stereographic one, and the chart runs along the
 boundary by arc length (`PuConformalEight.hemiOf_exp`). So the hypotheses of
-`eight_le_muH_of_isometricFilling` can be met. -/
+`IsDiskChart.eight_le_muH_of_arclength` can be met. -/
 theorem hemi_isDiskChart : IsDiskChart IvanovHemisphere.frame PuConformalEight.hemiOf where
   continuousOn := by
     have h : (fun w => (IvanovHemisphere.frame w : ℂ →L[ℝ] ℂ)) =

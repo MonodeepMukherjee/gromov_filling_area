@@ -68,9 +68,9 @@ E. Higher-genus reduction: Chambers' (1+2G/π) factor plus Ambi's systole bound 
 F. Disk case done in Lean: finish uniformization-free proof (Ivanov's cyclic-order
    gradient argument) to remove the `no_boundary_retraction`/conformal hypotheses. Not a
    breakthrough but closes the genus-0 story.
-   DONE (2026-12-25): `IvanovDiskHausdorff.DiskSpace.eight_le_muH` gives `8 ≤ μH[2]` for every
-   metric that is continuous on the closed disk, and `eight_le_muH_of_isometricFilling` for every
-   `IsometricFilling` with a disk chart that runs along the boundary by arc length.
+   DONE (2026-12-25): `IvanovDiskBoundary.eight_le_muH_of_isometricFilling` gives `8 ≤ μH[2]` for
+   every `IsometricFilling` by a disk with a metric that is continuous up to the boundary,
+   conformal or not.
 
 ## Caveats
 - All numbers above are from abstracts/search snippets and one paper's HTML; no proof was

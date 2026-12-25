@@ -1,8 +1,8 @@
 # Route F: the disk case `2π ≤ Area` via distance-function 1-forms (Ivanov)
 
-Status (2026-12-25): done. `8 ≤ μH[2]` is proved in Lean for every metric that is continuous on the
-closed disk (`IvanovDiskHausdorff.DiskSpace.eight_le_muH`); see the last entries of the log below.
-Listed as route F in `breakthrough_routes_2026-12.md`.
+Status (2026-12-25): done. `8 ≤ μH[2]` is proved in Lean for every isometric filling by a disk with a
+metric that is continuous up to the boundary (`IvanovDiskBoundary.eight_le_muH_of_isometricFilling`);
+see the last entries of the log below. Listed as route F in `breakthrough_routes_2026-12.md`.
 
 Status (2026-12-13): PDF checked in full (see "PDF check" below); step 8 done in Lean.
 
@@ -330,12 +330,21 @@ hemisphere computation (step 9) are NOT needed.
   `1 - r` is the ordinary integral over the disk. `exists_positive_frame`: a continuous frame can be
   made positive by rotations and a reflection, so `two_pi_le_lintegral_det` no longer asks for
   `IsPositive`. `IsDiskChart A Φ`: the distance of `M` is `‖A(z) ·‖` to first order at every `z` of the
-  closed disk, for two points near `z`. `eight_le_muH_of_isometricFilling`: an `IsometricFilling` with
-  such a chart and `Φ (e^{iθ}) = ι θ` has `8 ≤ μH[2]`. `DiskSpace`: the disk with the distance
+  closed disk, for two points near `z`. `IsDiskChart.eight_le_muH_of_arclength`: if `ι` is an isometric
+  circle in `M` and `Φ (e^{iθ}) = ι θ`, then `8 ≤ μH[2](M)`. `DiskSpace`: the disk with the distance
   `diskDist A` is an example (`DiskSpace.filling`, `DiskSpace.eight_le_muH`), and so is the round
   hemisphere (`hemi_isDiskChart`). Tested in a scratch file on a stretched hemisphere that is not
   conformal.
-  Not done: a chart that runs along the boundary at another speed. On paper, let `s ↦ s + m(s)` be the
-  angle after arc length `s`. Then `H(w) = w exp(i |w|² m(arg w))` is a `C¹` diffeomorphism of the
-  closed disk (its angular derivative is `1 + r² m' > 0`), and `Φ ∘ H` runs along the boundary by arc
-  length. Headline (4) is still the version with fans.
+  Left: a chart that runs along the boundary at another speed.
+- 2026-12-25: **any speed along the boundary** (`IvanovDiskBoundary`, new module).
+  `eight_le_muH_of_isometricFilling`: an `IsometricFilling` with a disk chart that maps the unit circle
+  bijectively onto the boundary circle has `8 ≤ μH[2]`. `exists_angle`: lift of the boundary circle
+  through the covering `ℝ → Circle`, `Φ (e^{iτ(s)}) = ι(s)`. `injective_angle`: `τ` has no local extrema,
+  so it is monotone; `angle_add_two_pi`: `τ(s + 2π) = τ(s) + 2π`. `hasDerivAt_angle`: `τ' = 1 / speed`,
+  from the first-order metric alone. `twist k w = w e^{i k(w)}` with `k = spread m`, `m(s) = τ(s) - s`,
+  cut off near the centre: `C¹`, injective, and its derivative is invertible, because the derivative of
+  `k` along circles is a multiple in `[0, 1]` of `m' > -1`. `isDiskChart_comp`: `Φ ∘ twist k` is a disk
+  chart, and it runs along the boundary by arc length. Tested in a scratch file on a chart of the
+  hemisphere with boundary speed `1 + cos(s) / 2`.
+  Not done: headline (4) is still the version with fans; the upper bound `μH[2] ≤ 8` for the round
+  hemisphere; that a smooth Riemannian disk has a chart by the closed unit disk (standard).
