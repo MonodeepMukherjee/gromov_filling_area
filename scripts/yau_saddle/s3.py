@@ -169,6 +169,22 @@ def soft_modes(X, F, width):
     return U[:, abs(lam - 2) < width]
 
 
+def bordered(K, Z, r):
+    """The d with K d + Z mu = r and Z^T d = 0, for a symmetric K of any signature."""
+    try:
+        f = Factor(K)
+    except ArithmeticError:                                # a pivot is almost zero
+        B = bmat([[K, csc_matrix(Z)], [csc_matrix(Z.T), None]], format='csc')
+        return splu(B).solve(np.concatenate([r, np.zeros(Z.shape[1])]))[:len(r)]
+    A = f.solve(Z)
+    d, mu, S = np.zeros(len(r)), np.zeros(Z.shape[1]), Z.T @ A
+    for _ in range(2):                                     # the second round removes rounding errors
+        y = f.solve(r - K @ d - Z @ mu)
+        nu = np.linalg.solve(S, Z.T @ (y + d))
+        d, mu = d + y - A @ nu, mu + nu
+    return d
+
+
 def newton(X, F, iters=40, tol=1e-11, step=.3, soft=0.0, verbose=False):
     """Newton's method for a minimal surface of any index. Returns (X, history of |2H|).
 
@@ -185,9 +201,7 @@ def newton(X, F, iters=40, tol=1e-11, step=.3, soft=0.0, verbose=False):
             print(f'   |2H| = {res:.3e}   rotational part {rot:.1e}')
         if res < tol or (len(hist) > 2 and res < 1e-8 and res > .3 * hist[-2]):
             break
-        K = second_variation(X, F, D)
-        B = bmat([[K, csc_matrix(Z)], [csc_matrix(Z.T), None]], format='csc')
-        d = splu(B).solve(np.concatenate([-r, np.zeros(Z.shape[1])]))[:len(X)]
+        d = bordered(second_variation(X, F, D), Z, -r)
         t = min(1.0, step / max(abs(d).max(), 1e-300))
         while True:
             Y = unit(X + t * d[:, None] * D)
@@ -314,14 +328,15 @@ def laplace(X, F, k=12):
                 violations=inertia_perp(L - 2 * M, M @ C))
 
 
-def jacobi(X, F, k=0):
+def jacobi(X, F, k=0, wide=8):
     """Morse index and nullity of the area functional.
 
     With the unit normal N, |A|^2 is twice the area ratio of N to X, so the second variation is
     L - 2 (M_X + M_N). The rotations span six (or fewer) null directions; they are projected out,
-    so `index` is an exact inertia count on their complement. `soft` lists the smallest |sigma - 2|
-    among the remaining eigenvalues of L f = sigma (M_X + M_N) f: the count is trustworthy when it
-    is well above the mesh error."""
+    so `index` is an exact inertia count on their complement. `near` lists sigma - 2 for the
+    remaining eigenvalues of L f = sigma (M_X + M_N) f closest to the threshold, about `wide` many,
+    and `soft` is the smallest of them: the count is trustworthy when it is well above the mesh
+    error."""
     D = normals(X, F)
     L, M = stiffness(X, F), mass(X, F) + mass(X, F, flat_areas(D, F))
     Z = killing(X, D)
@@ -331,15 +346,27 @@ def jacobi(X, F, k=0):
     sig = np.linalg.eigvalsh(Z.T @ (L @ Z))
     s = sig.mean()
     out = dict(index=inertia_perp(L - s * M, M @ Z), killing=Z.shape[1])
-    m = Z.shape[1] + 8
+    m = Z.shape[1] + wide
     lam, U = near(L, M, m, s)
     q, _ = np.linalg.qr(U.T @ (M @ Z))
     w, V = np.linalg.eigh(np.eye(m) - q @ q.T)
     e = np.linalg.eigvalsh(V[:, w > .5].T @ (lam[:, None] * V[:, w > .5])) * 2 / s
-    out['soft'] = float(e[np.argmin(abs(e - 2))] - 2)
+    out['near'] = e - 2
+    out['soft'] = float(out['near'][np.argmin(abs(e - 2))])
     if k:
         out['sigma'], out['modes'] = spectrum(L, M, k)
     return out
+
+
+def index_limit(a, b, ratio=2.0):
+    """The index extrapolated to infinitely fine meshes. a and b are results of `jacobi` on two
+    meshes, b being `ratio` times finer; the eigenvalues near the threshold converge like h^2.
+    Returns (index, extrapolated sigma - 2 near the threshold)."""
+    p, q = (o['index'] - int((o['near'] < 0).sum()) for o in (a, b))
+    lo, hi = max(p, q), min(p + len(a['near']), q + len(b['near']))
+    x, y = a['near'][lo - p:hi - p], b['near'][lo - q:hi - q]
+    z = (ratio ** 2 * y - x) / (ratio ** 2 - 1)
+    return lo + int((z < 0).sum()), z
 
 
 def near(L, M, k, s):
@@ -350,6 +377,22 @@ def near(L, M, k, s):
 
 
 # ---------------------------------------------------------------- topology
+
+def subdivide(X, F):
+    """Every triangle is cut into four; the new vertices are midpoints on the sphere."""
+    E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1)
+    E, i = np.unique(E, axis=0, return_inverse=True)
+    a, b, c = i.reshape(3, -1) + len(X)
+    f, g, h = F.T
+    return unit(np.concatenate([X, X[E[:, 0]] + X[E[:, 1]]])), np.concatenate(
+        [np.c_[f, a, c], np.c_[g, b, a], np.c_[h, c, b], np.c_[a, b, c]])
+
+
+def finer(X, F):
+    """The same minimal surface on the subdivided mesh."""
+    X, F = subdivide(X, F)
+    return newton(X, F)[0], F
+
 
 def genus(F):
     e = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1), axis=0,

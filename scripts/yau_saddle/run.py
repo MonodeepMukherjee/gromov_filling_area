@@ -28,8 +28,8 @@ import limits
 import saddles
 import towers
 import vortex as V
-from s3 import (Factor, crossings, flat_areas, genus, jacobi, laplace, mass, residual, spectrum,
-                stiffness)
+from s3 import (Factor, crossings, finer, flat_areas, genus, index_limit, jacobi, laplace, mass,
+                residual, spectrum, stiffness)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT, MESH = ROOT / 'results' / 'yau_saddle', ROOT / 'build' / 'yau_saddle'
@@ -48,19 +48,35 @@ def keep(name, X, F, **extra):
     np.savez_compressed(MESH / f'{name}.npz', X=X, F=F.astype(np.int32), **extra)
 
 
-def test(name, X, F, index=True, k=14):
-    """Everything that is recorded about one closed surface."""
-    s = laplace(X, F, k)
-    out = dict(genus=genus(F), vertices=len(X), area=float(flat_areas(X, F).sum()),
-               coord=float(s['coord'].mean()), perp=float(s['perp']), violations=s['violations'],
-               first=float(s['lam'][1]))
-    if index:
-        j = jacobi(X, F)
-        out |= dict(index=j['index'], killing=j['killing'], soft=j['soft'])
-    if len(X) < 90000:
+def survey(name, coarse, fine, ratio=2.0):
+    """Everything that is recorded about one closed surface, from two meshes (X, F) of it.
+
+    `area`, `perp` and `index` are extrapolated to infinitely fine meshes; `perp_mesh`, `coord`,
+    `first`, `violations` and `crossings` are read off the finer mesh. `margin` is the distance of
+    the extrapolated Jacobi eigenvalue closest to the threshold: near 0 the index is unsure."""
+    A, S, J = [], [], []
+    for X, F in (coarse, fine):
+        A.append(flat_areas(X, F).sum())
+        S.append(laplace(X, F, 14))
+        J.append(jacobi(X, F, wide=20))
+    s, up = S[1], lambda x, y: float((ratio ** 2 * y - x) / (ratio ** 2 - 1))
+    index, near = index_limit(*J, ratio)
+    out = dict(genus=genus(F), vertices=len(X), area=up(*A), perp=up(*(q['perp'] for q in S)),
+               perp_mesh=float(s['perp']), coord=float(s['coord'].mean()), first=float(s['lam'][1]),
+               violations=s['violations'], index=index, margin=float(near[abs(near).argmin()]),
+               index_mesh=[j['index'] for j in J], rotations=J[1]['killing'])
+    if len(X) < 160000:
         out['crossings'] = crossings(X, F)
     keep(name, X, F, fun=s['fun'], lam=s['lam'])
     return out
+
+
+def persist(name, X, F, size=30000):
+    """The survey of a surface that was found on a coarse mesh. It has to survive refinement."""
+    old = X, F
+    while len(X) < size:
+        old, (X, F) = (X, F), finer(X, F)
+    return survey(name, old, (X, F)) | dict(residual=residual(X, F)[0])
 
 
 def report(tag, o, t):
@@ -74,7 +90,7 @@ MIRRORS = [('A3xA1', (0, 3), 14, 24), ('A3xA1', (1, 3), 14, 24), ('B3xA1', (2, 3
            ('A4', (0, 3), 12, 20), ('A4', (0, 2), 12, 20), ('D4', (0, 1), 10, 18),
            ('B4', (0, 1), 8, 14), ('B4', (0, 3), 8, 14), ('B4', (0, 2), 8, 14),
            ('F4', (0, 1), 5, 9), ('F4', (0, 3), 5, 9), ('F4', (0, 2), 5, 9),
-           ('H4', (0, 1), 3, 5), ('H4', (0, 3), 3, 5), ('H4', (0, 2), 3, 5)]
+           ('H4', (0, 1), 4, 6), ('H4', (0, 3), 4, 6), ('H4', (0, 2), 4, 6)]
 
 
 def mirror_disk(name, ab, n):
@@ -90,34 +106,33 @@ def mirror_disk(name, ab, n):
 def mirrors():
     rows = []
     for name, ab, n0, n1 in MIRRORS:
-        t, G, rec = time.time(), C.group(name), dict(group=name, separates=ab)
-        A = []
+        t, G = time.time(), C.group(name)
+        meshes = []
         for n in (n0, n1):
             X, F, rim, extra = mirror_disk(name, ab, n)
-            A.append((n, len(G) * flat_areas(X, F).sum()))
-            Y, T = C.assemble(X, F, rim, G)
-            if n == n0:
-                rec['perp_coarse'] = float(laplace(Y, T, 14)['perp'])
-        rec |= test(f'mirror_{name}_{ab[0]}{ab[1]}', Y, T, index=len(Y) < 60000) | extra
-        (a, x), (b, y) = A
-        rec['area'] = float((b * b * y - a * a * x) / (b * b - a * a))     # extrapolated in 1/n^2
-        rec['order'], rec['predicted_genus'] = len(G), C.topology(name, ab, len(G))
+            meshes.append(C.assemble(X, F, rim, G))
+        rec = dict(group=name, separates=ab, order=len(G),
+                   predicted_genus=C.topology(name, ab, len(G)))
+        rec |= survey(f'mirror_{name}_{ab[0]}{ab[1]}', *meshes, n1 / n0) | extra
         rows.append(rec)
         report(f'{name} {ab}', rec, t)
         save('mirrors', rows)
 
 
+SOLIDS = dict(tetrahedron=(8, 12), octahedron=(6, 9), cube=(7, 10), cuboctahedron=(10, 14),
+              icosahedron=(4, 6), dodecahedron=(4, 6), icosidodecahedron=(4, 6))
+
+
 def polyhedra():
     rows = []
-    for ((name, j), solid), n in zip(hopf.NAMES.items(), (12, 9, 10, 8, 4, 4, 4)):
-        t = time.time()
-        A = [(m, hopf.surface(name, j, m)) for m in (max(4, 2 * n // 3), n)]
-        Y, T, o = A[1][1]
+    for (name, j), solid in hopf.NAMES.items():
+        t, (n0, n1) = time.time(), SOLIDS[solid]
+        (*a, _), (*b, o) = (hopf.surface(name, j, n) for n in (n0, n1))
+        P = D.sites(name, j)[:, :3]
+        energy, index, flat = saddles.classify(P)
         rec = dict(solid=solid, N=o['N'], patches=o['patches'], residual=o['residual'],
-                   perp_coarse=float(laplace(*A[0][1][:2], 14)['perp']) if n > 4 else None)
-        rec |= test(f'hopf_{solid}', Y, T, index=len(Y) < 60000)
-        fine = hopf.surface(name, j, 2 * n)[2]['area']
-        rec['area'] = float((4 * fine - o['area']) / 3)
+                   energy=energy, index_of_energy=index, flat=flat)
+        rec |= survey(f'hopf_{solid}', a, b, n1 / n0)
         rows.append(rec)
         report(solid, rec, t)
         save('hopf', rows)
@@ -140,7 +155,7 @@ def vortices(sizes=(3, 4, 5, 6, 7, 8)):
                 X, F = V.start(V.homogeneous(it['points']), h, 44 + 4 * max(0, N - 6))
                 assert genus(F) == (N - 1) ** 2, 'the grid is too coarse for the topology'
                 X, F, _ = V.relax(X, F, h)
-                rec |= test(f'vortex_{N}_{i}', X, F) | dict(residual=residual(X, F)[0])
+                rec |= persist(f'vortex_{N}_{i}', X, F)
             except (AssertionError, ArithmeticError, RuntimeError, ValueError) as e:
                 rec['failed'] = str(e)
             rows.append(rec)
@@ -163,7 +178,7 @@ def weighted(cases=None):
                 res, R, grow = V.scale(a, b, p, q, h)[0]
                 X, F = V.start(V.weighted(a, b, p, q, R, grow), h)
                 X, F, _ = V.relax(X, F, h, soft=soft)
-                rec |= test(f'weighted_{a}{b}_{p}_{q}', X, F) | dict(residual=residual(X, F)[0])
+                rec |= persist(f'weighted_{a}{b}_{p}_{q}', X, F)
                 rec.pop('failed', None)
                 break
             except (AssertionError, ArithmeticError, RuntimeError, ValueError, IndexError) as e:

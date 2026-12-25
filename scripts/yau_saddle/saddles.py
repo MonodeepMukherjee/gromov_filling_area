@@ -112,6 +112,12 @@ def modes(p):
     return B, ev, U
 
 
+def classify(p):
+    """Energy, index, and number of flat directions beyond the three rotations."""
+    ev = modes(p)[1]
+    return energy(p), int((ev < -1e-4).sum()), int((abs(ev) <= 1e-4).sum()) - 3
+
+
 def key(p):
     return np.sort(np.linalg.norm(p[:, None] - p[None], axis=-1)[np.triu_indices(len(p), 1)])
 
@@ -129,9 +135,8 @@ class Landscape:
         for i, it in enumerate(self.items):                # loose in the points: a degenerate
             if abs(e - it['energy']) < 1e-7 and abs(k - it['key']).max() < 1e-2:   # minimum is
                 return i                                   # found only to low accuracy
-        _, ev, _ = modes(p)
-        self.items.append(dict(points=p, key=k, energy=e, index=int((ev < -1e-4).sum()),
-                               flat=int((abs(ev) <= 1e-4).sum()) - 3))
+        e, index, flat = classify(p)
+        self.items.append(dict(points=p, key=k, energy=e, index=index, flat=flat))
         return len(self.items) - 1
 
     def explore(self, starts=40, seed=0):
