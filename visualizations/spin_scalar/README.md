@@ -45,6 +45,8 @@ coordinates are not formalised.
 
 ![Map](04_curvature_systole_map.png)
 
+The map shows genus 1 to 3; genus 4 and 5 have K below −4.
+
 **For a counterexample** this means: it has curvature above 1 somewhere, or a non-contractible loop shorter than
 4 arcsin(√κ)/√κ, where κ = max K. That is 2π for κ = 1, 4 for κ = 0 and 3.53 for κ = −1. If its rim is a geodesic, it
 also has curvature below −(2g − 1) somewhere.
@@ -86,11 +88,13 @@ the rim has no shortcut.
 | 2 | 9 (all) | 1.8849 | -1.592 | 1.220 | 2.442 |
 | 3 | 88 | 1.7113 | -2.922 | 1.429 | 2.745 |
 | 4 | 40 | 1.7415 | -4.019 | 0.917 | 3.135 |
+| 5 | 16 | 1.7263 | -5.213 | 0.619 | 3.716 |
 
 - Every value is an **upper bound** for the cheapest surface of its kind, not a proven minimum. Six of the nine genus 2
-  gluings end at the same surface. Genus 3 and 4 use random samples of the gluings.
+  gluings end at the same surface. Genus 3 to 5 use random samples of the gluings.
 - In genus 1 the symmetric torus solves a cubic: 4c³ − 4c² − 3c + 2 = 0 with c = cosh(πk/3), which gives 2.0418.
-- Handles do make constant-curvature fillings cheaper at first. None comes near the hemisphere.
+- Handles make constant-curvature fillings cheaper up to genus 3. From genus 3 to 5 the values stay between 1.71 and 1.74, and
+  genus 5 below genus 4 shows that the samples there are too small to settle the order. None comes near the hemisphere.
 - The half-disc bound of section 2 is weak on these surfaces because they have short loops.
 - Shortcuts are tested through all common perpendiculars of the rim with itself, by a closed formula, and again on a
   120 × 120 grid of rim points.

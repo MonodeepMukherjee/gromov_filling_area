@@ -40,7 +40,7 @@ def test_genus_two_gluings_are_complete():
     assert len({hx.random_gluing(2, rng) for _ in range(300)}) == 9 == len(load(2))
 
 
-@pytest.mark.parametrize("g", [1, 2, 3, 4])
+@pytest.mark.parametrize("g", [1, 2, 3, 4, 5])
 def test_stored_surfaces_are_fillings(g):
     rows = load(g)
     for r in rows:

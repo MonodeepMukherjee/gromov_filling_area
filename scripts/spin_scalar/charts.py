@@ -78,7 +78,7 @@ def curvature_map(R):
          "Horizontal: largest curvature K on the surface. Vertical: length of the shortest loop that "
          "cannot be shrunk. Colour: area guaranteed by the half disc.\nAbove the white curve the "
          "conjecture holds in every genus. A counterexample has to lie below it, or have K > 1 "
-         "somewhere.")
+         "somewhere. Diamonds: cheapest constant-curvature fillings found.")
     x = np.linspace(-4, 2, 700); y = np.linspace(0, 7.4, 600); X, Y = np.meshgrid(x, y)
     Z = bound(X, Y) / 2 / PI
     levels = np.concatenate([np.linspace(0, 1, 11), np.geomspace(1.25, 32, 14)])
@@ -92,8 +92,8 @@ def curvature_map(R):
     ax.plot(1, 2 * PI, "o", ms=10, color="white", mec=PAGE, mew=2)
     ax.annotate("K ≤ 1 and loops ≥ 2π", (1, 2 * PI), (12, -4), textcoords="offset points",
                 weight="bold")
-    ax.annotate("K ≤ 0: loops ≥ 4", (0, 4), (34, -52), textcoords="offset points", weight="bold",
-                arrowprops=dict(arrowstyle="-", color="white"))
+    ax.annotate("K ≤ 0: loops ≥ 4", (0, 4), (-150, 62), textcoords="offset points",
+                color="#0b0b0b", weight="bold", arrowprops=dict(arrowstyle="-", color="#0b0b0b"))
     ax.annotate("K ≤ −1: loops ≥ 3.53", (-1, float(threshold(-1.))), (-215, 34),
                 textcoords="offset points", color="#0b0b0b", weight="bold",
                 arrowprops=dict(arrowstyle="-", color="#0b0b0b"))
