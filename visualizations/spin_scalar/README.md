@@ -45,7 +45,7 @@ coordinates are not formalised.
 
 ![Map](04_curvature_systole_map.png)
 
-The map shows genus 1 to 3; genus 4 and 5 have K below −4.
+The diamonds are the surfaces of section 5 in genus 1 to 3; genus 4 and 5 have K below −4.
 
 **For a counterexample** this means: it has curvature above 1 somewhere, or a non-contractible loop shorter than
 4 arcsin(√κ)/√κ, where κ = max K. That is 2π for κ = 1, 4 for κ = 0 and 3.53 for κ = −1. If its rim is a geodesic, it

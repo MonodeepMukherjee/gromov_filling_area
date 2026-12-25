@@ -78,7 +78,7 @@ def curvature_map(R):
          "Horizontal: largest curvature K on the surface. Vertical: length of the shortest loop that "
          "cannot be shrunk. Colour: area guaranteed by the half disc.\nAbove the white curve the "
          "conjecture holds in every genus. A counterexample has to lie below it, or have K > 1 "
-         "somewhere. Diamonds: cheapest constant-curvature fillings found.")
+         "somewhere.")
     x = np.linspace(-4, 2, 700); y = np.linspace(0, 7.4, 600); X, Y = np.meshgrid(x, y)
     Z = bound(X, Y) / 2 / PI
     levels = np.concatenate([np.linspace(0, 1, 11), np.geomspace(1.25, 32, 14)])
