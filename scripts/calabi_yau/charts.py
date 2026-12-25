@@ -251,7 +251,10 @@ def eh_disks():
     b.axhline(1, color=INK, lw=1)
     b.set_xlabel("x (centres at ∓1)")
     b.set_ylabel("shortcut ratio S (valid needs S ≤ 1)")
-    b.set_title("Worst boundary pair: arc / path through the disk")
+    b.set_title("Worst sampled geodesic: boundary arc / path")
+    b.text(0.98, 0.97, "For x < 0 the boundary also curves towards the disk,\n"
+           "so very short chords (not sampled) beat it as well.", color=MUTED, fontsize=9.5,
+           ha="right", va="top", transform=b.transAxes)
     b.grid(alpha=0.5)
     fig.savefig(VIS / "09_eguchi_hanson_disks.png")
     plt.close(fig)
