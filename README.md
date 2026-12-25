@@ -108,7 +108,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M2 | Topological disks via Brouwer | $\pi^2/2$ | topological disk; no-retraction proved in Lean | [`BrouwerDiskFilling`](GromovFillingArea/BrouwerDiskFilling.lean) |
 | M3 | Lipschitz anchors | $16\pi^2/27 \approx 5.85$ (73%) | Lipschitz parametrization; no area formula needed | [`LipschitzSixteenPiSq`](GromovFillingArea/LipschitzSixteenPiSq.lean) |
 | M4 | $N$-anchor Brunn–Minkowski | $2\pi^2/3 \approx 6.58$ (82%) | Lipschitz parametrization | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) |
-| M5 | Chen–Li–Zhong route, unconditional | $56\zeta(3)/\pi^2 \approx 6.82$ (85%) | injective Lipschitz param. + isometric Euclidean embedding + boundary class a square in π₁ | [`CLZUnconditional`](GromovFillingArea/CLZUnconditional.lean) `clz_hausdorff_bound` |
+| M5 | Chen–Li–Zhong route, unconditional | $56\zeta(3)/\pi^2 \approx 6.82$ (85%) | injective Lipschitz param. + isometric Euclidean embedding + boundary class a product of squares in π₁ (true for every compact surface) | [`CLZUnconditional`](GromovFillingArea/CLZUnconditional.lean) `clz_hausdorff_bound` |
 | M6 | **Pu via Crofton: sharp** | $8$ (100%), with stability and rigidity | conformal to the round hemisphere | [`PuCrofton`](GromovFillingArea/PuCrofton.lean), [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) `eight_le_muH_of_conformal_hemisphere` |
 | M7 | Planar isodiametric inequality | removes a hypothesis from the $2\pi \to \mu H^2 \ge 8$ bridge | — | [`IsodiametricPlane`](GromovFillingArea/IsodiametricPlane.lean) |
 | M8 | Area-deficit conservation law | exact identity | — | [`CapDeficitIdentity`](GromovFillingArea/CapDeficitIdentity.lean) |
@@ -269,7 +269,7 @@ restates the headline theorems with every hypothesis visible, and closes each re
 the library theorem. It also `#check`s and `#print axioms` every milestone.
 [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails the build unless each
 milestone depends only on Lean's three standard axioms. Gaps are stated openly. For example,
-M9 still assumes the `CyclicFamily` input, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a square in π₁.
+M9 still assumes the `CyclicFamily` input, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a product of squares in π₁.
 
 ## 4. How the prover fails and recovers
 

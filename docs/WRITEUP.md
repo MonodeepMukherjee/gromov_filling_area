@@ -62,7 +62,7 @@ numerics ──propose route/constant──▶ LLM prover ──edit .lean──
 | $\pi^2/2$ | **every** isometric filling, all genera, no smoothness | 62% |
 | $16\pi^2/27$ | Lipschitz-parametrized | 73% |
 | $2\pi^2/3$ | Lipschitz-parametrized (Brunn–Minkowski over $N$ anchors) | 82% |
-| $56\zeta(3)/\pi^2$ | Riemannian-parametrized, isometric embedding, boundary a square in π₁ (Chen–Li–Zhong route) | 85% |
+| $56\zeta(3)/\pi^2$ | Riemannian-parametrized, isometric embedding, boundary a product of squares in π₁ (Chen–Li–Zhong route) | 85% |
 | $8$ | conformal to the round hemisphere (Pu via a Crofton formula), with stability and rigidity | 100% |
 
 **Statement fidelity.** A formal proof is only worth as much as its statement. I wrote
