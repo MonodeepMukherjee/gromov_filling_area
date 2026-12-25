@@ -292,6 +292,7 @@ public import GromovFillingArea.PlanarDirOrder
 public import GromovFillingArea.PlanarHausdorffUpper
 public import GromovFillingArea.PlanarIsodiametric
 public import GromovFillingArea.PlanarMobius
+public import GromovFillingArea.PlanarMobiusRim
 public import GromovFillingArea.PlanarPolarBody
 public import GromovFillingArea.PlanarProjectionBound
 public import GromovFillingArea.PlanarSantalo
