@@ -247,5 +247,5 @@ hemisphere computation (step 9) are NOT needed.
   both with a third one (`PlanarDirOrder.order_of_dir_ne`). `GeodesicFan.disjoint` now only concerns
   `v i ≠ v j`. For minimisers it is automatic where the `fᵢ` are differentiable: if every `fᵢ` changes
   at most at unit rate along every `γⱼ`, paths `i` and `j` meet at equal parameters, so `fᵢ` drops at
-  unit rate along `γⱼ` too and `fderiv_eq_frame` gives `v i = v j` (checked in Lean, not in the
-  library yet).
+  unit rate along `γⱼ` too and `fderiv_eq_frame` gives `v i = v j`
+  (`IvanovGeodesicFan.disjoint_of_rate`).

@@ -22,11 +22,13 @@ At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of cur
   for `fᵢ = d(pᵢ, ·)`;
 * a right derivative `vᵢ` at `0` of `g`-length one, `‖A vᵢ‖ = 1`;
 * `γᵢ` stays in the closed disk, so it may run along the circle, and reaches `pᵢ` at time `Tᵢ`;
-* if `vᵢ ≠ vⱼ`, then `γᵢ` and `γⱼ` are disjoint after the start
-  (`IvanovSplice.meet_only_at_start` is the metric argument for this); paths with the same
-  initial velocity may share a segment;
+* if `vᵢ ≠ vⱼ`, then `γᵢ` and `γⱼ` are disjoint after the start; paths with the same initial
+  velocity may share a segment;
 * `fᵢ` has dual `g`-norm at most one at `z` (it is `1`-Lipschitz for the metric).
 
+* `disjoint_of_rate`: the disjointness follows from the other conditions if the `fᵢ` are
+  differentiable at `z` and change at most at unit rate along every `γⱼ`, as distance functions
+  do (`IvanovSplice.meet_only_at_start` is the same argument in a metric space).
 * `tendsto_dir`: a curve with right derivative `v ≠ 0` leaves its start in direction
   `e^{i arg v}`.
 * `hgrad_of_fan`: a fan gives the `hgrad` conclusion at `z`. The arcs `t ↦ γᵢ (Tᵢ t)` feed
@@ -70,6 +72,66 @@ structure GeodesicFan (n : ℕ) (A : ℂ ≃L[ℝ] ℂ) (f : ℕ → ℂ → ℝ
   disjoint : ∀ i < n, ∀ j < n, v i ≠ v j →
     ∀ s ∈ Ioc 0 (T i), ∀ t ∈ Ioc 0 (T j), γ i s ≠ γ j t
   dual : ∀ i < n, ‖(fderiv ℝ (f i) z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1
+
+/-- Two curves from `z` along which `f` drops at unit rate have the same initial velocity. -/
+theorem velocity_unique {A : ℂ ≃L[ℝ] ℂ} {f : ℂ → ℝ} {z v w : ℂ} {γ η : ℝ → ℂ}
+    (hf : DifferentiableAt ℝ f z) (hdual : ‖(fderiv ℝ f z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1)
+    (hv : ‖A v‖ = 1) (hw : ‖A w‖ = 1) (hγ0 : γ 0 = z) (hη0 : η 0 = z)
+    (hγ : HasDerivWithinAt γ v (Ici 0) 0) (hη : HasDerivWithinAt η w (Ici 0) 0)
+    (hγf : ∀ᶠ t in 𝓝[Ici 0] (0 : ℝ), f (γ t) = f z - t)
+    (hηf : ∀ᶠ t in 𝓝[Ici 0] (0 : ℝ), f (η t) = f z - t) : v = w := by
+  have e : ∀ u, inner ℝ (A v) (A u) = inner ℝ (A w) (A u) := fun u => by
+    have h1 := IvanovFrameGradient.fderiv_eq_frame A hf hdual hv hγ0 hγ hγf u
+    have h2 := IvanovFrameGradient.fderiv_eq_frame A hf hdual hw hη0 hη hηf u
+    linarith
+  refine A.injective (ext_inner_right ℝ fun y => ?_)
+  simpa using e (A.symm y)
+
+/-- **Shortest paths with different directions do not cross.** The `disjoint` field of a
+`GeodesicFan` follows from the other fields if the `f i` are differentiable at `z` and change at
+most at unit rate along every path, as distance functions do along unit-speed paths.
+
+A common point has the same parameter on both paths. Hence `f i` drops at unit rate along `γ j`
+up to that point, and `velocity_unique` gives `v i = v j`. -/
+theorem disjoint_of_rate {n : ℕ} {A : ℂ ≃L[ℝ] ℂ} {f : ℕ → ℂ → ℝ} {z : ℂ} {T : ℕ → ℝ}
+    {γ : ℕ → ℝ → ℂ} {v : ℕ → ℂ} (hf : ∀ i < n, DifferentiableAt ℝ (f i) z)
+    (start : ∀ i < n, γ i 0 = z)
+    (hasDeriv : ∀ i < n, HasDerivWithinAt (γ i) (v i) (Ici 0) 0)
+    (unit : ∀ i < n, ‖A (v i)‖ = 1)
+    (dec : ∀ i < n, ∀ t ∈ Icc 0 (T i), f i (γ i t) = f i z - t)
+    (dual : ∀ i < n, ‖(fderiv ℝ (f i) z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1)
+    (rate : ∀ i < n, ∀ j < n, ∀ a ∈ Icc 0 (T j), ∀ b ∈ Icc 0 (T j),
+      |f i (γ j a) - f i (γ j b)| ≤ |a - b|) :
+    ∀ i < n, ∀ j < n, v i ≠ v j →
+      ∀ s ∈ Ioc 0 (T i), ∀ t ∈ Ioc 0 (T j), γ i s ≠ γ j t := by
+  intro i hi j hj hv s hs t ht h
+  have s0 : (0 : ℝ) ∈ Icc 0 (T i) := ⟨le_rfl, hs.1.le.trans hs.2⟩
+  have t0 : (0 : ℝ) ∈ Icc 0 (T j) := ⟨le_rfl, ht.1.le.trans ht.2⟩
+  have di := dec i hi s ⟨hs.1.le, hs.2⟩
+  have dj := dec j hj t ⟨ht.1.le, ht.2⟩
+  -- the common point has the same parameter on both paths
+  have hst : s = t := by
+    have ri := rate i hi j hj 0 t0 t ⟨ht.1.le, ht.2⟩
+    have rj := rate j hj i hi 0 s0 s ⟨hs.1.le, hs.2⟩
+    rw [start j hj, ← h, di, zero_sub, abs_neg, abs_of_pos ht.1] at ri
+    rw [start i hi, h, dj, zero_sub, abs_neg, abs_of_pos hs.1] at rj
+    linarith [(abs_le.1 ri).2, (abs_le.1 rj).2]
+  subst hst
+  -- so `f i` drops at unit rate along `γ j` up to that point
+  have near : ∀ᶠ r in 𝓝[Ici 0] (0 : ℝ), 0 ≤ r ∧ r < s := by
+    filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
+      (eventually_lt_nhds hs.1)] with r h0 h1 using ⟨h0, h1⟩
+  refine hv (velocity_unique (hf i hi) (dual i hi) (unit i hi) (unit j hj) (start i hi)
+    (start j hj) (hasDeriv i hi) (hasDeriv j hj) ?_ ?_)
+  · filter_upwards [near] with r hr
+    exact dec i hi r ⟨hr.1, hr.2.le.trans hs.2⟩
+  · filter_upwards [near] with r hr
+    have hr' : r ∈ Icc 0 (T j) := ⟨hr.1, hr.2.le.trans ht.2⟩
+    have r1 := rate i hi j hj 0 t0 r hr'
+    have r2 := rate i hi j hj r hr' s ⟨ht.1.le, ht.2⟩
+    rw [start j hj, zero_sub, abs_neg, abs_of_nonneg hr.1] at r1
+    rw [← h, di, abs_sub_comm r s, abs_of_pos (sub_pos.2 hr.2)] at r2
+    linarith [(abs_le.1 r1).2, (abs_le.1 r2).2]
 
 theorem Ici_diff_zero : Ici (0 : ℝ) \ {0} = Ioi 0 := by
   ext t
