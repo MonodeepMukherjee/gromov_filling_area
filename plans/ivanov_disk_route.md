@@ -271,3 +271,16 @@ hemisphere computation (step 9) are NOT needed.
   (b) `fᵢ = d(pᵢ, ·)` with its circle-distance boundary values; (c) `dual` for a metric that varies:
   `norm_fderiv_comp_symm_le` needs an exact `1`-Lipschitz bound in the frame of `z`, a distance
   function only has `|f w - f z| ≤ (1 + o(1)) ‖A (w - z)‖`.
+- 2026-12-25: (c) done: **the dual norm is automatic** (`IvanovGeodesicFan`, new section).
+  `dual_of_lip`: the first-order bound `|f w - f z| ≤ (1 + ε) ‖A (w - z)‖` near `z`, for every
+  `ε > 0`, gives dual norm `≤ 1`. `lip_of_continuousAt`: this bound holds where the metric is
+  continuous, if `f` changes along short segments from `z` at most by their length.
+  `dual_of_continuousAt` combines the two. `fan_of_shortest`: a `GeodesicFan` from Lipschitz paths of
+  speed `≤ 1` a.e. that reach `pᵢ` in time `fᵢ z`, where `fᵢ pᵢ = 0` and `fᵢ` changes along every
+  Lipschitz curve in the closed disk at most by its length; no `v`, `dec`, `disjoint` or `dual`.
+  Tested in scratch files: `fan_of_shortest` on the flat disk for every `n` (straight segments), and
+  `dual_of_continuousAt` on the hemisphere (non-constant metric).
+  Left for a Riemannian disk: (a) and (b) above. For (b), `fᵢ = d(pᵢ, ·)` with `d` the infimum of
+  lengths should give the length bound directly, and its circle-distance boundary values are the
+  hypothesis that the boundary has no shortcuts. (a) needs compactness (Arzelà–Ascoli) and lower
+  semicontinuity of length.

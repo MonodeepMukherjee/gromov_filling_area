@@ -1330,8 +1330,14 @@ The initial velocities of the paths need not be assumed. Where the metric is con
 (`exists_velocity_of_continuousAt`). `fan_of_speed` builds the fan from paths without velocities
 or disjointness.
 
+The dual-norm condition need not be assumed either. It holds where the metric is continuous and
+`f n i` is differentiable, if `f n i` changes along short segments at most by their length
+(`dual_of_continuousAt`). `fan_of_shortest` puts these together: it builds the fan at a point from
+shortest paths to the boundary points and functions that change along every Lipschitz curve at
+most by its length, as distance functions do.
+
 This is conditional: constructing the fan for an actual Riemannian disk (existence of shortest
-paths, boundary values from the isometric boundary) is not formalized.
+paths, distance functions with the boundary values of an isometric boundary) is not formalized.
 The statement for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure,
 not a new result.
 
