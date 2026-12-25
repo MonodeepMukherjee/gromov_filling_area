@@ -286,6 +286,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Tilings behind the bound](visualizations/metric_structures/02_tilings.png)
 
+- **Collapse with bounded curvature (after Cheeger–Gromov): two restrictions on a counterexample.** With geodesic
+  boundary, a filling of genus g and curvature at least −(2g − 1) has area at least 2π, by Gauss–Bonnet. A near-minimal
+  counterexample has no short geodesic loops. Handles that collapse with bounded curvature cost area, by an
+  exact formula. The formula and the final steps are in Lean
+  ([`BoundedCurvatureCollapse`](GromovFillingArea/BoundedCurvatureCollapse.lean)); the geometry is on paper. No bound
+  for every filling improves. See [visualizations/bounded_collapse](visualizations/bounded_collapse/README.md).
+
+  ![Collapsing handles](visualizations/bounded_collapse/01_collapse.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
