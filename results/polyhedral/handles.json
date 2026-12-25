@@ -1,0 +1,38 @@
+[
+ {
+  "name": "{4,6|3}",
+  "corners": 20,
+  "faces": 30,
+  "genus": 6,
+  "area": 30.0,
+  "corner_path": 2.82842712474619,
+  "smooth_loop": Infinity,
+  "D": 2.82842712474619,
+  "rho": 2.9452431127404313,
+  "shortest_paths": 60,
+  "separating": 0,
+  "simple": 60,
+  "classes": 64,
+  "half_rim": 5.999999999999999,
+  "half_genus": 3,
+  "half_over_hemisphere": 0.6544984694978736
+ },
+ {
+  "name": "{6,4|3}",
+  "corners": 30,
+  "faces": 20,
+  "genus": 6,
+  "area": 51.96152422706632,
+  "corner_path": 3.9999999999999996,
+  "smooth_loop": Infinity,
+  "D": 3.9999999999999996,
+  "rho": 2.5506553559543694,
+  "shortest_paths": 60,
+  "separating": 0,
+  "simple": 60,
+  "classes": 64,
+  "half_rim": 8.999999999999998,
+  "half_genus": 3,
+  "half_over_hemisphere": 0.5038331567317273
+ }
+]

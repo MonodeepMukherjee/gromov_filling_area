@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`522 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
+`523 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 522 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 523 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -166,11 +166,23 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
 
 - **Side study: no counterexample to Yau's eigenvalue conjecture.** Saddle point search produced 105
-  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. No violation of $\lambda_1 = 2$ was found. This is
-  numerical evidence, not a proof, and it does not bear on the filling area conjecture. See
+  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. No violation of $\lambda_1 = 2$ was
+  found. This is numerical evidence, not a proof, and it does not bear on the filling area
+  conjecture. See
   [visualizations/yau_saddle](visualizations/yau_saddle/README.md).
 
   ![Minimal surfaces over seven polyhedra](visualizations/yau_saddle/01_hopf_fans.png)
+
+- **Calabi–Yau calibrations: they certify the hemisphere, but cannot cover every filling.** In the
+  Ricci-flat Eguchi–Hanson space the hemisphere is a complex curve, and the Kähler form gives area
+  $\ge 2\pi$ for every oriented surface in it with the same boundary. Using this for a general filling needs
+  a map there that does not stretch distances and wraps the boundary round the equator. Some fillings of
+  every genus have no such map, to that space or to a round sphere; the key step is in Lean
+  ([`KahlerCalibration`](GromovFillingArea/KahlerCalibration.lean)). Inside a K3 surface with a
+  numerically optimised Ricci-flat metric, the cheapest genus-3 filling found has 3.54 times the
+  hemisphere's area. See [visualizations/calabi_yau](visualizations/calabi_yau/README.md).
+
+  ![A genus-3 complex curve in a K3 surface](visualizations/calabi_yau/01_k3_slice.png)
 
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
@@ -185,6 +197,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   [visualizations/directions](visualizations/directions/README.md).
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
+
+- **Polyhedra: the bound rises to 6.0289 (95.95% of $2\pi$), every genus.** Every filling maps into an
+  n-cube, and its rim becomes the cube's Petrie polygon. Cells shaped by the cube's faces give certificates for
+  oriented fillings of any genus up to n = 21, checked by a second program but not in Lean (5.917 remains the Lean
+  bound). Polyhedral domes come within 0.76% of the hemisphere; with 12 corners the cuboctahedron beats the
+  icosahedron. With 3D models and paper nets. See
+  [visualizations/polyhedral](visualizations/polyhedral/README.md).
+
+  ![The rim as a Petrie polygon](visualizations/polyhedral/01_petrie_cube.png)
 
 - **Züst's linear programs do not approach $2\pi$.** Recomputed for n = 4, 6, 8 they give 5.4283, 5.5366 and
   5.5851, and 5.6520 at n = 16. All 63 values are checked in exact arithmetic. They head for about 5.8, and
@@ -283,7 +304,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **522** (128,285 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **523** (128,472 lines, ~6,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -320,6 +341,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/finsler/03_fortyone_squares.png"><br><sub><b>41 squares</b>: one disk that fills the 14-cycle twice, where two hemispheres need 42</sub></td>
 <td><img src="visualizations/finsler/02_calibrations_on_hemisphere.png"><br><sub><b>Finsler calibrations</b>: how efficient each one is at every point of the hemisphere</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/polyhedral/06_best_domes.png"><br><sub><b>Best polyhedral domes</b>: from 21% to 0.8% above the hemisphere</sub></td>
+<td><img src="visualizations/polyhedral/10_cube_shadows.png"><br><sub><b>Shadows of cubes</b>: the bright zigzag is the image of the circle</sub></td>
 </tr>
 <tr>
 <td><img src="visualizations/klein_quartic/00_punctured_klein_quartic.png"><br><sub><b>Punctured Klein quartic</b>: genus 3, next to the hemisphere with the same rim</sub></td>
@@ -404,7 +429,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (522 modules) |
+| `GromovFillingArea/` | the Lean 4 library (523 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

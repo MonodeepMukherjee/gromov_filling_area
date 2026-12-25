@@ -1,0 +1,230 @@
+{
+ "cy_metric": "G_opt_5",
+ "sigma": 0.001208363875083729,
+ "rows": [
+  {
+   "t": 0.0,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.13189795471895,
+   "area_over_8pi": 0.9999664471936539,
+   "residual": 1.3878871967638605e-16
+  },
+  {
+   "t": 0.0,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.136598366446133,
+   "area_over_8pi": 1.000153470633891,
+   "residual": 1.3878871967638605e-16
+  },
+  {
+   "t": 0.0,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.13189795471895,
+   "area_over_8pi": 0.9999664471936539,
+   "residual": 1.3878871967638605e-16
+  },
+  {
+   "t": 0.0,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.136598366446133,
+   "area_over_8pi": 1.000153470633891,
+   "residual": 1.3878871967638605e-16
+  },
+  {
+   "t": 0.1,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.131898617841607,
+   "area_over_8pi": 0.999966473578466,
+   "residual": 1.8619006149354548e-16
+  },
+  {
+   "t": 0.1,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.13659129676957,
+   "area_over_8pi": 1.000153189340398,
+   "residual": 1.8619006149354548e-16
+  },
+  {
+   "t": 0.1,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.14371717788668,
+   "area_over_8pi": 1.0004367191413164,
+   "residual": 1.9279638981753175e-16
+  },
+  {
+   "t": 0.1,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.14475581762414,
+   "area_over_8pi": 1.0004780453033937,
+   "residual": 1.9279638981753175e-16
+  },
+  {
+   "t": 0.2,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.131891080155697,
+   "area_over_8pi": 0.9999661736634731,
+   "residual": 1.950929597352028e-16
+  },
+  {
+   "t": 0.2,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.13656718762508,
+   "area_over_8pi": 1.0001522300680183,
+   "residual": 1.950929597352028e-16
+  },
+  {
+   "t": 0.2,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.179037432375807,
+   "area_over_8pi": 1.0018420674146185,
+   "residual": 1.6718397499726478e-16
+  },
+  {
+   "t": 0.2,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.1692294060748,
+   "area_over_8pi": 1.0014518184476733,
+   "residual": 1.6718397499726478e-16
+  },
+  {
+   "t": 0.3,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.131862493287368,
+   "area_over_8pi": 0.9999650362281225,
+   "residual": 1.8388068845354155e-16
+  },
+  {
+   "t": 0.3,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.136520821784295,
+   "area_over_8pi": 1.0001503852298304,
+   "residual": 1.8388068845354155e-16
+  },
+  {
+   "t": 0.3,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.237456677017658,
+   "area_over_8pi": 1.00416649530373,
+   "residual": 1.6742565909663175e-16
+  },
+  {
+   "t": 0.3,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.210001352891567,
+   "area_over_8pi": 1.0030740826665154,
+   "residual": 1.6742565909663175e-16
+  },
+  {
+   "t": 0.45,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.13175301870111,
+   "area_over_8pi": 0.9999606803727361,
+   "residual": 1.9506192212679627e-16
+  },
+  {
+   "t": 0.45,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.136391681924337,
+   "area_over_8pi": 1.0001452469180647,
+   "residual": 1.9506192212679627e-16
+  },
+  {
+   "t": 0.45,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.366919863008448,
+   "area_over_8pi": 1.009317671803445,
+   "residual": 1.6653345369377348e-16
+  },
+  {
+   "t": 0.45,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.30168891898066,
+   "area_over_8pi": 1.0067222150073014,
+   "residual": 1.6653345369377348e-16
+  },
+  {
+   "t": 0.6,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.131583103200775,
+   "area_over_8pi": 0.9999539196497895,
+   "residual": 3.2487068343022356e-16
+  },
+  {
+   "t": 0.6,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.13617776489619,
+   "area_over_8pi": 1.0001367354299544,
+   "residual": 3.2487068343022356e-16
+  },
+  {
+   "t": 0.6,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.543801060359804,
+   "area_over_8pi": 1.016355551028065,
+   "residual": 1.672636891490879e-16
+  },
+  {
+   "t": 0.6,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.43000791427756,
+   "area_over_8pi": 1.0118278656058233,
+   "residual": 1.672636891490879e-16
+  },
+  {
+   "t": 0.8,
+   "kind": "holomorphic",
+   "metric": "FS",
+   "area": 25.131691621571505,
+   "area_over_8pi": 0.9999582374585689,
+   "residual": 5.948457607082233e-16
+  },
+  {
+   "t": 0.8,
+   "kind": "holomorphic",
+   "metric": "CY",
+   "area": 25.136106121709773,
+   "area_over_8pi": 1.0001338848381403,
+   "residual": 5.948457607082233e-16
+  },
+  {
+   "t": 0.8,
+   "kind": "non-holomorphic",
+   "metric": "FS",
+   "area": 25.846776806798076,
+   "area_over_8pi": 1.028410572948717,
+   "residual": 1.672636891490879e-16
+  },
+  {
+   "t": 0.8,
+   "kind": "non-holomorphic",
+   "metric": "CY",
+   "area": 25.658373839905682,
+   "area_over_8pi": 1.0209142570801912,
+   "residual": 1.672636891490879e-16
+  }
+ ]
+}
