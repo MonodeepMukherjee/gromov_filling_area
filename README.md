@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`523 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
+`530 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 523 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 530 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -277,6 +277,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Multi-valued functions on fillings](visualizations/tate_shafarevich/01_multivalued_functions.png)
 
+- **Spin and scalar curvature: a sharp bound for tame surfaces, a dead end for the Dirac operator.** A filling of any
+  genus with curvature K ≤ 1 and no non-contractible loop shorter than 2π has area at least 2π. The curvature comparison and
+  the area step are in Lean ([`SpinScalarCurvature`](GromovFillingArea/SpinScalarCurvature.lean)); the geometric steps
+  are proved on paper. A counterexample needs curvature above 1 or a short loop. Dirac eigenvalue bounds fail at the first
+  handle. The cheapest fillings of constant negative curvature found have area 1.711 × 2π (genus 3). See
+  [visualizations/spin_scalar](visualizations/spin_scalar/README.md).
+
+  ![Constant-curvature fillings, unrolled](visualizations/spin_scalar/01_universal_covers.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
@@ -315,7 +324,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **523** (128,472 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **530** (130,322 lines, ~6,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -440,7 +449,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (523 modules) |
+| `GromovFillingArea/` | the Lean 4 library (530 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

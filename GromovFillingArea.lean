@@ -404,6 +404,7 @@ public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin
 public import GromovFillingArea.YauHopfSurface
+public import GromovFillingArea.SpinScalarCurvature
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
