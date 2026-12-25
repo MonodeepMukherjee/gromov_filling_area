@@ -405,8 +405,10 @@ public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin
 public import GromovFillingArea.YauHopfSurface
 public import GromovFillingArea.SpinScalarCurvature
+public import GromovFillingArea.MetricStructures
+public import GromovFillingArea.BoundedCurvatureCollapse
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
-Imports 393 verified Lean 4 modules from `GromovFillingArea/`.
+Imports 395 verified Lean 4 modules from `GromovFillingArea/`.
 -/
