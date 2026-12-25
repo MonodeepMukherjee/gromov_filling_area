@@ -21,6 +21,8 @@
 'RiemannianCell.two_mul_abs_polyArea_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphericalFilling.eight_le_muH_of_sphere_map' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphericalFilling.eight_le_muH_of_mem_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Yau.clifford_isFirstEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Yau.yau_needs_embeddedness' depends on axioms: [propext, Classical.choice, Quot.sound]
 @gromov_lipschitz_sixteen_pi_sq_div_27 : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
   [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] (F : LipschitzParamFilling M),
   ENNReal.ofReal (16 * Real.pi ^ 2 / 27) ≤ μH[2] univ
