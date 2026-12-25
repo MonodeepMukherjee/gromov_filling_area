@@ -239,5 +239,6 @@ hemisphere computation (step 9) are NOT needed.
   (arcs may run along the rim; shrink by 1/(1+ε) and add radial ends). (b) `disjoint` only between
   arcs with different initial velocities. Do these before building minimisers.
 - 2026-12-25: (a) done: `PlanarMobius.dir_order_at_closed` (`PlanarMobiusRim`) is `dir_order_at`
-  without `hin`. Not yet used: `hgrad_at` and `hgrad_of_fan` still call `dir_order_at`, so the fan
-  theorems still require arcs inside the open disk. (b) is open.
+  without `hin`. `IvanovGeodesicFan.hgrad_of_fan` uses it: `GeodesicFan.inside` is now `‖γ‖ ≤ 1`
+  and `‖z‖ < 1` is the field `mem_ball`, so `two_pi_le_area_of_geodesics` allows paths along the
+  rim. Still open-disk only: `ShortestFan` / `hgrad_at` (headline (4)). (b) is open.

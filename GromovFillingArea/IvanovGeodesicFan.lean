@@ -7,6 +7,7 @@ module
 
 public import GromovFillingArea.IvanovCyclicAE
 public import GromovFillingArea.IvanovFrameGradient
+public import GromovFillingArea.PlanarMobiusRim
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-!
@@ -20,7 +21,7 @@ At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of cur
 * `fᵢ (γᵢ t) = fᵢ z - t` on `[0, Tᵢ]`, i.e. `γᵢ` is a unit-speed shortest path towards `pᵢ`
   for `fᵢ = d(pᵢ, ·)`;
 * a right derivative `vᵢ` at `0` of `g`-length one, `‖A vᵢ‖ = 1`;
-* `γᵢ` stays in the open disk until it reaches `pᵢ` at time `Tᵢ`;
+* `γᵢ` stays in the closed disk, so it may run along the circle, and reaches `pᵢ` at time `Tᵢ`;
 * the `γᵢ` are pairwise disjoint after the start (`IvanovSplice.meet_only_at_start` is the
   metric argument for this);
 * `fᵢ` has dual `g`-norm at most one at `z` (it is `1`-Lipschitz for the metric).
@@ -28,8 +29,9 @@ At a point `z` of the open unit disk, a `GeodesicFan n A f z` is the data of cur
 * `tendsto_dir`: a curve with right derivative `v ≠ 0` leaves its start in direction
   `e^{i arg v}`.
 * `hgrad_of_fan`: a fan gives the `hgrad` conclusion at `z`. The arcs `t ↦ γᵢ (Tᵢ t)` feed
-  `PlanarMobius.dir_order_at`, which orders the directions. `IvanovCyclicAssembly.frame_unit`
-  gives `A vᵢ = e^{iΦ(ψᵢ)}`, and `IvanovFrameGradient.fderiv_eq_frame` gives the gradient.
+  `PlanarMobius.dir_order_at_closed`, which orders the directions.
+  `IvanovCyclicAssembly.frame_unit` gives `A vᵢ = e^{iΦ(ψᵢ)}`, and
+  `IvanovFrameGradient.fderiv_eq_frame` gives the gradient.
 * `two_pi_le_area_of_geodesics`: **Ivanov's sharp bound for disk models from shortest
   paths.**
 -/
@@ -57,7 +59,10 @@ structure GeodesicFan (n : ℕ) (A : ℂ ≃L[ℝ] ℂ) (f : ℕ → ℂ → ℝ
   unit : ∀ i < n, ‖A (v i)‖ = 1
   dec : ∀ i < n, ∀ t ∈ Icc 0 (T i), f i (γ i t) = f i z - t
   cont : ∀ i < n, ContinuousOn (γ i) (Icc 0 (T i))
-  inside : ∀ i < n, ∀ t ∈ Ico 0 (T i), ‖γ i t‖ < 1
+  /-- The fan is based at a point of the open disk. -/
+  mem_ball : ‖z‖ < 1
+  /-- The paths stay in the closed disk: they may run along the circle. -/
+  inside : ∀ i < n, ∀ t ∈ Ico 0 (T i), ‖γ i t‖ ≤ 1
   finish : ∀ i < n, γ i (T i) = exp ((((i : ℝ) * (2 * π / n) : ℝ) : ℂ) * I)
   disjoint : ∀ i < n, ∀ j < n, i ≠ j → ∀ s ∈ Ioc 0 (T i), ∀ t ∈ Ioc 0 (T j), γ i s ≠ γ j t
   dual : ∀ i < n, ‖(fderiv ℝ (f i) z).comp (A.symm : ℂ →L[ℝ] ℂ)‖ ≤ 1
@@ -111,9 +116,6 @@ theorem hgrad_of_fan {n : ℕ} (hn : 0 < n) {A : ℂ ≃L[ℝ] ℂ} {f : ℕ →
     have := F.unit i hi
     rw [h, map_zero, norm_zero] at this
     exact zero_ne_one this
-  have hz : ‖z‖ < 1 := by
-    have := F.inside 0 hn 0 ⟨le_rfl, F.T_pos 0 hn⟩
-    rwa [F.start 0 hn] at this
   -- the reparametrized times stay in `(0, Tᵢ]`
   have hmem : ∀ i < n, ∀ t ∈ Ioc (0 : ℝ) 1, F.T i * t ∈ Ioc 0 (F.T i) := by
     intro i hi t ht
@@ -125,12 +127,13 @@ theorem hgrad_of_fan {n : ℕ} (hn : 0 < n) {A : ℂ ≃L[ℝ] ℂ} {f : ℕ →
     exact ⟨(mul_pos hT ht.1).le, by nlinarith [ht.2]⟩
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hstep : 0 < 2 * π / n := div_pos Real.two_pi_pos hn'
-  obtain ⟨ψ, hψeq, hmono, hwrap⟩ := PlanarMobius.dir_order_at hz α θ (fun i => arg (F.v i))
+  obtain ⟨ψ, hψeq, hmono, hwrap⟩ := PlanarMobius.dir_order_at_closed F.mem_ball α θ
+    (fun i => arg (F.v i))
     (fun i hi => (F.cont i hi).comp (continuous_const.mul continuous_id).continuousOn
       fun t ht => Ioc_subset_Icc_self (hmem i hi t ht))
     (fun i hi t ht => by
       rcases lt_or_eq_of_le ht.2 with h | h
-      · exact (F.inside i hi _ (hmemo i hi t ⟨ht.1, h⟩)).le
+      · exact F.inside i hi _ (hmemo i hi t ⟨ht.1, h⟩)
       · simp only [α, h, mul_one, F.finish i hi, norm_exp_ofReal_mul_I, le_refl])
     (fun i hi t ht h => by
       have hd := F.dec i hi _ (Ioc_subset_Icc_self (hmem i hi t ht))
@@ -145,7 +148,6 @@ theorem hgrad_of_fan {n : ℕ} (hn : 0 < n) {A : ℂ ≃L[ℝ] ℂ} {f : ℕ →
       rw [ContinuousWithinAt, F.start i hi] at hc
       exact hc.comp ((tendsto_mul_nhdsGT (F.T_pos i hi)).mono_right
         (nhdsWithin_mono _ Ioi_subset_Ici_self)))
-    (fun i hi t ht => F.inside i hi _ (hmemo i hi t ht))
     (fun i hi => by simp only [α, mul_one, θ]; exact F.finish i hi)
     (fun i hi j hj s hs t ht h => by
       by_cases hij : i = j
