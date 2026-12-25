@@ -190,6 +190,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
+- **Polyhedra: the bound rises to 6.0289 (95.95% of $2\pi$), every genus.** Every filling maps into an
+  n-cube, and its rim becomes the cube's Petrie polygon. Cells shaped by the cube's faces give certificates for
+  oriented fillings of any genus up to n = 21, checked by a second program but not in Lean (5.917 remains the Lean
+  bound). Polyhedral domes come within 0.76% of the hemisphere; with 12 corners the cuboctahedron beats the
+  icosahedron. With 3D models and paper nets. See
+  [visualizations/polyhedral](visualizations/polyhedral/README.md).
+
+  ![The rim as a Petrie polygon](visualizations/polyhedral/01_petrie_cube.png)
+
 - **Züst's linear programs do not approach $2\pi$.** Recomputed for n = 4, 6, 8 they give 5.4283, 5.5366 and
   5.5851, and 5.6520 at n = 16. All 63 values are checked in exact arithmetic. They head for about 5.8, and
   a proof (not refereed, not in Lean) shows that they stay below a constant smaller than $2\pi$ for every n and
@@ -324,6 +333,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <tr>
 <td><img src="visualizations/finsler/03_fortyone_squares.png"><br><sub><b>41 squares</b>: one disk that fills the 14-cycle twice, where two hemispheres need 42</sub></td>
 <td><img src="visualizations/finsler/02_calibrations_on_hemisphere.png"><br><sub><b>Finsler calibrations</b>: how efficient each one is at every point of the hemisphere</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/polyhedral/06_best_domes.png"><br><sub><b>Best polyhedral domes</b>: from 21% to 0.8% above the hemisphere</sub></td>
+<td><img src="visualizations/polyhedral/10_cube_shadows.png"><br><sub><b>Shadows of cubes</b>: the bright zigzag is the image of the circle</sub></td>
 </tr>
 <tr>
 <td><img src="visualizations/klein_quartic/00_punctured_klein_quartic.png"><br><sub><b>Punctured Klein quartic</b>: genus 3, next to the hemisphere with the same rim</sub></td>

@@ -1,0 +1,218 @@
+[
+ {
+  "solid": "deltoidal hexecontahedron",
+  "vertices": 62,
+  "faces": 60,
+  "area": 0.6661445546791547,
+  "D": 0.7194173503859527,
+  "rho": 1.0108728869498744,
+  "loops": 60
+ },
+ {
+  "solid": "rhombicosidodecahedron",
+  "vertices": 60,
+  "faces": 62,
+  "area": 237.22393137964792,
+  "D": 13.560441064020605,
+  "rho": 1.0132129904287601,
+  "loops": 10
+ },
+ {
+  "solid": "truncated icosahedron",
+  "vertices": 60,
+  "faces": 32,
+  "area": 290.4290121365357,
+  "D": 14.999999999999996,
+  "rho": 1.0137885010194243,
+  "loops": 6
+ },
+ {
+  "solid": "truncated icosidodecahedron",
+  "vertices": 120,
+  "faces": 62,
+  "area": 266.294526490159,
+  "D": 14.36245316263788,
+  "rho": 1.0138994101872814,
+  "loops": 15
+ },
+ {
+  "solid": "icosidodecahedron",
+  "vertices": 30,
+  "faces": 32,
+  "area": 29.305982844911988,
+  "D": 4.757182227111292,
+  "rho": 1.0170600533534304,
+  "loops": 60
+ },
+ {
+  "solid": "disdyakis triacontahedron",
+  "vertices": 62,
+  "faces": 120,
+  "area": 0.5939526629728652,
+  "D": 0.6740739607212292,
+  "rho": 1.0266599336208775,
+  "loops": 60
+ },
+ {
+  "solid": "deltoidal icositetrahedron",
+  "vertices": 26,
+  "faces": 24,
+  "area": 1.8455626351130834,
+  "D": 1.1876784640396676,
+  "rho": 1.027592455878655,
+  "loops": 24
+ },
+ {
+  "solid": "truncated dodecahedron",
+  "vertices": 60,
+  "faces": 32,
+  "area": 154.3001513151857,
+  "D": 10.854101966249681,
+  "rho": 1.0286519152722589,
+  "loops": 10
+ },
+ {
+  "solid": "pentakis dodecahedron",
+  "vertices": 32,
+  "faces": 60,
+  "area": 0.5444377477352219,
+  "D": 0.6442637640273662,
+  "rho": 1.0301742707910868,
+  "loops": 10
+ },
+ {
+  "solid": "truncated cuboctahedron",
+  "vertices": 48,
+  "faces": 26,
+  "area": 247.02068975721468,
+  "D": 13.656854249492378,
+  "rho": 1.040212006945055,
+  "loops": 3
+ },
+ {
+  "solid": "disdyakis dodecahedron",
+  "vertices": 26,
+  "faces": 48,
+  "area": 0.6426819478647741,
+  "D": 0.6929746216951148,
+  "rho": 1.0511176351931524,
+  "loops": 24
+ },
+ {
+  "solid": "dodecahedron",
+  "vertices": 20,
+  "faces": 12,
+  "area": 31.543866727148014,
+  "D": 4.854101966249684,
+  "rho": 1.051446114841894,
+  "loops": 10
+ },
+ {
+  "solid": "rhombicuboctahedron",
+  "vertices": 24,
+  "faces": 26,
+  "area": 85.85640646055101,
+  "D": 8.0,
+  "rho": 1.0536166242190872,
+  "loops": 3
+ },
+ {
+  "solid": "rhombic triacontahedron",
+  "vertices": 32,
+  "faces": 30,
+  "area": 5.410196624968963,
+  "D": 2.008114158862367,
+  "rho": 1.053722209656109,
+  "loops": 6
+ },
+ {
+  "solid": "truncated octahedron",
+  "vertices": 24,
+  "faces": 14,
+  "area": 53.569219381653056,
+  "D": 6.313193047939451,
+  "rho": 1.0556186634293885,
+  "loops": 6
+ },
+ {
+  "solid": "cuboctahedron",
+  "vertices": 12,
+  "faces": 14,
+  "area": 18.928203230275507,
+  "D": 3.732050807568877,
+  "rho": 1.0673434187948714,
+  "loops": 12
+ },
+ {
+  "solid": "triakis icosahedron",
+  "vertices": 32,
+  "faces": 60,
+  "area": 1.0304764541769922,
+  "D": 0.8664735454730037,
+  "rho": 1.0779964702407123,
+  "loops": 6
+ },
+ {
+  "solid": "tetrakis hexahedron",
+  "vertices": 14,
+  "faces": 24,
+  "area": 2.981423969995546,
+  "D": 1.4723081333324095,
+  "rho": 1.0802299089924108,
+  "loops": 12
+ },
+ {
+  "solid": "icosahedron",
+  "vertices": 12,
+  "faces": 20,
+  "area": 34.64101615137754,
+  "D": 5.0,
+  "rho": 1.0882796185405306,
+  "loops": 6
+ },
+ {
+  "solid": "truncated cube",
+  "vertices": 24,
+  "faces": 14,
+  "area": 22.259634491030763,
+  "D": 3.9999999999999996,
+  "rho": 1.0926672529471286,
+  "loops": 3
+ },
+ {
+  "solid": "rhombic dodecahedron",
+  "vertices": 14,
+  "faces": 12,
+  "area": 8.485281374238571,
+  "D": 2.4494897427831774,
+  "rho": 1.1107207345395924,
+  "loops": 4
+ },
+ {
+  "solid": "triakis octahedron",
+  "vertices": 14,
+  "faces": 24,
+  "area": 7.324749298943666,
+  "D": 2.2104386373116514,
+  "rho": 1.177404577175837,
+  "loops": 4
+ },
+ {
+  "solid": "cube",
+  "vertices": 8,
+  "faces": 6,
+  "area": 24.0,
+  "D": 4.0,
+  "rho": 1.1780972450961724,
+  "loops": 3
+ },
+ {
+  "solid": "octahedron",
+  "vertices": 6,
+  "faces": 8,
+  "area": 6.928203230275509,
+  "D": 2.121320343559643,
+  "rho": 1.209199576156145,
+  "loops": 4
+ }
+]
