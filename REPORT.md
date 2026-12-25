@@ -695,6 +695,9 @@ doubled the resolution of both searches. A shorter baseline run
 - Pu's inequality for conformal metrics on `RP²`, and the **sharp** conjectured area `2π` for
   every conformal metric on the round hemisphere whose antipodal boundary points are at distance
   `π`, with stability and rigidity (§3.20). These concern the real conformal area, not `μH[2]`.
+- The sharp area `2π` for every metric that is continuous on the closed unit disk, with boundary
+  speed at most one and antipodal boundary points at least `π` apart, conformal or not
+  (`IvanovShortestPaths.two_pi_le_area`). This concerns the area integral, not `μH[2]`.
 - The planar isodiametric inequality, i.e. `PlanarIsodiametricInequality` (§3.21).
 
 **Established conditionally (hypothesis stated in the theorem):**
@@ -730,7 +733,9 @@ doubled the resolution of both searches. A shorter baseline run
    - prove the lower half of the area formula for conformal parametrizations, i.e. distances
      `≥ (1 − ε) ρ ·` round distance locally, plus the isodiametric inequality. This turns the
      conformal `2π` into `8 ≤ μH[2]` for the induced metric space.
-   - The general disk case still needs uniformization of `RP²`.
+   - On this route the general disk case needs uniformization of `RP²`. The Ivanov route proves
+     the area bound for every continuous metric on the closed disk without it
+     (`IvanovShortestPaths.two_pi_le_area`).
 4. **Core covering.** Proving the `f̂(3)` covering condition of §3.5 would give the first
    unconditional improvement of the Fourier-mode route.
 5. **Numerics.** Run finer `L^∞_n` meshes to convergence to pin the limit at `8`. Give
@@ -1345,9 +1350,21 @@ then any two boundary points are as far apart as on the circle (`diskDist_circle
 `two_pi_le_area_of_shortest_paths`: the area of such a metric is at least `2π`, if every point of
 the open disk is joined to every boundary point by a shortest path in the closed disk.
 
-This is still conditional: the existence of these shortest paths is not formalized. The statement
-for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure, not a new
-result.
+Shortest paths exist for every such metric (`IvanovShortestPaths.exists_shortest_path`, 2026-12-25,
+standard axioms only). Curves whose lengths tend to the distance, parametrised by length, have a
+pointwise limit, and the limit has speed at most one. So the bound needs no assumption on paths.
+`IvanovShortestPaths.two_pi_le_area`: **a metric that is continuous on the closed unit disk, with
+boundary speed at most one and antipodal boundary points at least `π` apart, has area at least
+`2π`.** The metric need not be conformal to the round one, and no uniformization is used. The
+round hemisphere meets the hypotheses, with equality (checked in a scratch file, not in the
+library).
+
+This is a known theorem: Gromov derived it from Pu's inequality, and the proof here follows Ivanov.
+So it is formal infrastructure, not a new result. The metric is given in a chart of the closed
+disk by a continuous positive frame, `|u| = ‖A(w) u‖`, for example the positive square root of the
+metric tensor. The area is the integral of `det A`, not `μH[2]` of the metric space. Fillings of
+higher genus are not covered. Headline (4) is still the version with the fans as a hypothesis; the
+new theorem is in the audited list of milestones in `verify/Headline.lean`.
 
 The first version of headline (4), `IvanovAreaFromPaths.two_pi_le_area_of_paths`, is still in the
 library. It asks for the unit-speed drop only near the point, but its `ShortestFan` needs fully

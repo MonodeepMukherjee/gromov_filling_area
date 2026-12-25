@@ -32,7 +32,8 @@ Let `‖A(w) ·‖` be a metric on the closed unit disk, with `A` continuous the
   points is their distance on the circle.
 * `two_pi_le_area_of_shortest_paths`: **Ivanov's bound, given shortest paths.** For such a metric
   the area is at least `2π`, if every point of the open disk is joined to every boundary point by a
-  shortest path. The existence of these paths is a hypothesis; it is not proved here.
+  shortest path. The existence of these paths is a hypothesis here; it is proved in
+  `IvanovShortestPaths`.
 -/
 
 open Set Filter Topology Complex Real MeasureTheory Metric IvanovPolarDisk IvanovPolarChart

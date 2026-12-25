@@ -1,7 +1,10 @@
 # Route F: the disk case `2π ≤ Area` via distance-function 1-forms (Ivanov)
 
-Status (2026-12-13): PDF checked in full (see "PDF check" below); step 8 done in Lean. Listed as route F in
-`breakthrough_routes_2026-12.md`.
+Status (2026-12-25): `2π ≤ ∫ det A` is proved in Lean for every metric that is continuous on the
+closed disk (`IvanovShortestPaths.two_pi_le_area`); see the last entries of the log below. Listed as
+route F in `breakthrough_routes_2026-12.md`.
+
+Status (2026-12-13): PDF checked in full (see "PDF check" below); step 8 done in Lean.
 
 ## Where the repo stands
 - `BrouwerDiskFilling`: for a filling homeomorphic to the closed disk, the no-retraction
@@ -304,3 +307,18 @@ hemisphere computation (step 9) are NOT needed.
   (`exists_mul_norm_sub_le_diskDist`). Arzelà–Ascoli gives a limit curve on `[0, d]` from `z` to `p`
   that is `1`-Lipschitz for `diskDist`. Its speed is `≤ 1` a.e., because
   `‖A z (w - z)‖ ≤ (1 + o(1)) d(z, w)` as `w → z`.
+- 2026-12-25: (a) done: **shortest paths exist** (`IvanovShortestPaths`, new module), so the disk case
+  is unconditional for metrics that are continuous on the closed disk. `IsCurve.exists_param`: a curve
+  of length `ℓ`, run through on `[0, ℓ]` by choosing for every `s` a time at which the length so far is
+  `s`, is `1`-Lipschitz for `diskDist`. `exists_limit_curve`: pointwise limit along an ultrafilter of
+  such curves with lengths `→ d` (this replaces Arzelà–Ascoli: `diskDist` is continuous, so the limit
+  is again `1`-Lipschitz for it). `eventually_norm_le_diskDist`: `‖A z (w - z)‖ ≤ (1 + ε) d(z, w)` near
+  `z`, from the function `w ↦ min ‖A z (w - z)‖ ρ`, whose rate is `≤ 1 + ε`. `speed_le_one`: hence speed
+  `≤ 1`. `exists_shortest_path`, `exists_len_eq_diskDist` (the infimum is attained), and
+  `two_pi_le_area`: `2π ≤ ∫ det A · (1 - r)` if `A` is continuous and positive on the closed disk, the
+  boundary has speed `≤ 1`, and antipodal boundary points have distance `≥ π`. Tested in a scratch
+  file: the hemisphere meets every hypothesis, with equality, and its shortest paths have the
+  great-circle length.
+  Not done: headline (4) is still the version with fans; the area as an ordinary integral
+  `∫ z in ball 0 1, det A(z)`; the statement `8 ≤ μH[2]` for an `IsometricFilling` that is a
+  Riemannian disk (needs the area formula for a continuous metric in the plane).

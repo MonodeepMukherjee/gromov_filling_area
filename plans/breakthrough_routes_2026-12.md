@@ -68,6 +68,9 @@ E. Higher-genus reduction: Chambers' (1+2G/π) factor plus Ambi's systole bound 
 F. Disk case done in Lean: finish uniformization-free proof (Ivanov's cyclic-order
    gradient argument) to remove the `no_boundary_retraction`/conformal hypotheses. Not a
    breakthrough but closes the genus-0 story.
+   DONE for the area integral (2026-12-25): `IvanovShortestPaths.two_pi_le_area` covers every
+   metric that is continuous on the closed disk. Open: the same bound as `8 ≤ μH[2]` for an
+   `IsometricFilling` that is a Riemannian disk.
 
 ## Caveats
 - All numbers above are from abstracts/search snippets and one paper's HTML; no proof was

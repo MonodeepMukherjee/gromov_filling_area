@@ -59,6 +59,13 @@ PuCrofton.conformal_hemisphere_rigidity : ∀ (ρ : ℂ → ℝ≥0∞),
 @IvanovPolarDisk.two_pi_le_area : ∀ {ρ : ℝ × ℝ → ℝ},
   IntegrableOn ρ IvanovPolar.box volume →
     ∀ (D : (n : ℕ) → 2 ≤ n → IvanovPolarDisk.CyclicFamily n ρ), 2 * Real.pi ≤ ∫ (x : ℝ × ℝ) in IvanovPolar.box, ρ x
+IvanovShortestPaths.two_pi_le_area : ∀ (A : ℂ → ℂ ≃L[ℝ] ℂ),
+  ContinuousOn (fun w => ↑(A w)) (closedBall 0 1) →
+    (∀ (w : ℂ), ‖w‖ ≤ 1 → IvanovFrameOrder.IsPositive ↑(A w)) →
+      (∀ (θ : ℝ), ‖(A (Complex.exp (↑θ * Complex.I))) (Complex.exp (↑θ * Complex.I) * Complex.I)‖ ≤ 1) →
+        (∀ (p : ℂ), ‖p‖ = 1 → Real.pi ≤ IvanovDiskDistance.diskDist A p (-p)) →
+          2 * Real.pi ≤
+            ∫ (x : ℝ × ℝ) in IvanovPolar.box, IvanovCyclicAssembly.detC ↑(A (IvanovPolarChart.chart x)) * (1 - x.2)
 @FinslerAreaComparison.busemannArea_ge : ∀ {M : Type u_2} [inst : MetricSpace M] [inst_1 : CompactSpace M]
   [inst_2 : MeasurableSpace M] [inst_3 : BorelSpace M] (F : OrientedPLFilling M) (m : FinslerPL.PLFinsler F),
   (∀ (f : F.Face), 0 < (volume (m.ball f)).toReal) →
@@ -92,6 +99,7 @@ PuCrofton.conformal_hemisphere_rigidity : ∀ (ρ : ℂ → ℝ≥0∞),
 'PuCrofton.conformal_hemisphere_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourierJordan.clz_hausdorff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IvanovPolarDisk.two_pi_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IvanovShortestPaths.two_pi_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinslerAreaComparison.busemannArea_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinslerAreaComparison.massArea_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannianCell.abs_polyArea_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
