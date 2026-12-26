@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Monodeep. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Monodeep
+-/
 module
 
 public import GromovFillingArea.SphericalFilling
@@ -125,22 +130,18 @@ theorem eventually_mem_Ioc {u ε : ℝ} (hu : 0 < u) (hε : 0 < ε) :
   filter_upwards [Ioo_mem_nhdsGT (div_pos hε hu)] with t ht
   exact ⟨mul_pos hu ht.1, by have := (lt_div_iff₀ hu).1 ht.2; linarith⟩
 
-/-- In a CAT(1) space shortest paths make an angle. -/
-theorem exists_hasAngle (hp : CatOneAt p) (hγ : IsGeod p γ a) (hη : IsGeod p η b) (ha : 0 < a)
-    (hb : 0 < b) : ∃ θ, HasAngle γ η θ := by
-  set m := min (min a b) 1 with hm
-  have hm0 : 0 < m := lt_min (lt_min ha hb) one_pos
-  have hm1 : m ≤ 1 := min_le_right _ _
-  have hma : m ≤ a := (min_le_left _ _).trans (min_le_left _ _)
-  have hmb : m ≤ b := (min_le_left _ _).trans (min_le_right _ _)
+/-- If comparison angles shrink towards the corner, the shortest paths make an angle. -/
+theorem exists_hasAngle_of_mono {m : ℝ} (hγ : IsGeod p γ m) (hη : IsGeod p η m) (hm0 : 0 < m)
+    (hm1 : m ≤ 1) (h : ∀ s ∈ Ioc 0 m, ∀ t ∈ Ioc 0 m, ∀ u ∈ Ioc 0 s, ∀ v ∈ Ioc 0 t,
+      compCos γ η s t ≤ compCos γ η u v) : ∃ θ, HasAngle γ η θ := by
   have hπ := pi_gt_three
   let S : Set ℝ := {q | ∃ s ∈ Ioc 0 m, ∃ t ∈ Ioc 0 m, compCos γ η s t = q}
   have hle : ∀ q ∈ S, q ≤ 1 := by
     rintro q ⟨s, hs, t, ht, rfl⟩
-    exact compCos_le_one (hγ.mono hma) (hη.mono hmb) hs ht (by linarith [hs.2, ht.2])
+    exact compCos_le_one hγ hη hs ht (by linarith [hs.2, ht.2])
   have hge : ∀ q ∈ S, -1 ≤ q := by
     rintro q ⟨s, hs, t, ht, rfl⟩
-    exact neg_one_le_compCos (hγ.mono hma) (hη.mono hmb) hs ht (by linarith [hs.2, ht.2])
+    exact neg_one_le_compCos hγ hη hs ht (by linarith [hs.2, ht.2])
   have hbdd : BddAbove S := ⟨1, hle⟩
   have hmem : compCos γ η m m ∈ S := ⟨m, ⟨hm0, le_rfl⟩, m, ⟨hm0, le_rfl⟩, rfl⟩
   have h1 : sSup S ≤ 1 := csSup_le ⟨_, hmem⟩ hle
@@ -150,28 +151,44 @@ theorem exists_hasAngle (hp : CatOneAt p) (hγ : IsGeod p γ a) (hη : IsGeod p 
   refine tendsto_order.2 ⟨fun r hr => ?_, fun r hr => ?_⟩
   · obtain ⟨q, ⟨s, hs, t, ht, rfl⟩, hq⟩ := exists_lt_of_lt_csSup ⟨_, hmem⟩ hr
     filter_upwards [eventually_mem_Ioc hu hs.1, eventually_mem_Ioc hv ht.1] with x hx hy
-    refine hq.trans_le (hp.comparison γ η s t (hγ.mono (hs.2.trans hma))
-      (hη.mono (ht.2.trans hmb)) (by linarith [hs.2]) (by linarith [ht.2]) ?_ _ hx _ hy)
-    have := (hγ.mono (hs.2.trans hma)).dist_le (hη.mono (ht.2.trans hmb))
-      ⟨hs.1.le, le_rfl⟩ ⟨ht.1.le, le_rfl⟩
-    linarith [hs.2, ht.2]
+    exact hq.trans_le (h s hs t ht _ hx _ hy)
   · filter_upwards [eventually_mem_Ioc hu hm0, eventually_mem_Ioc hv hm0] with x hx hy
     exact (le_csSup hbdd ⟨_, hx, _, hy, rfl⟩).trans_lt hr
+
+/-- In a CAT(1) space shortest paths make an angle. -/
+theorem exists_hasAngle (hp : CatOneAt p) (hγ : IsGeod p γ a) (hη : IsGeod p η b) (ha : 0 < a)
+    (hb : 0 < b) : ∃ θ, HasAngle γ η θ := by
+  have hma : min (min a b) 1 ≤ a := (min_le_left _ _).trans (min_le_left _ _)
+  have hmb : min (min a b) 1 ≤ b := (min_le_left _ _).trans (min_le_right _ _)
+  have hm1 : min (min a b) 1 ≤ 1 := min_le_right _ _
+  have hπ := pi_gt_three
+  refine exists_hasAngle_of_mono (hγ.mono hma) (hη.mono hmb) (lt_min (lt_min ha hb) one_pos) hm1
+    fun s hs t ht => ?_
+  have h1 := hγ.mono (hs.2.trans hma)
+  have h2 := hη.mono (ht.2.trans hmb)
+  have := h1.dist_le h2 ⟨hs.1.le, le_rfl⟩ ⟨ht.1.le, le_rfl⟩
+  exact hp.comparison γ η s t h1 h2 (by linarith [hs.2]) (by linarith [ht.2])
+    (by linarith [hs.2, ht.2])
+
+/-- The hinge inequality from monotone comparison angles. -/
+theorem HasAngle.hinge_of_mono {θ : ℝ} (h : HasAngle γ η θ) (ha : a ∈ Ioo 0 π) (hb : b ∈ Ioo 0 π)
+    (hm : ∀ s ∈ Ioc 0 a, ∀ t ∈ Ioc 0 b, compCos γ η a b ≤ compCos γ η s t) :
+    cos (dist (γ a) (η b)) ≤ cos a * cos b + sin a * sin b * cos θ := by
+  have h1 : compCos γ η a b ≤ cos θ := by
+    refine ge_of_tendsto (h.2 a ha.1 b hb.1) ?_
+    filter_upwards [Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)] with t ht
+    exact hm _ ⟨mul_pos ha.1 ht.1, by nlinarith [ha.1, ht.2]⟩ _
+      ⟨mul_pos hb.1 ht.1, by nlinarith [hb.1, ht.2]⟩
+  rw [cos_dist_eq ha hb]
+  have h2 := mul_pos (sin_pos_of_pos_of_lt_pi ha.1 ha.2) (sin_pos_of_pos_of_lt_pi hb.1 hb.2)
+  linarith [mul_le_mul_of_nonneg_left h1 h2.le]
 
 /-- The hinge inequality: the angle at `p` bounds the third side from below. -/
 theorem HasAngle.hinge (hp : CatOneAt p) (hγ : IsGeod p γ a) (hη : IsGeod p η b)
     (ha : a ∈ Ioo 0 π) (hb : b ∈ Ioo 0 π) (hper : a + b + dist (γ a) (η b) < 2 * π) {θ : ℝ}
     (h : HasAngle γ η θ) :
-    cos (dist (γ a) (η b)) ≤ cos a * cos b + sin a * sin b * cos θ := by
-  have h1 : compCos γ η a b ≤ cos θ := by
-    refine ge_of_tendsto (h.2 a ha.1 b hb.1) ?_
-    filter_upwards [Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)] with t ht
-    exact hp.comparison γ η a b hγ hη ha.2 hb.2 hper _
-      ⟨mul_pos ha.1 ht.1, by nlinarith [ha.1, ht.2]⟩ _
-      ⟨mul_pos hb.1 ht.1, by nlinarith [hb.1, ht.2]⟩
-  rw [cos_dist_eq ha hb]
-  have h2 := mul_pos (sin_pos_of_pos_of_lt_pi ha.1 ha.2) (sin_pos_of_pos_of_lt_pi hb.1 hb.2)
-  linarith [mul_le_mul_of_nonneg_left h1 h2.le]
+    cos (dist (γ a) (η b)) ≤ cos a * cos b + sin a * sin b * cos θ :=
+  h.hinge_of_mono ha hb (hp.comparison γ η a b hγ hη ha.2 hb.2 hper)
 
 /-! ### The triangle inequality for angles -/
 

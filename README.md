@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`537 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
+`539 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,12 +30,12 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 537 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 539 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (420 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (465 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
 | 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. |
 | 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
 | 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
@@ -119,6 +119,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M14 | Handles do not make a Riemannian copy of a normed cell cheaper | sharp; twice the area for $\ell^1$ | piecewise flat surface of any genus, 1-Lipschitz extensions affine on faces | [`RiemannianCellPrice`](GromovFillingArea/RiemannianCellPrice.lean) |
 | M15 | Fillings inside a round hypersphere: **sharp, every genus** | $8$ (100%) | a 1-Lipschitz map to the unit sphere of an inner product space, boundary to a great circle | [`SphericalFilling`](GromovFillingArea/SphericalFilling.lean) `eight_le_muH_of_sphere_map` |
 | M16 | CAT(1) fillings: **sharp, every genus** | $8$ (100%) | the CAT(1) condition for triangles with a corner at one rim point; no smoothness | [`CatOneFilling`](GromovFillingArea/CatOneFilling.lean) `eight_le_muH_of_catOne` |
+| M17 | Curvature ≤ 1 on small triangles, no short non-contractible loops: **sharp, every genus** | $8$ (100%) | shortest paths exist; Gauss–Bonnet for disks bounded by short closed geodesics is assumed | [`ShortLoop`](GromovFillingArea/ShortLoop.lean) `eight_le_muH_of_locallyCatOne` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -280,8 +281,9 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
 - **Spin and scalar curvature: a sharp bound for tame surfaces, a dead end for the Dirac operator.** A filling of any
   genus with curvature K ≤ 1 and no non-contractible loop shorter than 2π has area at least 2π. Lean proves this from the
-  CAT(1) condition ([`CatOneFilling`](GromovFillingArea/CatOneFilling.lean)), with no smoothness; that curvature and long
-  loops give CAT(1) is proved on paper. A counterexample needs curvature above 1 or a short loop. Dirac eigenvalue bounds fail at the first
+  curvature condition on small triangles ([`CatOneFilling`](GromovFillingArea/CatOneFilling.lean),
+  [`ShortLoop`](GromovFillingArea/ShortLoop.lean)), with no smoothness; Gauss–Bonnet on disks bounded by short closed
+  geodesics is an explicit assumption. A counterexample needs curvature above 1 or a short loop. Dirac eigenvalue bounds fail at the first
   handle. The cheapest fillings of constant negative curvature found have area 1.711 × 2π (genus 3). See
   [visualizations/spin_scalar](visualizations/spin_scalar/README.md).
 
@@ -345,7 +347,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **537** (133,374 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **539** (134,430 lines, ~6,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -470,7 +472,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (537 modules) |
+| `GromovFillingArea/` | the Lean 4 library (539 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

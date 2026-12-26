@@ -22,6 +22,8 @@
 'SphericalFilling.eight_le_muH_of_sphere_map' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphericalFilling.eight_le_muH_of_mem_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GromovFillingArea.CatOneFilling.eight_le_muH_of_catOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GromovFillingArea.ShortLoop.catOneAt_or_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MetricStructures.rim_defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MetricStructures.eight_le_sq_mul_muH_of_sphere_map' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MetricStructures.mem_range_of_segments' depends on axioms: [propext, Classical.choice, Quot.sound]

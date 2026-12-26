@@ -7,13 +7,15 @@ cannot give such a bound once there is a handle, and a new family of test surfac
 | Result | Value | Kind of evidence |
 | :-- | :-- | :-- |
 | CAT(1) at one rim point ⇒ area ≥ 2π, every genus, no smoothness | sharp | Lean, complete |
-| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below: curvature ⇒ CAT(1) on paper, the rest in Lean |
+| Locally CAT(1) ⇒ CAT(1), or there is a closed geodesic shorter than 2π | sharp | Lean, complete |
+| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below; Lean, except the disk theorem, Gauss–Bonnet and K ≤ 1 ⇒ locally CAT(1) |
 | Same with K ≤ κ ≤ 1 and loops ≥ 4 arcsin(√κ)/√κ | threshold curve | proof below; curve in Lean |
 | Genus g ≥ 1, geodesic rim, K ≥ −(2g − 1) ⇒ area ≥ 2π | exact | Gauss–Bonnet; last step in Lean |
 | No bound λ₁² · area ≥ c > 0 holds on tori | exact | Lean, from the known flat spectrum |
 | Cheapest constant-curvature filling found | 1.711 × 2π, genus 3 | numerical optimisation, floating point |
 
 Lean files: [`CatOneFilling`](../../GromovFillingArea/CatOneFilling.lean),
+[`SphericalGluing`](../../GromovFillingArea/SphericalGluing.lean), [`ShortLoop`](../../GromovFillingArea/ShortLoop.lean),
 [`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
 A short literature search did not turn up the curvature–loop bound, but its ingredients are standard and it may be known.
 
@@ -62,9 +64,32 @@ perimeter below 2π are no fatter than on the unit sphere.
 3. The rim leaves p in two opposite directions, so it goes to a great circle. A filling with such a map has at least the
    area of the hemisphere ([`SphericalFilling`](../../GromovFillingArea/SphericalFilling.lean)).
 
-**Still on paper:** that K ≤ 1 and long loops give CAT(1), or else a disk that already has area 2π. This is steps 1 and 2
-of the first proof with the standard local-to-global theorem for CAT(1) spaces. The bounds for κ ≠ 1 or s < 2π also still
-use polar coordinates on paper.
+### The short-loop argument, in Lean
+
+> **Theorem** (`catOneAt_or_circle`). Let X be a compact space with shortest paths between all points, in which small
+> triangles satisfy the CAT(1) condition. Then all triangles of perimeter below 2π satisfy it, or X contains an isometric
+> copy of a circle shorter than 2π.
+
+This local-to-global theorem is classical (Gromov, Bowditch). The Lean proof is self-contained:
+
+1. Two triangles whose angles are at most the comparison angles can be glued along a side, as long as the perimeter stays
+   below 2π (`glue`). So thin triangles, cut into small pieces, are fine (`thin`).
+2. If shortest paths below length ρ are unique, they vary continuously (`Uniq.close`). Every triangle of perimeter below
+   2ρ is then a fan of thin ones (`Uniq.good`). For ρ = π this is the CAT(1) condition.
+3. Otherwise, take a closest pair of points with two different shortest paths. By step 2 a shortcut between the two paths
+   would make them equal. So together they form an isometric circle, shorter than 2π (`exists_circle`).
+
+For fillings (`eight_le_muH_of_locallyCatOne`): if no circle appears, the area bound is the theorem above. If one appears,
+it is contractible because non-contractible loops are long, and Gauss–Bonnet on the disk it bounds gives area ≥ 2π.
+
+**Assumed, not proved in Lean,** because Mathlib does not have the results:
+
+- a contractible closed geodesic shorter than 2π bounds a region where a function K ≤ 1 has integral at least 2π. This is
+  the disk theorem for surfaces plus Gauss–Bonnet, and it is an explicit hypothesis (`BoundsGaussBonnet`);
+- a Riemannian filling with K ≤ 1 is locally CAT(1) and has shortest paths. These are the hypotheses `LocallyCatOne` and
+  `Geodesic`.
+
+The bounds for κ ≠ 1 or s < 2π still use polar coordinates on paper.
 
 ![Map](04_curvature_systole_map.png)
 

@@ -27,6 +27,7 @@ import GromovFillingArea.RhombusDisk
 import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
 import GromovFillingArea.CatOneFilling
+import GromovFillingArea.ShortLoop
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.HemisphereStability
@@ -280,6 +281,50 @@ example (F : IsometricFilling M)
   eight_le_muH_of_catOne F hp
 
 #print axioms GromovFillingArea.CatOneFilling.eight_le_muH_of_catOne
+
+/-! ### Short loops: from small triangles to large ones -/
+
+open GromovFillingArea.CatOneFilling in
+/-- `LocallyCatOne`: near every point, short triangles satisfy the CAT(1) comparison. -/
+example (X : Type*) [MetricSpace X] : GromovFillingArea.ShortLoop.LocallyCatOne X ↔
+    ∀ q : X, ∃ r > 0, ∀ x ∈ ball q r, ∀ (γ η : ℝ → X) (a b : ℝ), IsGeod x γ a →
+      IsGeod x η b → a ≤ r → b ≤ r → ∀ s ∈ Ioc 0 a, ∀ t ∈ Ioc 0 b,
+        compCos γ η a b ≤ compCos γ η s t := Iff.rfl
+
+/-- `Geodesic`: every two points are joined by a shortest path. -/
+example (X : Type*) [MetricSpace X] : GromovFillingArea.ShortLoop.Geodesic X ↔
+    ∀ x y : X, ∃ γ, GromovFillingArea.CatOneFilling.IsGeod x γ (dist x y) ∧ γ (dist x y) = y :=
+  forall₂_congr fun _ _ => exists_congr fun _ =>
+    ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2, dist_nonneg⟩⟩
+
+/-- **Local to global:** a compact geodesic space that is locally CAT(1) is CAT(1) at every point,
+or contains an isometric circle shorter than `2 π`. -/
+example {X : Type*} [MetricSpace X] [CompactSpace X]
+    (geo : GromovFillingArea.ShortLoop.Geodesic X)
+    (hloc : GromovFillingArea.ShortLoop.LocallyCatOne X) :
+    (∀ p : X, GromovFillingArea.CatOneFilling.CatOneAt p) ∨
+      ∃ ℓ ∈ Ioo 0 (2 * Real.pi), ∃ e : AddCircle ℓ → X, Isometry e :=
+  GromovFillingArea.ShortLoop.catOneAt_or_circle geo hloc
+
+/-- **Curvature at most `1` and no short loops, any genus.** `hGB` is an assumption, not proved
+here: a contractible isometric circle shorter than `2 π` bounds a region `D` on which some function
+`K ≤ 1` (the curvature) has integral at least `2 π`. For surfaces this is the disk theorem together
+with Gauss-Bonnet. -/
+example (F : IsometricFilling M) (geo : GromovFillingArea.ShortLoop.Geodesic M)
+    (hloc : GromovFillingArea.ShortLoop.LocallyCatOne M)
+    (hloop : ∀ ℓ ∈ Ioo 0 (2 * Real.pi), ∀ (e : AddCircle ℓ → M) (he : Isometry e),
+      ContinuousMap.Nullhomotopic ⟨e, he.continuous⟩)
+    (hGB : ∀ ℓ ∈ Ioo 0 (2 * Real.pi), ∀ (e : AddCircle ℓ → M) (he : Isometry e),
+      ContinuousMap.Nullhomotopic ⟨e, he.continuous⟩ →
+      ∃ (D : Set M) (K : M → ℝ), MeasurableSet D ∧ frontier D ⊆ range e ∧
+        IntegrableOn K D (ENNReal.ofReal (Real.pi / 4) • μH[2]) ∧
+        (∀ᵐ x ∂((ENNReal.ofReal (Real.pi / 4) • μH[2]).restrict D), K x ≤ 1) ∧
+        2 * Real.pi ≤ ∫ x in D, K x ∂(ENNReal.ofReal (Real.pi / 4) • μH[2])) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne F geo hloc hloop hGB
+
+#print axioms GromovFillingArea.ShortLoop.catOneAt_or_circle
+#print axioms GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne
 
 /-- **Rims with shortcuts of size `ε`, every genus, any metric:** `ι` is an injective curve in `M`
 whose distances fall short of the circle's by at most `ε`. If the rim is not a retract of `M`, then
