@@ -40,7 +40,7 @@ def test_genus_two_gluings_are_complete():
     assert len({hx.random_gluing(2, rng) for _ in range(300)}) == 9 == len(load(2))
 
 
-@pytest.mark.parametrize("g", [1, 2, 3, 4, 5])
+@pytest.mark.parametrize("g", [1, 2, 3, 4, 5, 6])
 def test_stored_surfaces_are_fillings(g):
     rows = load(g)
     for r in rows:
@@ -58,3 +58,19 @@ def test_threshold_curve():
     assert np.allclose(charts.bound(k, s), 2 * PI)
     assert np.isclose(charts.threshold(0.), 4) and np.isclose(s[-1], 2 * PI)
     assert np.isclose(s[1], 4 * np.arcsinh(1))
+
+
+@pytest.mark.parametrize("g", [2, 3, 4])
+def test_fast_path_lengths_match_the_search(g):
+    """`follow` recomputes the shortcut condition from stored path codes."""
+    m = np.array(hx.random_gluing(g, np.random.default_rng(g))); d = np.zeros(len(m))
+    for c, x in enumerate(np.exp(np.random.default_rng(g).normal(1.3, .2, len(m)))):
+        d[c] = d[m[c]] = x
+    o, code, L = hx.orthos(m, d); a = hx.arcs(d); s = hx.positions(m, a)[0]
+    assert len({tuple(c) for c in code}) == len(code)
+    assert np.allclose(hx.follow(m, d, a, s, L, code), hx.antipodal(o, L)[0] - L / 2, atol=1e-10)
+
+
+def test_hop_never_raises_the_area():
+    r = load(2)[-1]; q = search.hop((2, r, 3, 0))
+    assert q["area"] <= r["area"] and abs(q["equal_seams_area"] / r["equal_seams_area"] - 1) < 1e-9

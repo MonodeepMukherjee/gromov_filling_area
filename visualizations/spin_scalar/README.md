@@ -68,7 +68,7 @@ use polar coordinates on paper.
 
 ![Map](04_curvature_systole_map.png)
 
-The diamonds are the surfaces of section 5 in genus 1 to 3; genus 4 and 5 have K below −4.
+The diamonds are the surfaces of section 5 in genus 1 to 3; genus 4 to 6 have K below −4.
 
 **For a counterexample** this means: it has curvature above 1 somewhere, or a non-contractible loop shorter than
 4 arcsin(√κ)/√κ, where κ = max K. That is 2π for κ = 1, 4 for κ = 0 and 3.53 for κ = −1. If its rim is a geodesic, it
@@ -111,14 +111,19 @@ the rim has no shortcut.
 | 1 | 1 (all) | 2.0418 | -0.490 | 3.372 | 2.042 |
 | 2 | 9 (all) | 1.8849 | -1.592 | 1.220 | 2.442 |
 | 3 | 88 | 1.7113 | -2.922 | 1.429 | 2.745 |
-| 4 | 40 | 1.7415 | -4.019 | 0.917 | 3.135 |
-| 5 | 16 | 1.7263 | -5.213 | 0.619 | 3.716 |
+| 4 | 40 | 1.7269 | -4.053 | 1.024 | 3.135 |
+| 5 | 16 | 1.7216 | -5.228 | 0.689 | 3.716 |
+| 6 | 4 | 1.7995 | -6.113 | 0.525 | 4.138 |
 
 - Every value is an **upper bound** for the cheapest surface of its kind, not a proven minimum. Six of the nine genus 2
-  gluings end at the same surface. Genus 3 to 5 use random samples of the gluings.
+  gluings end at the same surface. Genus 3 to 6 use random samples of the gluings. This matters less than it seems: the
+  seam lengths of any one gluing already describe all surfaces of that genus, so gluings are only different starts.
+- How settled the values are: in genus 3 many gluings agree on 1.7113. In genus 4 two gluings agree on 1.7269, and random
+  changes of the best surface led back to that value five times. In genus 5 and 6 no run was reached twice, so those
+  values can probably still be lowered.
 - In genus 1 the symmetric torus solves a cubic: 4c³ − 4c² − 3c + 2 = 0 with c = cosh(πk/3), which gives 2.0418.
-- Handles make constant-curvature fillings cheaper up to genus 3. From genus 3 to 5 the values stay between 1.71 and 1.74, and
-  genus 5 below genus 4 shows that the samples there are too small to settle the order. None comes near the hemisphere.
+- Handles make constant-curvature fillings cheaper up to genus 3, and the gain stops there as far as we can see: genus 4
+  and 5 stay above genus 3 after a larger search. None comes near the hemisphere.
 - The half-disc bound of section 2 is weak on these surfaces because they have short loops.
 - Shortcuts are tested through all common perpendiculars of the rim with itself, by a closed formula, and again on a
   120 × 120 grid of rim points.
@@ -135,14 +140,18 @@ the rms stretch is 5.2% in genus 1 and 9.7% in genus 2, so read distances from t
 ## Reproduce
 
 ```bash
-for a in "1 5 10" "2 400 12" "3 90 0" "4 40 0" "5 16 0"; do   # genus, samples, random restarts
+for a in "1 5 10" "2 400 8" "3 90 6" "4 40 24" "5 16 20" "6 4 8" "4 0 40 10" "5 0 40 10" "6 0 24 4"; do
+  # genus, gluings, restarts; with a fourth number n: improve the n best stored surfaces
   python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/spin_scalar/search.py $a
-done
+done                                   # keeps the best surface per gluing from all runs
 for f in cover charts spin; do .venv/bin/python3 scripts/spin_scalar/$f.py; done
 for g in 1 2; do .venv/bin/python3 scripts/spin_scalar/models.py $g; done
 .venv/bin/python3 scripts/spin_scalar/render.py               # needs OpenGL; use xvfb-run without a display
 .venv/bin/python3 -m pytest tests/test_spin_scalar.py
 ```
+
+The stored genus 3 to 5 results pool several runs, some made with an earlier version of the search. The commands above
+cover the same ground but need not give identical digits.
 
 Sources: C. Bär, *Lower eigenvalue estimates for Dirac operators*, Math. Ann. 293 (1992) ·
 [Ambi, systolic inequality for fillings](https://arxiv.org/pdf/2301.08503) ·
