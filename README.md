@@ -316,6 +316,13 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
 
+- **Euler angles, no counterexample.** The one-turn loop in SO(3) bounds no surface at all, so the search
+  runs in SU(2). For left-invariant metrics where the loop is isometric, a short argument on paper gives area
+  at least $2\pi$ in every genus. Outside that range, 20 constrained searches of genus 0–3 stay above
+  $2\pi$ up to numerical error. See [visualizations/euler_angles](visualizations/euler_angles/README.md).
+
+  ![Great hemispheres of SU(2)](visualizations/euler_angles/01_open_book.png)
+
 ### Statement fidelity
 
 A proof is only as good as its statement. [`verify/Headline.lean`](verify/Headline.lean)

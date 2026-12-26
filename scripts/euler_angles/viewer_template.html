@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Euler-angle fillings of the circle</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0d1024;color:#f2f3fb;font:15px/1.45 system-ui,sans-serif;
+ height:100vh;display:flex;flex-direction:column}
+header{padding:14px 18px 8px}h1{font-size:18px;margin:0 0 4px}p{margin:0;color:#a9aecb}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 18px}
+button{background:#1a1f40;color:#f2f3fb;border:1px solid #2b3052;border-radius:6px;
+ padding:7px 11px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffd166;color:#161616;border-color:#ffd166}
+canvas{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab}
+#key{padding:6px 18px 14px;color:#a9aecb;display:flex;gap:10px;align-items:center}
+#bar{width:180px;height:10px;border-radius:5px}
+</style></head><body>
+<header><h1>Fillings of the lifted Euler loop in SU(2)</h1>
+<p>Stereographic projection of S³. Drag to turn, scroll or pinch to zoom.
+ Gold: the boundary circle of length 2π.</p></header>
+<nav id="nav"></nav><canvas id="c"></canvas>
+<div id="key">Euler angle β: 0 <span id="bar"></span> π</div>
+<script>
+const D=/*DATA*/[];
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:true});
+gl.getExtension('OES_element_index_uint');
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 p,n,c;uniform mat3 R;uniform float z,a;
+varying vec3 N,C;void main(){vec3 q=R*(p-vec3(0.,0.,.35));N=R*n;C=c;
+gl_Position=vec4(q.x*z/a,q.y*z,-q.z*.08,1.+0.0*q.z);}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 N,C;void main(){
+vec3 n=normalize(N);if(n.z<0.)n=-n;vec3 l=normalize(vec3(.4,.6,.8));
+float d=max(dot(n,l),0.),s=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),28.);
+float e=max(dot(n,normalize(vec3(-.8,.1,.4))),0.);
+gl_FragColor=vec4(C*(.28+.72*d+.22*e)+.35*s,1.);}`));
+gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.clearColor(.051,.063,.141,1);
+const U=k=>gl.getUniformLocation(pr,k);
+function mesh(v,f,col){const n=new Float32Array(v.length);
+ for(let i=0;i<f.length;i+=3){const[a,b,c]=[f[i]*3,f[i+1]*3,f[i+2]*3];
+  const u=[0,1,2].map(k=>v[b+k]-v[a+k]),w=[0,1,2].map(k=>v[c+k]-v[a+k]);
+  const m=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+  for(const q of[a,b,c])for(let k=0;k<3;k++)n[q+k]+=m[k];}
+ const B=[v,n,col].map(x=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(x),gl.STATIC_DRAW);return b});
+ const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(f),gl.STATIC_DRAW);return{B,e,n:f.length}}
+const cm=b=>{const t=Math.max(0,Math.min(30.999,b/Math.PI*31)),i=t|0,g=t-i;
+ return[0,1,2].map(k=>D.cm[3*i+k]*(1-g)+D.cm[3*i+3+k]*g)};
+const rim=mesh(D.rim[0],D.rim[1],D.rim[0].map((_,i)=>[1,.82,.4][i%3]));
+const M=D.m.map(m=>null);let cur=2,ry=-.75,rx=-1.05,zoom=.62,spin=true;
+const get=i=>M[i]||(M[i]=mesh(D.m[i].v,D.m[i].f,D.m[i].c.flatMap(cm)));
+function draw(o){['p','n','c'].forEach((k,i)=>{const l=gl.getAttribLocation(pr,k);
+ gl.bindBuffer(gl.ARRAY_BUFFER,o.B[i]);gl.enableVertexAttribArray(l);
+ gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0)});
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.e);gl.drawElements(gl.TRIANGLES,o.n,gl.UNSIGNED_INT,0)}
+function frame(){const r=devicePixelRatio||1,w=cv.clientWidth*r|0,h=cv.clientHeight*r|0;
+ if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(spin)ry+=.003;
+ const a=Math.cos(ry),b=Math.sin(ry),c=Math.cos(rx),d=Math.sin(rx);
+ gl.uniformMatrix3fv(U('R'),false,[a,b*c,b*d,-b,a*c,a*d,0,-d,c]);
+ gl.uniform1f(U('z'),zoom);gl.uniform1f(U('a'),w/h);
+ draw(get(cur));draw(rim);requestAnimationFrame(frame)}
+const nav=document.getElementById('nav');
+D.m.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.name;
+ b.onclick=()=>{cur=i;[...nav.children].forEach((x,j)=>x.setAttribute('aria-pressed',j==i))};
+ b.setAttribute('aria-pressed',i==cur);nav.append(b)});
+const P=new Map();let pinch=0;
+cv.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);
+ spin=false;pinch=0};
+cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;
+ if(P.size==1){ry+=(e.clientX-o[0])*.008;rx+=(e.clientY-o[1])*.008}
+ P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(P.size==2){const[q,s]=[...P.values()],l=Math.hypot(q[0]-s[0],q[1]-s[1]);
+  if(pinch)zoom*=l/pinch;pinch=l}};
+cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);pinch=0};
+cv.onwheel=e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*.001)};
+document.getElementById('bar').style.background='linear-gradient(90deg,'+
+ [...Array(9).keys()].map(i=>'rgb('+cm(i/8*Math.PI).map(x=>x*255|0)+')')+')';
+frame();
+</script></body></html>
