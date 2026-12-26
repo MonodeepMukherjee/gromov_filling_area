@@ -5,6 +5,7 @@ is as far apart in the surface as along the boundary. Area after rescaling is 4 
 A = 2 pi (2g - 1). Solved by sequential linear programming over the seam lengths.
 """
 import json
+import os
 import sys
 from multiprocessing import Pool
 
@@ -121,7 +122,8 @@ def record(g, mate, d, L, r, start):
     return dict(genus=g, gluing=[int(v) for v in mate], seams=[float(v) for v in d], L=float(L),
                 k=float(k), K=float(-k * k), area=float(A / k ** 2), ratio=float(r),
                 equal_seams_area=float(A / (start / 2 / PI) ** 2), systole=float(s / k),
-                half_disc_bound=float(PI * (np.cosh(R) - 1) / k ** 2), grid_check=float(brute(mate, d)))
+                half_disc_bound=float(PI * (np.cosh(R) - 1) / k ** 2),
+                grid_check=float(brute(mate, d)))
 
 
 def job(args):
@@ -142,18 +144,51 @@ def job(args):
     return record(g, m, *best[:3], first)
 
 
-if __name__ == "__main__":
-    g, tries, starts = map(int, sys.argv[1:4])
-    rng = np.random.default_rng(g)
-    # tries = 400 finds the full list of 9 gluings in genus 2; higher genus is a random sample
-    jobs = [(g, m, starts, i) for i, m in
-            enumerate(sorted({random_gluing(g, rng) for _ in range(tries)}))]
+def hop(args):
+    """Improve one stored surface by random changes of some seams; a change is kept if the area
+    drops."""
+    g, row, starts, seed = args
+    m = np.array(row["gluing"]); edge = [c for c in range(len(m)) if c < m[c]]
+    rng = np.random.default_rng(1000 + seed); x, L, hits = np.array(row["seams"])[edge], row["L"], 0
+    best, start = None, row["k"] * 2 * PI * np.sqrt(row["area"] / row["equal_seams_area"])
+    for _ in range(starts):
+        some = rng.random(len(x)) < rng.choice([.15, .4, 1.])
+        try:
+            r = optimise(m, 60, x * np.exp(some * rng.normal(0, rng.choice([.1, .25, .5]), len(x))))
+        except ValueError:                  # nearly pinched start, see optimise
+            continue
+        hits += bool(abs(r[1] / L - 1) < 1e-5)
+        if r[1] > L * (1 + 1e-7):
+            hits = hits if r[1] < L * (1 + 1e-5) else 0
+            best, x, L = r, r[0][edge], r[1]
+    new = record(g, m, *best[:3], start) if best else dict(row)
+    return new | {"returns": hits}          # how many changes led back to the same area
+
+
+def main(g, tries, starts, top=0):
+    path = f"results/spin_scalar/constant_curvature_g{g}.json"
+    old = json.load(open(path)) if os.path.exists(path) else []
+    if top:
+        jobs = [(g, r, starts, i) for i, r in enumerate(old[:top])]
+    else:
+        # tries = 400 finds the full list of 9 gluings in genus 2; higher genus is a random sample
+        rng = np.random.default_rng(g)
+        jobs = [(g, m, starts, i) for i, m in
+                enumerate(sorted({random_gluing(g, rng) for _ in range(tries)}))]
     with Pool(2) as pool:                       # two workers at most, see CLAUDE.md
-        rows = sorted(pool.imap_unordered(job, jobs, chunksize=1), key=lambda r: r["area"])
-    json.dump(rows, open(f"results/spin_scalar/constant_curvature_g{g}.json", "w"), indent=0)
+        found = list(pool.imap_unordered(hop if top else job, jobs, chunksize=1))
+    rows = {}                                   # best surface per gluing, earlier runs included
+    for r in sorted(old + found, key=lambda r: (r["area"], -r.get("returns", -1))):
+        rows.setdefault(tuple(r["gluing"]), r)
+    rows = list(rows.values()); json.dump(rows, open(path, "w"), indent=0)
     b = rows[0]
-    print(f"genus {g}: {len(rows)} gluings, area/2pi {b['area'] / 2 / PI:.4f}, "
-          f"worst {rows[-1]['area'] / 2 / PI:.4f}, equal seams "
+    print(f"genus {g}: {len(rows)} gluings, area/2pi "
+          f"{' '.join(format(r['area'] / 2 / PI, '.4f') for r in rows[:8])}, "
+          f"returns {[r.get('returns') for r in rows[:8]]}, equal seams "
           f"{min(r['equal_seams_area'] for r in rows) / 2 / PI:.4f}, k {b['k']:.4f}, "
           f"systole {b['systole']:.4f}, bound/2pi {b['half_disc_bound'] / 2 / PI:.4f}, "
-          f"grid {min(r['grid_check'] for r in rows):.1e}")
+          f"grid {min(r['grid_check'] for r in rows):.1e}", flush=True)
+
+
+if __name__ == "__main__":                      # genus, gluings, restarts [, stored rows to improve]
+    main(*map(int, sys.argv[1:]))
