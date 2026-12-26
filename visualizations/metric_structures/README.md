@@ -66,12 +66,12 @@ every ε ≥ 0:
 
 | Theorem | Fillings | Bound |
 | :-- | :-- | :-- |
-| `riemannian_stability` | compact C¹ surfaces with a continuous Riemannian metric, any genus | Area(M) ≥ 2π − 78 ε^(2/3) |
-| `metric_stability` | every compact metric filling | μH²(M) ≥ 2π − 78 ε^(2/3) (the hemisphere has μH² = 8) |
+| `riemannian_stability` | compact C¹ surfaces with a continuous Riemannian metric, any genus | Area(M) ≥ 2π − 45 ε^(2/3) |
+| `metric_stability` | every compact metric filling | μH²(M) ≥ 2π − 45 ε^(2/3) (the hemisphere has μH² = 8) |
 | `riemannian_of_exact_profiles` | as in the first row, ε = 0 | Area(M) ≥ 2π |
 
-- **The constant.** The bound is positive for ε < 0.022 and beats 6.0289 for ε ≤ 1.8 · 10⁻⁴. At ε = 0.0001 it gives 97.3% of 2π; the table has 99.1%,
-  which is not in Lean. This choice of tiles does not give much less than 78 for all ε at once. The computed loss of the table is about 25 ε^(2/3).
+- **The constant.** The bound is positive for ε < 0.052 and beats 6.0289 for ε ≤ 4.2 · 10⁻⁴. At ε = 0.0001 it gives 98.4% of 2π; the table has 99.1%,
+  which is not in Lean. This choice of tiles gives about 44.4 at the worst ε, and tends to about 25 as ε → 0. The computed loss of the table is about 25 ε^(2/3).
 - **Topology** enters only as "M does not retract onto its rim", a field of `IsometricFilling`. This holds for every compact
   surface whose boundary is the rim, orientable or not.
 
@@ -79,13 +79,14 @@ every ε ≥ 0:
 
 1. [`StabilityTile`](../../GromovFillingArea/StabilityTile.lean): take rim points φ and φ + π/2, and let u, v be the distances to them (cut off at π).
    On the rim, (cos u, cos v) is *exactly* the unit circle. So it covers the disk, or M would retract onto its rim.
-2. The point that covers a given q in the disk has the height and the longitude of q up to a multiple of ε. So the piece of M over a tile covers a
-   slightly smaller tile, and pieces over different tiles are disjoint.
+2. Each tile uses its own φ, the longitude of its centre. The covering point of q is then placed *exactly* at q by the chart of its own tile. Points of M
+   go to the first tile that contains them: higher bands first, then by sector number. So each border loses a strip on one side only, of width between 2ε and 3ε
+   between sectors and between 2.2ε and 4.5ε below a higher band, and the pieces are disjoint by construction.
 3. [`StabilityChart`](../../GromovFillingArea/StabilityChart.lean): on the hemisphere, (u, v) keeps at least the share 1 − t²/(2z²) of the area at height z and
    longitude t from φ. Averaged over a tile this costs a third of its value at the edge.
 4. [`RiemannianPairArea`](../../GromovFillingArea/RiemannianPairArea.lean): a pair of 1-Lipschitz functions does not increase Riemannian area.
-5. Height bands (2^-(k+1), 2^-k] are cut into ⌈9/(4δ) (8/5)^k⌉ sectors, δ = ε^(1/3), as long as sectors are no wider than the band is high.
-   The loss is then at most 78 δ²: eight cases for two to nine bands, and one estimate for ten or more.
+5. Height bands (2^-(k+1), 2^-k] are cut into ⌈27/(10δ) 2^(2k/3)⌉ sectors, δ = ε^(1/3), as long as sectors are no wider than the band is high.
+   The loss is then at most 45 δ²: nine cases for one to nine bands, and one estimate for ten or more.
 
 **Other bounds**, [`MetricStructures`](../../GromovFillingArea/MetricStructures.lean). M is any compact metric space whose rim is
 not a retract.
