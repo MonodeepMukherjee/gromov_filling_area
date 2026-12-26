@@ -14,6 +14,7 @@
 'CrossPolytope.flat_disc_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TorusBound.filling_area_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PetrieBound.filling_area_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Petrie21Bound.filling_area_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarSantalo.santalo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandersCollapse.exists_busemannAreaLat_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RandersCollapse.length_eq_of_rim' depends on axioms: [propext, Classical.choice, Quot.sound]

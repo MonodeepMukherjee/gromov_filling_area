@@ -1,20 +1,34 @@
-"""The 18 boundary sums `fastVal k` of GromovFillingArea/PetrieRim.lean, and their total."""
+"""The boundary sums `fastVal k` of PetrieObjective.lean or Petrie21Objective.lean, and their total.
+
+    python3 scripts/polyhedral/lean/rim_values.py [19 | 21]
+"""
+import sys
+
 import numpy as np
+from packed import KERNELS
 from table import ROOT
 
 
 def main() -> None:
-    w = np.load(ROOT / "results/polyhedral/cube_n19_b7.npz")["weights"].astype(int).tolist()
-    mrg = [a if a <= 6 else 7 if a <= 12 else a - 5 for a in range(20)]
-    u = lambda i, m: min((m - 2 * i) % 76, 76 - (m - 2 * i) % 76) - 19
-    ramp = lambda c, n: max(0, min(2, n - 2 * c))
+    p = KERNELS[int(sys.argv[1]) if len(sys.argv) > 1 else 19]
+    n, c = p.N, p.B // 2
+    w = np.load(ROOT / "results/polyhedral" / p.file)["weights"].astype(int).tolist()
+    mrg = [a if a < c else c if a <= c + 5 else a - 5 for a in range(n + 1)]
+
+    def u(i, m):
+        q = (m - 2 * i) % (4 * n)
+        return min(q, 4 * n - q) - n
+
+    def ramp(a, v):
+        return max(0, min(2, v - 2 * (a - (n + 1) // 2)))
+
     total = 0
-    for k in range(1, 19):
-        v = sum(w[k][mrg[a]][mrg[b]] * (ramp(a - 10, u(0, m)) + ramp(a - 10, u(0, m + 1)))
-                * (ramp(b - 10, u(k, m + 1)) - ramp(b - 10, u(k, m)))
-                for m in range(76) for b in range(20)
-                if ramp(b - 10, u(k, m + 1)) != ramp(b - 10, u(k, m)) for a in range(20))
-        total += (19 - k) * v
+    for k in range(1, n):
+        v = sum(w[k][mrg[a]][mrg[b]] * (ramp(a, u(0, m)) + ramp(a, u(0, m + 1)))
+                * (ramp(b, u(k, m + 1)) - ramp(b, u(k, m)))
+                for m in range(4 * n) for b in range(n + 1)
+                if ramp(b, u(k, m + 1)) != ramp(b, u(k, m)) for a in range(n + 1))
+        total += (n - k) * v
         print(f"theorem fastVal_{k} : fastVal {k} = {v} := by decide +kernel")
     print("-- obj8 =", total)
 

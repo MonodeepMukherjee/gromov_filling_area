@@ -77,7 +77,7 @@ class Master:
 
 
 def solve(n, grid, tol=2e-5, budget=1e9, rank=2, seed=0, verbose=True, start=None, big=6.0,
-          per_round=800):
+          per_round=800, delta=None):
     t0 = time.time()
     lev, size = words(n, grid)
     var, obj16 = variables(n, grid)
@@ -111,7 +111,8 @@ def solve(n, grid, tol=2e-5, budget=1e9, rank=2, seed=0, verbose=True, start=Non
         lp.add(A)
     center /= c
     best = float(obj @ center)
-    delta, hist, r = 0.5 * np.abs(center).max(), [], 0
+    delta = delta or 0.5 * np.abs(center).max()
+    hist, r = [], 0
     while True:
         lp.box(center, delta)
         x = lp.solve()
@@ -156,11 +157,20 @@ def main():
     ap.add_argument("--budget", type=float, default=1e9, help="seconds")
     ap.add_argument("--rank", type=int, default=2)
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--resume", type=Path, help="start from the weights of this result file")
+    ap.add_argument("--delta", type=float, help="first half width of the box")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     grid = full_grid(a.n) if a.blocks is None else merged_grid(a.n, a.blocks)
-    info, x, var = solve(a.n, grid, a.tol, a.budget, a.rank, verbose=not a.quiet)
+    start = None
+    if a.resume:
+        var, obj = variables(a.n, grid)
+        start = np.zeros(len(obj))
+        for k, i, j, w in json.loads(a.resume.read_text())["table"]:
+            start[var[k, i, j]] = w
+    info, x, var = solve(a.n, grid, a.tol, a.budget, a.rank, verbose=not a.quiet, start=start,
+                         delta=a.delta)
     tag = "full" if a.blocks is None else "b" + "-".join(map(str, a.blocks))
     table = [[int(k), int(i), int(j), float(x[var[k, i, j]])]
              for k, i, j in np.argwhere(var >= 0)]

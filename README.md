@@ -196,20 +196,19 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   so no calibration can prove the sharp bound for Finsler metrics. For square-celled surfaces the
   sharp count holds in every genus up to boundary length 14 (M11). See
   [visualizations/finsler](visualizations/finsler/README.md).
-- **Riemannian area at least 6 for oriented fillings of every genus** (95.49% of $2\pi$), up from Züst's
+- **Riemannian area at least 6.0289 for oriented fillings of every genus** (95.95% of $2\pi$), up from Züst's
   5.4283. Proved in Lean 4, certificate included
-  ([`PetrieBound.filling_area_ge_six`](GromovFillingArea/PetrieBound.lean)), with only the standard axioms;
-  not refereed. The first version of the proof gave 5.917
-  ([`TorusBound.filling_area_ge`](GromovFillingArea/TorusBound.lean)). That study tests four other routes. See
+  ([`Petrie21Bound.filling_area_ge`](GromovFillingArea/Petrie21Bound.lean)), with only the standard axioms;
+  not refereed. Earlier versions of the proof gave 5.917
+  ([`TorusBound`](GromovFillingArea/TorusBound.lean)) and 6 ([`PetrieBound`](GromovFillingArea/PetrieBound.lean)). That study tests four other routes. See
   [visualizations/directions](visualizations/directions/README.md).
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
 - **Polyhedra: the bound rises to 6.0289 (95.95% of $2\pi$), every genus.** Every filling maps into an
   n-cube, and its rim becomes the cube's Petrie polygon. Cells shaped by the cube's faces give certificates for
-  oriented fillings of any genus up to n = 21, checked by a second program; the n = 19 certificate
-  gives the bound 6 in Lean. Polyhedral domes come within 0.76% of the hemisphere; with 12 corners the cuboctahedron beats the
-  icosahedron. With 3D models and paper nets. See
+  oriented fillings of any genus up to n = 21, checked by a second program and by Lean.
+  Polyhedral domes come within 0.76% of the hemisphere; with 12 corners the cuboctahedron beats the icosahedron. With 3D models and paper nets. See
   [visualizations/polyhedral](visualizations/polyhedral/README.md).
 
   ![The rim as a Petrie polygon](visualizations/polyhedral/01_petrie_cube.png)

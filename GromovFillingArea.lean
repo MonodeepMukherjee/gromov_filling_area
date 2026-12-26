@@ -292,6 +292,7 @@ public import GromovFillingArea.PlanarDirOrder
 public import GromovFillingArea.PlanarHausdorffUpper
 public import GromovFillingArea.PlanarIsodiametric
 public import GromovFillingArea.PlanarMobius
+public import GromovFillingArea.Petrie21Bound
 public import GromovFillingArea.PetrieBound
 public import GromovFillingArea.PetrieCube
 public import GromovFillingArea.PlanarPolarBody

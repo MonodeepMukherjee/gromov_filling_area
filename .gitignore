@@ -13,3 +13,4 @@ nohup.out
 .pytest_cache/
 .DS_Store
 *.pyc
+results/polyhedral/cube_n21_b8_lean.npz
