@@ -83,6 +83,8 @@ area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π time
 - **A non-orientable example.** [`MobiusBandFilling`](../../GromovFillingArea/MobiusBandFilling.lean)
   builds the flat Möbius band of width π. It proves that the band is not orientable and that its
   boundary is an isometric copy of the circle of length 2π, so the theorem applies to it.
+  [`MobiusBandArea`](../../GromovFillingArea/MobiusBandArea.lean) proves that its area is π² ≈ 9.87,
+  compared with 2π ≈ 6.28 for the hemisphere.
 - **More general than the search.** It covers all left-invariant metrics, not only the squashed
   ones, every great circle, so every β₀, and boundary loops that are longer than isometric ones.
 - **The setting is checked too.** [`LeftInvariantSU2`](../../GromovFillingArea/LeftInvariantSU2.lean)

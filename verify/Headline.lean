@@ -33,7 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
-import GromovFillingArea.MobiusBandFilling
+import GromovFillingArea.MobiusBandArea
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -87,6 +87,18 @@ example : ¬ SurfaceOrientation.IsOrientable MobiusBand.Band ∧ Isometry Mobius
 #print axioms MobiusBand.boundary_eq
 #print axioms MobiusBand.no_retraction
 #print axioms MobiusBand.filling
+
+/-- **(0b) The area of the flat Möbius band is `π²`,** so `μH[2] = 4π`, more than the `8` of the
+round hemisphere. -/
+example : μH[2] (univ : Set MobiusBand.Band) = ENNReal.ofReal (4 * Real.pi) ∧
+    ENNReal.ofReal (Real.pi / 4) * μH[2] (univ : Set MobiusBand.Band) =
+      ENNReal.ofReal (Real.pi ^ 2) ∧
+    (8 : ℝ≥0∞) < μH[2] (univ : Set MobiusBand.Band) :=
+  ⟨MobiusBand.muH_univ, MobiusBand.area_eq, MobiusBand.eight_lt_muH⟩
+
+#print axioms MobiusBand.muH_univ
+#print axioms MobiusBand.area_eq
+#print axioms MobiusBand.eight_lt_muH
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
