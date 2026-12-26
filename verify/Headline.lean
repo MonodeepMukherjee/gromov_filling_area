@@ -31,6 +31,7 @@ import GromovFillingArea.SphericalFilling
 import GromovFillingArea.OrientableSurface
 import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
+import GromovFillingArea.GimbalLock
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -429,6 +430,63 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms SU2AreaBound.ofReal_min_le_muH_of_orientable_surface
 #print axioms SU2AreaBound.eight_le_muH_of_orientable_surface
 #print axioms SU2AreaBound.exists_unit_speed_loop_with_shortcuts
+
+/-! ### Every filling inside `SU(2)` crosses gimbal lock
+
+`SU2Filling.euler α β γ` is the unit quaternion `exp (α k / 2) exp (β j / 2) exp (γ k / 2)` with
+Euler angles `α, β, γ`. The metric `A` plays no role here. -/
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+/-- **What gimbal lock is:** the Euler map is injective near `(α, β, γ)` exactly when
+`sin β ≠ 0`. -/
+example {A : V3 ≃L[ℝ] V3} {α β γ : ℝ} :
+    (∃ U ∈ nhds (α, β, γ), InjOn (fun a : ℝ × ℝ × ℝ =>
+      (SU2Filling.euler a.1 a.2.1 a.2.2 : SU2 A)) U) ↔ Real.sin β ≠ 0 :=
+  GimbalLock.exists_injOn_iff
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+open scoped Quaternion in
+/-- **Every value of `β` occurs, any genus:** if a space `S` has a circle `ι` that is not a retract
+of `S`, for example the boundary of a compact surface, then every continuous `f : S → SU(2)` that
+takes `ι` to a great circle takes every value of `β` in `[0, π]`. For `β = 0` and `β = π` this says
+that `f(S)` meets both circles where the Euler angles degenerate. -/
+example {A : V3 ≃L[ℝ] V3} {S : Type*} [TopologicalSpace S] {e₁ e₂ : ℍ} {f : S → SU2 A}
+    (hf : Continuous f) (ι : Circle2Pi → S)
+    (hbd : ∀ t : ℝ, (f (ι (t : Circle2Pi)) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂)
+    (hr : ¬ ∃ r : S → Circle2Pi, Continuous r ∧ ∀ θ, r (ι θ) = θ) :
+    ∀ β ∈ Icc 0 Real.pi, ∃ s α γ, f s = SU2Filling.euler α β γ :=
+  fun _ hβ => GimbalLock.exists_eq_euler_of_mem_Icc hf hbd hr hβ
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+/-- **Riemannian surfaces of every genus:** `M` is a compact orientable `C¹` surface whose boundary
+is an isometric image of the circle, and `f : M → SU(2)` is continuous with the loop
+`α ↦ (α, β₀, 0)` as boundary values. Then `f(M)` meets both circles `β = 0` and `β = π`. So no
+Euler chart covers `f(M)`: it does not lie in the image of an open set `U` of angles on which the
+Euler map is injective. Other axes, given by `p` and `q`, do not help. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
+    {A : V3 ≃L[ℝ] V3} {β₀ : ℝ} {f : M → SU2 A} (hf : Continuous f)
+    (hc : ∀ t : ℝ, f (ι (t : Circle2Pi)) = SU2Filling.euler (2 * t) β₀ 0) :
+    ((∃ s α γ, f s = SU2Filling.euler α 0 γ) ∧ ∃ s α γ, f s = SU2Filling.euler α Real.pi γ) ∧
+      ∀ (p q : SU2 A) (U : Set (ℝ × ℝ × ℝ)), IsOpen U →
+        InjOn (fun a : ℝ × ℝ × ℝ => (SU2Filling.euler a.1 a.2.1 a.2.2 : SU2 A)) U →
+          ¬ range f ⊆ (fun a : ℝ × ℝ × ℝ => p * SU2Filling.euler a.1 a.2.1 a.2.2 * q) '' U :=
+  ⟨GimbalLock.crosses_gimbal_lock_of_orientable_surface hor hι hbd hf hc, fun p q _ hU hinj =>
+    GimbalLock.not_range_subset_image_euler_of_orientable_surface hor hι hbd hf hc p q hU hinj⟩
+
+#print axioms GimbalLock.exists_injOn_iff
+#print axioms GimbalLock.injective_fderiv_euler_iff
+#print axioms GimbalLock.exists_eq_euler_of_mem_Icc
+#print axioms GimbalLock.crosses_gimbal_lock_of_mem_squares
+#print axioms GimbalLock.crosses_gimbal_lock_of_orientable_surface
+#print axioms GimbalLock.not_range_subset_image_euler_of_orientable_surface
+#print axioms GimbalLock.exists_eq_greatCircle
+#print axioms GimbalLock.linking_eulerLoop
+#print axioms GimbalLock.exists_apply_eq_zero_of_odd_linking
+#print axioms GimbalLock.exists_apply_eq_zero_of_linking_ne_zero
 
 /-! ### CAT(1) fillings, every genus -/
 

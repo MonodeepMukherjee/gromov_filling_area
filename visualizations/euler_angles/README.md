@@ -3,9 +3,9 @@
 **Outcome: no counterexample and no proof.** The conjecture stays open for genus ≥ 2. The search
 did settle one thing: if the boundary loop keeps its distances in SU(2) with a left-invariant
 metric, then every surface it bounds in SU(2) has area ≥ 2π, in every genus. So no counterexample
-is of this kind. This is [proved in Lean](#the-theorem-in-lean), and so is a
-[bound for loops with shortcuts](#the-bound-for-squashed-metrics). Item 5 below is proved on paper,
-and everything else is floating-point numerics.
+is of this kind. This is [proved in Lean](#the-theorem-in-lean), and so are a
+[bound for loops with shortcuts](#the-bound-for-squashed-metrics) and the fact that every filling
+[crosses gimbal lock](#gimbal-lock). All measurements are floating-point numerics.
 
 ![Open book](01_open_book.png)
 
@@ -49,8 +49,9 @@ Scale so that λ₁ = 1.
 4. **In general every filling has area ≥ 2π · min(λᵢλⱼ), over i ≠ j.** With λ₁ = 1 this is below 2π
    exactly when λ₂ < 1 or λ₃ < 1. Lean: `ofReal_min_le_muH_range_euler`, see
    [below](#the-bound-for-squashed-metrics).
-5. **Every orientable filling crosses gimbal lock.** The loop has linking number 1 with both
-   circles β = 0 and β = π, so no Euler chart covers a filling. On paper.
+5. **Every filling crosses gimbal lock,** in every genus, orientable or not. The loop has linking
+   number 1 with both circles β = 0 and β = π, so every surface it bounds meets both, and no Euler
+   chart covers it. Lean: `crosses_gimbal_lock_of_mem_squares`, see [below](#gimbal-lock).
 
 A counterexample of this type therefore needs λ₂ < 1 or λ₃ < 1, and a surface that avoids the
 shortcuts the ambient space offers. That is the region the constrained search explores.
@@ -117,6 +118,34 @@ lengths instead of areas.
   fundamental group is a hypothesis (`ofReal_min_le_muH_range_euler`).
 - **Not sharp in general.** It is sharp for the round metric. At λ = (1, 0.5, 0.5) it gives 25% of 2π,
   and the hemisphere has 43%.
+
+### Gimbal lock
+
+> Let S be a compact surface with one boundary circle, of any genus, orientable or not, and let
+> f : S → SU(2) be continuous with a great circle as boundary values. Then f(S) meets both circles
+> β = 0 and β = π. In fact every value of β in [0, π] occurs on f(S).
+
+This is `crosses_gimbal_lock` and `exists_eq_euler_of_mem_Icc` in
+[`GimbalLock`](../../GromovFillingArea/GimbalLock.lean). The metric plays no role. So Euler angles are
+never coordinates on a whole filling, and the search stores unit quaternions instead.
+
+- **Proof.** Put z₁ = cos(β/2) · exp(i(α+γ)/2) and z₂ = sin(β/2) · exp(i(α−γ)/2). The two circles are
+  z₂ = 0 and z₁ = 0. Along a great circle each coordinate runs through an ellipse around 0 or a
+  segment through 0. If it had no zero on S, then S would retract to its boundary.
+- **Where the angles fail.** The Euler map is injective near (α, β, γ) exactly when sin β ≠ 0
+  (`exists_injOn_iff`). Its derivative is injective under the same condition
+  (`injective_fderiv_euler_iff`).
+- **No Euler chart covers a filling,** and rotating the axes does not help
+  (`not_range_subset_image_euler`). In fact a filling of a great circle meets every great circle
+  (`exists_eq_greatCircle`).
+- **Linking numbers.** The loop β = β₀ has linking number 1 with both circles, unless it lies on one
+  of them (`linking_eulerLoop`). For other loops an odd linking number with a circle is enough for a
+  crossing, and on orientable surfaces any nonzero one is
+  (`exists_apply_eq_zero_of_odd_linking`, `exists_apply_eq_zero_of_linking_ne_zero`).
+- **What Lean assumes about S.** The same as for the area bound: the boundary circle is not a retract
+  of S. This is proved for compact orientable C¹ surfaces whose boundary is isometric to the circle
+  of length 2π (`crosses_gimbal_lock_of_orientable_surface`). For all other surfaces, and in the
+  statements about other loops, the standard relation in the fundamental group is a hypothesis.
 
 ## What was measured
 

@@ -408,6 +408,7 @@ public import GromovFillingArea.OrientableSurface
 public import GromovFillingArea.SU2Filling
 public import GromovFillingArea.AreaInequality
 public import GromovFillingArea.SU2AreaBound
+public import GromovFillingArea.GimbalLock
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

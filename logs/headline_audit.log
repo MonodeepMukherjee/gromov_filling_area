@@ -37,6 +37,18 @@
 'SU2AreaBound.ofReal_min_le_muH_of_orientable_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SU2AreaBound.eight_le_muH_of_orientable_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SU2AreaBound.exists_unit_speed_loop_with_shortcuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.exists_injOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.injective_fderiv_euler_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.exists_eq_euler_of_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.crosses_gimbal_lock_of_mem_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.crosses_gimbal_lock_of_orientable_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.not_range_subset_image_euler_of_orientable_surface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GimbalLock.exists_eq_greatCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.linking_eulerLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.exists_apply_eq_zero_of_odd_linking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GimbalLock.exists_apply_eq_zero_of_linking_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GromovFillingArea.CatOneFilling.eight_le_muH_of_catOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GromovFillingArea.ShortLoop.catOneAt_or_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne' depends on axioms: [propext, Classical.choice, Quot.sound]
