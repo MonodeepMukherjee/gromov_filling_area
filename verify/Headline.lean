@@ -28,6 +28,7 @@ import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
+import GromovFillingArea.SphericalDisk
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.HemisphereStability
@@ -325,6 +326,41 @@ example (F : IsometricFilling M) (geo : GromovFillingArea.ShortLoop.Geodesic M)
 
 #print axioms GromovFillingArea.ShortLoop.catOneAt_or_circle
 #print axioms GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne
+
+/-! ### Gauss-Bonnet for triangulated surfaces, and Girard's theorem -/
+
+/-- **Gauss-Bonnet for a triangulated surface with boundary**, for any angles `ang f v`. `faces` are
+three-element sets of vertices; every edge lies in at most two of them, and every boundary vertex on
+exactly two boundary edges (edges in exactly one face). -/
+example {V : Type*} [DecidableEq V] (K : GromovFillingArea.Triangulated.Triangulation V)
+    (ang : Finset V → V → ℝ) :
+    ∑ f ∈ K.faces, (∑ v ∈ f, ang f v - Real.pi) +
+      ∑ v ∈ K.verts, ((if v ∈ K.bdryVerts then Real.pi else 2 * Real.pi) -
+        ∑ f ∈ K.faces.filter (v ∈ ·), ang f v) =
+    2 * Real.pi * ((K.verts.card - K.edges.card + K.faces.card : ℤ) : ℝ) :=
+  K.gaussBonnet ang
+
+open GromovFillingArea.Girard in
+/-- **Girard's theorem:** the area of the spherical triangle with corners `x, y, z` is its angle
+excess, in units where the whole sphere has area `4 π`. -/
+example {x y z : Hemisphere.E3} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hz : ‖z‖ = 1)
+    (hd : 0 < inner ℝ x (cr y z)) :
+    (μH[2] : Measure Hemisphere.E3).real (tri x y z) =
+      (μH[2] : Measure Hemisphere.E3).real (sphere 0 1) / (4 * Real.pi) *
+        (corner x y z + corner y z x + corner z x y - Real.pi) := by
+  rw [girard hx hy hz hd, sph, measureReal_restrict_apply_univ]
+
+open GromovFillingArea.Girard in
+/-- **A disk glued from spherical triangles** with total angle at least `2 π` at interior vertices
+and at least `π` at boundary vertices has at least the area of the hemisphere. -/
+example {V : Type*} [DecidableEq V] (D : SphericalDisk M V) : (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  D.eight_le
+
+#print axioms GromovFillingArea.Triangulated.Triangulation.gaussBonnet
+#print axioms GromovFillingArea.Girard.girard
+#print axioms GromovFillingArea.Girard.SphericalDisk.eight_le
+#print axioms GromovFillingArea.Girard.octDisk
+#print axioms GromovFillingArea.Girard.eight_le_muH_of_triangulated
 
 /-- **Rims with shortcuts of size `ε`, every genus, any metric:** `ι` is an injective curve in `M`
 whose distances fall short of the circle's by at most `ε`. If the rim is not a retract of `M`, then

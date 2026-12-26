@@ -9,6 +9,7 @@ cannot give such a bound once there is a handle, and a new family of test surfac
 | CAT(1) at one rim point ⇒ area ≥ 2π, every genus, no smoothness | sharp | Lean, complete |
 | Locally CAT(1) ⇒ CAT(1), or there is a closed geodesic shorter than 2π | sharp | Lean, complete |
 | K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below; Lean, except the disk theorem, Gauss–Bonnet and K ≤ 1 ⇒ locally CAT(1) |
+| Gauss–Bonnet for triangulated surfaces with boundary; Girard's theorem | exact | Lean, complete |
 | Same with K ≤ κ ≤ 1 and loops ≥ 4 arcsin(√κ)/√κ | threshold curve | proof below; curve in Lean |
 | Genus g ≥ 1, geodesic rim, K ≥ −(2g − 1) ⇒ area ≥ 2π | exact | Gauss–Bonnet; last step in Lean |
 | No bound λ₁² · area ≥ c > 0 holds on tori | exact | Lean, from the known flat spectrum |
@@ -16,6 +17,8 @@ cannot give such a bound once there is a handle, and a new family of test surfac
 
 Lean files: [`CatOneFilling`](../../GromovFillingArea/CatOneFilling.lean),
 [`SphericalGluing`](../../GromovFillingArea/SphericalGluing.lean), [`ShortLoop`](../../GromovFillingArea/ShortLoop.lean),
+[`TriangulatedGaussBonnet`](../../GromovFillingArea/TriangulatedGaussBonnet.lean),
+[`Girard`](../../GromovFillingArea/Girard.lean), [`SphericalDisk`](../../GromovFillingArea/SphericalDisk.lean),
 [`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
 A short literature search did not turn up the curvature–loop bound, but its ingredients are standard and it may be known.
 
@@ -88,6 +91,25 @@ it is contractible because non-contractible loops are long, and Gauss–Bonnet o
   the disk theorem for surfaces plus Gauss–Bonnet, and it is an explicit hypothesis (`BoundsGaussBonnet`);
 - a Riemannian filling with K ≤ 1 is locally CAT(1) and has shortest paths. These are the hypotheses `LocallyCatOne` and
   `Geodesic`.
+
+### Gauss–Bonnet for triangulated surfaces, in Lean
+
+> **Theorem** (`gaussBonnet`). For a triangulated surface with boundary and any angles in the triangles,
+> Σ over triangles of (angle sum − π) + Σ over vertices of the curvature = 2πχ.
+> A vertex with total angle Θ has curvature 2π − Θ inside and π − Θ on the boundary.
+
+- The proof counts edges twice. For flat triangles the first sum is zero (`gaussBonnet_flat`).
+- **Girard's theorem** (`girard`): the area of a spherical triangle is its angle excess. Rotations preserve area, so the
+  area of a lune is additive in its angle, hence proportional to it; a triangle is counted through three lunes.
+- **Disks of spherical triangles** (`SphericalDisk.eight_le`): with total angle at least 2π at interior vertices and at
+  least π at boundary vertices, the area is at least 2π. The hemisphere cut into four right-angled triangles is an
+  example with all vertex curvatures zero (`octDisk`), so the conditions can be met.
+- **Fillings** (`eight_le_muH_of_triangulated`): the short-loop theorem holds without the Gauss–Bonnet assumption if every
+  contractible closed geodesic shorter than 2π bounds such a disk.
+
+Still assumed there: that the closed geodesic bounds a triangulated disk, and the angle conditions at its vertices. The
+second should follow from the curvature condition and the first from surface topology; neither is proved. Smooth
+Gauss–Bonnet is also not proved.
 
 The bounds for κ ≠ 1 or s < 2π still use polar coordinates on paper.
 

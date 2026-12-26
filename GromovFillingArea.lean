@@ -408,6 +408,9 @@ public import GromovFillingArea.SpinScalarCurvature
 public import GromovFillingArea.CatOneFilling
 public import GromovFillingArea.SphericalGluing
 public import GromovFillingArea.ShortLoop
+public import GromovFillingArea.TriangulatedGaussBonnet
+public import GromovFillingArea.Girard
+public import GromovFillingArea.SphericalDisk
 public import GromovFillingArea.MetricStructures
 public import GromovFillingArea.StabilityChart
 public import GromovFillingArea.StabilityTile
