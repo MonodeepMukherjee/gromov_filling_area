@@ -22,7 +22,7 @@ of functions is `rimChart (z, t)`. Since `dz dt` is the area of the sphere, the 
 `rimChart` says how much area the two distances see.
 
 * `volume_rimChart_image_ge`: on the set where `a ≤ z ≤ b` and `|t| < ϑ - c/√(1-z²)`, the image
-  has area at least `(1 - ϑ²/(2a²)) (2ϑ (b - a) - π c b)`.
+  has area at least `2ϑ (b - a) - 2c (arcsin b - arcsin a) - ϑ³/3 (1/a - 1/b)`.
 -/
 
 open MeasureTheory Set Real
@@ -200,23 +200,34 @@ theorem injOn_rimChart {a b ϑ c : ℝ} (ha : 0 < a) (hb : b < 1) (hϑ : ϑ ≤ 
 theorem measurableSet_tileSet (a b ϑ c : ℝ) : MeasurableSet (tileSet a b ϑ c) :=
   measurableSet_regionBetween (by fun_prop) (by fun_prop) measurableSet_Icc
 
+/-- The area in the slice at height `z`, integrated over `z`. -/
 theorem integral_width {a b ϑ c : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) :
-    IntegrableOn (fun z => 2 * (ϑ - c / √(1 - z ^ 2))) (Icc a b) ∧
-    ∫ z in Icc a b, 2 * (ϑ - c / √(1 - z ^ 2)) =
-      2 * ϑ * (b - a) - 2 * c * (arcsin b - arcsin a) := by
-  have hcont : ContinuousOn (fun z => 2 * (ϑ - c / √(1 - z ^ 2))) (Icc a b) := by
-    refine continuousOn_const.mul (continuousOn_const.sub (continuousOn_const.div ?_ ?_))
+    IntegrableOn (fun z => 2 * (ϑ - c / √(1 - z ^ 2)) - ϑ ^ 3 / (3 * z ^ 2)) (Icc a b) ∧
+    ∫ z in Icc a b, (2 * (ϑ - c / √(1 - z ^ 2)) - ϑ ^ 3 / (3 * z ^ 2)) =
+      2 * ϑ * (b - a) - 2 * c * (arcsin b - arcsin a) - ϑ ^ 3 / 3 * (1 / a - 1 / b) := by
+  have hz : ∀ z ∈ Icc a b, 0 < z ∧ z < 1 := fun z hz => ⟨ha.trans_le hz.1, hz.2.trans_lt hb⟩
+  have hcont : ContinuousOn
+      (fun z => 2 * (ϑ - c / √(1 - z ^ 2)) - ϑ ^ 3 / (3 * z ^ 2)) (Icc a b) := by
+    refine (continuousOn_const.mul (continuousOn_const.sub (continuousOn_const.div ?_ ?_))).sub
+      (continuousOn_const.div (by fun_prop) ?_)
     · fun_prop
-    · exact fun z hz => (sqrt_pos.2 (one_sub_sq_pos (ha.trans_le hz.1) (hz.2.trans_lt hb))).ne'
+    · exact fun z h => (sqrt_pos.2 (one_sub_sq_pos (hz z h).1 (hz z h).2)).ne'
+    · intro z h
+      have := (hz z h).1
+      positivity
   refine ⟨hcont.integrableOn_Icc, ?_⟩
   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hab,
     intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (f := fun z => 2 * (ϑ * z - c * arcsin z)) (fun z hz => ?_)
+      (f := fun z => 2 * (ϑ * z - c * arcsin z) + ϑ ^ 3 / 3 * z⁻¹) (fun z h => ?_)
       (hcont.intervalIntegrable_of_Icc hab)]
-  · ring
-  · rw [uIcc_of_le hab] at hz
-    have h := (((hasDerivAt_id z).const_mul ϑ).sub ((hasDerivAt_arcsin (x := z)
-      (by linarith [hz.1]) (by linarith [hz.2])).const_mul c)).const_mul 2
+  · have := ha.ne'
+    have := (ha.trans_le hab).ne'
+    ring
+  · rw [uIcc_of_le hab] at h
+    have h0 := (hz z h).1
+    have h := ((((hasDerivAt_id z).const_mul ϑ).sub ((hasDerivAt_arcsin (x := z)
+      (by linarith) (by linarith [(hz z h).2])).const_mul c)).const_mul 2).add
+      ((hasDerivAt_inv h0.ne').const_mul (ϑ ^ 3 / 3))
     refine h.congr_deriv ?_
     ring
 
@@ -232,57 +243,73 @@ theorem ofReal_integral_le {s : Set ℝ} {f : ℝ → ℝ} (hf : IntegrableOn f 
   · simp [max_eq_right h]
   · simp [max_eq_left h]
 
-theorem volume_tileSet_ge {a b ϑ c : ℝ} (ha : 0 < a) (hb : b < 1) (hϑ : 0 ≤ ϑ) (hc : 0 ≤ c)
-    (hb0 : 0 ≤ b) :
-    ENNReal.ofReal (2 * ϑ * (b - a) - π * c * b) ≤ volume (tileSet a b ϑ c) := by
-  rcases le_or_gt a b with hab | hab
-  · obtain ⟨hi, he⟩ := integral_width (ϑ := ϑ) (c := c) ha hab hb
-    have hv : volume (tileSet a b ϑ c) =
-        ∫⁻ z in Icc a b, ENNReal.ofReal (2 * (ϑ - c / √(1 - z ^ 2))) := by
-      rw [tileSet, Measure.volume_eq_prod,
-        volume_regionBetween_eq_lintegral (by fun_prop) (by fun_prop) measurableSet_Icc]
-      refine lintegral_congr fun z => ?_
-      congr 1
-      simp only [Pi.sub_apply]
-      ring
-    rw [hv]
-    refine le_trans (ENNReal.ofReal_le_ofReal ?_) (ofReal_integral_le hi)
-    rw [he]
-    have h1 : arcsin b ≤ π / 2 * b := by
-      have h := mul_le_sin (x := arcsin b) (arcsin_nonneg.2 hb0) (arcsin_le_pi_div_two b)
-      rw [sin_arcsin (by linarith) hb.le] at h
-      have hπ := pi_pos
-      calc arcsin b = π / 2 * (2 / π * arcsin b) := by field_simp
-        _ ≤ _ := by gcongr
-    have h2 : 0 ≤ arcsin a := arcsin_nonneg.2 ha.le
-    nlinarith
+/-- The area seen in the slice at height `z`. -/
+theorem slice_ge {z W ϑ : ℝ} (hz : 0 < z) (hW : W ≤ ϑ) (hϑ : 0 ≤ ϑ) :
+    ENNReal.ofReal (2 * W - ϑ ^ 3 / (3 * z ^ 2)) ≤
+      ∫⁻ t in Ioo (-W) W, ENNReal.ofReal (1 - t ^ 2 / (2 * z ^ 2)) := by
+  rcases le_or_gt W 0 with h | h
   · rw [ENNReal.ofReal_of_nonpos]
     · exact zero_le
-    · have := pi_pos
-      have h1 : 2 * ϑ * (b - a) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
-      have h2 : 0 ≤ π * c * b := by positivity
+    · have : 0 ≤ ϑ ^ 3 / (3 * z ^ 2) := by positivity
       linarith
+  have hc : Continuous fun t : ℝ => 1 - t ^ 2 / (2 * z ^ 2) := by fun_prop
+  have hi : IntegrableOn (fun t : ℝ => 1 - t ^ 2 / (2 * z ^ 2)) (Ioo (-W) W) :=
+    (hc.continuousOn.integrableOn_Icc (a := -W) (b := W)).mono_set Ioo_subset_Icc_self
+  refine le_trans (ENNReal.ofReal_le_ofReal ?_) (ofReal_integral_le hi)
+  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le (by linarith),
+    intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t => t - t ^ 3 / (6 * z ^ 2)) (fun t _ => ?_) (hc.intervalIntegrable _ _)]
+  · have h3 : W ^ 3 ≤ ϑ ^ 3 := pow_le_pow_left₀ h.le hW 3
+    have h4 : W ^ 3 / (3 * z ^ 2) ≤ ϑ ^ 3 / (3 * z ^ 2) := by gcongr
+    have e : W - W ^ 3 / (6 * z ^ 2) - (-W - (-W) ^ 3 / (6 * z ^ 2)) =
+        2 * W - W ^ 3 / (3 * z ^ 2) := by
+      field_simp
+      ring
+    rw [e]
+    linarith
+  · refine ((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).div_const (6 * z ^ 2))).congr_deriv ?_
+    field_simp
+    norm_num
+    ring
 
-/-- **Area seen by two rim distances on a tile.** -/
-theorem volume_rimChart_image_ge {a b ϑ c : ℝ} (ha : 0 < a) (hb0 : 0 ≤ b) (hb : b < 1)
-    (hϑ0 : 0 ≤ ϑ) (hϑ : ϑ ≤ π / 2) (hc : 0 ≤ c) (hpos : 0 ≤ 1 - ϑ ^ 2 / (2 * a ^ 2)) :
-    ENNReal.ofReal ((1 - ϑ ^ 2 / (2 * a ^ 2)) * (2 * ϑ * (b - a) - π * c * b)) ≤
-      volume (rimChart '' tileSet a b ϑ c) := by
+/-- **Area seen by two rim distances on a tile.** The loss `ϑ³/3 (1/a - 1/b)` comes from the
+Jacobian, averaged over the tile, and the loss `2c (arcsin b - arcsin a)` from its two sides. -/
+theorem volume_rimChart_image_ge {a b ϑ c : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < 1)
+    (hϑ0 : 0 ≤ ϑ) (hϑ : ϑ ≤ π / 2) (hc : 0 ≤ c) :
+    ENNReal.ofReal (2 * ϑ * (b - a) - 2 * c * (arcsin b - arcsin a) -
+      ϑ ^ 3 / 3 * (1 / a - 1 / b)) ≤ volume (rimChart '' tileSet a b ϑ c) := by
   have hm := measurableSet_tileSet a b ϑ c
-  have hz : ∀ q ∈ tileSet a b ϑ c, 0 < q.1 ∧ q.1 < 1 ∧ a ≤ q.1 ∧ |q.2| ≤ ϑ := fun q hq => by
+  have hz : ∀ q ∈ tileSet a b ϑ c, 0 < q.1 ∧ q.1 < 1 := fun q hq => by
     rw [mem_tileSet] at hq
-    have : 0 ≤ c / √(1 - q.1 ^ 2) := by positivity
-    exact ⟨ha.trans_le hq.1.1, hq.1.2.trans_lt hb, hq.1.1, by linarith [hq.2]⟩
+    exact ⟨ha.trans_le hq.1.1, hq.1.2.trans_lt hb⟩
+  obtain ⟨hi, he⟩ := integral_width (ϑ := ϑ) (c := c) ha hab hb
   rw [← lintegral_abs_det_fderiv_eq_addHaar_image volume hm (f' := fun q => rimDeriv q.1 q.2)
-    (fun q hq => (hasFDerivAt_rimChart (hz q hq).1 (hz q hq).2.1 q.2).hasFDerivWithinAt)
-    (injOn_rimChart ha hb hϑ hc), ENNReal.ofReal_mul hpos]
-  calc _ ≤ ENNReal.ofReal (1 - ϑ ^ 2 / (2 * a ^ 2)) * volume (tileSet a b ϑ c) := by
-        gcongr
-        exact volume_tileSet_ge ha hb hϑ0 hc hb0
-    _ = ∫⁻ _ in tileSet a b ϑ c, ENNReal.ofReal (1 - ϑ ^ 2 / (2 * a ^ 2)) := by
-        rw [setLIntegral_const]
-    _ ≤ _ := setLIntegral_mono' hm fun q hq => ENNReal.ofReal_le_ofReal
-        (abs_det_ge ha (hz q hq).2.2.1 (hz q hq).2.1 (hz q hq).2.2.2)
+    (fun q hq => (hasFDerivAt_rimChart (hz q hq).1 (hz q hq).2 q.2).hasFDerivWithinAt)
+    (injOn_rimChart ha hb hϑ hc), ← he]
+  set g : ℝ × ℝ → ℝ≥0∞ := fun q => ENNReal.ofReal (1 - q.2 ^ 2 / (2 * q.1 ^ 2)) with hg
+  have hgm : Measurable g := by
+    refine ENNReal.measurable_ofReal.comp ?_
+    fun_prop
+  calc _ ≤ ∫⁻ z in Icc a b, ENNReal.ofReal
+          (2 * (ϑ - c / √(1 - z ^ 2)) - ϑ ^ 3 / (3 * z ^ 2)) := ofReal_integral_le hi
+    _ ≤ ∫⁻ z in Icc a b, ∫⁻ t, (tileSet a b ϑ c).indicator g (z, t) := by
+        refine setLIntegral_mono' measurableSet_Icc fun z h => ?_
+        have hcs : 0 ≤ c / √(1 - z ^ 2) := by positivity
+        refine (slice_ge (ha.trans_le h.1) (by linarith) hϑ0).trans ?_
+        rw [← lintegral_indicator measurableSet_Ioo]
+        refine lintegral_mono fun t => ?_
+        by_cases ht : t ∈ Ioo (-(ϑ - c / √(1 - z ^ 2))) (ϑ - c / √(1 - z ^ 2))
+        · have hq : (z, t) ∈ tileSet a b ϑ c := ⟨h, ht⟩
+          rw [indicator_of_mem ht, indicator_of_mem hq]
+        · rw [indicator_of_notMem ht]
+          exact zero_le
+    _ ≤ ∫⁻ z, ∫⁻ t, (tileSet a b ϑ c).indicator g (z, t) := setLIntegral_le_lintegral _ _
+    _ = ∫⁻ q in tileSet a b ϑ c, g q := by
+        rw [← lintegral_indicator hm, Measure.volume_eq_prod,
+          lintegral_prod _ (hgm.indicator hm).aemeasurable]
+    _ ≤ _ := setLIntegral_mono' hm fun q hq => ENNReal.ofReal_le_ofReal (by
+        have := abs_det_ge (t := q.2) (hz q hq).1 le_rfl (hz q hq).2 le_rfl
+        rwa [sq_abs] at this)
 
 end Stability
 

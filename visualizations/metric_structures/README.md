@@ -1,7 +1,7 @@
 # Metric structures: fillings close to the hemisphere, and spaces that are not Riemannian
 
 **Outcome.** The conjecture stays open for genus ≥ 2. New here: a filling whose rim distances are within ε of the
-hemisphere's has area at least 2π − O(ε^(2/3)), for **every genus**. This rate is proved in Lean. The sharper numbers in the table
+hemisphere's has area at least 2π − O(ε^(2/3)), for **every genus**. This rate is proved in Lean. The somewhat better numbers in the table
 are computed. So handles cannot save a
 fixed amount of area while the surface stays close to the hemisphere. The tools come from Gromov's *Metric Structures for
 Riemannian and Non-Riemannian Spaces*: closeness of metric spaces, dilatation, and areas for metrics that are not
@@ -66,12 +66,12 @@ every ε ≥ 0:
 
 | Theorem | Fillings | Bound |
 | :-- | :-- | :-- |
-| `riemannian_stability` | compact C¹ surfaces with a continuous Riemannian metric, any genus | Area(M) ≥ 2π − 1088π ε^(2/3) |
-| `metric_stability` | every compact metric filling | μH²(M) ≥ 2π − 1088π ε^(2/3) (the hemisphere has μH² = 8) |
+| `riemannian_stability` | compact C¹ surfaces with a continuous Riemannian metric, any genus | Area(M) ≥ 2π − 78 ε^(2/3) |
+| `metric_stability` | every compact metric filling | μH²(M) ≥ 2π − 78 ε^(2/3) (the hemisphere has μH² = 8) |
 | `riemannian_of_exact_profiles` | as in the first row, ε = 0 | Area(M) ≥ 2π |
 
-- **The constant is crude.** The bound is positive only for ε < 7.8 · 10⁻⁵, and beats 6.0289 only for ε < 6 · 10⁻⁷. The table B(ε) is far
-  better, but it is not in Lean.
+- **The constant.** The bound is positive for ε < 0.022 and beats 6.0289 for ε ≤ 1.8 · 10⁻⁴. At ε = 0.0001 it gives 97.3% of 2π; the table has 99.1%,
+  which is not in Lean. This choice of tiles does not give much less than 78 for all ε at once. The computed loss of the table is about 25 ε^(2/3).
 - **Topology** enters only as "M does not retract onto its rim", a field of `IsometricFilling`. This holds for every compact
   surface whose boundary is the rim, orientable or not.
 
@@ -81,10 +81,11 @@ every ε ≥ 0:
    On the rim, (cos u, cos v) is *exactly* the unit circle. So it covers the disk, or M would retract onto its rim.
 2. The point that covers a given q in the disk has the height and the longitude of q up to a multiple of ε. So the piece of M over a tile covers a
    slightly smaller tile, and pieces over different tiles are disjoint.
-3. [`StabilityChart`](../../GromovFillingArea/StabilityChart.lean): on the hemisphere, (u, v) keeps at least the share 1 − ϑ²/(2z²) of the area, at height z and
-   within longitude ϑ of φ.
+3. [`StabilityChart`](../../GromovFillingArea/StabilityChart.lean): on the hemisphere, (u, v) keeps at least the share 1 − t²/(2z²) of the area at height z and
+   longitude t from φ. Averaged over a tile this costs a third of its value at the edge.
 4. [`RiemannianPairArea`](../../GromovFillingArea/RiemannianPairArea.lean): a pair of 1-Lipschitz functions does not increase Riemannian area.
-5. Height bands (2^-(k+1), 2^-k], cut into ⌈8n (5/3)^k⌉ sectors, lose at most 17π/n² when ε ≤ 1/(64n³).
+5. Height bands (2^-(k+1), 2^-k] are cut into ⌈9/(4δ) (8/5)^k⌉ sectors, δ = ε^(1/3), as long as sectors are no wider than the band is high.
+   The loss is then at most 78 δ²: eight cases for two to nine bands, and one estimate for ten or more.
 
 **Other bounds**, [`MetricStructures`](../../GromovFillingArea/MetricStructures.lean). M is any compact metric space whose rim is
 not a retract.

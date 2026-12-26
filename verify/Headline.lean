@@ -272,12 +272,12 @@ example (F : IsometricFilling M) (ε : ℝ) : Stability.ProfileClose F ε ↔
     ∀ p : M, ∃ a : Hemisphere.Hemi, ∀ x : Circle2Pi,
       |dist (F.ι x) p - dist (Hemisphere.ι x) a| ≤ ε := Iff.rfl
 
-/-- **Compact metric fillings:** `2π - 1088 π ε^(2/3) ≤ μH[2](M)`. -/
+/-- **Compact metric fillings:** `2π - 78 ε^(2/3) ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) {ε : ℝ} (hε : 0 ≤ ε) (h : Stability.ProfileClose F ε) :
-    ENNReal.ofReal (2 * Real.pi - 1088 * Real.pi * ε ^ (2 / 3 : ℝ)) ≤ μH[2] (univ : Set M) :=
+    ENNReal.ofReal (2 * Real.pi - 78 * ε ^ (2 / 3 : ℝ)) ≤ μH[2] (univ : Set M) :=
   Stability.metric_stability F hε h
 
-/-- **Riemannian surfaces of any genus:** `Area(M) ≥ 2π - 1088 π ε^(2/3)`. -/
+/-- **Riemannian surfaces of any genus:** `Area(M) ≥ 2π - 78 ε^(2/3)`. -/
 example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
     [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
@@ -285,7 +285,7 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
     [IsRiemannianManifold (𝓡∂ 2) M] (F : IsometricFilling M)
     (hbd : (𝓡∂ 2).boundary M = range F.ι) {ε : ℝ} (hε : 0 ≤ ε)
     (h : Stability.ProfileClose F ε) :
-    ENNReal.ofReal (4 / Real.pi * (2 * Real.pi - 1088 * Real.pi * ε ^ (2 / 3 : ℝ))) ≤
+    ENNReal.ofReal (4 / Real.pi * (2 * Real.pi - 78 * ε ^ (2 / 3 : ℝ))) ≤
       μH[2] (univ : Set M) :=
   Stability.riemannian_stability F hbd hε h
 
