@@ -409,6 +409,12 @@ public import GromovFillingArea.SU2Filling
 public import GromovFillingArea.AreaInequality
 public import GromovFillingArea.SU2AreaBound
 public import GromovFillingArea.GimbalLock
+public import GromovFillingArea.SquareDegree
+public import GromovFillingArea.BoxDegree
+public import GromovFillingArea.TwistedStokes
+public import GromovFillingArea.TwistedSection
+public import GromovFillingArea.CompactSurface
+public import GromovFillingArea.CompactSurfaceSU2
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

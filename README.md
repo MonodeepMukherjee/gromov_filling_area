@@ -35,8 +35,8 @@ all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (842 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
-| 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. [`OrientableSurface`](GromovFillingArea/OrientableSurface.lean) proves that compact orientable Riemannian surfaces of every genus belong to it. |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (850 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. [`CompactSurface`](GromovFillingArea/CompactSurface.lean) proves that compact Riemannian surfaces of every genus, orientable or not, belong to it. |
 | 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
 | 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
 | 5 | [`PuCrofton`](GromovFillingArea/PuCrofton.lean) → [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) | **The sharp 2π.** A Crofton formula for great circles proves Pu's inequality, with stability and rigidity, then transfers it to `8 ≤ μH²`. |
@@ -122,8 +122,8 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M17 | Curvature ≤ 1 on small triangles, no short non-contractible loops: **sharp, every genus** | $8$ (100%) | shortest paths exist; Gauss–Bonnet for disks bounded by short closed geodesics is assumed | [`ShortLoop`](GromovFillingArea/ShortLoop.lean) `eight_le_muH_of_locallyCatOne` |
 | M18 | Gauss–Bonnet for triangulated surfaces with boundary, and Girard's theorem | exact; $8$ (100%) for disks of spherical triangles | total angle at least $2\pi$ at interior and $\pi$ at boundary vertices, for the area bound | [`TriangulatedGaussBonnet`](GromovFillingArea/TriangulatedGaussBonnet.lean), [`Girard`](GromovFillingArea/Girard.lean), [`SphericalDisk`](GromovFillingArea/SphericalDisk.lean) |
 | M19 | Curvature at most 1 forces total angle ≥ 2π at interior vertices and ≥ π on a geodesic boundary | $8$ (100%) for disks of spherical triangles bounded by a closed geodesic | the triangles at each vertex form a fan of spherical sectors | [`VertexAngles`](GromovFillingArea/VertexAngles.lean) |
-| M20 | Fillings inside SU(2) with any left-invariant metric: **sharp, every genus** | $8$ (100%) | the boundary is a great circle that keeps its distances in SU(2) | [`SU2Filling`](GromovFillingArea/SU2Filling.lean) `eight_le_muH_of_orientable_surface` |
-| M21 | Fillings inside SU(2) with any squashed metric $\lambda_1^2\omega_1^2 + \lambda_2^2\omega_2^2 + \lambda_3^2\omega_3^2$: **every genus** | $8\min_{i \ne j} \lambda_i\lambda_j$ | the boundary circle is not a retract (true for every compact surface with one boundary circle) and goes to a great circle, which may have shortcuts in SU(2) | [`SU2AreaBound`](GromovFillingArea/SU2AreaBound.lean) `ofReal_min_le_muH_range_squash` |
+| M20 | Fillings inside SU(2) with any left-invariant metric: **sharp, every genus** | $8$ (100%) | the boundary is a great circle that keeps its distances in SU(2) | [`CompactSurfaceSU2`](GromovFillingArea/CompactSurfaceSU2.lean) `eight_le_muH_of_great_circle` |
+| M21 | Fillings inside SU(2) with any squashed metric $\lambda_1^2\omega_1^2 + \lambda_2^2\omega_2^2 + \lambda_3^2\omega_3^2$: **every genus** | $8\min_{i \ne j} \lambda_i\lambda_j$ | the boundary circle is not a retract (proved for every compact C¹ Riemannian surface with an isometric boundary circle, orientable or not, in [`CompactSurface`](GromovFillingArea/CompactSurface.lean)) and goes to a great circle, which may have shortcuts in SU(2) | [`SU2AreaBound`](GromovFillingArea/SU2AreaBound.lean) `ofReal_min_le_muH_range_squash` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -320,7 +320,7 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
 - **Euler angles, no counterexample.** The one-turn loop in SO(3) bounds no surface at all, so the search
   runs in SU(2). If the loop keeps its distances there, for any left-invariant metric, every surface it
-  bounds in SU(2) has area at least $2\pi$, in every genus. For a squashed metric with factors
+  bounds in SU(2) has area at least $2\pi$, in every genus, orientable or not. For a squashed metric with factors
   $\lambda_1, \lambda_2, \lambda_3$ the area is at least $2\pi \min_{i \ne j} \lambda_i\lambda_j$, even if
   the loop has shortcuts. Both are proved in Lean 4
   ([`SU2Filling`](GromovFillingArea/SU2Filling.lean),

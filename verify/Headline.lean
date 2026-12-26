@@ -32,6 +32,7 @@ import GromovFillingArea.OrientableSurface
 import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
+import GromovFillingArea.CompactSurfaceSU2
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -55,19 +56,21 @@ that admits no continuous retraction `M → circle`. No surface or smoothness as
 used, so the bounds below hold for a strictly larger class than Gromov's surfaces.
 In Mathlib's unnormalized `μH[2]` the round hemisphere has measure `8`. -/
 
-/-- **(0) Gromov's surfaces are isometric fillings:** let `M` be a compact orientable `C¹` surface,
-of any genus, with a continuous Riemannian metric (`dist` is the Riemannian distance), whose
-boundary is an isometric image of the circle of length `2π`. Then the circle is not a retract of
-`M`. So the bounds for `IsometricFilling` apply to `M`. Orientable is explained in (8). -/
+/-- **(0) Gromov's surfaces are isometric fillings:** let `M` be a compact `C¹` surface, of
+any genus, orientable or not, with a continuous Riemannian metric (`dist` is the Riemannian
+distance), whose boundary is an isometric image of the circle of length `2π`. Then the circle is
+not a retract of `M`. So the bounds for `IsometricFilling` apply to `M`. -/
 example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
     [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    [IsRiemannianManifold (𝓡∂ 2) M]
     (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
     ∃ F : IsometricFilling M, F.ι = ι :=
-  ⟨OrientableSurface.isometricFilling hor hι hbd, rfl⟩
+  ⟨CompactSurface.isometricFilling hι hbd, rfl⟩
 
 #print axioms OrientableSurface.isometricFilling
+#print axioms CompactSurface.no_retraction
+#print axioms CompactSurface.isometricFilling
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
@@ -345,21 +348,21 @@ example {A : V3 ≃L[ℝ] V3} {S : Type*} [TopologicalSpace S] [CompactSpace S] 
 
 open LeftInvariantSU2 LeftInvariantSU2.SU2 in
 open scoped Quaternion in
-/-- **The same bound for Riemannian surfaces of every genus:** `M` is a compact orientable `C¹`
-surface as in (0) and (8), its boundary is an isometric image of the circle, and `f : M → SU(2)`
-does not increase distances. If `f` takes the boundary to a great circle that keeps its distances
-in `SU(2)`, then `8 ≤ μH[2](M)`. -/
+/-- **The same bound for Riemannian surfaces of every genus:** `M` is a compact `C¹`
+surface as in (0), orientable or not, its boundary is an isometric image of the circle, and
+`f : M → SU(2)` does not increase distances. If `f` takes the boundary to a great circle that
+keeps its distances in `SU(2)`, then `8 ≤ μH[2](M)`. -/
 example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
     [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    [IsRiemannianManifold (𝓡∂ 2) M]
     (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
     {A : V3 ≃L[ℝ] V3} {f : M → SU2 A} (hf : LipschitzWith 1 f)
     {e₁ e₂ : ℍ} (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0)
     (hc : ∀ t : ℝ, (f (ι (t : Circle2Pi)) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂)
     (hd : ∀ θ φ, dist θ φ ≤ dist (f (ι θ)) (f (ι φ))) :
     (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
-  SU2Filling.eight_le_muH_of_orientable_surface hor hι hbd hf h₁ h₂ h hc hd
+  CompactSurfaceSU2.eight_le_muH_of_great_circle hι hbd hf h₁ h₂ h hc hd
 
 open LeftInvariantSU2 LeftInvariantSU2.SU2 in
 /-- The squashed metric `l₀² ω₀² + l₁² ω₁² + l₂² ω₂²` in Euler angles: the squared speed of the
@@ -400,22 +403,22 @@ example {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} {S : Type*} [TopologicalSpace 
 
 open LeftInvariantSU2 LeftInvariantSU2.SU2 in
 open scoped Quaternion in
-/-- **The same bound for Riemannian surfaces of every genus:** `M` is a compact orientable `C¹`
-surface whose boundary is an isometric image of the circle, `f : M → SU(2)` does not increase
-distances and takes the boundary to a great circle, which may have shortcuts in `SU(2)`. In
-particular `8 ≤ μH[2](M)` if `l i * l j ≥ 1` for all `i ≠ j`. -/
+/-- **The same bound for Riemannian surfaces of every genus:** `M` is a compact `C¹`
+surface, orientable or not, whose boundary is an isometric image of the circle, `f : M → SU(2)`
+does not increase distances and takes the boundary to a great circle, which may have shortcuts in
+`SU(2)`. In particular `8 ≤ μH[2](M)` if `l i * l j ≥ 1` for all `i ≠ j`. -/
 example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
     [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    [IsRiemannianManifold (𝓡∂ 2) M]
     (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
     {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} {f : M → SU2 (SU2Filling.squash l hl)}
     (hf : LipschitzWith 1 f) {e₁ e₂ : ℍ} (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0)
     (hc : ∀ t : ℝ, (f (ι (t : Circle2Pi)) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂) :
     ENNReal.ofReal (8 * min (l 0 * l 1) (min (l 0 * l 2) (l 1 * l 2))) ≤ μH[2] (univ : Set M) ∧
       ((∀ i j, i ≠ j → 1 ≤ l i * l j) → (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M)) :=
-  ⟨SU2AreaBound.ofReal_min_le_muH_of_orientable_surface hor hι hbd h₁ h₂ h hf hc, fun hl1 =>
-    SU2AreaBound.eight_le_muH_of_orientable_surface hor hι hbd hl1 h₁ h₂ h hf hc⟩
+  ⟨CompactSurfaceSU2.ofReal_min_le_muH hι hbd h₁ h₂ h hf hc, fun hl1 =>
+    CompactSurfaceSU2.eight_le_muH hι hbd hl1 h₁ h₂ h hf hc⟩
 
 #print axioms LeftInvariantSU2.SU2.exists_forall_inner_eq
 #print axioms SU2Filling.eight_le_muH_range_of_great_circle
@@ -430,6 +433,9 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms SU2AreaBound.ofReal_min_le_muH_of_orientable_surface
 #print axioms SU2AreaBound.eight_le_muH_of_orientable_surface
 #print axioms SU2AreaBound.exists_unit_speed_loop_with_shortcuts
+#print axioms CompactSurfaceSU2.eight_le_muH_of_great_circle
+#print axioms CompactSurfaceSU2.ofReal_min_le_muH
+#print axioms CompactSurfaceSU2.eight_le_muH
 
 /-! ### Every filling inside `SU(2)` crosses gimbal lock
 
@@ -458,15 +464,15 @@ example {A : V3 ≃L[ℝ] V3} {S : Type*} [TopologicalSpace S] {e₁ e₂ : ℍ}
   fun _ hβ => GimbalLock.exists_eq_euler_of_mem_Icc hf hbd hr hβ
 
 open LeftInvariantSU2 LeftInvariantSU2.SU2 in
-/-- **Riemannian surfaces of every genus:** `M` is a compact orientable `C¹` surface whose boundary
-is an isometric image of the circle, and `f : M → SU(2)` is continuous with the loop
+/-- **Riemannian surfaces of every genus:** `M` is a compact `C¹` surface, orientable or not,
+whose boundary is an isometric image of the circle, and `f : M → SU(2)` is continuous with the loop
 `α ↦ (α, β₀, 0)` as boundary values. Then `f(M)` meets both circles `β = 0` and `β = π`. So no
 Euler chart covers `f(M)`: it does not lie in the image of an open set `U` of angles on which the
 Euler map is injective. Other axes, given by `p` and `q`, do not help. -/
 example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
     [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    [IsRiemannianManifold (𝓡∂ 2) M]
     (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
     {A : V3 ≃L[ℝ] V3} {β₀ : ℝ} {f : M → SU2 A} (hf : Continuous f)
     (hc : ∀ t : ℝ, f (ι (t : Circle2Pi)) = SU2Filling.euler (2 * t) β₀ 0) :
@@ -474,8 +480,8 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
       ∀ (p q : SU2 A) (U : Set (ℝ × ℝ × ℝ)), IsOpen U →
         InjOn (fun a : ℝ × ℝ × ℝ => (SU2Filling.euler a.1 a.2.1 a.2.2 : SU2 A)) U →
           ¬ range f ⊆ (fun a : ℝ × ℝ × ℝ => p * SU2Filling.euler a.1 a.2.1 a.2.2 * q) '' U :=
-  ⟨GimbalLock.crosses_gimbal_lock_of_orientable_surface hor hι hbd hf hc, fun p q _ hU hinj =>
-    GimbalLock.not_range_subset_image_euler_of_orientable_surface hor hι hbd hf hc p q hU hinj⟩
+  ⟨CompactSurfaceSU2.crosses_gimbal_lock hι hbd hf hc, fun p q _ hU hinj =>
+    CompactSurfaceSU2.not_range_subset_image_euler hι hbd hf hc p q hU hinj⟩
 
 #print axioms GimbalLock.exists_injOn_iff
 #print axioms GimbalLock.injective_fderiv_euler_iff
@@ -483,6 +489,8 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms GimbalLock.crosses_gimbal_lock_of_mem_squares
 #print axioms GimbalLock.crosses_gimbal_lock_of_orientable_surface
 #print axioms GimbalLock.not_range_subset_image_euler_of_orientable_surface
+#print axioms CompactSurfaceSU2.crosses_gimbal_lock
+#print axioms CompactSurfaceSU2.not_range_subset_image_euler
 #print axioms GimbalLock.exists_eq_greatCircle
 #print axioms GimbalLock.linking_eulerLoop
 #print axioms GimbalLock.exists_apply_eq_zero_of_odd_linking

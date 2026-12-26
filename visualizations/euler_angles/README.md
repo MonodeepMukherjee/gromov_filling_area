@@ -72,12 +72,14 @@ area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π time
 - **Proof.** The antipode −x lies on every great circle through x. So if d(c(0), c(π)) ≥ π, the
   metric is at least the round one in every direction, not only along c. Then the identity map to
   the round S³ does not increase distances or areas, and 1 applies.
-- **What Lean assumes about S.** The boundary circle is not a retract of S. For compact orientable
-  C¹ surfaces of any genus this is proved, from Stokes' theorem, in
-  [`OrientableSurface`](../../GromovFillingArea/OrientableSurface.lean). So
-  `eight_le_muH_of_orientable_surface` has no topological assumption. For non-orientable surfaces
-  the standard relation in the fundamental group is a hypothesis
-  (`eight_le_muH_range_of_mem_squares`).
+- **What Lean assumes about S.** The boundary circle is not a retract of S. For compact C¹ surfaces of
+  any genus, orientable or not, with a continuous Riemannian metric and boundary isometric to the
+  circle, this is proved in [`CompactSurface`](../../GromovFillingArea/CompactSurface.lean). So
+  `CompactSurfaceSU2.eight_le_muH_of_great_circle` has no topological assumption.
+- **Why non-orientable surfaces need their own proof.** For orientable surfaces Stokes' theorem is
+  enough. Without an orientation only a count modulo 2 survives. Lean uses a function u whose sign
+  flips with the orientation of the chart. Then the boundary gives 2 and the inside gives a
+  multiple of 4, so there is no retraction.
 - **More general than the search.** It covers all left-invariant metrics, not only the squashed
   ones, every great circle, so every β₀, and boundary loops that are longer than isometric ones.
 - **The setting is checked too.** [`LeftInvariantSU2`](../../GromovFillingArea/LeftInvariantSU2.lean)
@@ -110,13 +112,14 @@ lengths instead of areas.
 - **It can still give 2π for a loop with shortcuts,** namely when λᵢλⱼ ≥ 1 for all i ≠ j. An example
   is λ = (4/5, 5/4, 5/4) and β₀ = arctan(5/4) (`exists_unit_speed_loop_with_shortcuts`). The
   resulting case of Gromov's conjecture, in every genus, is
-  `SU2AreaBound.eight_le_muH_of_orientable_surface`.
+  `CompactSurfaceSU2.eight_le_muH`.
 - **All left-invariant metrics.** `SU2AreaBound.ofReal_le_muH_range` replaces min(λᵢλⱼ) by the
   smallest factor by which the metric stretches the area of a parallelogram.
 - **What Lean assumes about S.** The boundary circle is not a retract of S. This is proved for
-  compact orientable C¹ surfaces whose boundary is isometric to the circle of length 2π
-  (`ofReal_min_le_muH_of_orientable_surface`). For all other surfaces the standard relation in the
-  fundamental group is a hypothesis (`ofReal_min_le_muH_range_euler`).
+  compact C¹ surfaces with a Riemannian metric, orientable or not, whose boundary is isometric to
+  the circle of length 2π (`CompactSurfaceSU2.ofReal_min_le_muH`). For surfaces without such a
+  structure the standard relation in the fundamental group is a hypothesis
+  (`ofReal_min_le_muH_range_euler`).
 - **Not sharp in general.** It is sharp for the round metric. At λ = (1, 0.5, 0.5) it gives 25% of 2π,
   and the hemisphere has 43%.
 
@@ -146,9 +149,9 @@ filling. The search stores unit quaternions instead.
   for a crossing, and on orientable surfaces any nonzero one is
   (`exists_apply_eq_zero_of_odd_linking`, `exists_apply_eq_zero_of_linking_ne_zero`).
 - **What Lean assumes about S.** The same as for the area bound: the boundary circle is not a retract
-  of S. This is proved for compact orientable C¹ surfaces whose boundary is isometric to the circle
-  of length 2π (`crosses_gimbal_lock_of_orientable_surface`). For all other surfaces, and in the
-  statements about other loops, the standard relation in the fundamental group is a hypothesis.
+  of S. This is proved for compact C¹ surfaces with a Riemannian metric, orientable or not, whose
+  boundary is isometric to the circle of length 2π (`CompactSurfaceSU2.crosses_gimbal_lock`). For
+  surfaces without such a structure, and in the statements about other loops, the standard relation in the fundamental group is a hypothesis.
 
 ## What was measured
 
