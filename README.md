@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`523 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
+`543 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,13 +30,12 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 523 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 543 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
 | :-: | :--- | :--- |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (169 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
-| 1 | [`verify/Headline.lean`](verify/Headline.lean) (208 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
+| 1 | [`verify/Headline.lean`](verify/Headline.lean) (529 lines) | Every headline theorem restated with all hypotheses visible, plus the `#print axioms` audit. Start here. |
 | 2 | [`GromovFillingArea/Basic.lean`](GromovFillingArea/Basic.lean) (68 lines) | The definition of `IsometricFilling`. It has an isometric circle of length 2π and no retraction onto it. The `is_orientable_surface` field accepts any proposition together with its proof, and no bound relies on it, so the bounds hold for every compact metric filling, a *larger* class than Gromov's. |
 | 3 | [`QuarterCircleSquare`](GromovFillingArea/QuarterCircleSquare.lean) → [`DiamondAreaBound`](GromovFillingArea/DiamondAreaBound.lean) | **The universal π²/2.** The distances to two boundary points a quarter-turn apart give a 1-Lipschitz map into the sup-norm plane. The no-retraction property and a Brouwer argument force the image to cover a diamond. Lipschitz maps don't increase μH². |
 | 4 | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) | **2π²/3.** The same idea with *N* anchor points, combined through Brunn–Minkowski. |
@@ -108,7 +107,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M2 | Topological disks via Brouwer | $\pi^2/2$ | topological disk; no-retraction proved in Lean | [`BrouwerDiskFilling`](GromovFillingArea/BrouwerDiskFilling.lean) |
 | M3 | Lipschitz anchors | $16\pi^2/27 \approx 5.85$ (73%) | Lipschitz parametrization; no area formula needed | [`LipschitzSixteenPiSq`](GromovFillingArea/LipschitzSixteenPiSq.lean) |
 | M4 | $N$-anchor Brunn–Minkowski | $2\pi^2/3 \approx 6.58$ (82%) | Lipschitz parametrization | [`NAnchorBound`](GromovFillingArea/NAnchorBound.lean) |
-| M5 | Chen–Li–Zhong route, unconditional | $56\zeta(3)/\pi^2 \approx 6.82$ (85%) | injective Lipschitz param. + isometric Euclidean embedding + boundary class a square in π₁ | [`CLZUnconditional`](GromovFillingArea/CLZUnconditional.lean) `clz_hausdorff_bound` |
+| M5 | Chen–Li–Zhong route, unconditional | $56\zeta(3)/\pi^2 \approx 6.82$ (85%) | injective Lipschitz param. + isometric Euclidean embedding + boundary class a product of squares in π₁ (true for every compact surface) | [`CLZUnconditional`](GromovFillingArea/CLZUnconditional.lean) `clz_hausdorff_bound` |
 | M6 | **Pu via Crofton: sharp** | $8$ (100%), with stability and rigidity | conformal to the round hemisphere | [`PuCrofton`](GromovFillingArea/PuCrofton.lean), [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) `eight_le_muH_of_conformal_hemisphere` |
 | M7 | Planar isodiametric inequality | removes a hypothesis from the $2\pi \to \mu H^2 \ge 8$ bridge | — | [`IsodiametricPlane`](GromovFillingArea/IsodiametricPlane.lean) |
 | M8 | Area-deficit conservation law | exact identity | — | [`CapDeficitIdentity`](GromovFillingArea/CapDeficitIdentity.lean) |
@@ -119,6 +118,10 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M13 | Other Finsler areas **break** the conjecture on disks | Busemann area → 0 (one-way metrics); Gromov mass → $\pi^2/2$ (reversible) | explicit families of disks | [`RandersBusemannCollapse`](GromovFillingArea/RandersBusemannCollapse.lean), [`RhombusDisk`](GromovFillingArea/RhombusDisk.lean) |
 | M14 | Handles do not make a Riemannian copy of a normed cell cheaper | sharp; twice the area for $\ell^1$ | piecewise flat surface of any genus, 1-Lipschitz extensions affine on faces | [`RiemannianCellPrice`](GromovFillingArea/RiemannianCellPrice.lean) |
 | M15 | Fillings inside a round hypersphere: **sharp, every genus** | $8$ (100%) | a 1-Lipschitz map to the unit sphere of an inner product space, boundary to a great circle | [`SphericalFilling`](GromovFillingArea/SphericalFilling.lean) `eight_le_muH_of_sphere_map` |
+| M16 | CAT(1) fillings: **sharp, every genus** | $8$ (100%) | the CAT(1) condition for triangles with a corner at one rim point; no smoothness | [`CatOneFilling`](GromovFillingArea/CatOneFilling.lean) `eight_le_muH_of_catOne` |
+| M17 | Curvature ≤ 1 on small triangles, no short non-contractible loops: **sharp, every genus** | $8$ (100%) | shortest paths exist; Gauss–Bonnet for disks bounded by short closed geodesics is assumed | [`ShortLoop`](GromovFillingArea/ShortLoop.lean) `eight_le_muH_of_locallyCatOne` |
+| M18 | Gauss–Bonnet for triangulated surfaces with boundary, and Girard's theorem | exact; $8$ (100%) for disks of spherical triangles | total angle at least $2\pi$ at interior and $\pi$ at boundary vertices, for the area bound | [`TriangulatedGaussBonnet`](GromovFillingArea/TriangulatedGaussBonnet.lean), [`Girard`](GromovFillingArea/Girard.lean), [`SphericalDisk`](GromovFillingArea/SphericalDisk.lean) |
+| M19 | Curvature at most 1 forces total angle ≥ 2π at interior vertices and ≥ π on a geodesic boundary | $8$ (100%) for disks of spherical triangles bounded by a closed geodesic | the triangles at each vertex form a fan of spherical sectors | [`VertexAngles`](GromovFillingArea/VertexAngles.lean) |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -164,6 +167,17 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   [visualizations/li_yau_hypersphere](visualizations/li_yau_hypersphere/README.md).
 
   ![Lawson surfaces in the hypersphere](visualizations/li_yau_hypersphere/01_lawson_gallery.png)
+
+- **Side study: no counterexample to Yau's eigenvalue conjecture.** Saddle point search produced 105
+  closed embedded minimal surfaces in $S^3$, of genus 3 to 5115. No violation of $\lambda_1 = 2$ was
+  found. This is numerical evidence, not a proof, and it does not bear on the filling area
+  conjecture. Lean proves $\lambda_1 = 2$ for the Clifford torus
+  ([`YauClifford`](GromovFillingArea/YauClifford.lean)) and that embeddedness is needed: every torus
+  $\tau(m,k)$, $m > k \ge 1$, of Lawson's immersed family violates the bound
+  ([`YauLawsonTori`](GromovFillingArea/YauLawsonTori.lean)). See
+  [visualizations/yau_saddle](visualizations/yau_saddle/README.md).
+
+  ![Minimal surfaces over seven polyhedra](visualizations/yau_saddle/01_hopf_fans.png)
 
 - **Calabi–Yau calibrations: they certify the hemisphere, but cannot cover every filling.** In the
   Ricci-flat Eguchi–Hanson space the hemisphere is a complex curve, and the Kähler form gives area
@@ -259,6 +273,46 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Triangulated fillings](visualizations/regge/01_surfaces.png)
 
+- **A Tate–Shafarevich group for fillings: a new area term, but no better universal bound.** Functions that are
+  single-valued on every small disc but not round the handles add a pairing term to the area bound π²/2. On
+  16 test fillings of genus 1–5 the gain is 0.14 to 15.98. It tends to 0 for thin handles, so it cannot settle the conjecture.
+  The Lean file also proves that the boundary loop of a surface with handles is never a square in π₁
+  ([`TateShafarevich`](GromovFillingArea/TateShafarevich.lean)). See
+  [visualizations/tate_shafarevich](visualizations/tate_shafarevich/README.md).
+
+  ![Multi-valued functions on fillings](visualizations/tate_shafarevich/01_multivalued_functions.png)
+
+- **Spin and scalar curvature: a sharp bound for tame surfaces, a dead end for the Dirac operator.** A filling of any
+  genus with curvature K ≤ 1 and no non-contractible loop shorter than 2π has area at least 2π. Lean proves this from the
+  curvature condition on small triangles ([`CatOneFilling`](GromovFillingArea/CatOneFilling.lean),
+  [`ShortLoop`](GromovFillingArea/ShortLoop.lean)), with no smoothness; Gauss–Bonnet on disks bounded by short closed
+  geodesics is an explicit assumption, proved when the disk is glued from spherical triangles
+  ([`SphericalDisk`](GromovFillingArea/SphericalDisk.lean)). A counterexample needs curvature above 1 or a short loop. Dirac eigenvalue bounds fail at the first
+  handle. The cheapest fillings of constant negative curvature found have area 1.711 × 2π (genus 3). See
+  [visualizations/spin_scalar](visualizations/spin_scalar/README.md).
+
+  ![Constant-curvature fillings, unrolled](visualizations/spin_scalar/01_universal_covers.png)
+
+- **Close to the hemisphere, handles save little.** If the distances to the rim are within ε of the hemisphere's, the
+  area is at least 2π − O(ε^(2/3)) in every genus, for Riemannian area and for Gromov's mass\* of Finsler metrics: 99.1% of 2π at
+  ε = 0.0001 and 95.9% at ε = 0.001. Lean proves the rate for Riemannian area
+  and for μH² of metric spaces, with the bound 2π − 45 ε^(2/3)
+  ([`HemisphereStability`](GromovFillingArea/HemisphereStability.lean)); the percentages are computed. Lean also proves a covering step
+  for the diamond, a dilatation bound, and (π − 2ε)²/2 ≤ μH² for rims with shortcuts of size ε
+  ([`MetricStructures`](GromovFillingArea/MetricStructures.lean)). See
+  [visualizations/metric_structures](visualizations/metric_structures/README.md).
+
+  ![Tilings behind the bound](visualizations/metric_structures/02_tilings.png)
+
+- **Collapse with bounded curvature (after Cheeger–Gromov): two restrictions on a counterexample.** With geodesic
+  boundary, a filling of genus g and curvature at least −(2g − 1) has area at least 2π, by Gauss–Bonnet. A near-minimal
+  counterexample has no short geodesic loops. Handles that collapse with bounded curvature cost area, by an
+  exact formula. The formula and the final steps are in Lean
+  ([`BoundedCurvatureCollapse`](GromovFillingArea/BoundedCurvatureCollapse.lean)); the geometry is on paper. No bound
+  for every filling improves. See [visualizations/bounded_collapse](visualizations/bounded_collapse/README.md).
+
+  ![Collapsing handles](visualizations/bounded_collapse/01_collapse.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).
@@ -270,7 +324,7 @@ restates the headline theorems with every hypothesis visible, and closes each re
 the library theorem. It also `#check`s and `#print axioms` every milestone.
 [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails the build unless each
 milestone depends only on Lean's three standard axioms. Gaps are stated openly. For example,
-M9 still assumes the `CyclicFamily` input, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a square in π₁.
+M9 still assumes the `CyclicFamily` input, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a product of squares in π₁.
 
 ## 4. How the prover fails and recovers
 
@@ -297,7 +351,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **523** (128,472 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **543** (136,552 lines, ~6,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -422,7 +476,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (523 modules) |
+| `GromovFillingArea/` | the Lean 4 library (543 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

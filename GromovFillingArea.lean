@@ -401,8 +401,26 @@ public import GromovFillingArea.ZustBridge
 public import GromovFillingArea.PolyhedralCap
 public import GromovFillingArea.TorusCellRim
 public import GromovFillingArea.SphericalFilling
+public import GromovFillingArea.YauClifford
+public import GromovFillingArea.YauLawsonTori
+public import GromovFillingArea.YauTowerMargin
+public import GromovFillingArea.YauHopfSurface
+public import GromovFillingArea.SpinScalarCurvature
+public import GromovFillingArea.CatOneFilling
+public import GromovFillingArea.SphericalGluing
+public import GromovFillingArea.ShortLoop
+public import GromovFillingArea.TriangulatedGaussBonnet
+public import GromovFillingArea.Girard
+public import GromovFillingArea.SphericalDisk
+public import GromovFillingArea.VertexAngles
+public import GromovFillingArea.MetricStructures
+public import GromovFillingArea.StabilityChart
+public import GromovFillingArea.StabilityTile
+public import GromovFillingArea.RiemannianPairArea
+public import GromovFillingArea.HemisphereStability
+public import GromovFillingArea.BoundedCurvatureCollapse
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
-Imports 393 verified Lean 4 modules from `GromovFillingArea/`.
+Imports 414 verified Lean 4 modules from `GromovFillingArea/`.
 -/

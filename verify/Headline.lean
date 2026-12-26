@@ -27,6 +27,13 @@ import GromovFillingArea.RiemannianCellPrice
 import GromovFillingArea.RhombusDisk
 import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
+import GromovFillingArea.CatOneFilling
+import GromovFillingArea.ShortLoop
+import GromovFillingArea.SphericalDisk
+import GromovFillingArea.VertexAngles
+import GromovFillingArea.YauLawsonTori
+import GromovFillingArea.MetricStructures
+import GromovFillingArea.HemisphereStability
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -263,6 +270,258 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F : Isomet
 
 #print axioms SphericalFilling.eight_le_muH_of_sphere_map
 #print axioms SphericalFilling.eight_le_muH_of_mem_squares
+
+/-! ### CAT(1) fillings, every genus -/
+
+open GromovFillingArea.CatOneFilling in
+/-- `IsGeod p γ a`: a shortest path from `p`, parametrized by arc length on `[0, a]`. -/
+example (p : M) (γ : ℝ → M) (a : ℝ) : IsGeod p γ a ↔
+    γ 0 = p ∧ ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 a, dist (γ s) (γ t) = |s - t| :=
+  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+
+open GromovFillingArea.CatOneFilling in
+/-- What `CatOneAt p` means: points at distance less than `π` are joined to `p` by a shortest path,
+and in triangles of perimeter less than `2 π` the comparison angle at `p` on the unit sphere does
+not grow when the other two corners move towards `p`. -/
+example (p : M) : CatOneAt p ↔
+    (∀ x, dist p x < Real.pi → ∃ γ : ℝ → M, IsGeod p γ (dist p x) ∧
+      γ (dist p x) = x) ∧
+    ∀ γ η : ℝ → M, ∀ a b : ℝ, IsGeod p γ a → IsGeod p η b →
+      a < Real.pi → b < Real.pi → a + b + dist (γ a) (η b) < 2 * Real.pi →
+      ∀ s ∈ Ioc 0 a, ∀ t ∈ Ioc 0 b,
+        (Real.cos (dist (γ a) (η b)) - Real.cos a * Real.cos b) / (Real.sin a * Real.sin b) ≤
+        (Real.cos (dist (γ s) (η t)) - Real.cos s * Real.cos t) / (Real.sin s * Real.sin t) :=
+  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+
+open GromovFillingArea.CatOneFilling in
+/-- **Sharp bound for CAT(1) fillings, any genus:** if the CAT(1) condition holds for triangles
+with a corner at one rim point, then `8 ≤ μH[2](M)`. -/
+example (F : IsometricFilling M)
+    (hp : CatOneAt (F.ι ((0 : ℝ) : Circle2Pi))) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  eight_le_muH_of_catOne F hp
+
+#print axioms GromovFillingArea.CatOneFilling.eight_le_muH_of_catOne
+
+/-! ### Short loops: from small triangles to large ones -/
+
+open GromovFillingArea.CatOneFilling in
+/-- `LocallyCatOne`: near every point, short triangles satisfy the CAT(1) comparison. -/
+example (X : Type*) [MetricSpace X] : GromovFillingArea.ShortLoop.LocallyCatOne X ↔
+    ∀ q : X, ∃ r > 0, ∀ x ∈ ball q r, ∀ (γ η : ℝ → X) (a b : ℝ), IsGeod x γ a →
+      IsGeod x η b → a ≤ r → b ≤ r → ∀ s ∈ Ioc 0 a, ∀ t ∈ Ioc 0 b,
+        compCos γ η a b ≤ compCos γ η s t := Iff.rfl
+
+/-- `Geodesic`: every two points are joined by a shortest path. -/
+example (X : Type*) [MetricSpace X] : GromovFillingArea.ShortLoop.Geodesic X ↔
+    ∀ x y : X, ∃ γ, GromovFillingArea.CatOneFilling.IsGeod x γ (dist x y) ∧ γ (dist x y) = y :=
+  forall₂_congr fun _ _ => exists_congr fun _ =>
+    ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2, dist_nonneg⟩⟩
+
+/-- **Local to global:** a compact geodesic space that is locally CAT(1) is CAT(1) at every point,
+or contains an isometric circle shorter than `2 π`. -/
+example {X : Type*} [MetricSpace X] [CompactSpace X]
+    (geo : GromovFillingArea.ShortLoop.Geodesic X)
+    (hloc : GromovFillingArea.ShortLoop.LocallyCatOne X) :
+    (∀ p : X, GromovFillingArea.CatOneFilling.CatOneAt p) ∨
+      ∃ ℓ ∈ Ioo 0 (2 * Real.pi), ∃ e : AddCircle ℓ → X, Isometry e :=
+  GromovFillingArea.ShortLoop.catOneAt_or_circle geo hloc
+
+/-- **Curvature at most `1` and no short loops, any genus.** `hGB` is an assumption, not proved
+here: a contractible isometric circle shorter than `2 π` bounds a region `D` on which some function
+`K ≤ 1` (the curvature) has integral at least `2 π`. For surfaces this is the disk theorem together
+with Gauss-Bonnet. -/
+example (F : IsometricFilling M) (geo : GromovFillingArea.ShortLoop.Geodesic M)
+    (hloc : GromovFillingArea.ShortLoop.LocallyCatOne M)
+    (hloop : ∀ ℓ ∈ Ioo 0 (2 * Real.pi), ∀ (e : AddCircle ℓ → M) (he : Isometry e),
+      ContinuousMap.Nullhomotopic ⟨e, he.continuous⟩)
+    (hGB : ∀ ℓ ∈ Ioo 0 (2 * Real.pi), ∀ (e : AddCircle ℓ → M) (he : Isometry e),
+      ContinuousMap.Nullhomotopic ⟨e, he.continuous⟩ →
+      ∃ (D : Set M) (K : M → ℝ), MeasurableSet D ∧ frontier D ⊆ range e ∧
+        IntegrableOn K D (ENNReal.ofReal (Real.pi / 4) • μH[2]) ∧
+        (∀ᵐ x ∂((ENNReal.ofReal (Real.pi / 4) • μH[2]).restrict D), K x ≤ 1) ∧
+        2 * Real.pi ≤ ∫ x in D, K x ∂(ENNReal.ofReal (Real.pi / 4) • μH[2])) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne F geo hloc hloop hGB
+
+#print axioms GromovFillingArea.ShortLoop.catOneAt_or_circle
+#print axioms GromovFillingArea.ShortLoop.eight_le_muH_of_locallyCatOne
+
+/-! ### Gauss-Bonnet for triangulated surfaces, and Girard's theorem -/
+
+/-- **Gauss-Bonnet for a triangulated surface with boundary**, for any angles `ang f v`. `faces` are
+three-element sets of vertices; every edge lies in at most two of them, and every boundary vertex on
+exactly two boundary edges (edges in exactly one face). -/
+example {V : Type*} [DecidableEq V] (K : GromovFillingArea.Triangulated.Triangulation V)
+    (ang : Finset V → V → ℝ) :
+    ∑ f ∈ K.faces, (∑ v ∈ f, ang f v - Real.pi) +
+      ∑ v ∈ K.verts, ((if v ∈ K.bdryVerts then Real.pi else 2 * Real.pi) -
+        ∑ f ∈ K.faces.filter (v ∈ ·), ang f v) =
+    2 * Real.pi * ((K.verts.card - K.edges.card + K.faces.card : ℤ) : ℝ) :=
+  K.gaussBonnet ang
+
+open GromovFillingArea.Girard in
+/-- **Girard's theorem:** the area of the spherical triangle with corners `x, y, z` is its angle
+excess, in units where the whole sphere has area `4 π`. -/
+example {x y z : Hemisphere.E3} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hz : ‖z‖ = 1)
+    (hd : 0 < inner ℝ x (cr y z)) :
+    (μH[2] : Measure Hemisphere.E3).real (tri x y z) =
+      (μH[2] : Measure Hemisphere.E3).real (sphere 0 1) / (4 * Real.pi) *
+        (corner x y z + corner y z x + corner z x y - Real.pi) := by
+  rw [girard hx hy hz hd, sph, measureReal_restrict_apply_univ]
+
+open GromovFillingArea.Girard in
+/-- **A disk glued from spherical triangles** with total angle at least `2 π` at interior vertices
+and at least `π` at boundary vertices has at least the area of the hemisphere. -/
+example {V : Type*} [DecidableEq V] (D : SphericalDisk M V) : (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  D.eight_le
+
+#print axioms GromovFillingArea.Triangulated.Triangulation.gaussBonnet
+#print axioms GromovFillingArea.Girard.girard
+#print axioms GromovFillingArea.Girard.SphericalDisk.eight_le
+#print axioms GromovFillingArea.Girard.octDisk
+#print axioms GromovFillingArea.Girard.eight_le_muH_of_triangulated
+
+/-! ### Vertex angles from the curvature condition -/
+
+open GromovFillingArea GromovFillingArea.Girard GromovFillingArea.ShortLoop in
+/-- **Interior vertices.** `n` spherical sectors with angles `θ i` close up around `v` and fill a
+neighbourhood of it. If small triangles satisfy the CAT(1) condition, the total angle is at least
+`2 π`. -/
+example {M : Type*} [MetricSpace M] {v : M} {n : ℕ} {θ : ℕ → ℝ} {δ r : ℝ} {C : ℝ → ℝ → M}
+    (F : ClosedFan v n θ δ C) (hl : LocCat M r) (hr : 0 < r) (hr1 : r ≤ 1) (geo : Geodesic M) :
+    2 * Real.pi ≤ ∑ i ∈ Finset.range n, θ i :=
+  F.two_pi_le hl hr hr1 geo
+
+open GromovFillingArea GromovFillingArea.Girard GromovFillingArea.ShortLoop in
+/-- **Boundary vertices.** If the two outer rays form a shortest path, the total angle is at least
+`π`. -/
+example {M : Type*} [MetricSpace M] {v : M} {n : ℕ} {θ : ℕ → ℝ} {δ r ε : ℝ} {C : ℝ → ℝ → M}
+    (F : Fan v n θ δ C) (hn : 0 < n) (hl : LocCat M r) (hr : 0 < r) (hε : 0 < ε)
+    (h : ∀ s ∈ Set.Ioc 0 ε, ∀ t ∈ Set.Ioc 0 ε,
+      dist (C s 0) (C t (∑ i ∈ Finset.range n, θ i)) = s + t) :
+    Real.pi ≤ ∑ i ∈ Finset.range n, θ i :=
+  F.pi_le hn hl hr hε h
+
+#print axioms GromovFillingArea.Girard.ClosedFan.two_pi_le
+#print axioms GromovFillingArea.Girard.Fan.pi_le
+#print axioms GromovFillingArea.Girard.closedFan_pole
+#print axioms GromovFillingArea.Girard.DiskAlong.eight_le
+#print axioms GromovFillingArea.Girard.eight_le_muH_of_disks
+
+/-- **Rims with shortcuts of size `ε`, every genus, any metric:** `ι` is an injective curve in `M`
+whose distances fall short of the circle's by at most `ε`. If the rim is not a retract of `M`, then
+`(π - 2 ε)² / 2 ≤ μH[2](M)`. -/
+example {ι : Circle2Pi → M} (hinj : Function.Injective ι) {ε : ℝ} (hε : 0 ≤ ε)
+    (hε' : ε < Real.pi / 2) (hup : ∀ a b, dist (ι a) (ι b) ≤ dist a b)
+    (hlo : ∀ a b, dist a b - ε ≤ dist (ι a) (ι b))
+    (hr : ¬ ∃ r : M → Circle2Pi, Continuous r ∧ ∀ y, r (ι y) = y) :
+    ENNReal.ofReal ((Real.pi - 2 * ε) ^ 2 / 2) ≤ μH[2] (univ : Set M) :=
+  MetricStructures.rim_defect_bound hinj hε hε' hup hlo hr
+
+#print axioms MetricStructures.rim_defect_bound
+#print axioms MetricStructures.eight_le_sq_mul_muH_of_sphere_map
+#print axioms MetricStructures.mem_range_of_segments
+#print axioms MetricStructures.sum_volume_le_muH
+
+/-! ### Stability of the hemisphere, every genus
+
+`ProfileClose F ε`: every point has a partner on the round hemisphere with the same distances to
+the rim, up to `ε`. -/
+
+example (F : IsometricFilling M) (ε : ℝ) : Stability.ProfileClose F ε ↔
+    ∀ p : M, ∃ a : Hemisphere.Hemi, ∀ x : Circle2Pi,
+      |dist (F.ι x) p - dist (Hemisphere.ι x) a| ≤ ε := Iff.rfl
+
+/-- **Compact metric fillings:** `2π - 45 ε^(2/3) ≤ μH[2](M)`. -/
+example (F : IsometricFilling M) {ε : ℝ} (hε : 0 ≤ ε) (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (2 * Real.pi - 45 * ε ^ (2 / 3 : ℝ)) ≤ μH[2] (univ : Set M) :=
+  Stability.metric_stability F hε h
+
+/-- **Riemannian surfaces of any genus:** `Area(M) ≥ 2π - 45 ε^(2/3)`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+      (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (F : IsometricFilling M)
+    (hbd : (𝓡∂ 2).boundary M = range F.ι) {ε : ℝ} (hε : 0 ≤ ε)
+    (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (4 / Real.pi * (2 * Real.pi - 45 * ε ^ (2 / 3 : ℝ))) ≤
+      μH[2] (univ : Set M) :=
+  Stability.riemannian_stability F hbd hε h
+
+#print axioms Stability.metric_stability
+#print axioms Stability.riemannian_stability
+#print axioms Stability.riemannian_of_exact_profiles
+#print axioms Stability.profileClose_hemisphere
+
+/-! ### Yau's first eigenvalue conjecture (side study, not about fillings)
+
+Yau conjectured that a closed embedded minimal surface in the round `S³` has first eigenvalue `2`.
+The theorems below settle single families, not the conjecture. First, what the terms mean, for a
+doubly `2π`-periodic map `X : Fin 4 → ℝ → ℝ → ℝ` into `ℝ⁴`. Each line fails if a definition in
+`GromovFillingArea/YauClifford.lean` changes. -/
+
+section Yau
+
+open Yau Function Real
+
+variable (X : Fin 4 → ℝ → ℝ → ℝ) (f : ℝ → ℝ → ℝ) (x y : ℝ)
+
+/-- Partial derivatives. -/
+example : px f x y = deriv (fun s => f s y) x ∧ py f x y = deriv (fun t => f x t) y := ⟨rfl, rfl⟩
+
+/-- The induced metric `E, F, G` and its area element. -/
+example : gE X x y = ∑ i, px (X i) x y ^ 2 ∧ gF X x y = ∑ i, px (X i) x y * py (X i) x y ∧
+    gG X x y = ∑ i, py (X i) x y ^ 2 ∧
+    areaDensity X x y = √(gE X x y * gG X x y - gF X x y ^ 2) := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Mass `∫ f²` and Dirichlet energy `∫ |∇f|²`, both with respect to area. -/
+example : mass X f =
+      (∫ y in (0 : ℝ)..2 * π, ∫ x in (0 : ℝ)..2 * π, f x y ^ 2 * areaDensity X x y) ∧
+    energy X f = ∫ y in (0 : ℝ)..2 * π, ∫ x in (0 : ℝ)..2 * π,
+      (gG X x y * px f x y ^ 2 - 2 * gF X x y * (px f x y * py f x y) + gE X x y * py f x y ^ 2) /
+        areaDensity X x y ^ 2 * areaDensity X x y := ⟨rfl, rfl⟩
+
+/-- Test functions: `C¹`, doubly periodic, integral zero. -/
+example : IsTest X f ↔ ContDiff ℝ 1 (uncurry f) ∧ (∀ x y, f (x + 2 * π) y = f x y) ∧
+    (∀ x y, f x (y + 2 * π) = f x y) ∧
+    ∫ y in (0 : ℝ)..2 * π, ∫ x in (0 : ℝ)..2 * π, f x y * areaDensity X x y = 0 :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
+
+/-- The first eigenvalue is the minimum of energy over mass among test functions. -/
+example (c : ℝ) : IsFirstEigenvalue X c ↔ (∀ f, IsTest X f → c * mass X f ≤ energy X f) ∧
+    ∃ f, IsTest X f ∧ 0 < mass X f ∧ energy X f = c * mass X f := Iff.rfl
+
+/-- The Laplace–Beltrami operator. -/
+example : laplacian X f x y =
+    (deriv (fun s => (gG X s y * px f s y - gF X s y * py f s y) / areaDensity X s y) x +
+      deriv (fun t => (gE X x t * py f x t - gF X x t * px f x t) / areaDensity X x t) y) /
+        areaDensity X x y := rfl
+
+/-- Minimality in `S³`: on the unit sphere, immersed, and `Δ X = -2 X` (Takahashi's criterion). -/
+example : IsMinimalInSphere X ↔ (∀ x y, ∑ i, X i x y ^ 2 = 1) ∧ (∀ x y, 0 < areaDensity X x y) ∧
+    ∀ i x y, laplacian X (X i) x y = -2 * X i x y := Iff.rfl
+
+/-- **The Clifford torus has first eigenvalue exactly `2`**, as Yau's conjecture says. -/
+example : IsFirstEigenvalue ![fun x _ => cos x / √2, fun x _ => sin x / √2,
+    fun _ y => cos y / √2, fun _ y => sin y / √2] 2 :=
+  clifford_isFirstEigenvalue
+
+/-- **Embeddedness is needed in Yau's conjecture.** For all `m > k ≥ 1` Lawson's torus `τ(m, k)` is
+minimal in `S³`, takes the same value at `(0, 0)` and `(π / m, π)`, and its first eigenvalue is
+not `2`. -/
+example {m k : ℕ} (hk : 1 ≤ k) (hkm : k < m) (T : Fin 4 → ℝ → ℝ → ℝ)
+    (hT : T = ![fun x y => cos (m * x) * cos y, fun x y => sin (m * x) * cos y,
+      fun x y => cos (k * x) * sin y, fun x y => sin (k * x) * sin y]) :
+    IsMinimalInSphere T ∧ (∀ i, T i 0 0 = T i (π / m) π) ∧ ¬ IsFirstEigenvalue T 2 := by
+  subst hT
+  exact yau_needs_embeddedness hk hkm
+
+end Yau
+
+#print axioms Yau.clifford_isFirstEigenvalue
+#print axioms Yau.yau_needs_embeddedness
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 
