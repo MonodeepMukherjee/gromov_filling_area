@@ -335,11 +335,11 @@ theorem Close.side {ε β w θ yh xh η s : ℝ} (h : Close ε β w θ yh xh) (h
   linarith
 
 /-- The radius of the level of a partner. -/
-theorem abs_radius_sub_le {ε w xh η : ℝ} (h : |sin w - xh| ≤ ε) (hη : η ≤ 0.2) (hε : ε ≤ 0.03)
+theorem abs_radius_sub_le {ε w xh η : ℝ} (h : |sin w - xh| ≤ ε) (hη : η ≤ 0.25) (hε : ε ≤ 0.03)
     (hw : |w| ≤ η) : |√(1 - xh ^ 2) - cos w| ≤ ε * ((2 * η + ε) * 0.556) := by
   have hε0 : 0 ≤ ε := (abs_nonneg _).trans h
   have h0 := abs_nonneg w
-  have hcw : 0.98 ≤ cos w := by
+  have hcw : 0.96 ≤ cos w := by
     have := one_sub_sq_div_two_le_cos (x := w)
     nlinarith [sq_abs w]
   have hsw : |sin w| ≤ η := by
@@ -350,9 +350,9 @@ theorem abs_radius_sub_le {ε w xh η : ℝ} (h : |sin w - xh| ≤ ε) (hη : η
     have := abs_sub_abs_le_abs_sub xh (sin w)
     rw [abs_sub_comm] at this
     linarith
-  have hx2 : xh ^ 2 ≤ 0.0529 := by
+  have hx2 : xh ^ 2 ≤ 0.0784 := by
     rw [← sq_abs]
-    calc |xh| ^ 2 ≤ 0.23 ^ 2 := pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
+    calc |xh| ^ 2 ≤ 0.28 ^ 2 := pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
       _ = _ := by norm_num
   have hR : 0.9 ≤ √(1 - xh ^ 2) := le_sqrt_of_sq_le (by linarith)
   have hR2 : √(1 - xh ^ 2) ^ 2 = 1 - xh ^ 2 := sq_sqrt (by linarith)
@@ -384,7 +384,7 @@ theorem Close.cut {ε β w θ yh xh η c : ℝ} (h : Close ε β w θ yh xh) (h�
   obtain ⟨cb, sb⟩ := small hβ
   have hsθ : 0 ≤ sin θ := sin_nonneg_of_nonneg_of_le_pi hθ0 (by linarith)
   have hcc : 0 ≤ cos c := cos_nonneg_of_mem_Icc ⟨by linarith, hc⟩
-  have r1 := abs_radius_sub_le h.level hη (by linarith) hw
+  have r1 := abs_radius_sub_le h.level (by linarith) (by linarith) hw
   have hA := arcDist_cos_sin (β := β) (by linarith : 0 ≤ cos w) hsθ
   have r2 := h.abs_sub_le (by linarith) hsθ (by linarith)
     (abs_cos_sub_le_mul h.dist (sin_nonneg_of_nonneg_of_le_pi (arccos_nonneg _) (arccos_le_pi _)))

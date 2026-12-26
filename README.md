@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`629 Lean modules` · `183,000+ lines` · `7,300+ theorems` · `0 sorry` · `0 axiom` ·
+`632 Lean modules` · `185,000+ lines` · `7,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 629 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 632 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -294,8 +294,9 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   ![Constant-curvature fillings, unrolled](visualizations/spin_scalar/01_universal_covers.png)
 
 - **Close to the hemisphere, handles save little.** If the distances to the rim are within ε of the hemisphere's, the
-  area is at least 2π − 31 ε^(4/5) in every genus: 99.6% of 2π at ε = 0.0001 and 98.0% at ε = 0.001. Lean proves this for
-  Riemannian area and for μH² of metric spaces ([`StabilitySlab`](GromovFillingArea/StabilitySlab.lean)). For Gromov's mass\* of
+  area is at least 2π − 31 ε^(4/5) in every genus: 99.6% of 2π at ε = 0.0001 and 98.0% at ε = 0.001. For
+  ε ≤ 10⁻⁵ it is at least 2π − 11.2 ε^(4/5) − 24 ε^(9/10). Lean proves both for Riemannian area and for μH² of metric spaces
+  ([`StabilitySlab`](GromovFillingArea/StabilitySlab.lean), [`StabilitySmall`](GromovFillingArea/StabilitySmall.lean)). For Gromov's mass\* of
   Finsler metrics the computed bounds are 99.1% and 95.9%, with rate ε^(2/3). Lean also proves a covering step
   for the diamond, a dilatation bound, and (π − 2ε)²/2 ≤ μH² for rims with shortcuts of size ε
   ([`MetricStructures`](GromovFillingArea/MetricStructures.lean)). See
@@ -350,7 +351,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **629** (183,262 lines, ~7,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **632** (185,000 lines, ~7,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -475,7 +476,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (629 modules) |
+| `GromovFillingArea/` | the Lean 4 library (632 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

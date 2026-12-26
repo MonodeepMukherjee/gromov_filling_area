@@ -35,6 +35,7 @@ import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
+import GromovFillingArea.StabilitySmall
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -468,9 +469,39 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
       μH[2] (univ : Set M) :=
   Stability.riemannian_stability_four_fifths F hbd hε h
 
+/-- **Small `ε`, compact metric fillings:** `2π - 11.2 ε^(4/5) - 24 ε^(9/10) ≤ μH[2](M)`. -/
+example (F : IsometricFilling M) {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 100000)
+    (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (2 * Real.pi - 11.2 * ε ^ (4 / 5 : ℝ) - 24 * ε ^ (9 / 10 : ℝ)) ≤
+      μH[2] (univ : Set M) :=
+  Stability.metric_stability_small F hε hε1 h
+
+/-- **Two terms, every `ε`:** `2π - 11.2 ε^(4/5) - 63 ε^(9/10) ≤ μH[2](M)`. -/
+example (F : IsometricFilling M) {ε : ℝ} (hε : 0 ≤ ε) (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (2 * Real.pi - 11.2 * ε ^ (4 / 5 : ℝ) - 63 * ε ^ (9 / 10 : ℝ)) ≤
+      μH[2] (univ : Set M) :=
+  Stability.metric_stability_two_terms F hε h
+
+/-- **Small `ε`, Riemannian surfaces of any genus:**
+`Area(M) ≥ 2π - 11.2 ε^(4/5) - 24 ε^(9/10)`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+      (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (F : IsometricFilling M)
+    (hbd : (𝓡∂ 2).boundary M = range F.ι) {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 100000)
+    (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (4 / Real.pi *
+      (2 * Real.pi - 11.2 * ε ^ (4 / 5 : ℝ) - 24 * ε ^ (9 / 10 : ℝ))) ≤
+      μH[2] (univ : Set M) :=
+  Stability.riemannian_stability_small F hbd hε hε1 h
+
 #print axioms Stability.metric_stability
 #print axioms Stability.metric_stability_four_fifths
 #print axioms Stability.riemannian_stability_four_fifths
+#print axioms Stability.metric_stability_small
+#print axioms Stability.metric_stability_two_terms
+#print axioms Stability.riemannian_stability_small
 #print axioms Stability.riemannian_stability
 #print axioms Stability.riemannian_of_exact_profiles
 #print axioms Stability.profileClose_hemisphere

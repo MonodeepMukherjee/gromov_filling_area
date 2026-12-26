@@ -221,25 +221,21 @@ theorem exists_slab_point (F : IsometricFilling M) {J : ℕ} {ε η s : ℝ} (h 
       exact (hc.cut hε c1 hβ hw' (h.eps_small (by omega)) c2 c3 c4 hθ0 (by linarith)).2 h2
 
 /-- Lengths seen from the rim point of the slab. -/
-theorem slab_length {J : ℕ} {ε η s σ : ℝ} (h : Params J ε η s) (hσ : 0 < σ) {j : ℕ} (hj : j < J)
-    {w : ℝ} (hw : |w| ≤ η - s) {A B : ℝ} (hA : j * pieceLen J ≤ A) (hAB : A ≤ B)
+theorem slab_length {J : ℕ} {η σ : ℝ} (hη : 0 < η) (hη' : η ≤ 0.3927) (hσ : 0 < σ) {j : ℕ}
+    (hj : j < J) {w : ℝ} (hw1 : |w| ≤ η) {A B : ℝ} (hA : j * pieceLen J ≤ A) (hAB : A ≤ B)
     (hB : B ≤ (j + 1) * pieceLen J) :
     |slabTilt J η σ j ⌊w / σ⌋| ≤ η ∧
     cos w * (B - A) - 2 * (1 - cos w) * (tan (pieceLen J / 2) - pieceLen J / 2) - 4 * σ ≤
       arcDist (slabTilt J η σ j ⌊w / σ⌋) w B - arcDist (slabTilt J η σ j ⌊w / σ⌋) w A := by
   have hπ := pi_gt_three
-  have hη := h.η_pos
-  have hη' := h.η_le
-  have hs := h.s_nonneg
-  have hw1 : |w| ≤ η := by linarith
+  have hJ : (0 : ℝ) < J := by exact_mod_cast (by omega : 0 < J)
   have hw' := abs_le.1 hw1
-  have hl : 0 < pieceLen J := by rw [h.len_eq]; positivity
+  have hl : 0 < pieceLen J := by unfold pieceLen; positivity
   have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
   have hjJ : ((j : ℝ) + 1) * pieceLen J ≤ π / 2 := by
     have h1 : (j : ℝ) + 1 ≤ J := by exact_mod_cast hj
     calc _ ≤ (J : ℝ) * pieceLen J := by gcongr
       _ = π / 2 := by
-        have := h.J_pos
         unfold pieceLen
         field_simp
   have hl' : pieceLen J ≤ π / 2 := by nlinarith
@@ -279,12 +275,16 @@ theorem slab_length {J : ℕ} {ε η s σ : ℝ} (h : Params J ε η s) (hσ : 0
   change _ ≤ arcDist (tilt w' m a) w B - arcDist (tilt w' m a) w A
   linarith
 
+/-- The map to the plane used on a slab piece, seen at level `w`. -/
+def slabSlice (F : IsometricFilling M) (J : ℕ) (ε η σ φ : ℝ) (j : ℕ) (w : ℝ) : Set ℝ :=
+  {v | (π / 2 - w, v) ∈ (fun p => (anc F (φ + π / 2) p,
+    anc F (φ + slabTilt J η σ j ⌊w / σ⌋) p)) '' slabPiece F J ε η σ φ j ⌊w / σ⌋}
+
 /-- **A slab piece at one level.** -/
 theorem slab_slice (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} (h : Params J ε η s)
     (hσ : 0 < σ) (φ : ℝ) {j : ℕ} (hj : j < J) {w : ℝ} (hw : |w| ≤ η - s) :
     ENNReal.ofReal (pieceSee J ε η s σ j w) ≤
-      volume {v | (π / 2 - w, v) ∈ (fun p => (anc F (φ + π / 2) p,
-        anc F (φ + slabTilt J η σ j ⌊w / σ⌋) p)) '' slabPiece F J ε η σ φ j ⌊w / σ⌋} := by
+      volume (slabSlice F J ε η σ φ j w) := by
   have hε := h.eps_pos
   have hη := h.η_pos
   have hη' := h.η_le
@@ -323,8 +323,8 @@ theorem slab_slice (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} (h : Pa
     · have := mul_nonpos_of_nonneg_of_nonpos hcw.le hle
       unfold pieceSee
       linarith
-  obtain ⟨hβ, hlen⟩ := slab_length h hσ hj hw (by linarith : j * pieceLen J ≤ A) hAB
-    ((min_le_left _ _).trans (by linarith))
+  obtain ⟨hβ, hlen⟩ := slab_length hη hη' hσ hj (by linarith : |w| ≤ η)
+    (by linarith : j * pieceLen J ≤ A) hAB ((min_le_left _ _).trans (by linarith))
   set β := slabTilt J η σ j ⌊w / σ⌋
   have hsub : Icc (arcDist β w A) (arcDist β w B) ⊆
       {v | (π / 2 - w, v) ∈ (fun p => (anc F (φ + π / 2) p, anc F (φ + β) p)) ''
@@ -353,12 +353,12 @@ theorem measurableSet_slabLevels (η s σ : ℝ) (k : ℤ) : MeasurableSet (slab
     Int.measurable_floor.comp (measurable_id.div_const σ)
   exact measurableSet_Icc.inter (h (measurableSet_singleton k))
 
-/-- **A slab piece.** -/
-theorem slab_area (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} (h : Params J ε η s)
-    (hσ : 0 < σ) {c : ℝ≥0∞} (hc : ∀ (t₁ t₂ : ℝ) (A : Set M), MeasurableSet A →
-      volume ((fun p => (anc F t₁ p, anc F t₂ p)) '' A) ≤ c * μH[2] A)
-    (φ : ℝ) {j : ℕ} (hj : j < J) (k : ℤ) :
-    ∫⁻ w in slabLevels η s σ k, ENNReal.ofReal (pieceSee J ε η s σ j w) ≤
+/-- **A slab piece** has at least the area of its slices. -/
+theorem slab_area (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} {c : ℝ≥0∞}
+    (hc : ∀ (t₁ t₂ : ℝ) (A : Set M), MeasurableSet A →
+      volume ((fun p => (anc F t₁ p, anc F t₂ p)) '' A) ≤ c * μH[2] A) (φ : ℝ) (j : ℕ) {f : ℝ → ℝ}
+    (hf : ∀ w, |w| ≤ η - s → ENNReal.ofReal (f w) ≤ volume (slabSlice F J ε η σ φ j w)) (k : ℤ) :
+    ∫⁻ w in slabLevels η s σ k, ENNReal.ofReal (f w) ≤
       c * μH[2] (slabPiece F J ε η σ φ j k) := by
   refine le_trans ?_ (hc (φ + π / 2) (φ + slabTilt J η σ j k) _
     (measurableSet_slabPiece F J ε η σ φ j k))
@@ -371,7 +371,7 @@ theorem slab_area (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} (h : Par
   refine (setLIntegral_mono' (measurableSet_slabLevels η s σ k) fun w hw => ?_).trans
     (setLIntegral_le_lintegral _ _)
   obtain ⟨hw1, rfl⟩ := hw
-  refine (slab_slice F h hσ φ hj (abs_le.2 hw1)).trans (measure_mono fun v hv => ?_)
+  refine (hf w (abs_le.2 hw1)).trans (measure_mono fun v hv => ?_)
   exact subset_toMeasurable _ _ hv
 
 /-! ### All slabs and pieces of a sector -/
@@ -492,7 +492,36 @@ theorem integral_levelSee {J : ℕ} {ε η s σ : ℝ} (h : Params J ε η s) (h
     linarith
   linarith
 
-/-- **All pieces of a sector.** -/
+/-- **All pieces of a sector**, from the lengths `f j` seen by the pieces. -/
+theorem sector_of_slices (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} {c : ℝ≥0∞}
+    (hc : ∀ (t₁ t₂ : ℝ) (A : Set M), MeasurableSet A →
+      volume ((fun p => (anc F t₁ p, anc F t₂ p)) '' A) ≤ c * μH[2] A) (φ : ℝ)
+    {f : ℕ → ℝ → ℝ} {g : ℝ → ℝ} (hfm : ∀ j, Measurable (f j))
+    (hf : ∀ j < J, ∀ w, |w| ≤ η - s →
+      ENNReal.ofReal (f j w) ≤ volume (slabSlice F J ε η σ φ j w))
+    (hg : IntegrableOn g (Icc (-(η - s)) (η - s)))
+    (hgf : ∀ w, |w| ≤ η - s → g w ≤ ∑ j ∈ Finset.range J, f j w) :
+    ENNReal.ofReal (∫ w in Icc (-(η - s)) (η - s), g w) ≤
+      ∑ j ∈ Finset.range J, ∑' k : ℤ, c * μH[2] (slabPiece F J ε η σ φ j k) := by
+  set S := Icc (-(η - s)) (η - s) with hS
+  have hU : S = ⋃ k : ℤ, slabLevels η s σ k := by
+    ext w
+    simp [slabLevels, hS]
+  have hdisj : Pairwise (Function.onFun Disjoint (slabLevels η s σ)) := fun k l hkl =>
+    Set.disjoint_left.2 fun w h1 h2 => hkl (h1.2.symm.trans h2.2)
+  calc _ ≤ ∫⁻ w in S, ENNReal.ofReal (g w) := ofReal_integral_le hg
+    _ ≤ ∫⁻ w in S, ∑ j ∈ Finset.range J, ENNReal.ofReal (f j w) := by
+        refine setLIntegral_mono' measurableSet_Icc fun w hw => ?_
+        refine (ENNReal.ofReal_le_ofReal (hgf w (abs_le.2 hw))).trans ?_
+        exact Finset.le_sum_of_subadditive _ ENNReal.ofReal_zero.le
+          (fun _ _ => ENNReal.ofReal_add_le) _ _
+    _ = ∑ j ∈ Finset.range J, ∫⁻ w in S, ENNReal.ofReal (f j w) :=
+        lintegral_finsetSum _ fun j _ => (hfm j).ennreal_ofReal
+    _ ≤ _ := by
+        refine Finset.sum_le_sum fun j hj => ?_
+        rw [hU, lintegral_iUnion (measurableSet_slabLevels η s σ) hdisj]
+        exact tsum_le_tsum fun k => slab_area F hc φ j (hf j (Finset.mem_range.1 hj)) k
+
 theorem sector_area (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} (h : Params J ε η s)
     (hσ : 0 < σ) {c : ℝ≥0∞} (hc : ∀ (t₁ t₂ : ℝ) (A : Set M), MeasurableSet A →
       volume ((fun p => (anc F t₁ p, anc F t₂ p)) '' A) ≤ c * μH[2] A) (φ : ℝ) :
@@ -500,43 +529,22 @@ theorem sector_area (F : IsometricFilling M) {J : ℕ} {ε η s σ : ℝ} (h : P
         2 / 3 * J * (tan (pieceLen J / 2) - pieceLen J / 2) * η ^ 3 - 8 * J * σ * η) ≤
       ∑ j ∈ Finset.range J, ∑' k : ℤ, c * μH[2] (slabPiece F J ε η σ φ j k) := by
   obtain ⟨hint, hle⟩ := integral_levelSee h hσ
-  set S := Icc (-(η - s)) (η - s) with hS
-  have hU : S = ⋃ k : ℤ, slabLevels η s σ k := by
-    ext w
-    simp [slabLevels, hS]
-  have hdisj : Pairwise (Function.onFun Disjoint (slabLevels η s σ)) := fun k l hkl =>
-    Set.disjoint_left.2 fun w h1 h2 => hkl (h1.2.symm.trans h2.2)
-  calc _ ≤ ENNReal.ofReal (∫ w in S, levelSee J ε η s σ w) := ENNReal.ofReal_le_ofReal hle
-    _ ≤ ∫⁻ w in S, ENNReal.ofReal (levelSee J ε η s σ w) := ofReal_integral_le hint
-    _ ≤ ∫⁻ w in S, ∑ j ∈ Finset.range J, ENNReal.ofReal (pieceSee J ε η s σ j w) := by
-        refine setLIntegral_mono' measurableSet_Icc fun w hw => ?_
-        refine (ENNReal.ofReal_le_ofReal (levelSee_le h (abs_le.2 hw))).trans ?_
-        exact Finset.le_sum_of_subadditive _ ENNReal.ofReal_zero.le
-          (fun _ _ => ENNReal.ofReal_add_le) _ _
-    _ = ∑ j ∈ Finset.range J, ∫⁻ w in S, ENNReal.ofReal (pieceSee J ε η s σ j w) :=
-        lintegral_finsetSum _ fun j _ => (measurable_pieceSee J ε η s σ j).ennreal_ofReal
-    _ ≤ _ := by
-        refine Finset.sum_le_sum fun j hj => ?_
-        rw [hU, lintegral_iUnion (measurableSet_slabLevels η s σ) hdisj]
-        exact tsum_le_tsum fun k =>
-          slab_area F h hσ hc φ (Finset.mem_range.1 hj) k
+  exact (ENNReal.ofReal_le_ofReal hle).trans (sector_of_slices F hc φ
+    (measurable_pieceSee J ε η s σ) (fun j hj w hw => slab_slice F h hσ φ hj hw) hint
+    fun w hw => levelSee_le h hw)
 
 /-! ### All sectors -/
 
-theorem disjoint_slabPiece {F : IsometricFilling M} {J : ℕ} {ε η s σ : ℝ}
-    (hF : ProfileClose F ε) (h : Params J ε η s) :
-    Pairwise (Function.onFun Disjoint fun q : (Fin (8 * J) × Fin J) × ℤ =>
+theorem disjoint_slabPiece {F : IsometricFilling M} {N J : ℕ} {ε η σ : ℝ}
+    (hF : ProfileClose F ε) (hη : 0 < η) (hη' : η ≤ 0.3927) (hN : N * η = π) :
+    Pairwise (Function.onFun Disjoint fun q : (Fin N × Fin J) × ℤ =>
       slabPiece F J ε η σ (2 * (q.1.1 : ℕ) * η) q.1.2 q.2) := by
   have hπ := pi_gt_three
-  have hη := h.η_pos
-  have hη' := h.η_le
-  have hl : 0 < pieceLen J := by rw [h.len_eq]; positivity
-  have sec : ∀ {i i' j j' : ℕ}, i < i' → i' < 8 * J →
+  have sec : ∀ {i i' j j' : ℕ}, i < i' → i' < N →
       Disjoint (cell (2 * i * η) η (loCos J j) (hiCos J j))
         (cell (2 * i' * η) η (loCos J j') (hiCos J j')) := fun {i i' j j'} h1 h2 => by
     have h3 : (i : ℝ) + 1 ≤ i' := by exact_mod_cast h1
-    have h4 : (i' : ℝ) + 1 ≤ 8 * J := by exact_mod_cast h2
-    have h5 := h.mul_η
+    have h4 : (i' : ℝ) + 1 ≤ N := by exact_mod_cast h2
     have h6 := mul_le_mul_of_nonneg_right h3 hη.le
     have h7 := mul_le_mul_of_nonneg_right h4 hη.le
     have h8 : 0 ≤ (i : ℝ) * η := by positivity
@@ -551,8 +559,9 @@ theorem disjoint_slabPiece {F : IsometricFilling M} {J : ℕ} {ε η s σ : ℝ}
       rw [loCos, hiCos, ite_eq_right (by omega), ite_eq_right (by omega)]
       have h3 : (j : ℝ) + 1 ≤ j' := by exact_mod_cast h1
       have h4 : (j' : ℝ) ≤ J := by exact_mod_cast h2.le
+      have hJ : (0 : ℝ) < J := by exact_mod_cast (by omega : 0 < J)
+      have hl : 0 < pieceLen J := by unfold pieceLen; positivity
       have h5 : (J : ℝ) * pieceLen J = π / 2 := by
-        have := h.J_pos
         unfold pieceLen
         field_simp
       refine cos_le_cos_of_nonneg_of_le_pi (by positivity) ?_ (by gcongr)
@@ -576,6 +585,29 @@ theorem disjoint_slabPiece {F : IsometricFilling M} {J : ℕ} {ε η s σ : ℝ}
     · exact (lift (pie h2 j.2)).symm
   · exact (lift (sec h1 i.2)).symm
 
+/-- **All sectors.** -/
+theorem area_of_sectors {F : IsometricFilling M} {N J : ℕ} {ε η σ I : ℝ} (hF : ProfileClose F ε)
+    (hη : 0 < η) (hη' : η ≤ 0.3927) (hN : N * η = π) {c : ℝ≥0∞}
+    (h : ∀ φ : ℝ, ENNReal.ofReal I ≤
+      ∑ j ∈ Finset.range J, ∑' k : ℤ, c * μH[2] (slabPiece F J ε η σ φ j k)) :
+    ENNReal.ofReal (N * I) ≤ c * μH[2] (univ : Set M) := by
+  rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
+  calc _ = ∑ i : Fin N, ENNReal.ofReal I := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    _ ≤ ∑ i : Fin N, ∑ j ∈ Finset.range J, ∑' k : ℤ,
+        c * μH[2] (slabPiece F J ε η σ (2 * (i : ℕ) * η) j k) :=
+        Finset.sum_le_sum fun i _ => h _
+    _ = ∑' q : (Fin N × Fin J) × ℤ,
+        c * μH[2] (slabPiece F J ε η σ (2 * (q.1.1 : ℕ) * η) q.1.2 q.2) := by
+        rw [tsum_prod', tsum_fintype, Fintype.sum_prod_type]
+        exact Finset.sum_congr rfl fun i _ => Finset.sum_range fun j =>
+          ∑' k : ℤ, c * μH[2] (slabPiece F J ε η σ (2 * (i : ℕ) * η) j k)
+    _ = c * μH[2] (⋃ q : (Fin N × Fin J) × ℤ,
+        slabPiece F J ε η σ (2 * (q.1.1 : ℕ) * η) q.1.2 q.2) := by
+        rw [ENNReal.tsum_mul_left, measure_iUnion (disjoint_slabPiece hF hη hη' hN)
+          fun q => measurableSet_slabPiece F J ε η σ _ _ _]
+    _ ≤ _ := by gcongr; exact subset_univ _
+
 /-- **The covering count**, for all admissible parameters. -/
 theorem area_ge_of_params {F : IsometricFilling M} {J : ℕ} {ε η s : ℝ}
     (hF : ProfileClose F ε) (h : Params J ε η s) {c : ℝ≥0∞}
@@ -597,23 +629,9 @@ theorem area_ge_of_params {F : IsometricFilling M} {J : ℕ} {ε η s : ℝ}
       rw [hR]
       push_cast
       linear_combination (-2 + 10 * ((J : ℝ) - 1) * ε + 8 * J * σ) * h1
-    rw [e, ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
-    calc _ = ∑ i : Fin (8 * J), ENNReal.ofReal (2 * η - π * s - 10 * ((J : ℝ) - 1) * ε * η -
-          2 / 3 * J * T * η ^ 3 - 8 * J * σ * η) := by
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      _ ≤ ∑ i : Fin (8 * J), ∑ j ∈ Finset.range J, ∑' k : ℤ,
-          c * μH[2] (slabPiece F J ε η σ (2 * (i : ℕ) * η) j k) :=
-          Finset.sum_le_sum fun i _ => sector_area F h hσ hc _
-      _ = ∑' q : (Fin (8 * J) × Fin J) × ℤ,
-          c * μH[2] (slabPiece F J ε η σ (2 * (q.1.1 : ℕ) * η) q.1.2 q.2) := by
-          rw [tsum_prod', tsum_fintype, Fintype.sum_prod_type]
-          exact Finset.sum_congr rfl fun i _ => Finset.sum_range fun j =>
-            ∑' k : ℤ, c * μH[2] (slabPiece F J ε η σ (2 * (i : ℕ) * η) j k)
-      _ = c * μH[2] (⋃ q : (Fin (8 * J) × Fin J) × ℤ,
-          slabPiece F J ε η σ (2 * (q.1.1 : ℕ) * η) q.1.2 q.2) := by
-          rw [ENNReal.tsum_mul_left, measure_iUnion (disjoint_slabPiece hF h)
-            fun q => measurableSet_slabPiece F J ε η σ _ _ _]
-      _ ≤ _ := by gcongr; exact subset_univ _
+    rw [e]
+    exact area_of_sectors hF h.η_pos h.η_le (by push_cast; exact h.mul_η)
+      fun φ => sector_area F h hσ hc φ
   have hlim : Filter.Tendsto (fun n : ℕ => ENNReal.ofReal (R - 8 * J * π * (1 / ((n : ℝ) + 1))))
       Filter.atTop (nhds (ENNReal.ofReal R)) := by
     refine ENNReal.tendsto_ofReal ?_
