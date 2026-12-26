@@ -33,7 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
-import GromovFillingArea.RiemannianArea
+import GromovFillingArea.MobiusBandSU2
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -164,6 +164,20 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms RiemannianArea.pi_cube_div_six_le
 #print axioms RiemannianArea.two_pi_le_of_great_circle
 #print axioms RiemannianArea.riemannianArea_mobiusBand
+
+/-- **(0f) A non-orientable filling inside `SU(2)`:** the flat Möbius band has a map to the round
+`SU(2)` that does not increase distances and takes the boundary to a great circle, keeping its
+distances. The image has at least the measure of a hemisphere. -/
+example : LipschitzWith 1 MobiusBand.fold ∧
+    (∀ θ φ, dist (MobiusBand.fold (MobiusBand.rim θ)) (MobiusBand.fold (MobiusBand.rim φ)) =
+      dist θ φ) ∧ (8 : ℝ≥0∞) ≤ μH[2] (range MobiusBand.fold) :=
+  ⟨MobiusBand.lipschitz_fold, MobiusBand.dist_fold_rim, MobiusBand.eight_le_muH_range_fold⟩
+
+#print axioms MobiusBand.lipschitz_fold
+#print axioms MobiusBand.fold_rim
+#print axioms MobiusBand.dist_fold_rim
+#print axioms MobiusBand.two_pi_le_riemannianArea
+#print axioms MobiusBand.eight_le_muH_range_fold
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :

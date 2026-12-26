@@ -24,6 +24,11 @@
 'RiemannianArea.pi_cube_div_six_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannianArea.two_pi_le_of_great_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannianArea.riemannianArea_mobiusBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.lipschitz_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.fold_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.dist_fold_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.two_pi_le_riemannianArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.eight_le_muH_range_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'gromov_universal_pi_sq_div_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NAnchor.gromov_lipschitz_two_pi_sq_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere' depends on axioms: [propext,

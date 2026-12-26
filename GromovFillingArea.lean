@@ -422,6 +422,7 @@ public import GromovFillingArea.RiemannAreaIntegral
 public import GromovFillingArea.MobiusBandDensity
 public import GromovFillingArea.ChartIndependentArea
 public import GromovFillingArea.RiemannianArea
+public import GromovFillingArea.MobiusBandSU2
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

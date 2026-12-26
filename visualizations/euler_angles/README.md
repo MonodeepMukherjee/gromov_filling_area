@@ -85,6 +85,8 @@ area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π time
   boundary is an isometric copy of the circle of length 2π, so the theorem applies to it.
   [`MobiusBandArea`](../../GromovFillingArea/MobiusBandArea.lean) proves that its area is π² ≈ 9.87,
   compared with 2π ≈ 6.28 for the hemisphere.
+  [`MobiusBandSU2`](../../GromovFillingArea/MobiusBandSU2.lean) folds the band into the round SU(2)
+  without increasing distances, with boundary on a great circle, so the SU(2) bound applies to it.
 - **What area means.** [`RiemannAreaIntegral`](../../GromovFillingArea/RiemannAreaIntegral.lean)
   proves for every C¹ Riemannian surface that π/4 times Mathlib's Hausdorff measure is the integral
   of the area density √(det Gram) over charts.
