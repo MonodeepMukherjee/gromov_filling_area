@@ -2,7 +2,7 @@
 
 **Outcome.** The conjecture stays open for genus ≥ 2. New here: a filling whose rim distances are within ε of the
 hemisphere's has area at least 2π − 31 ε^(4/5), for **every genus**. For ε ≤ 10⁻⁵ the area is at
-least 2π − 11.2 ε^(4/5) − 24 ε^(9/10). Both are proved in Lean. Section 1 is an older argument with rate ε^(2/3). So handles cannot save a
+least 2π − 10.1 ε^(4/5) − 72 ε. Both are proved in Lean. Section 1 is an older argument with rate ε^(2/3). So handles cannot save a
 fixed amount of area while the surface stays close to the hemisphere. The tools come from Gromov's *Metric Structures for
 Riemannian and Non-Riemannian Spaces*: closeness of metric spaces, dilatation, and areas for metrics that are not
 Riemannian.
@@ -68,6 +68,9 @@ every ε ≥ 0:
 | :-- | :-- | :-- |
 | `riemannian_stability_four_fifths` | compact C¹ surfaces with a continuous Riemannian metric, any genus | **Area(M) ≥ 2π − 31 ε^(4/5)** |
 | `metric_stability_four_fifths` | every compact metric filling | **μH²(M) ≥ 2π − 31 ε^(4/5)** (the hemisphere has μH² = 8) |
+| `riemannian_stability_level` | compact C¹ surfaces with a continuous Riemannian metric, any genus | **Area(M) ≥ 2π − 10.1 ε^(4/5) − 72 ε** for ε ≤ 10⁻⁵ |
+| `metric_stability_level` | every compact metric filling | **μH²(M) ≥ 2π − 10.1 ε^(4/5) − 72 ε** for ε ≤ 10⁻⁵ |
+| `metric_stability_level_all` | every compact metric filling | μH²(M) ≥ 2π − 10.1 ε^(4/5) − 209 ε for every ε |
 | `riemannian_stability_small` | compact C¹ surfaces with a continuous Riemannian metric, any genus | **Area(M) ≥ 2π − 11.2 ε^(4/5) − 24 ε^(9/10)** for ε ≤ 10⁻⁵ |
 | `metric_stability_small` | every compact metric filling | **μH²(M) ≥ 2π − 11.2 ε^(4/5) − 24 ε^(9/10)** for ε ≤ 10⁻⁵ |
 | `metric_stability_nineteen` | every compact metric filling | μH²(M) ≥ 2π − 19 ε^(4/5) for ε ≤ 10⁻⁵ |
@@ -79,7 +82,10 @@ every ε ≥ 0:
 - **The size of the bound.** The bound with ε^(4/5) is positive for ε < 0.135 and beats 6.0289 for ε ≤ 0.0024. It is better than the one with ε^(2/3)
   for every ε where either is positive, and gives 99.6% of 2π at ε = 0.0001. The table of section 1 has 99.1% there, so Lean now proves more than the table.
 - **Small ε.** Written as 2π − C ε^(4/5), the two-term bound of [`StabilitySmall`](../../GromovFillingArea/StabilitySmall.lean) has C = 18.8 at ε = 10⁻⁵, 13.6 at 10⁻¹⁰ and
-  tends to 11.2. With equally spaced cuts this method cannot go below about 11.18 in the limit, so a smaller constant needs other tiles.
+  tends to 11.2. With equally spaced cuts this method cannot go below about 11.18 in the limit.
+- **Other tiles.** The bound of [`StabilityOptimal`](../../GromovFillingArea/StabilityOptimal.lean) has C = 17.3 at ε = 10⁻⁵, 10.8 at 10⁻¹⁰ and tends to 10.1, so it is
+  better than the one above for every ε ≤ 10⁻⁵. By calculation (not in Lean) these tiles cannot go below about 10.02. Sectors whose width also
+  adapts to the height would give about 9.3.
 - **The older bound** 2π − 45 ε^(2/3) comes from tiles whose borders all lose area. Its losses are about 44.4 ε^(2/3) at the worst ε, and about 25 ε^(2/3) as ε → 0.
 - **Topology** enters only as "M does not retract onto its rim", a field of `IsometricFilling`. This holds for every compact
   surface whose boundary is the rim, orientable or not.
@@ -113,6 +119,14 @@ every ε ≥ 0:
 2. The level arcs of a sector get shorter towards its sides. A cut at angle c, or a chord that starts there, only costs something on levels |w| ≲ η cos c.
 3. The number N of sectors no longer depends on J. The choice N ≈ 1.4237 ε^(−1/5), J ≈ 0.5591 ε^(−1/5) is optimal. The sides then cost 4.473 ε^(4/5),
    the cuts 4.473 ε^(4/5) and the chords 2.236 ε^(4/5), up to terms of order ε^(9/10).
+
+*From 11.2 to 10.1: cuts that depend on the level* ([`StabilityTilt`](../../GromovFillingArea/StabilityTilt.lean), [`StabilityLevel`](../../GromovFillingArea/StabilityLevel.lean), [`StabilityOptimal`](../../GromovFillingArea/StabilityOptimal.lean)).
+
+1. All slabs of a sector share the function u, so slabs never overlap. Hence each slab can have its own cuts at no extra cost.
+2. At level w a cut costs 2ε and a piece of length ℓ costs w²ℓ³/24. The best length is (24ε/w²)^(1/3): the middle of a sector needs few cuts, its sides need many.
+   The loss per length is then 1.04 ε^(2/3) w^(2/3), and the integral over the levels is ∫ t^(2/3) arccos t dt ≈ 0.505. Lean uses a cubic above t^(2/3), which gives 0.51.
+3. The rim point of a piece lies on the great circle through its two ends. So the errors of level and distance almost decouple, and the strip at every cut has
+   width ε(1 + O(ε^(1/5))), also near the rim. This improves the second term from ε^(9/10) to ε.
 
 **Other bounds**, [`MetricStructures`](../../GromovFillingArea/MetricStructures.lean). M is any compact metric space whose rim is
 not a retract.

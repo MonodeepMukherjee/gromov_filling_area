@@ -424,6 +424,9 @@ public import GromovFillingArea.StabilitySlab
 public import GromovFillingArea.StabilitySums
 public import GromovFillingArea.StabilityFine
 public import GromovFillingArea.StabilitySmall
+public import GromovFillingArea.StabilityTilt
+public import GromovFillingArea.StabilityLevel
+public import GromovFillingArea.StabilityOptimal
 public import GromovFillingArea.BoundedCurvatureCollapse
 
 /-!
