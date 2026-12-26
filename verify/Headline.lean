@@ -251,27 +251,35 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F : Isomet
 
 /-! ### CAT(1) fillings, every genus -/
 
+open GromovFillingArea.CatOneFilling in
+/-- `IsGeod p γ a`: a shortest path from `p`, parametrized by arc length on `[0, a]`. -/
+example (p : M) (γ : ℝ → M) (a : ℝ) : IsGeod p γ a ↔
+    γ 0 = p ∧ ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 a, dist (γ s) (γ t) = |s - t| :=
+  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+
+open GromovFillingArea.CatOneFilling in
 /-- What `CatOneAt p` means: points at distance less than `π` are joined to `p` by a shortest path,
-and in triangles of perimeter less than `2 π` the comparison angle at `p` on the unit sphere does not
-grow when the other two corners move towards `p`. -/
-example (p : M) : CatOneFilling.CatOneAt p ↔
-    (∀ x, dist p x < Real.pi → ∃ γ : ℝ → M, CatOneFilling.IsGeod p γ (dist p x) ∧
+and in triangles of perimeter less than `2 π` the comparison angle at `p` on the unit sphere does
+not grow when the other two corners move towards `p`. -/
+example (p : M) : CatOneAt p ↔
+    (∀ x, dist p x < Real.pi → ∃ γ : ℝ → M, IsGeod p γ (dist p x) ∧
       γ (dist p x) = x) ∧
-    ∀ γ η : ℝ → M, ∀ a b : ℝ, CatOneFilling.IsGeod p γ a → CatOneFilling.IsGeod p η b →
+    ∀ γ η : ℝ → M, ∀ a b : ℝ, IsGeod p γ a → IsGeod p η b →
       a < Real.pi → b < Real.pi → a + b + dist (γ a) (η b) < 2 * Real.pi →
       ∀ s ∈ Ioc 0 a, ∀ t ∈ Ioc 0 b,
         (Real.cos (dist (γ a) (η b)) - Real.cos a * Real.cos b) / (Real.sin a * Real.sin b) ≤
         (Real.cos (dist (γ s) (η t)) - Real.cos s * Real.cos t) / (Real.sin s * Real.sin t) :=
   ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
 
+open GromovFillingArea.CatOneFilling in
 /-- **Sharp bound for CAT(1) fillings, any genus:** if the CAT(1) condition holds for triangles
 with a corner at one rim point, then `8 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M)
-    (hp : CatOneFilling.CatOneAt (F.ι ((0 : ℝ) : Circle2Pi))) :
+    (hp : CatOneAt (F.ι ((0 : ℝ) : Circle2Pi))) :
     (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
-  CatOneFilling.eight_le_muH_of_catOne F hp
+  eight_le_muH_of_catOne F hp
 
-#print axioms CatOneFilling.eight_le_muH_of_catOne
+#print axioms GromovFillingArea.CatOneFilling.eight_le_muH_of_catOne
 
 /-- **Rims with shortcuts of size `ε`, every genus, any metric:** `ι` is an injective curve in `M`
 whose distances fall short of the circle's by at most `ε`. If the rim is not a retract of `M`, then
