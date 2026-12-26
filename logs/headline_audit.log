@@ -1,6 +1,11 @@
 'OrientableSurface.isometricFilling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactSurface.no_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompactSurface.isometricFilling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.not_isOrientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.isometry_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.no_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'gromov_universal_pi_sq_div_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NAnchor.gromov_lipschitz_two_pi_sq_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere' depends on axioms: [propext,

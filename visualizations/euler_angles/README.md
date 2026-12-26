@@ -80,6 +80,9 @@ area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π time
   enough. Without an orientation only a count modulo 2 survives. Lean uses a function u whose sign
   flips with the orientation of the chart. Then the boundary gives 2 and the inside gives a
   multiple of 4, so there is no retraction.
+- **A non-orientable example.** [`MobiusBandFilling`](../../GromovFillingArea/MobiusBandFilling.lean)
+  builds the flat Möbius band of width π. It proves that the band is not orientable and that its
+  boundary is an isometric copy of the circle of length 2π, so the theorem applies to it.
 - **More general than the search.** It covers all left-invariant metrics, not only the squashed
   ones, every great circle, so every β₀, and boundary loops that are longer than isometric ones.
 - **The setting is checked too.** [`LeftInvariantSU2`](../../GromovFillingArea/LeftInvariantSU2.lean)

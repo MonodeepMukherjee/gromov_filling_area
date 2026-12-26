@@ -415,6 +415,8 @@ public import GromovFillingArea.TwistedStokes
 public import GromovFillingArea.TwistedSection
 public import GromovFillingArea.CompactSurface
 public import GromovFillingArea.CompactSurfaceSU2
+public import GromovFillingArea.MobiusBand
+public import GromovFillingArea.MobiusBandFilling
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

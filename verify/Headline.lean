@@ -33,6 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
+import GromovFillingArea.MobiusBandFilling
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -71,6 +72,21 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms OrientableSurface.isometricFilling
 #print axioms CompactSurface.no_retraction
 #print axioms CompactSurface.isometricFilling
+
+/-- **(0a) A non-orientable example:** the flat Möbius band, the strip `[0, π] × ℝ` modulo
+`(s, x) ↦ (π - s, x + π)` with its Riemannian distance. It is not orientable, its boundary is an
+isometric copy of the circle of length `2π`, and it is an isometric filling of that circle. -/
+example : ¬ SurfaceOrientation.IsOrientable MobiusBand.Band ∧ Isometry MobiusBand.rim ∧
+    (𝓡∂ 2).boundary MobiusBand.Band = range MobiusBand.rim ∧
+    ∃ F : IsometricFilling MobiusBand.Band, F.ι = MobiusBand.rim :=
+  ⟨MobiusBand.not_isOrientable, MobiusBand.isometry_rim, MobiusBand.boundary_eq,
+    MobiusBand.filling, rfl⟩
+
+#print axioms MobiusBand.not_isOrientable
+#print axioms MobiusBand.isometry_rim
+#print axioms MobiusBand.boundary_eq
+#print axioms MobiusBand.no_retraction
+#print axioms MobiusBand.filling
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
