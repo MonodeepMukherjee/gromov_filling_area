@@ -1,0 +1,126 @@
+# Spin, scalar curvature and the fundamental group against the filling area
+
+**Outcome.** The conjecture survives, and the universal bound does not improve. What comes out is a sharp bound
+2π in every genus for fillings with curvature at most 1 and no short loops, a proof that the Dirac operator alone
+cannot give such a bound once there is a handle, and a new family of test surfaces, all with area at least 1.711 × 2π.
+
+| Result | Value | Kind of evidence |
+| :-- | :-- | :-- |
+| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below; comparison and area step in Lean |
+| Same with K ≤ κ ≤ 1 and loops ≥ 4 arcsin(√κ)/√κ | threshold curve | proof below; curve in Lean |
+| Genus g ≥ 1, geodesic rim, K ≥ −(2g − 1) ⇒ area ≥ 2π | exact | Gauss–Bonnet; last step in Lean |
+| No bound λ₁² · area ≥ c > 0 holds on tori | exact | Lean, from the known flat spectrum |
+| Cheapest constant-curvature filling found | 1.711 × 2π, genus 3 | numerical optimisation, floating point |
+
+Lean file: [`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
+A short literature search did not turn up the curvature–loop bound, but its ingredients are standard and it may be known.
+
+## 1. The idea
+
+Gromov and Lawson, *Spin and scalar curvature in the presence of a fundamental group* (1980), combine three things:
+scalar curvature, the Dirac operator, and long covers that a large π₁ provides. They conclude, for example, that a
+torus has no metric of positive scalar curvature. On a surface, scalar curvature is 2K, twice the Gauss curvature.
+So we ask what each ingredient says about the area of a filling M of a circle of length 2π.
+
+## 2. Curvature and long loops: a sharp bound in every genus
+
+> **Bound.** Let M be a compact Riemannian filling with K ≤ κ, and let every non-contractible loop have length at
+> least s. Put R = min(π, π/√κ, s/2), leaving out π/√κ if κ ≤ 0. Then **Area(M) ≥ π (1 − cos(√κ R)) / κ**, read as
+> πR²/2 for κ = 0 and with cosh for κ < 0. For κ = 1 and s = 2π this is 2π, attained by the hemisphere.
+
+Proof.
+
+1. Rim arcs of length up to π are shortest paths, so the rim is nowhere convex and M is locally CAT(κ).
+2. Suppose κ > 0 and there is a closed geodesic shorter than min(s, 2π/√κ). The shortest one is a simple curve, and
+   it is contractible, so it bounds a disk D. Gauss–Bonnet gives ∫_D K ≥ 2π, so Area(M) ≥ 2π/κ, which is at least
+   the claim. For κ ≤ 0 there is no contractible closed geodesic.
+3. Otherwise shortest paths of length below R are unique. Take a rim point p. A geodesic from p into M cannot return
+   to the rim before length R: the rim arc to that point would be a second shortest path.
+4. So the geodesics from p sweep a half disc of radius R without overlap. By Sturm comparison they spread at least as
+   fast as in constant curvature κ. Integrating over directions 0 to π gives the bound. ∎
+
+Lean checks the comparison in step 4 for κ = 1 with any curvature function K ≤ 1 (`IsJacobi.sin_le`), the double
+integral (`two_pi_le_of_half_disc`) and the threshold (`two_pi_le_capArea`, `capArea_threshold`). Steps 1–3 and polar
+coordinates are not formalised.
+
+![Map](04_curvature_systole_map.png)
+
+The diamonds are the surfaces of section 5 in genus 1 to 3; genus 4 and 5 have K below −4.
+
+**For a counterexample** this means: it has curvature above 1 somewhere, or a non-contractible loop shorter than
+4 arcsin(√κ)/√κ, where κ = max K. That is 2π for κ = 1, 4 for κ = 0 and 3.53 for κ = −1. If its rim is a geodesic, it
+also has curvature below −(2g − 1) somewhere; the [bounded-collapse study](../bounded_collapse/README.md) found this
+independently and treats curved rims as well.
+
+## 3. The fundamental group: covers do not remove the loop condition
+
+Gromov and Lawson would pass to a cover, where short loops open up. The half disc does become embedded there. But it
+then projects down with overlaps, and the area bound is divided by the number of sheets.
+
+![Half discs](02_half_discs.png)
+
+## 4. Spin: the Dirac operator stops at the first handle
+
+On a sphere λ₁² · area ≥ 4π for the first Dirac eigenvalue (Bär), so an upper bound on λ₁ would bound the area from
+below. With handles this fails:
+
+- A surface of genus g has 4ᵍ spin structures, and 2ᵍ⁻¹(2ᵍ − 1) are odd (`card_odd_spin`). By the index theorem an odd
+  one has λ₁ = 0 for every metric. There is an odd one as soon as g ≥ 1 (`exists_odd_spin`).
+- Avoiding odd structures does not help. On flat tori with an even structure, λ₁² · area takes arbitrarily small positive
+  values (`spin_product_collapses`).
+
+Twisting by a line bundle, the Gromov–Lawson step, gives nothing beyond Gauss–Bonnet in dimension two.
+
+![Spin structures](05_spin_structures.png)
+
+## 5. Constant negative curvature: a family of test surfaces
+
+Scalar curvature is simplest when constant. Glue 4g − 2 right-angled hexagons into a genus g surface with one geodesic
+rim, and rescale the rim to 2π. Then K = −k² and the area is 2π(2g − 1)/k². The search finds the largest k for which
+the rim has no shortcut.
+
+![Covers](01_universal_covers.png)
+
+![Area by genus](03_area_by_genus.png)
+
+| Genus | Gluings tried | Best area / 2π | K | Shortest loop | Best with equal seams |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | 1 (all) | 2.0418 | -0.490 | 3.372 | 2.042 |
+| 2 | 9 (all) | 1.8849 | -1.592 | 1.220 | 2.442 |
+| 3 | 88 | 1.7113 | -2.922 | 1.429 | 2.745 |
+| 4 | 40 | 1.7415 | -4.019 | 0.917 | 3.135 |
+| 5 | 16 | 1.7263 | -5.213 | 0.619 | 3.716 |
+
+- Every value is an **upper bound** for the cheapest surface of its kind, not a proven minimum. Six of the nine genus 2
+  gluings end at the same surface. Genus 3 to 5 use random samples of the gluings.
+- In genus 1 the symmetric torus solves a cubic: 4c³ − 4c² − 3c + 2 = 0 with c = cosh(πk/3), which gives 2.0418.
+- Handles make constant-curvature fillings cheaper up to genus 3. From genus 3 to 5 the values stay between 1.71 and 1.74, and
+  genus 5 below genus 4 shows that the samples there are too small to settle the order. None comes near the hemisphere.
+- The half-disc bound of section 2 is weak on these surfaces because they have short loops.
+- Shortcuts are tested through all common perpendiculars of the rim with itself, by a closed formula, and again on a
+  120 × 120 grid of rim points.
+
+## 6. Models
+
+![Models](06_models.png)
+
+![Rotation](07_rotation.webp)
+
+[genus 1](models/genus1.glb) · [genus 2](models/genus2.glb) (GLB, open in any 3D viewer). These are approximate:
+the rms stretch is 5.2% in genus 1 and 9.7% in genus 2, so read distances from the covers above, not from the models.
+
+## Reproduce
+
+```bash
+for a in "1 5 10" "2 400 12" "3 90 0" "4 40 0" "5 16 0"; do   # genus, samples, random restarts
+  python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/spin_scalar/search.py $a
+done
+for f in cover charts spin; do .venv/bin/python3 scripts/spin_scalar/$f.py; done
+for g in 1 2; do .venv/bin/python3 scripts/spin_scalar/models.py $g; done
+.venv/bin/python3 scripts/spin_scalar/render.py               # needs OpenGL; use xvfb-run without a display
+.venv/bin/python3 -m pytest tests/test_spin_scalar.py
+```
+
+Sources: C. Bär, *Lower eigenvalue estimates for Dirac operators*, Math. Ann. 293 (1992) ·
+[Ambi, systolic inequality for fillings](https://arxiv.org/pdf/2301.08503) ·
+[notes on enlargeable manifolds](https://www.math.uwaterloo.ca/~m3albane/notes/enlargeable.pdf)
