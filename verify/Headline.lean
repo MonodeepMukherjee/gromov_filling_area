@@ -33,7 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
-import GromovFillingArea.MobiusBandArea
+import GromovFillingArea.MobiusBandDensity
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -99,6 +99,26 @@ example : μH[2] (univ : Set MobiusBand.Band) = ENNReal.ofReal (4 * Real.pi) ∧
 #print axioms MobiusBand.muH_univ
 #print axioms MobiusBand.area_eq
 #print axioms MobiusBand.eight_lt_muH
+
+/-- **(0c) `(π / 4) μH[2]` is the integral of the area density `√(det Gram)`:** cut a `C¹`
+Riemannian surface, boundary allowed, into countably many measurable pieces, each inside one
+chart. The density integrals over the pieces add up to `(π / 4) μH[2](M)`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (z : ℕ → M) (A : ℕ → Set M)
+    (hA : ∀ k, MeasurableSet (A k)) (hAz : ∀ k, A k ⊆ (extChartAt (𝓡∂ 2) (z k)).source)
+    (hd : Pairwise (Function.onFun Disjoint A)) (hU : ⋃ k, A k = univ) :
+    ∑' k, ∫⁻ x in (extChartAt (𝓡∂ 2) (z k)).target ∩ (extChartAt (𝓡∂ 2) (z k)).symm ⁻¹' A k,
+        ENNReal.ofReal (RiemannArea.areaDens (z k) ((extChartAt (𝓡∂ 2) (z k)).symm x)) =
+      ENNReal.ofReal (Real.pi / 4) * μH[2] (univ : Set M) :=
+  RiemannAreaIntegral.tsum_lintegral_areaDens z hA hAz hd hU
+
+#print axioms RiemannAreaIntegral.lintegral_areaDens_eq
+#print axioms RiemannAreaIntegral.tsum_lintegral_areaDens
+#print axioms RiemannAreaIntegral.exists_chart_partition
+#print axioms MobiusBand.areaDens_eq_one
+#print axioms MobiusBand.tsum_lintegral_areaDens
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :

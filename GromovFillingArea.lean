@@ -418,6 +418,8 @@ public import GromovFillingArea.CompactSurfaceSU2
 public import GromovFillingArea.MobiusBand
 public import GromovFillingArea.MobiusBandFilling
 public import GromovFillingArea.MobiusBandArea
+public import GromovFillingArea.RiemannAreaIntegral
+public import GromovFillingArea.MobiusBandDensity
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin
