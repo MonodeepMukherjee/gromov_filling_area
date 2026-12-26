@@ -20,7 +20,8 @@ a chart: the pair of distances to them.
 * The cosines of the two distances map the rim *exactly* to the unit circle, so they cover the disk
   by `disk_covered_of_no_retraction`. Hence every point of the disk is the *exact* image of some
   point `p` of the filling (`exists_anc_eq`).
-* `sector F φ ϑ w` is the set of points that this chart places at height at least `w` and at XX
+* `sector F φ ϑ w` is the set of points that this chart places at height at least `w` and at a
+  longitude within `ϑ` of `φ`. Points are assigned to the first sector of a list that has them.
 * If the chart at `φ` places `p` well after an earlier sector, then `p` is not in that sector, even
   when seen in the chart of that sector (`not_mem_sector`, `not_mem_higher`). So a tile only loses
   a strip along the sides that it shares with earlier tiles.

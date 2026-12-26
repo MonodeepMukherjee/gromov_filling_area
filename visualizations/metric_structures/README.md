@@ -61,21 +61,24 @@ This argument gives the numbers B(ε). The Lean proof of the rate is shorter (se
 
 Standard axioms only.
 
-**The stability theorem**, [`HemisphereStability`](../../GromovFillingArea/HemisphereStability.lean). Under the hypothesis of section 1, for
+**The stability theorem**, [`StabilitySlab`](../../GromovFillingArea/StabilitySlab.lean) and [`HemisphereStability`](../../GromovFillingArea/HemisphereStability.lean). Under the hypothesis of section 1, for
 every ε ≥ 0:
 
 | Theorem | Fillings | Bound |
 | :-- | :-- | :-- |
+| `riemannian_stability_four_fifths` | compact C¹ surfaces with a continuous Riemannian metric, any genus | **Area(M) ≥ 2π − 31 ε^(4/5)** |
+| `metric_stability_four_fifths` | every compact metric filling | **μH²(M) ≥ 2π − 31 ε^(4/5)** (the hemisphere has μH² = 8) |
 | `riemannian_stability` | compact C¹ surfaces with a continuous Riemannian metric, any genus | Area(M) ≥ 2π − 45 ε^(2/3) |
 | `metric_stability` | every compact metric filling | μH²(M) ≥ 2π − 45 ε^(2/3) (the hemisphere has μH² = 8) |
 | `riemannian_of_exact_profiles` | as in the first row, ε = 0 | Area(M) ≥ 2π |
 
-- **The constant.** The bound is positive for ε < 0.052 and beats 6.0289 for ε ≤ 4.2 · 10⁻⁴. At ε = 0.0001 it gives 98.4% of 2π; the table has 99.1%,
-  which is not in Lean. This choice of tiles gives about 44.4 at the worst ε, and tends to about 25 as ε → 0. The computed loss of the table is about 25 ε^(2/3).
+- **The size of the bound.** The bound with ε^(4/5) is positive for ε < 0.135 and beats 6.0289 for ε ≤ 0.0024. It is better than the one with ε^(2/3)
+  for every ε where either is positive, and gives 99.6% of 2π at ε = 0.0001. The table of section 1 has 99.1% there, so Lean now proves more than the table.
+- **The older bound** 2π − 45 ε^(2/3) comes from tiles whose borders all lose area. Its losses are about 44.4 ε^(2/3) at the worst ε, and about 25 ε^(2/3) as ε → 0.
 - **Topology** enters only as "M does not retract onto its rim", a field of `IsometricFilling`. This holds for every compact
   surface whose boundary is the rim, orientable or not.
 
-*The Lean proof.* It needs no averaging and no homotopy.
+*The Lean proof of 2π − 45 ε^(2/3).* It needs no averaging and no homotopy.
 
 1. [`StabilityTile`](../../GromovFillingArea/StabilityTile.lean): take rim points φ and φ + π/2, and let u, v be the distances to them (cut off at π).
    On the rim, (cos u, cos v) is *exactly* the unit circle. So it covers the disk, or M would retract onto its rim.
@@ -87,6 +90,16 @@ every ε ≥ 0:
 4. [`RiemannianPairArea`](../../GromovFillingArea/RiemannianPairArea.lean): a pair of 1-Lipschitz functions does not increase Riemannian area.
 5. Height bands (2^-(k+1), 2^-k] are cut into ⌈27/(10δ) 2^(2k/3)⌉ sectors, δ = ε^(1/3), as long as sectors are no wider than the band is high.
    The loss is then at most 45 δ²: nine cases for one to nine bands, and one estimate for ten or more.
+
+*The Lean proof of 2π − 31 ε^(4/5).* The covering step is the same. The tiles are different.
+
+1. Cut the hemisphere into 8J sectors. In the sector around φ, let u be the distance to φ + π/2. Its level sets are half circles, almost great circles.
+2. Cut each sector into thin slabs c ≤ u < c + σ. All slabs use the same function u, so slabs do not overlap in M and lose nothing at their borders.
+   Hence σ → 0 costs nothing.
+3. Cut each level arc into J pieces ([`StabilityArc`](../../GromovFillingArea/StabilityArc.lean)). For each piece, v is the distance to the rim point on the great circle through its two ends.
+   So v sees the length of the chord. An arc of length ℓ at level w is longer than its chord by about w²ℓ³/24, in total about J⁻⁴.
+4. A point of M belongs to a cell if all its partners do ([`StabilityCell`](../../GromovFillingArea/StabilityCell.lean)). Borders of sectors and pieces lose strips of width O(ε), in total O(Jε).
+5. J = ⌈0.3 ε^(−1/5)⌉ balances the two losses.
 
 **Other bounds**, [`MetricStructures`](../../GromovFillingArea/MetricStructures.lean). M is any compact metric space whose rim is
 not a retract.

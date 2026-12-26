@@ -33,6 +33,7 @@ import GromovFillingArea.VertexAngles
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.HemisphereStability
+import GromovFillingArea.StabilitySlab
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -431,7 +432,26 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
       μH[2] (univ : Set M) :=
   Stability.riemannian_stability F hbd hε h
 
+/-- **Better exponent, compact metric fillings:** `2π - 31 ε^(4/5) ≤ μH[2](M)`. -/
+example (F : IsometricFilling M) {ε : ℝ} (hε : 0 ≤ ε) (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (2 * Real.pi - 31 * ε ^ (4 / 5 : ℝ)) ≤ μH[2] (univ : Set M) :=
+  Stability.metric_stability_four_fifths F hε h
+
+/-- **Better exponent, Riemannian surfaces of any genus:** `Area(M) ≥ 2π - 31 ε^(4/5)`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+      (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (F : IsometricFilling M)
+    (hbd : (𝓡∂ 2).boundary M = range F.ι) {ε : ℝ} (hε : 0 ≤ ε)
+    (h : Stability.ProfileClose F ε) :
+    ENNReal.ofReal (4 / Real.pi * (2 * Real.pi - 31 * ε ^ (4 / 5 : ℝ))) ≤
+      μH[2] (univ : Set M) :=
+  Stability.riemannian_stability_four_fifths F hbd hε h
+
 #print axioms Stability.metric_stability
+#print axioms Stability.metric_stability_four_fifths
+#print axioms Stability.riemannian_stability_four_fifths
 #print axioms Stability.riemannian_stability
 #print axioms Stability.riemannian_of_exact_profiles
 #print axioms Stability.profileClose_hemisphere
