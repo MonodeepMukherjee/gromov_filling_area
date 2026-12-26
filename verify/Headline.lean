@@ -33,7 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
-import GromovFillingArea.MobiusBandSU2
+import GromovFillingArea.HemisphereArea
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -178,6 +178,19 @@ example : LipschitzWith 1 MobiusBand.fold ∧
 #print axioms MobiusBand.dist_fold_rim
 #print axioms MobiusBand.two_pi_le_riemannianArea
 #print axioms MobiusBand.eight_le_muH_range_fold
+
+/-- **(0g) Gromov's constant is attained:** the round hemisphere is an isometric filling of the
+circle of length `2π` with `μH[2] = 8`. It is also the exact image of the folded Möbius band. -/
+example : (∃ F : IsometricFilling Hemisphere.Hemi,
+      F.ι = Hemisphere.ι ∧ μH[2] (univ : Set Hemisphere.Hemi) = 8) ∧
+    range MobiusBand.fold = HemisphereArea.hemi ∧ μH[2] HemisphereArea.hemi = 8 :=
+  ⟨HemisphereArea.exists_filling_muH_eq_eight, HemisphereArea.range_fold, HemisphereArea.muH_hemi⟩
+
+#print axioms HemisphereArea.range_fold
+#print axioms HemisphereArea.muH_hemi
+#print axioms HemisphereArea.muH_univ_hemi
+#print axioms HemisphereArea.exists_filling_muH_eq_eight
+#print axioms HemisphereArea.le_eight_of_forall_filling
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
