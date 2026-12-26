@@ -411,6 +411,7 @@ public import GromovFillingArea.ShortLoop
 public import GromovFillingArea.TriangulatedGaussBonnet
 public import GromovFillingArea.Girard
 public import GromovFillingArea.SphericalDisk
+public import GromovFillingArea.VertexAngles
 public import GromovFillingArea.MetricStructures
 public import GromovFillingArea.StabilityChart
 public import GromovFillingArea.StabilityTile

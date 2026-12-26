@@ -19,6 +19,7 @@ Lean files: [`CatOneFilling`](../../GromovFillingArea/CatOneFilling.lean),
 [`SphericalGluing`](../../GromovFillingArea/SphericalGluing.lean), [`ShortLoop`](../../GromovFillingArea/ShortLoop.lean),
 [`TriangulatedGaussBonnet`](../../GromovFillingArea/TriangulatedGaussBonnet.lean),
 [`Girard`](../../GromovFillingArea/Girard.lean), [`SphericalDisk`](../../GromovFillingArea/SphericalDisk.lean),
+[`VertexAngles`](../../GromovFillingArea/VertexAngles.lean),
 [`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
 A short literature search did not turn up the curvature–loop bound, but its ingredients are standard and it may be known.
 
@@ -107,9 +108,23 @@ it is contractible because non-contractible loops are long, and Gauss–Bonnet o
 - **Fillings** (`eight_le_muH_of_triangulated`): the short-loop theorem holds without the Gauss–Bonnet assumption if every
   contractible closed geodesic shorter than 2π bounds such a disk.
 
-Still assumed there: that the closed geodesic bounds a triangulated disk, and the angle conditions at its vertices. The
-second should follow from the curvature condition and the first from surface topology; neither is proved. Smooth
-Gauss–Bonnet is also not proved.
+### The angle conditions from the curvature condition, in Lean
+
+[`VertexAngles`](../../GromovFillingArea/VertexAngles.lean) proves that curvature at most 1 (the CAT(1) condition for
+small triangles) forces the vertex angles to be large.
+
+- **Boundary vertex on a closed geodesic** (`Fan.pi_le`): total angle at least π. The boundary leaves the vertex in two
+  opposite directions, and angles satisfy the triangle inequality.
+- **Interior vertex** (`ClosedFan.two_pi_le`): total angle L at least 2π. If L < 2π, take four directions a quarter turn
+  apart. Folding the cone onto the sphere shows that opposite directions make an angle of at least L/2. Comparing with
+  the midpoint of one opposite pair then gives sin(L/4) ≤ 1 − cos(L/4), which is false.
+- The pole of the hemisphere is an example with total angle exactly 2π (`closedFan_pole`), so the bound is sharp.
+- **Fillings** (`eight_le_muH_of_disks`): the short-loop theorem holds if every contractible closed geodesic shorter than
+  2π bounds a disk of spherical triangles. Nothing is assumed about the size of the angles.
+
+Still assumed there: that the closed geodesic bounds such a disk, with the triangles around each vertex forming a fan of
+spherical sectors (closed at interior vertices, ending on the geodesic at boundary vertices). The faces have curvature
+exactly 1. Smooth Gauss–Bonnet is not proved.
 
 The bounds for κ ≠ 1 or s < 2π still use polar coordinates on paper.
 
