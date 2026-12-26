@@ -30,15 +30,16 @@ great circle of `S³ = SU(2)`, parametrised by the circle of length `2π`.
 * `eight_le_muH_range_of_mem_squares`: the bound for surfaces that need not be orientable. They
   enter through the relation of the fundamental group, as in `TopologicalSurfaceFilling`.
 * `ofReal_le_muH_range`, the scale-invariant form: if `m * dist θ φ ≤ d (c θ) (c φ)`, then
-  `Area ≥ 2π m²`.
+  `Area ≥ 2π m²`. `SU2AreaBound` has a sharper bound without a condition on distances.
 * `eight_le_muH_of_lipschitz`: the bound for fillings with their own metric that map to `SU(2)`
   without increasing distances.
 * `isometry_greatCircle_iff`: `c` is isometric exactly when it has unit speed and the metric is at
   least the round metric. `isometry_eulerLoop_pi_div_two_iff`: for the loop `α ↦ (α, π/2, 0)` in
   Euler angles this means `l₀ = 1`, `l₁ ≥ 1` and `l₂ ≥ 1`.
 * `eight_le_muH_range_euler`: the area bound for squashed metrics and loops in Euler angles.
-  `ofReal_le_muH_range_euler` is the bound `2π min (l₀, l₁, l₂)²` without any condition, and
-  `norm_sq_mfderiv_euler` writes the squashed metric in these coordinates.
+  `ofReal_le_muH_range_euler` is the bound `2π min (l₀, l₁, l₂)²` without any condition
+  (`SU2AreaBound` improves it to `2π min (l₀ l₁, l₀ l₂, l₁ l₂)`), and `norm_sq_mfderiv_euler`
+  writes the squashed metric in these coordinates.
 
 ## Proof
 
@@ -52,7 +53,7 @@ great circle of `S³ = SU(2)`, parametrised by the circle of length `2π`.
 
 The condition on `c` refers to the distance of `SU(2)`. A surface in `SU(2)` with its own path
 metric can satisfy Gromov's condition although `c` has shortcuts in `SU(2)` outside the surface.
-The bound does not cover that case.
+`SU2AreaBound` covers part of that case.
 -/
 
 open MeasureTheory Metric Set InnerProductGeometry LeftInvariantSU2 LeftInvariantSU2.SU2
@@ -377,14 +378,10 @@ theorem continuous_hemisphere (x : SU2 A) {u w : V3} (hu : ‖u‖ = 1) (hw : �
   · exact (Algebra.linearMap ℝ ℍ).toContinuousLinearMap.continuous.comp (h 0)
   · exact ofVec.continuous.comp (((h 1).smul continuous_const).add ((h 2).smul continuous_const))
 
-/-- The hypotheses of `eight_le_muH_range` are satisfiable: great hemispheres fill the great
-circle. -/
-theorem eight_le_muH_range_hemisphere
-    (hc : ∀ θ φ, dist θ φ ≤ dist (greatCircle x hu θ) (greatCircle x hu φ)) {w : V3}
-    (hw : ‖w‖ = 1) (huw : inner ℝ u w = 0) :
-    (8 : ℝ≥0∞) ≤ μH[2] (range (hemisphere x hu hw huw)) := by
-  refine eight_le_muH_range hc (continuous_hemisphere x hu hw huw) Hemisphere.ι (fun θ => ?_)
-    Hemisphere.hemiIsometricFilling.no_boundary_retraction
+/-- The boundary of the great hemisphere is the great circle `x exp (t u)`. -/
+theorem hemisphere_ι (x : SU2 A) {u w : V3} (hu : ‖u‖ = 1) (hw : ‖w‖ = 1)
+    (huw : inner ℝ u w = 0) (θ : Circle2Pi) :
+    hemisphere x hu hw huw (Hemisphere.ι θ) = greatCircle x hu θ := by
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
   refine val_injective ?_
   refine Eq.trans ?_ (val_greatCircle_coe x hu t).symm
@@ -397,6 +394,15 @@ theorem eight_le_muH_range_hemisphere
     ofVec ((Hemisphere.ι (t : Circle2Pi)).1 1 • u + (Hemisphere.ι (t : Circle2Pi)).1 2 • w)) = _
   rw [h0, h1, h2, zero_smul, add_zero, map_smul, mul_add, mul_smul_comm,
     Quaternion.mul_coe_eq_smul]
+
+/-- The hypotheses of `eight_le_muH_range` are satisfiable: great hemispheres fill the great
+circle. -/
+theorem eight_le_muH_range_hemisphere
+    (hc : ∀ θ φ, dist θ φ ≤ dist (greatCircle x hu θ) (greatCircle x hu φ)) {w : V3}
+    (hw : ‖w‖ = 1) (huw : inner ℝ u w = 0) :
+    (8 : ℝ≥0∞) ≤ μH[2] (range (hemisphere x hu hw huw)) :=
+  eight_le_muH_range hc (continuous_hemisphere x hu hw huw) Hemisphere.ι
+    (hemisphere_ι x hu hw huw) Hemisphere.hemiIsometricFilling.no_boundary_retraction
 
 end Filling
 

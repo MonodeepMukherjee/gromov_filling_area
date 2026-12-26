@@ -406,6 +406,8 @@ public import GromovFillingArea.SphereArcLength
 public import GromovFillingArea.LeftInvariantSU2
 public import GromovFillingArea.OrientableSurface
 public import GromovFillingArea.SU2Filling
+public import GromovFillingArea.AreaInequality
+public import GromovFillingArea.SU2AreaBound
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

@@ -30,6 +30,7 @@ import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
 import GromovFillingArea.OrientableSurface
 import GromovFillingArea.SU2Filling
+import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -381,6 +382,40 @@ example {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} :
       l 0 = 1 ∧ 1 ≤ l 1 ∧ 1 ≤ l 2 :=
   SU2Filling.isometry_eulerLoop_pi_div_two_iff
 
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+open scoped Quaternion in
+/-- **Any squashed metric, any genus, no condition on distances:** let `SU(2)` carry the metric
+`l₀² ω₀² + l₁² ω₁² + l₂² ω₂²` with `l₀, l₁, l₂ > 0`. If a space `S` has a circle `ι` that is not a
+retract of `S`, for example the boundary of a compact surface, then every continuous
+`f : S → SU(2)` that takes `ι` to a great circle satisfies
+`8 min (l₀ l₁, l₀ l₂, l₁ l₂) ≤ μH[2](f(S))`, that is `Area ≥ 2π min (l₀ l₁, l₀ l₂, l₁ l₂)`. -/
+example {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} {S : Type*} [TopologicalSpace S] {e₁ e₂ : ℍ}
+    (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0)
+    {f : S → SU2 (SU2Filling.squash l hl)} (hf : Continuous f) (ι : Circle2Pi → S)
+    (hbd : ∀ t : ℝ, (f (ι (t : Circle2Pi)) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂)
+    (hr : ¬ ∃ r : S → Circle2Pi, Continuous r ∧ ∀ θ, r (ι θ) = θ) :
+    ENNReal.ofReal (8 * min (l 0 * l 1) (min (l 0 * l 2) (l 1 * l 2))) ≤ μH[2] (range f) :=
+  SU2AreaBound.ofReal_min_le_muH_range_squash h₁ h₂ h hf ι hbd hr
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+open scoped Quaternion in
+/-- **The same bound for Riemannian surfaces of every genus:** `M` is a compact orientable `C¹`
+surface whose boundary is an isometric image of the circle, `f : M → SU(2)` does not increase
+distances and takes the boundary to a great circle, which may have shortcuts in `SU(2)`. In
+particular `8 ≤ μH[2](M)` if `l i * l j ≥ 1` for all `i ≠ j`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
+    {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} {f : M → SU2 (SU2Filling.squash l hl)}
+    (hf : LipschitzWith 1 f) {e₁ e₂ : ℍ} (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0)
+    (hc : ∀ t : ℝ, (f (ι (t : Circle2Pi)) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂) :
+    ENNReal.ofReal (8 * min (l 0 * l 1) (min (l 0 * l 2) (l 1 * l 2))) ≤ μH[2] (univ : Set M) ∧
+      ((∀ i j, i ≠ j → 1 ≤ l i * l j) → (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M)) :=
+  ⟨SU2AreaBound.ofReal_min_le_muH_of_orientable_surface hor hι hbd h₁ h₂ h hf hc, fun hl1 =>
+    SU2AreaBound.eight_le_muH_of_orientable_surface hor hι hbd hl1 h₁ h₂ h hf hc⟩
+
 #print axioms LeftInvariantSU2.SU2.exists_forall_inner_eq
 #print axioms SU2Filling.eight_le_muH_range_of_great_circle
 #print axioms SU2Filling.eight_le_muH_of_orientable_surface
@@ -388,6 +423,12 @@ example {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} :
 #print axioms SU2Filling.eight_le_muH_of_isometricFilling
 #print axioms SU2Filling.eight_le_muH_range_euler
 #print axioms SU2Filling.isometry_eulerLoop_pi_div_two_iff
+#print axioms SU2AreaBound.ofReal_le_muH_range
+#print axioms SU2AreaBound.ofReal_min_le_muH_range_squash
+#print axioms SU2AreaBound.ofReal_min_le_muH_range_euler
+#print axioms SU2AreaBound.ofReal_min_le_muH_of_orientable_surface
+#print axioms SU2AreaBound.eight_le_muH_of_orientable_surface
+#print axioms SU2AreaBound.exists_unit_speed_loop_with_shortcuts
 
 /-! ### CAT(1) fillings, every genus -/
 

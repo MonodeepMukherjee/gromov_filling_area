@@ -3,8 +3,9 @@
 **Outcome: no counterexample and no proof.** The conjecture stays open for genus ≥ 2. The search
 did settle one thing: if the boundary loop keeps its distances in SU(2) with a left-invariant
 metric, then every surface it bounds in SU(2) has area ≥ 2π, in every genus. So no counterexample
-is of this kind. This is [proved in Lean](#the-theorem-in-lean). Items 4 and 5 below are proved on
-paper, and everything else is floating-point numerics.
+is of this kind. This is [proved in Lean](#the-theorem-in-lean), and so is a
+[bound for loops with shortcuts](#the-bound-for-squashed-metrics). Item 5 below is proved on paper,
+and everything else is floating-point numerics.
 
 ![Open book](01_open_book.png)
 
@@ -45,8 +46,9 @@ Scale so that λ₁ = 1.
    with length πλⱼ < π. Lean: `isometry_eulerLoop_pi_div_two_iff`.
 3. **In that case every filling has area ≥ 2π,** by 1 and g ≥ round metric. Lean:
    `eight_le_muH_range_euler`.
-4. **In general area ≥ 2π · min(λᵢλⱼ).** This is below 2π when the metric is squashed. On paper;
-   Lean has the weaker 2π · min(λᵢ)² (`ofReal_le_muH_range_euler`).
+4. **In general every filling has area ≥ 2π · min(λᵢλⱼ), over i ≠ j.** With λ₁ = 1 this is below 2π
+   exactly when λ₂ < 1 or λ₃ < 1. Lean: `ofReal_min_le_muH_range_euler`, see
+   [below](#the-bound-for-squashed-metrics).
 5. **Every orientable filling crosses gimbal lock.** The loop has linking number 1 with both
    circles β = 0 and β = π, so no Euler chart covers a filling. On paper.
 
@@ -82,6 +84,39 @@ area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π time
   `norm_sq_mfderiv_euler` gives the squashed metric in Euler angles.
 - **Not covered.** The condition is about distances in SU(2). A surface can satisfy Gromov's
   condition with its own path metric while the loop has shortcuts in SU(2) outside the surface.
+  The next bound applies to such loops, but it can be smaller than 2π.
+
+### The bound for squashed metrics
+
+> Give SU(2) the metric λ₁²ω₁² + λ₂²ω₂² + λ₃²ω₃² with any λ₁, λ₂, λ₃ > 0. Let S be a compact surface
+> with one boundary circle, of any genus, orientable or not, and let f : S → SU(2) be continuous
+> with a great circle as boundary values. Then the area of f(S) is at least
+> 2π · min(λ₁λ₂, λ₁λ₃, λ₂λ₃).
+
+This is `ofReal_min_le_muH_range_squash` in [`SU2AreaBound`](../../GromovFillingArea/SU2AreaBound.lean).
+The loop may have shortcuts in SU(2). The earlier version in Lean was 2π · min(λᵢ)², which compares
+lengths instead of areas.
+
+- **Proof.** Project S³ ⊂ ℝ⁴ orthogonally to the plane of the loop. The image of f(S) covers the
+  unit disc, because otherwise S would retract to its boundary. In the round metric the projection
+  multiplies areas over the point y by at most √(1 − |y|²). In the squashed metric the factor is at
+  most √(1 − |y|²) / min(λᵢλⱼ). The integral of 1/√(1 − |y|²) over the disc is 2π.
+- **f(S) need not be smooth.** f is only continuous, so f(S) may have no tangent planes and the area
+  formula does not apply. [`AreaInequality`](../../GromovFillingArea/AreaInequality.lean) covers f(S)
+  by countably many pieces instead, on each of which a linear change of the plane makes the
+  projection almost 1-Lipschitz.
+- **It can still give 2π for a loop with shortcuts,** namely when λᵢλⱼ ≥ 1 for all i ≠ j. An example
+  is λ = (4/5, 5/4, 5/4) and β₀ = arctan(5/4) (`exists_unit_speed_loop_with_shortcuts`). The
+  resulting case of Gromov's conjecture, in every genus, is
+  `SU2AreaBound.eight_le_muH_of_orientable_surface`.
+- **All left-invariant metrics.** `SU2AreaBound.ofReal_le_muH_range` replaces min(λᵢλⱼ) by the
+  smallest factor by which the metric stretches the area of a parallelogram.
+- **What Lean assumes about S.** The boundary circle is not a retract of S. This is proved for
+  compact orientable C¹ surfaces whose boundary is isometric to the circle of length 2π
+  (`ofReal_min_le_muH_of_orientable_surface`). For all other surfaces the standard relation in the
+  fundamental group is a hypothesis (`ofReal_min_le_muH_range_euler`).
+- **Not sharp in general.** It is sharp for the round metric. At λ = (1, 0.5, 0.5) it gives 25% of 2π,
+  and the hemisphere has 43%.
 
 ## What was measured
 
