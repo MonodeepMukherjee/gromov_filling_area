@@ -6,13 +6,15 @@ cannot give such a bound once there is a handle, and a new family of test surfac
 
 | Result | Value | Kind of evidence |
 | :-- | :-- | :-- |
-| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below; comparison and area step in Lean |
+| CAT(1) at one rim point ⇒ area ≥ 2π, every genus, no smoothness | sharp | Lean, complete |
+| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below: curvature ⇒ CAT(1) on paper, the rest in Lean |
 | Same with K ≤ κ ≤ 1 and loops ≥ 4 arcsin(√κ)/√κ | threshold curve | proof below; curve in Lean |
 | Genus g ≥ 1, geodesic rim, K ≥ −(2g − 1) ⇒ area ≥ 2π | exact | Gauss–Bonnet; last step in Lean |
 | No bound λ₁² · area ≥ c > 0 holds on tori | exact | Lean, from the known flat spectrum |
 | Cheapest constant-curvature filling found | 1.711 × 2π, genus 3 | numerical optimisation, floating point |
 
-Lean file: [`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
+Lean files: [`CatOneFilling`](../../GromovFillingArea/CatOneFilling.lean),
+[`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
 A short literature search did not turn up the curvature–loop bound, but its ingredients are standard and it may be known.
 
 ## 1. The idea
@@ -40,8 +42,29 @@ Proof.
    fast as in constant curvature κ. Integrating over directions 0 to π gives the bound. ∎
 
 Lean checks the comparison in step 4 for κ = 1 with any curvature function K ≤ 1 (`IsJacobi.sin_le`), the double
-integral (`two_pi_le_of_half_disc`) and the threshold (`two_pi_le_capArea`, `capArea_threshold`). Steps 1–3 and polar
-coordinates are not formalised.
+integral (`two_pi_le_of_half_disc`) and the threshold (`two_pi_le_capArea`, `capArea_threshold`).
+
+### The sharp case without polar coordinates, in Lean
+
+For κ = 1 and s = 2π, steps 3 and 4 have a second proof that uses distances only, and all of it is in Lean.
+
+> **Theorem** (`eight_le_muH_of_catOne`). Let M be an isometric filling of any genus. If the CAT(1) condition holds for
+> triangles with a corner at one rim point p, then μH²(M) ≥ 8, the value of the hemisphere. (Mathlib's μH² is
+> unnormalised: 8 stands for area 2π.)
+
+The CAT(1) condition (`CatOneAt`) says that points nearer than π are joined to p by a shortest path, and that triangles of
+perimeter below 2π are no fatter than on the unit sphere.
+
+1. Comparison angles shrink towards p, so shortest paths from p make well-defined angles (`exists_hasAngle`), and these
+   angles satisfy the triangle inequality (`HasAngle.triangle`).
+2. Send x to the point of the unit sphere at distance min(d(p, x), π) from the north pole, in the direction of the angle
+   between the rim and the shortest path to x. By step 1 this map does not increase distances (`lipschitz_logMap`).
+3. The rim leaves p in two opposite directions, so it goes to a great circle. A filling with such a map has at least the
+   area of the hemisphere ([`SphericalFilling`](../../GromovFillingArea/SphericalFilling.lean)).
+
+**Still on paper:** that K ≤ 1 and long loops give CAT(1), or else a disk that already has area 2π. This is steps 1 and 2
+of the first proof with the standard local-to-global theorem for CAT(1) spaces. The bounds for κ ≠ 1 or s < 2π also still
+use polar coordinates on paper.
 
 ![Map](04_curvature_systole_map.png)
 
