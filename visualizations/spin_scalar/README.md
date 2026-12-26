@@ -6,13 +6,17 @@ cannot give such a bound once there is a handle, and a new family of test surfac
 
 | Result | Value | Kind of evidence |
 | :-- | :-- | :-- |
-| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below; comparison and area step in Lean |
+| CAT(1) at one rim point ⇒ area ≥ 2π, every genus, no smoothness | sharp | Lean, complete |
+| Locally CAT(1) ⇒ CAT(1), or there is a closed geodesic shorter than 2π | sharp | Lean, complete |
+| K ≤ 1 and every non-contractible loop ≥ 2π ⇒ area ≥ 2π, every genus | sharp | proof below; Lean, except the disk theorem, Gauss–Bonnet and K ≤ 1 ⇒ locally CAT(1) |
 | Same with K ≤ κ ≤ 1 and loops ≥ 4 arcsin(√κ)/√κ | threshold curve | proof below; curve in Lean |
 | Genus g ≥ 1, geodesic rim, K ≥ −(2g − 1) ⇒ area ≥ 2π | exact | Gauss–Bonnet; last step in Lean |
 | No bound λ₁² · area ≥ c > 0 holds on tori | exact | Lean, from the known flat spectrum |
 | Cheapest constant-curvature filling found | 1.711 × 2π, genus 3 | numerical optimisation, floating point |
 
-Lean file: [`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
+Lean files: [`CatOneFilling`](../../GromovFillingArea/CatOneFilling.lean),
+[`SphericalGluing`](../../GromovFillingArea/SphericalGluing.lean), [`ShortLoop`](../../GromovFillingArea/ShortLoop.lean),
+[`SpinScalarCurvature`](../../GromovFillingArea/SpinScalarCurvature.lean). Nothing here is refereed.
 A short literature search did not turn up the curvature–loop bound, but its ingredients are standard and it may be known.
 
 ## 1. The idea
@@ -40,12 +44,56 @@ Proof.
    fast as in constant curvature κ. Integrating over directions 0 to π gives the bound. ∎
 
 Lean checks the comparison in step 4 for κ = 1 with any curvature function K ≤ 1 (`IsJacobi.sin_le`), the double
-integral (`two_pi_le_of_half_disc`) and the threshold (`two_pi_le_capArea`, `capArea_threshold`). Steps 1–3 and polar
-coordinates are not formalised.
+integral (`two_pi_le_of_half_disc`) and the threshold (`two_pi_le_capArea`, `capArea_threshold`).
+
+### The sharp case without polar coordinates, in Lean
+
+For κ = 1 and s = 2π, steps 3 and 4 have a second proof that uses distances only, and all of it is in Lean.
+
+> **Theorem** (`eight_le_muH_of_catOne`). Let M be an isometric filling of any genus. If the CAT(1) condition holds for
+> triangles with a corner at one rim point p, then μH²(M) ≥ 8, the value of the hemisphere. (Mathlib's μH² is
+> unnormalised: 8 stands for area 2π.)
+
+The CAT(1) condition (`CatOneAt`) says that points nearer than π are joined to p by a shortest path, and that triangles of
+perimeter below 2π are no fatter than on the unit sphere.
+
+1. Comparison angles shrink towards p, so shortest paths from p make well-defined angles (`exists_hasAngle`), and these
+   angles satisfy the triangle inequality (`HasAngle.triangle`).
+2. Send x to the point of the unit sphere at distance min(d(p, x), π) from the north pole, in the direction of the angle
+   between the rim and the shortest path to x. By step 1 this map does not increase distances (`lipschitz_logMap`).
+3. The rim leaves p in two opposite directions, so it goes to a great circle. A filling with such a map has at least the
+   area of the hemisphere ([`SphericalFilling`](../../GromovFillingArea/SphericalFilling.lean)).
+
+### The short-loop argument, in Lean
+
+> **Theorem** (`catOneAt_or_circle`). Let X be a compact space with shortest paths between all points, in which small
+> triangles satisfy the CAT(1) condition. Then all triangles of perimeter below 2π satisfy it, or X contains an isometric
+> copy of a circle shorter than 2π.
+
+This local-to-global theorem is classical (Gromov, Bowditch). The Lean proof is self-contained:
+
+1. Two triangles whose angles are at most the comparison angles can be glued along a side, as long as the perimeter stays
+   below 2π (`glue`). So thin triangles, cut into small pieces, are fine (`thin`).
+2. If shortest paths below length ρ are unique, they vary continuously (`Uniq.close`). Every triangle of perimeter below
+   2ρ is then a fan of thin ones (`Uniq.good`). For ρ = π this is the CAT(1) condition.
+3. Otherwise, take a closest pair of points with two different shortest paths. By step 2 a shortcut between the two paths
+   would make them equal. So together they form an isometric circle, shorter than 2π (`exists_circle`).
+
+For fillings (`eight_le_muH_of_locallyCatOne`): if no circle appears, the area bound is the theorem above. If one appears,
+it is contractible because non-contractible loops are long, and Gauss–Bonnet on the disk it bounds gives area ≥ 2π.
+
+**Assumed, not proved in Lean,** because Mathlib does not have the results:
+
+- a contractible closed geodesic shorter than 2π bounds a region where a function K ≤ 1 has integral at least 2π. This is
+  the disk theorem for surfaces plus Gauss–Bonnet, and it is an explicit hypothesis (`BoundsGaussBonnet`);
+- a Riemannian filling with K ≤ 1 is locally CAT(1) and has shortest paths. These are the hypotheses `LocallyCatOne` and
+  `Geodesic`.
+
+The bounds for κ ≠ 1 or s < 2π still use polar coordinates on paper.
 
 ![Map](04_curvature_systole_map.png)
 
-The diamonds are the surfaces of section 5 in genus 1 to 3; genus 4 and 5 have K below −4.
+The diamonds are the surfaces of section 5 in genus 1 to 3; genus 4 to 6 have K below −4.
 
 **For a counterexample** this means: it has curvature above 1 somewhere, or a non-contractible loop shorter than
 4 arcsin(√κ)/√κ, where κ = max K. That is 2π for κ = 1, 4 for κ = 0 and 3.53 for κ = −1. If its rim is a geodesic, it
@@ -88,14 +136,19 @@ the rim has no shortcut.
 | 1 | 1 (all) | 2.0418 | -0.490 | 3.372 | 2.042 |
 | 2 | 9 (all) | 1.8849 | -1.592 | 1.220 | 2.442 |
 | 3 | 88 | 1.7113 | -2.922 | 1.429 | 2.745 |
-| 4 | 40 | 1.7415 | -4.019 | 0.917 | 3.135 |
-| 5 | 16 | 1.7263 | -5.213 | 0.619 | 3.716 |
+| 4 | 40 | 1.7269 | -4.053 | 1.024 | 3.135 |
+| 5 | 16 | 1.7216 | -5.228 | 0.689 | 3.716 |
+| 6 | 4 | 1.7995 | -6.113 | 0.525 | 4.138 |
 
 - Every value is an **upper bound** for the cheapest surface of its kind, not a proven minimum. Six of the nine genus 2
-  gluings end at the same surface. Genus 3 to 5 use random samples of the gluings.
+  gluings end at the same surface. Genus 3 to 6 use random samples of the gluings. This matters less than it seems: the
+  seam lengths of any one gluing already describe all surfaces of that genus, so gluings are only different starts.
+- How settled the values are: in genus 3 many gluings agree on 1.7113. In genus 4 two gluings agree on 1.7269, and random
+  changes of the best surface led back to that value five times. In genus 5 and 6 no run was reached twice, so those
+  values can probably still be lowered.
 - In genus 1 the symmetric torus solves a cubic: 4c³ − 4c² − 3c + 2 = 0 with c = cosh(πk/3), which gives 2.0418.
-- Handles make constant-curvature fillings cheaper up to genus 3. From genus 3 to 5 the values stay between 1.71 and 1.74, and
-  genus 5 below genus 4 shows that the samples there are too small to settle the order. None comes near the hemisphere.
+- Handles make constant-curvature fillings cheaper up to genus 3, and the gain stops there as far as we can see: genus 4
+  and 5 stay above genus 3 after a larger search. None comes near the hemisphere.
 - The half-disc bound of section 2 is weak on these surfaces because they have short loops.
 - Shortcuts are tested through all common perpendiculars of the rim with itself, by a closed formula, and again on a
   120 × 120 grid of rim points.
@@ -112,14 +165,18 @@ the rms stretch is 5.2% in genus 1 and 9.7% in genus 2, so read distances from t
 ## Reproduce
 
 ```bash
-for a in "1 5 10" "2 400 12" "3 90 0" "4 40 0" "5 16 0"; do   # genus, samples, random restarts
+for a in "1 5 10" "2 400 8" "3 90 6" "4 40 24" "5 16 20" "6 4 8" "4 0 40 10" "5 0 40 10" "6 0 24 4"; do
+  # genus, gluings, restarts; with a fourth number n: improve the n best stored surfaces
   python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/spin_scalar/search.py $a
-done
+done                                   # keeps the best surface per gluing from all runs
 for f in cover charts spin; do .venv/bin/python3 scripts/spin_scalar/$f.py; done
 for g in 1 2; do .venv/bin/python3 scripts/spin_scalar/models.py $g; done
 .venv/bin/python3 scripts/spin_scalar/render.py               # needs OpenGL; use xvfb-run without a display
 .venv/bin/python3 -m pytest tests/test_spin_scalar.py
 ```
+
+The stored genus 3 to 5 results pool several runs, some made with an earlier version of the search. The commands above
+cover the same ground but need not give identical digits.
 
 Sources: C. Bär, *Lower eigenvalue estimates for Dirac operators*, Math. Ann. 293 (1992) ·
 [Ambi, systolic inequality for fillings](https://arxiv.org/pdf/2301.08503) ·
