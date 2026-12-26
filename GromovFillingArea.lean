@@ -402,6 +402,10 @@ public import GromovFillingArea.ZustBridge
 public import GromovFillingArea.PolyhedralCap
 public import GromovFillingArea.TorusCellRim
 public import GromovFillingArea.SphericalFilling
+public import GromovFillingArea.SphereArcLength
+public import GromovFillingArea.LeftInvariantSU2
+public import GromovFillingArea.OrientableSurface
+public import GromovFillingArea.SU2Filling
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

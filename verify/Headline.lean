@@ -28,6 +28,8 @@ import GromovFillingArea.RiemannianCellPrice
 import GromovFillingArea.RhombusDisk
 import GromovFillingArea.RandersBusemannCollapse
 import GromovFillingArea.SphericalFilling
+import GromovFillingArea.OrientableSurface
+import GromovFillingArea.SU2Filling
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -50,6 +52,20 @@ A compact metric space `M` with an isometric embedding `ι` of the circle of len
 that admits no continuous retraction `M → circle`. No surface or smoothness assumption is
 used, so the bounds below hold for a strictly larger class than Gromov's surfaces.
 In Mathlib's unnormalized `μH[2]` the round hemisphere has measure `8`. -/
+
+/-- **(0) Gromov's surfaces are isometric fillings:** let `M` be a compact orientable `C¹` surface,
+of any genus, with a continuous Riemannian metric (`dist` is the Riemannian distance), whose
+boundary is an isometric image of the circle of length `2π`. Then the circle is not a retract of
+`M`. So the bounds for `IsometricFilling` apply to `M`. Orientable is explained in (8). -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ∃ F : IsometricFilling M, F.ι = ι :=
+  ⟨OrientableSurface.isometricFilling hor hι hbd, rfl⟩
+
+#print axioms OrientableSurface.isometricFilling
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
@@ -291,6 +307,87 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F : Isomet
 
 #print axioms SphericalFilling.eight_le_muH_of_sphere_map
 #print axioms SphericalFilling.eight_le_muH_of_mem_squares
+
+/-! ### Fillings inside `SU(2)` with a left-invariant metric, every genus
+
+`SU2 A` is the group of unit quaternions with the left-invariant Riemannian metric
+`⟪A (q⁻¹ v), A (q⁻¹ w)⟫`. Here `A` is a linear automorphism of the Lie algebra `ℝ³`, and `imVec a`
+is the imaginary part of a quaternion `a`. Every left-invariant metric has this form
+(`exists_forall_inner_eq`). -/
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+open scoped Quaternion in
+/-- What the distance of `SU2 A` means: the infimum of the lengths `∫₀¹ ‖A (c⁻¹ c')‖ dt` over the
+`C¹` curves `c` of unit quaternions from `x` to `y`. -/
+example (A : V3 ≃L[ℝ] V3) (x y : SU2 A) : edist x y =
+    ⨅ (c : ℝ → ℍ) (_ : ContDiffOn ℝ 1 c (Icc 0 1)) (_ : ∀ t ∈ Icc (0 : ℝ) 1, ‖c t‖ = 1)
+      (_ : c 0 = x) (_ : c 1 = y),
+      ∫⁻ t in Icc (0 : ℝ) 1, ‖A (imVec (star (c t) * derivWithin c (Icc 0 1) t))‖ₑ :=
+  edist_eq_iInf x y
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+open scoped Quaternion in
+/-- **Sharp bound inside `SU(2)`, any genus, any left-invariant metric:** let the great circle `c`
+through the orthonormal quaternions `e₁, e₂` keep the distances of the circle of length `2π`. If a
+compact space `S` has a circle `ι` that is not a retract of `S`, for example the boundary of a
+compact surface, then every continuous `f : S → SU(2)` with boundary values `c` has
+`8 ≤ μH[2](f(S))`. -/
+example {A : V3 ≃L[ℝ] V3} {S : Type*} [TopologicalSpace S] [CompactSpace S] {e₁ e₂ : ℍ}
+    (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0) {c : Circle2Pi → SU2 A}
+    (hc : ∀ t : ℝ, (c (t : Circle2Pi) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂)
+    (hd : ∀ θ φ, dist θ φ ≤ dist (c θ) (c φ)) {f : S → SU2 A} (hf : Continuous f)
+    (ι : Circle2Pi → S) (hbd : ∀ θ, f (ι θ) = c θ)
+    (hr : ¬ ∃ r : S → Circle2Pi, Continuous r ∧ ∀ θ, r (ι θ) = θ) :
+    (8 : ℝ≥0∞) ≤ μH[2] (range f) :=
+  SU2Filling.eight_le_muH_range_of_great_circle h₁ h₂ h hc hd hf ι hbd hr
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+open scoped Quaternion in
+/-- **The same bound for Riemannian surfaces of every genus:** `M` is a compact orientable `C¹`
+surface as in (0) and (8), its boundary is an isometric image of the circle, and `f : M → SU(2)`
+does not increase distances. If `f` takes the boundary to a great circle that keeps its distances
+in `SU(2)`, then `8 ≤ μH[2](M)`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] (hor : SurfaceOrientation.IsOrientable M)
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
+    {A : V3 ≃L[ℝ] V3} {f : M → SU2 A} (hf : LipschitzWith 1 f)
+    {e₁ e₂ : ℍ} (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1) (h : inner ℝ e₁ e₂ = 0)
+    (hc : ∀ t : ℝ, (f (ι (t : Circle2Pi)) : ℍ) = Real.cos t • e₁ + Real.sin t • e₂)
+    (hd : ∀ θ φ, dist θ φ ≤ dist (f (ι θ)) (f (ι φ))) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  SU2Filling.eight_le_muH_of_orientable_surface hor hι hbd hf h₁ h₂ h hc hd
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+/-- The squashed metric `l₀² ω₀² + l₁² ω₁² + l₂² ω₂²` in Euler angles: the squared speed of the
+curve with angles `α, β, γ`. -/
+example {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} {α β γ : ℝ → ℝ} (hα : ContDiff ℝ 1 α)
+    (hβ : ContDiff ℝ 1 β) (hγ : ContDiff ℝ 1 γ) (t : ℝ) :
+    ‖mfderiv 𝓘(ℝ) (𝓡 3)
+      (fun s => (SU2Filling.euler (α s) (β s) (γ s) : SU2 (SU2Filling.squash l hl))) t 1‖ ^ 2 =
+      l 0 ^ 2 * ((Real.sin (γ t) * deriv β t -
+        Real.sin (β t) * Real.cos (γ t) * deriv α t) / 2) ^ 2 +
+      l 1 ^ 2 * ((Real.cos (γ t) * deriv β t +
+        Real.sin (β t) * Real.sin (γ t) * deriv α t) / 2) ^ 2 +
+      l 2 ^ 2 * ((deriv γ t + Real.cos (β t) * deriv α t) / 2) ^ 2 :=
+  SU2Filling.norm_sq_mfderiv_euler hα hβ hγ t
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 in
+/-- For squashed metrics the hypothesis is explicit: the loop `α ↦ (α, π/2, 0)` in Euler angles is
+isometric exactly when `l₀ = 1`, `l₁ ≥ 1` and `l₂ ≥ 1`. -/
+example {l : Fin 3 → ℝ} {hl : ∀ i, 0 < l i} :
+    Isometry (SU2Filling.eulerLoop (Real.pi / 2) : Circle2Pi → SU2 (SU2Filling.squash l hl)) ↔
+      l 0 = 1 ∧ 1 ≤ l 1 ∧ 1 ≤ l 2 :=
+  SU2Filling.isometry_eulerLoop_pi_div_two_iff
+
+#print axioms LeftInvariantSU2.SU2.exists_forall_inner_eq
+#print axioms SU2Filling.eight_le_muH_range_of_great_circle
+#print axioms SU2Filling.eight_le_muH_of_orientable_surface
+#print axioms SU2Filling.eight_le_muH_range_of_mem_squares
+#print axioms SU2Filling.eight_le_muH_of_isometricFilling
+#print axioms SU2Filling.eight_le_muH_range_euler
+#print axioms SU2Filling.isometry_eulerLoop_pi_div_two_iff
 
 /-! ### CAT(1) fillings, every genus -/
 

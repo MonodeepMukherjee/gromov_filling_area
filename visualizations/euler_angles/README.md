@@ -1,10 +1,10 @@
 # Euler angles against the filling area conjecture
 
 **Outcome: no counterexample and no proof.** The conjecture stays open for genus ≥ 2. The search
-did settle one thing: for left-invariant metrics on SU(2) in which the boundary loop is isometric,
-an elementary argument gives area ≥ 2π in every genus, so no search there can succeed. That
-argument is written out below; it is not formalised in Lean. Everything else is floating-point
-numerics.
+did settle one thing: if the boundary loop keeps its distances in SU(2) with a left-invariant
+metric, then every surface it bounds in SU(2) has area ≥ 2π, in every genus. So no counterexample
+is of this kind. This is [proved in Lean](#the-theorem-in-lean). Items 4 and 5 below are proved on
+paper, and everything else is floating-point numerics.
 
 ![Open book](01_open_book.png)
 
@@ -42,16 +42,46 @@ Scale so that λ₁ = 1.
    [`SphericalFilling`](../../GromovFillingArea/SphericalFilling.lean).
 2. **The loop is isometric in (SU(2), g) exactly when λ₂, λ₃ ≥ 1.** If so, g ≥ round metric, which
    gives the distances. If λⱼ < 1, the one-parameter group of axis j joins antipodes of the loop
-   with length πλⱼ < π.
-3. **In that case every filling has area ≥ 2π,** by 1 and g ≥ round metric.
-4. **In general area ≥ 2π · min(λᵢλⱼ).** This is below 2π when the metric is squashed.
+   with length πλⱼ < π. Lean: `isometry_eulerLoop_pi_div_two_iff`.
+3. **In that case every filling has area ≥ 2π,** by 1 and g ≥ round metric. Lean:
+   `eight_le_muH_range_euler`.
+4. **In general area ≥ 2π · min(λᵢλⱼ).** This is below 2π when the metric is squashed. On paper;
+   Lean has the weaker 2π · min(λᵢ)² (`ofReal_le_muH_range_euler`).
 5. **Every orientable filling crosses gimbal lock.** The loop has linking number 1 with both
-   circles β = 0 and β = π, so no Euler chart covers a filling.
+   circles β = 0 and β = π, so no Euler chart covers a filling. On paper.
 
 A counterexample of this type therefore needs λ₂ < 1 or λ₃ < 1, and a surface that avoids the
 shortcuts the ambient space offers. That is the region the constrained search explores.
 
 ![Crofton](06_crofton.png)
+
+### The theorem in Lean
+
+> Give SU(2) any left-invariant Riemannian metric, with distance d. Let c be a great circle of S³,
+> parametrised by the circle of length 2π, with d(c(θ), c(φ)) ≥ the distance of θ and φ on that
+> circle. Let S be a compact surface with one boundary circle, of any genus, orientable or not, and
+> let f : S → SU(2) be continuous with boundary values c. Then the area of f(S) is at least 2π.
+
+This is `eight_le_muH_range` in [`SU2Filling`](../../GromovFillingArea/SU2Filling.lean). It writes
+area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π times the area.
+
+- **Proof.** The antipode −x lies on every great circle through x. So if d(c(0), c(π)) ≥ π, the
+  metric is at least the round one in every direction, not only along c. Then the identity map to
+  the round S³ does not increase distances or areas, and 1 applies.
+- **What Lean assumes about S.** The boundary circle is not a retract of S. For compact orientable
+  C¹ surfaces of any genus this is proved, from Stokes' theorem, in
+  [`OrientableSurface`](../../GromovFillingArea/OrientableSurface.lean). So
+  `eight_le_muH_of_orientable_surface` has no topological assumption. For non-orientable surfaces
+  the standard relation in the fundamental group is a hypothesis
+  (`eight_le_muH_range_of_mem_squares`).
+- **More general than the search.** It covers all left-invariant metrics, not only the squashed
+  ones, every great circle, so every β₀, and boundary loops that are longer than isometric ones.
+- **The setting is checked too.** [`LeftInvariantSU2`](../../GromovFillingArea/LeftInvariantSU2.lean)
+  builds the metric and its distance with Mathlib's Riemannian manifolds, shows that every
+  left-invariant metric is included, and identifies the group with the matrices in SU(2).
+  `norm_sq_mfderiv_euler` gives the squashed metric in Euler angles.
+- **Not covered.** The condition is about distances in SU(2). A surface can satisfy Gromov's
+  condition with its own path metric while the loop has shortcuts in SU(2) outside the surface.
 
 ## What was measured
 
