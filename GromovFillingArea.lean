@@ -419,6 +419,15 @@ public import GromovFillingArea.StabilityChart
 public import GromovFillingArea.StabilityTile
 public import GromovFillingArea.RiemannianPairArea
 public import GromovFillingArea.HemisphereStability
+public import GromovFillingArea.StabilityArc
+public import GromovFillingArea.StabilityCell
+public import GromovFillingArea.StabilitySlab
+public import GromovFillingArea.StabilitySums
+public import GromovFillingArea.StabilityFine
+public import GromovFillingArea.StabilitySmall
+public import GromovFillingArea.StabilityTilt
+public import GromovFillingArea.StabilityLevel
+public import GromovFillingArea.StabilityOptimal
 public import GromovFillingArea.BoundedCurvatureCollapse
 
 /-!
