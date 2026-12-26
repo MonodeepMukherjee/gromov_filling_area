@@ -29,6 +29,7 @@ import GromovFillingArea.SphericalFilling
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
+import GromovFillingArea.VertexAngles
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.HemisphereStability
@@ -361,6 +362,33 @@ example {V : Type*} [DecidableEq V] (D : SphericalDisk M V) : (8 : ℝ≥0∞) �
 #print axioms GromovFillingArea.Girard.SphericalDisk.eight_le
 #print axioms GromovFillingArea.Girard.octDisk
 #print axioms GromovFillingArea.Girard.eight_le_muH_of_triangulated
+
+/-! ### Vertex angles from the curvature condition -/
+
+open GromovFillingArea GromovFillingArea.Girard GromovFillingArea.ShortLoop in
+/-- **Interior vertices.** `n` spherical sectors with angles `θ i` close up around `v` and fill a
+neighbourhood of it. If small triangles satisfy the CAT(1) condition, the total angle is at least
+`2 π`. -/
+example {M : Type*} [MetricSpace M] {v : M} {n : ℕ} {θ : ℕ → ℝ} {δ r : ℝ} {C : ℝ → ℝ → M}
+    (F : ClosedFan v n θ δ C) (hl : LocCat M r) (hr : 0 < r) (hr1 : r ≤ 1) (geo : Geodesic M) :
+    2 * Real.pi ≤ ∑ i ∈ Finset.range n, θ i :=
+  F.two_pi_le hl hr hr1 geo
+
+open GromovFillingArea GromovFillingArea.Girard GromovFillingArea.ShortLoop in
+/-- **Boundary vertices.** If the two outer rays form a shortest path, the total angle is at least
+`π`. -/
+example {M : Type*} [MetricSpace M] {v : M} {n : ℕ} {θ : ℕ → ℝ} {δ r ε : ℝ} {C : ℝ → ℝ → M}
+    (F : Fan v n θ δ C) (hn : 0 < n) (hl : LocCat M r) (hr : 0 < r) (hε : 0 < ε)
+    (h : ∀ s ∈ Set.Ioc 0 ε, ∀ t ∈ Set.Ioc 0 ε,
+      dist (C s 0) (C t (∑ i ∈ Finset.range n, θ i)) = s + t) :
+    Real.pi ≤ ∑ i ∈ Finset.range n, θ i :=
+  F.pi_le hn hl hr hε h
+
+#print axioms GromovFillingArea.Girard.ClosedFan.two_pi_le
+#print axioms GromovFillingArea.Girard.Fan.pi_le
+#print axioms GromovFillingArea.Girard.closedFan_pole
+#print axioms GromovFillingArea.Girard.DiskAlong.eight_le
+#print axioms GromovFillingArea.Girard.eight_le_muH_of_disks
 
 /-- **Rims with shortcuts of size `ε`, every genus, any metric:** `ι` is an injective curve in `M`
 whose distances fall short of the circle's by at most `ε`. If the rim is not a retract of `M`, then
