@@ -21,6 +21,7 @@ import GromovFillingArea.CalibrationGapN7
 import GromovFillingArea.CrossPolytopeFloor
 import GromovFillingArea.CrossPolytopeTargets
 import GromovFillingArea.TorusBound
+import GromovFillingArea.PetrieBound
 import GromovFillingArea.PlanarSantalo
 import GromovFillingArea.RiemannianCellPrice
 import GromovFillingArea.RhombusDisk
@@ -182,6 +183,24 @@ example {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelS
   TorusBound.filling_area_ge hor hι hbd
 
 #print axioms TorusBound.filling_area_ge
+
+/-- **(8b) The bound rises to `6`:** the same surfaces, of every genus, have area at least `6`,
+where area is `π/4 · μH[2]`. The hypotheses are those of (8), written out again. -/
+example {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
+    [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M]
+    (hor : ∃ 𝒜 ⊆ IsManifold.maximalAtlas (𝓡∂ 2) 1 M, (∀ x : M, ∃ e ∈ 𝒜, x ∈ e.source) ∧
+      ∀ e ∈ 𝒜, ∀ e' ∈ 𝒜, ∀ x ∈ e.source ∩ e'.source,
+        0 < (fderivWithin ℝ (e'.extend (𝓡∂ 2) ∘ (e.extend (𝓡∂ 2)).symm) (range (𝓡∂ 2))
+          (e.extend (𝓡∂ 2) x)).det)
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (4 / Real.pi * 6) ≤ μH[2] (univ : Set M) :=
+  PetrieBound.filling_area_ge_six hor hι hbd
+
+#print axioms PetrieBound.filling_area_ge_six
+
 /-! ### Other definitions of area for Finsler metrics
 
 In a plane whose norm has the unit ball `B`, Holmes–Thompson area has the density `|B°| / π`,

@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`543 Lean modules` · `128,000+ lines` · `6,300+ theorems` · `0 sorry` · `0 axiom` ·
+`629 Lean modules` · `183,000+ lines` · `7,300+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 543 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 629 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -196,18 +196,19 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   so no calibration can prove the sharp bound for Finsler metrics. For square-celled surfaces the
   sharp count holds in every genus up to boundary length 14 (M11). See
   [visualizations/finsler](visualizations/finsler/README.md).
-- **Riemannian area at least 5.917 for oriented fillings of every genus** (94.1% of $2\pi$),
-  up from Züst's 5.4283. Proved in Lean 4, certificate included
-  ([`TorusBound.filling_area_ge`](GromovFillingArea/TorusBound.lean)), with only the standard axioms;
-  not refereed. The same study tests four other routes. See
+- **Riemannian area at least 6 for oriented fillings of every genus** (95.49% of $2\pi$), up from Züst's
+  5.4283. Proved in Lean 4, certificate included
+  ([`PetrieBound.filling_area_ge_six`](GromovFillingArea/PetrieBound.lean)), with only the standard axioms;
+  not refereed. The first version of the proof gave 5.917
+  ([`TorusBound.filling_area_ge`](GromovFillingArea/TorusBound.lean)). That study tests four other routes. See
   [visualizations/directions](visualizations/directions/README.md).
 
   ![Lower bounds](visualizations/directions/01_bounds.png)
 
 - **Polyhedra: the bound rises to 6.0289 (95.95% of $2\pi$), every genus.** Every filling maps into an
   n-cube, and its rim becomes the cube's Petrie polygon. Cells shaped by the cube's faces give certificates for
-  oriented fillings of any genus up to n = 21, checked by a second program but not in Lean (5.917 remains the Lean
-  bound). Polyhedral domes come within 0.76% of the hemisphere; with 12 corners the cuboctahedron beats the
+  oriented fillings of any genus up to n = 21, checked by a second program; the n = 19 certificate
+  gives the bound 6 in Lean. Polyhedral domes come within 0.76% of the hemisphere; with 12 corners the cuboctahedron beats the
   icosahedron. With 3D models and paper nets. See
   [visualizations/polyhedral](visualizations/polyhedral/README.md).
 
@@ -349,7 +350,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **543** (136,552 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **629** (183,262 lines, ~7,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -474,7 +475,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (543 modules) |
+| `GromovFillingArea/` | the Lean 4 library (629 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |

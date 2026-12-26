@@ -13,7 +13,8 @@ produced exact limits or small exact values.
 | 5. Triangle fillings of short cycles | 1, 4, 5, 10, 13, 20, 21 triangles for n = 3, …, 9, over all surfaces | exact integer programs (solver, no separate proof check) |
 
 The bound 5.917 of direction 1 is proved in Lean
-([`TorusBound.filling_area_ge`](../../GromovFillingArea/TorusBound.lean)). The other results are not
+([`TorusBound.filling_area_ge`](../../GromovFillingArea/TorusBound.lean)); a later
+[refinement](../polyhedral/README.md) proves 6. The other results are not
 formalised, and nothing here is refereed.
 
 ![Bounds](01_bounds.png)

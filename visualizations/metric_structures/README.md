@@ -1,8 +1,7 @@
 # Metric structures: fillings close to the hemisphere, and spaces that are not Riemannian
 
 **Outcome.** The conjecture stays open for genus ≥ 2. New here: a filling whose rim distances are within ε of the
-hemisphere's has area at least 2π − O(ε^(2/3)), for **every genus**. This rate is proved in Lean. The somewhat better numbers in the table
-are computed. So handles cannot save a
+hemisphere's has area at least 2π − 31 ε^(4/5), for **every genus**. This is proved in Lean. Section 1 is an older argument with rate ε^(2/3). So handles cannot save a
 fixed amount of area while the surface stays close to the hemisphere. The tools come from Gromov's *Metric Structures for
 Riemannian and Non-Riemannian Spaces*: closeness of metric spaces, dilatation, and areas for metrics that are not
 Riemannian.
