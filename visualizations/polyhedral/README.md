@@ -7,12 +7,13 @@ domes come within 0.76% of the hemisphere from above, and two famous polyhedra w
 | Result | Value | Kind of evidence |
 | :-- | :-- | :-- |
 | Every filling maps to an n-cube, its rim to the Petrie polygon | exact, any n | proof; algebra in Lean ([`PetrieCube`](../../GromovFillingArea/PetrieCube.lean)) |
-| Area of oriented fillings, every genus | **≥ 6.0289** (n = 21), ≥ 6.0067 (n = 19), ≥ 5.9777 (n = 17) | proof below + certificates, checked by a second program; **not in Lean** |
+| Area of oriented fillings, every genus | **≥ 6** (n = 19) | **proved in Lean** ([`PetrieBound.filling_area_ge_six`](../../GromovFillingArea/PetrieBound.lean)), standard axioms only |
+| The same, computed bounds | **≥ 6.0289** (n = 21), ≥ 6.0067 (n = 19), ≥ 5.9777 (n = 17) | proof below + certificates, checked by a second program; not in Lean |
 | Best dome with 12 corners found | the cuboctahedron, 6.7% above the hemisphere (icosahedron: 8.8%) | numerical search |
 | Best dome found with 62 corners | 0.76% above | numerical search |
 | Skew polyhedra {4,6\|3} and {6,4\|3}, cut in half | 65% and 50% of the hemisphere's area, but **with shortcuts**, so not fillings | exact distances, floating point |
 
-The earlier bound 5.917 remains the best one proved in Lean. Nothing here is refereed.
+The bound 6 replaces 5.917 as the best one proved in Lean. Nothing here is refereed.
 
 ## 1. The circle is the Petrie polygon of a cube
 
@@ -64,6 +65,16 @@ repeats a sample in exact rational arithmetic, and computes ∫ω as an exact ri
 density on the round hemisphere stays below 1 and integrates to the expected value.
 
 ![Loss](04_loss_on_hemisphere.png)
+
+**In Lean.** `PetrieBound.filling_area_ge_six` proves area ≥ 6 for a compact orientable C¹ surface with a
+continuous Riemannian metric whose boundary is an isometric image of the circle of length 2π. Area is π/4 times
+Mathlib's `μH[2]`. It uses the n = 19 weights, rounded to integers. The Lean kernel lists the combinations up to
+symmetry and checks a positive semidefinite 19 × 19 matrix for each of the 36,408 classes. A whole matrix is packed
+into one natural number, so that an elimination step is a few big multiplications
+([`PetriePsd`](../../GromovFillingArea/PetriePsd.lean)); that takes about 15 ms per class. The certified
+constant was relaxed to 1.00126 so that coarser certificates suffice, which is why the theorem says 6 and not 6.0067.
+[`verify/Headline.lean`](../../verify/Headline.lean), item 8b, writes out every hypothesis, and
+[`scripts/polyhedral/lean/run.sh`](../../scripts/polyhedral/lean/run.sh) regenerates the certificates.
 
 The form counts almost all of the hemisphere. What it misses sits between neighbouring anchors at the rim,
 and shrinks as n grows. The deficit was 0.392, 0.343, 0.304, 0.276 and 0.254 for the best n computed with
