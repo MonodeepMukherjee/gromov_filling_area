@@ -294,7 +294,7 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 - **Close to the hemisphere, handles save little.** If the distances to the rim are within ε of the hemisphere's, the
   area is at least 2π − O(ε^(2/3)) in every genus, for Riemannian area and for Gromov's mass\* of Finsler metrics: 99.1% of 2π at
   ε = 0.0001 and 95.9% at ε = 0.001. Lean proves the rate for Riemannian area
-  and for μH² of metric spaces, with the cruder bound 2π − 1088π ε^(2/3)
+  and for μH² of metric spaces, with the bound 2π − 78 ε^(2/3)
   ([`HemisphereStability`](GromovFillingArea/HemisphereStability.lean)); the percentages are computed. Lean also proves a covering step
   for the diamond, a dilatation bound, and (π − 2ε)²/2 ≤ μH² for rims with shortcuts of size ε
   ([`MetricStructures`](GromovFillingArea/MetricStructures.lean)). See
@@ -349,7 +349,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **542** (135,471 lines, ~6,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **542** (135,787 lines, ~6,300 `theorem`/`lemma` declarations) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |

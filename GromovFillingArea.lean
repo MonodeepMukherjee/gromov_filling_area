@@ -420,5 +420,5 @@ public import GromovFillingArea.BoundedCurvatureCollapse
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
-Imports 411 verified Lean 4 modules from `GromovFillingArea/`.
+Imports 414 verified Lean 4 modules from `GromovFillingArea/`.
 -/

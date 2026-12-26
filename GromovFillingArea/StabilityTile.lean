@@ -251,11 +251,43 @@ theorem arg_mem_of_signs {w : ℂ} {θ₁ θ₂ : ℝ} (h₁ : -π ≤ θ₁) (h
         exact sin_nonpos_of_nonpos_of_neg_pi_le (by linarith) (by linarith)
       nlinarith
 
-/-- Heights of two points of the disk whose coordinates have close arccosines. -/
-theorem abs_height_diff_le {ε z X Y Xw Yw : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hεz : ε ≤ z)
-    (hXY : X ^ 2 + Y ^ 2 = 1 - z ^ 2) (hw : Xw ^ 2 + Yw ^ 2 ≤ 1) (hY : |Y| ≤ z)
+/-- A lower bound for a height from a bound for its square. -/
+theorem height_lower {ε z zw r : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hεz : ε ≤ 0.092 * z)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hzw : 0 ≤ zw)
+    (h : z ^ 2 - zw ^ 2 ≤ ε * (2 * z * (1.092 + 1.4143 * r))) :
+    z - (1.156 + 1.75 * r) * ε ≤ zw := by
+  by_contra hlt
+  push Not at hlt
+  have h7 : 2 * (1.092 + 1.4143 * r) ≤
+      2 * (1.156 + 1.75 * r) - (1.156 + 1.75 * r) ^ 2 * 0.092 := by nlinarith
+  have hD0 : 0 < 1.156 + 1.75 * r := by positivity
+  generalize 1.156 + 1.75 * r = D at *
+  have h1 : zw ^ 2 < (z - D * ε) ^ 2 := pow_lt_pow_left₀ hlt hzw two_ne_zero
+  have h2 : D ^ 2 * ε * ε ≤ D ^ 2 * ε * (0.092 * z) := by gcongr
+  have h3 : ε * z * (2 * (1.092 + 1.4143 * r)) ≤ ε * z * (2 * D - D ^ 2 * 0.092) := by gcongr
+  linarith
+
+/-- An upper bound for a height from a bound for its square. -/
+theorem height_upper {ε z zw r : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hr0 : 0 ≤ r)
+    (h : zw ^ 2 - z ^ 2 ≤ ε * (2 * z * (1.092 + 1.4143 * r))) :
+    zw ≤ z + (1.092 + 1.415 * r) * ε := by
+  by_contra hlt
+  push Not at hlt
+  have hd : 0 ≤ (1.092 + 1.415 * r) * ε := by positivity
+  have h1 : (z + (1.092 + 1.415 * r) * ε) ^ 2 < zw ^ 2 :=
+    pow_lt_pow_left₀ hlt (by positivity) two_ne_zero
+  have h2 : 0 ≤ r * ε * z := by positivity
+  have h3 := sq_nonneg ((1.092 + 1.415 * r) * ε)
+  linarith
+
+/-- Heights of two points of the disk whose coordinates have close arccosines. The height `z` is
+large compared with the error `ε`, and `|Y| ≤ r z`. -/
+theorem height_diff_le {ε z r X Y Xw Yw : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hεz : ε ≤ 0.092 * z)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
+    (hXY : X ^ 2 + Y ^ 2 = 1 - z ^ 2) (hw : Xw ^ 2 + Yw ^ 2 ≤ 1) (hY : |Y| ≤ r * z)
     (hu : |arccos X - arccos Xw| ≤ ε) (hv : |Y - Yw| ≤ ε) :
-    |√(1 - (Xw ^ 2 + Yw ^ 2)) - z| ≤ 8 * ε := by
+    z - (1.156 + 1.75 * r) * ε ≤ √(1 - (Xw ^ 2 + Yw ^ 2)) ∧
+      √(1 - (Xw ^ 2 + Yw ^ 2)) ≤ z + (1.092 + 1.415 * r) * ε := by
   set zw := √(1 - (Xw ^ 2 + Yw ^ 2)) with hzw
   have hzw2 : zw ^ 2 = 1 - (Xw ^ 2 + Yw ^ 2) := sq_sqrt (by linarith)
   have hzw0 : 0 ≤ zw := sqrt_nonneg _
@@ -267,89 +299,126 @@ theorem abs_height_diff_le {ε z X Y Xw Yw : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) 
   have hT2 : T ^ 2 = 1 - Xw ^ 2 := sq_sqrt (by nlinarith [sq_nonneg Yw])
   have hS0 : 0 ≤ S := sqrt_nonneg _
   have hT0 : 0 ≤ T := sqrt_nonneg _
-  have hY2 : Y ^ 2 ≤ z ^ 2 := sq_le_sq' (abs_le.1 hY).1 (abs_le.1 hY).2
-  have hS2z : S ≤ 2 * z := abs_le_of_sq_le_sq' (by nlinarith) (by positivity) |>.2
-  have h1 : |T ^ 2 - S ^ 2| ≤ ε * (4 * z + ε) := by
+  have hY2 : Y ^ 2 ≤ (r * z) ^ 2 := sq_le_sq' (abs_le.1 hY).1 (abs_le.1 hY).2
+  have hSz : S ≤ (1 + 0.4143 * r) * z := by
+    refine (abs_le_of_sq_le_sq' ?_ (by positivity)).2
+    have h1 : r ^ 2 ≤ r := by nlinarith
+    have h2 : 1 + r ^ 2 ≤ (1 + 0.4143 * r) ^ 2 := by nlinarith
+    calc S ^ 2 ≤ (1 + r ^ 2) * z ^ 2 := by nlinarith
+      _ ≤ (1 + 0.4143 * r) ^ 2 * z ^ 2 := by gcongr
+      _ = _ := by ring
+  have h1 : |T ^ 2 - S ^ 2| ≤ ε * (2 * S + ε) := by
     rw [sq_sub_sq, abs_mul, mul_comm, abs_sub_comm]
-    have : |T + S| ≤ 4 * z + ε := by
+    have : |T + S| ≤ 2 * S + ε := by
       rw [abs_of_nonneg (by positivity)]
       linarith [(abs_le.1 hs).1]
     exact mul_le_mul hs this (abs_nonneg _) hε
-  have h2 : |Y ^ 2 - Yw ^ 2| ≤ ε * (2 * z + ε) := by
+  have h2 : |Y ^ 2 - Yw ^ 2| ≤ ε * (2 * (r * z) + ε) := by
     rw [sq_sub_sq, abs_mul, mul_comm]
-    have : |Y + Yw| ≤ 2 * z + ε := by
+    have : |Y + Yw| ≤ 2 * (r * z) + ε := by
       have e : Y + Yw = 2 * Y - (Y - Yw) := by ring
       rw [e]
       refine (abs_sub _ _).trans ?_
       rw [abs_mul, abs_two]
       linarith
     exact mul_le_mul hv this (abs_nonneg _) hε
-  have h3 : |zw ^ 2 - z ^ 2| ≤ 8 * ε * z := by
+  have h3 : |zw ^ 2 - z ^ 2| ≤ ε * (2 * z * (1.092 + 1.4143 * r)) := by
     have e : zw ^ 2 - z ^ 2 = (T ^ 2 - S ^ 2) + (Y ^ 2 - Yw ^ 2) := by linarith
     rw [e]
-    refine (abs_add_le _ _).trans ?_
-    nlinarith
-  rw [sq_sub_sq, abs_mul, abs_of_nonneg (by positivity : 0 ≤ zw + z)] at h3
-  have h4 : z * |zw - z| ≤ z * (8 * ε) := by
-    nlinarith [mul_nonneg hzw0 (abs_nonneg (zw - z))]
-  exact le_of_mul_le_mul_left h4 hz
+    refine (abs_add_le _ _).trans ((add_le_add h1 h2).trans ?_)
+    rw [← mul_add]
+    gcongr
+    linarith
+  rw [abs_le] at h3
+  exact ⟨height_lower hε hz hεz hr0 hr1 hzw0 (by linarith [h3.1]),
+    height_upper hε hz hr0 h3.2⟩
 
-/-- The cosines `u, v` of the distances to `0` and `π/2` determine the longitude, up to `4 ε`. -/
-theorem abs_sine_sub_le {ε a b u v φ t s : ℝ} (hε : 0 ≤ ε) (hu : |u - a| ≤ ε) (hv : |v - b| ≤ ε)
-    (hX : |s * cos t - (a * cos φ + b * sin φ)| ≤ ε)
-    (hY : |s * sin t - (-a * sin φ + b * cos φ)| ≤ ε) (α : ℝ) :
-    |(v * cos α - u * sin α) - s * sin (φ + t - α)| ≤ 4 * ε := by
+/-- `|cos α| + |sin α| ≤ √2`. -/
+theorem abs_cos_add_abs_sin_le (α : ℝ) : |cos α| + |sin α| ≤ 1.4143 := by
+  refine (abs_le_of_sq_le_sq' ?_ (by norm_num)).2
+  nlinarith [sq_nonneg (|cos α| - |sin α|), sq_abs (cos α), sq_abs (sin α), sin_sq_add_cos_sq α]
+
+/-- The cosines `u, v` of the distances to `0` and `π/2` determine the longitude. -/
+theorem abs_sine_sub_le {ε a b u v φ t s ϑ : ℝ} (hε : 0 ≤ ε) (hu : |u - a| ≤ ε)
+    (hv : |v - b| ≤ ε) (hX : |s * cos t - (a * cos φ + b * sin φ)| ≤ ε)
+    (hY : |s * sin t - (-a * sin φ + b * cos φ)| ≤ ε) {α : ℝ} (hα : |φ - α| ≤ ϑ) :
+    |(v * cos α - u * sin α) - s * sin (φ + t - α)| ≤ (2.4143 + ϑ) * ε := by
   have e : (v * cos α - u * sin α) - s * sin (φ + t - α) =
       ((v - b) * cos α - (u - a) * sin α) -
       ((s * cos t - (a * cos φ + b * sin φ)) * sin (φ - α) +
         (s * sin t - (-a * sin φ + b * cos φ)) * cos (φ - α)) := by
     rw [show φ + t - α = t + (φ - α) by ring, sin_add, sin_sub, cos_sub]
     linear_combination (a * sin α - b * cos α) * sin_sq_add_cos_sq φ
-  have small : ∀ {x y : ℝ}, |x| ≤ ε → |y| ≤ 1 → |x * y| ≤ ε := fun hx hy => by
+  have small : ∀ {x y k : ℝ}, |x| ≤ ε → |y| ≤ k → |x * y| ≤ ε * k := fun hx hy => by
     rw [abs_mul]
-    calc _ ≤ ε * 1 := mul_le_mul hx hy (abs_nonneg _) hε
-      _ = ε := mul_one ε
-  have i1 := abs_le.1 (small hv (abs_cos_le_one α))
-  have i2 := abs_le.1 (small hu (abs_sin_le_one α))
-  have i3 := abs_le.1 (small hX (abs_sin_le_one (φ - α)))
+    exact mul_le_mul hx hy (abs_nonneg _) hε
+  have i1 := abs_le.1 (small hv (le_refl |cos α|))
+  have i2 := abs_le.1 (small hu (le_refl |sin α|))
+  have i3 := abs_le.1 (small hX (abs_sin_le_abs.trans hα))
   have i4 := abs_le.1 (small hY (abs_cos_le_one (φ - α)))
+  have i5 := mul_le_mul_of_nonneg_left (abs_cos_add_abs_sin_le α) hε
   rw [e, abs_le]
-  exact ⟨by linarith, by linarith⟩
+  constructor <;> nlinarith
 
 /-- A longitude at distance `x` from the edge of a sector is seen. -/
-theorem sine_gt {ε s x : ℝ} (hε : 0 < ε) (hs : 0 < s) (hx : 7 * ε / s < x) (hx' : x ≤ π / 2) :
-    4 * ε < s * sin x := by
-  have hc : 0 < 7 * ε / s := by positivity
-  have h1 := mul_le_sin (hc.trans hx).le hx'
-  rw [div_lt_iff₀ hs] at hx
-  have hπ := pi_lt_d2
-  have h2 : s * (2 / π * x) ≤ s * sin x := by gcongr
-  refine lt_of_lt_of_le ?_ h2
-  rw [show s * (2 / π * x) = 2 * (x * s) / π by ring, lt_div_iff₀ pi_pos]
+theorem sine_gt {ε s x ϑ : ℝ} (hε : 0 < ε) (hs : 0 < s) (hϑ : ϑ ≤ 0.393) (h : 2.9 * ε / s < ϑ)
+    (hx : 2.9 * ε / s < x) (hx' : x ≤ π / 2) : (2.4143 + ϑ) * ε < s * sin x := by
+  set y := 2.9 * ε / s with hy
+  have hy0 : 0 < y := by positivity
+  have hys : s * y = 2.9 * ε := by rw [hy]; field_simp
+  have h1 : sin y ≤ sin x := (sin_lt_sin_of_lt_of_le_pi_div_two (by linarith) hx' hx).le
+  have h2 := sin_gt_sub_cube hy0
+  have h3 : y * 0.974 ≤ y - y ^ 3 / 6 := by
+    have : y ^ 2 ≤ 0.393 ^ 2 := pow_le_pow_left₀ hy0.le (by linarith) 2
+    nlinarith
+  have h4 : s * (y * 0.974) ≤ s * sin x := by
+    gcongr
+    linarith
   nlinarith
 
-/-- **Every tile is seen.** The pair of distances to the rim points `φ` and `φ + π/2` maps the
-piece with heights in `(zl, zh]` and longitudes in `(φ - ϑ, φ + ϑ]` onto a set that contains the
-image of a slightly smaller tile of the hemisphere. -/
-theorem image_subset {F : IsometricFilling M} {ε : ℝ} (hF : ProfileClose F ε) (hε : 0 < ε)
-    {zl zh φ ϑ : ℝ} (hzl : 0 ≤ zl) (hzh : zh ≤ 1) (hϑ : ϑ ≤ zl) (hϑ' : ϑ ≤ π / 4)
-    (h₁ : -π ≤ φ - ϑ) (h₂ : φ + ϑ ≤ π) :
-    rimChart '' tileSet (zl + 10 * ε) (zh - 9 * ε) ϑ (7 * ε) ⊆
-      (fun p => (anc F φ p, anc F (φ + π / 2) p)) '' piece F zl zh (φ - ϑ) (φ + ϑ) := by
-  rintro _ ⟨⟨z, t⟩, hq, rfl⟩
-  rw [mem_tileSet] at hq
-  obtain ⟨⟨hz1, hz2⟩, ht⟩ := hq
-  simp only at hz1 hz2 ht
+/-- The longitude of a point whose rim distances are close to those at `(z, φ + t)`. -/
+theorem arg_proj_mem {F : IsometricFilling M} {p : M} {ε a b φ t s ϑ : ℝ} (hε : 0 < ε)
+    (hs : 0 < s) (hϑ' : ϑ ≤ 0.393) (h₁ : -π ≤ φ - ϑ) (h₂ : φ + ϑ ≤ π)
+    (hP0 : |cos (anc F 0 p) - a| ≤ ε) (hP1 : |cos (anc F (π / 2) p) - b| ≤ ε)
+    (hX : |s * cos t - (a * cos φ + b * sin φ)| ≤ ε)
+    (hY : |s * sin t - (-a * sin φ + b * cos φ)| ≤ ε) (ht : |t| < ϑ - 2.9 * ε / s) :
+    Complex.arg (proj F p) ∈ Ioc (φ - ϑ) (φ + ϑ) := by
+  have hc : 0 < 2.9 * ε / s := by positivity
+  have ht' := abs_lt.1 ht
+  have hϑt : 2.9 * ε / s < ϑ := by linarith [abs_nonneg t]
+  have hϑ0 : 0 ≤ ϑ := hc.le.trans hϑt.le
+  have hπ := pi_gt_three
+  have key := fun α (hα : |φ - α| ≤ ϑ) => abs_sine_sub_le (φ := φ) (t := t)
+    (s := s) hε.le hP0 hP1 hX hY hα
+  have k1 := abs_le.1 (key (φ - ϑ) (by rw [sub_sub_cancel, abs_of_nonneg hϑ0]))
+  have k2 := abs_le.1 (key (φ + ϑ) (by rw [sub_add_cancel_left, abs_neg, abs_of_nonneg hϑ0]))
+  have b1 := sine_gt (x := t + ϑ) hε hs hϑ' hϑt (by linarith) (by linarith)
+  have b2 := sine_gt (x := ϑ - t) hε hs hϑ' hϑt (by linarith) (by linarith)
+  rw [show φ + t - (φ - ϑ) = t + ϑ by ring] at k1
+  rw [show φ + t - (φ + ϑ) = -(ϑ - t) by ring, sin_neg] at k2
+  refine arg_mem_of_signs h₁ (by linarith) h₂ ?_ ?_
+  · change 0 < cos (anc F (π / 2) p) * cos (φ - ϑ) - cos (anc F 0 p) * sin (φ - ϑ)
+    linarith
+  · change cos (anc F (π / 2) p) * cos (φ + ϑ) - cos (anc F 0 p) * sin (φ + ϑ) < 0
+    linarith
+
+/-- A point whose two rim distances are those of `(z, φ + t)` lies in the piece. -/
+theorem mem_piece_of_close {F : IsometricFilling M} {ε : ℝ} (hF : ProfileClose F ε) (hε : 0 < ε)
+    {zl zh φ ϑ r z t : ℝ} (hεz : ε ≤ 0.092 * zl) (hr0 : 0 ≤ r)
+    (hr1 : r ≤ 1) (hϑ : ϑ ≤ r * zl) (hϑ' : ϑ ≤ 0.393)
+    (h₁ : -π ≤ φ - ϑ) (h₂ : φ + ϑ ≤ π) (hz' : z < 1)
+    (hz1 : zl + (2.16 + 1.75 * r) * ε ≤ z) (hz2 : z ≤ zh - (2.1 + 1.415 * r) * ε)
+    (ht : |t| < ϑ - 2.9 * ε / √(1 - z ^ 2)) {p : M}
+    (hp1 : anc F φ p = arccos (√(1 - z ^ 2) * cos t))
+    (hp2 : anc F (φ + π / 2) p = arccos (√(1 - z ^ 2) * sin t)) :
+    p ∈ piece F zl zh (φ - ϑ) (φ + ϑ) := by
+  have hrε : 0 ≤ r * ε := by positivity
+  have hzz : zl ≤ z := by linarith
   have hz : 0 < z := by linarith
-  have hz' : z < 1 := by linarith
   have hs := sqrt_pos.2 (one_sub_sq_pos hz hz')
-  have hs1 : √(1 - z ^ 2) ≤ 1 := sqrt_le_one.2 (by nlinarith [sq_nonneg z])
   have hXY := sq_add_sq hz hz' t
   have hYt := abs_Y_le (z := z) t
-  obtain ⟨p, hp1, hp2⟩ := exists_anc_eq F φ (X := √(1 - z ^ 2) * cos t)
-    (Y := √(1 - z ^ 2) * sin t) (by rw [hXY]; nlinarith [sq_nonneg z])
-  refine ⟨p, ?_, Prod.ext hp1 hp2⟩
-  have hc : 0 < 7 * ε / √(1 - z ^ 2) := by positivity
+  have hc : 0 < 2.9 * ε / √(1 - z ^ 2) := by positivity
   obtain ⟨a, b, hab, hclose⟩ := exists_partner hF p
   -- coordinates of the partner in the frame `φ`
   set Xw := a * cos φ + b * sin φ with hXw
@@ -363,42 +432,51 @@ theorem image_subset {F : IsometricFilling M} {ε : ℝ} (hF : ProfileClose F ε
   have hX := abs_cos_anc_sub_le hab (hclose φ)
   have hY := abs_cos_anc_sub_le hab (hclose (φ + π / 2))
   have bd : ∀ {x : ℝ}, x ^ 2 ≤ 1 → -1 ≤ x ∧ x ≤ 1 := fun h =>
-    abs_le.1 (abs_le_one_iff_mul_self_le_one.2 (by nlinarith))
+    abs_le.1 (abs_le_one_iff_mul_self_le_one.2 (by rwa [← sq]))
   have bX := bd (x := √(1 - z ^ 2) * cos t) (by
-    nlinarith [sq_nonneg (√(1 - z ^ 2) * sin t), sq_nonneg z])
+    linarith [sq_nonneg (√(1 - z ^ 2) * sin t), sq_nonneg z])
   have bY := bd (x := √(1 - z ^ 2) * sin t) (by
-    nlinarith [sq_nonneg (√(1 - z ^ 2) * cos t), sq_nonneg z])
+    linarith [sq_nonneg (√(1 - z ^ 2) * cos t), sq_nonneg z])
   rw [hp1] at hu
   rw [hp1, cos_arccos bX.1 bX.2] at hX
   rw [hp2, cos_arccos bY.1 bY.2] at hY
   have hH := abs_height_sub_le hclose
   rw [← hsum] at hH
-  have hD := abs_height_diff_le hε.le hz (by linarith) hXY (by rw [hsum]; exact hab)
+  have hrz : r * zl ≤ r * z := by gcongr
+  have hD := height_diff_le hε.le hz (by linarith) hr0 hr1 hXY (by rw [hsum]; exact hab)
     (by linarith) hu hY
   constructor
-  · rw [abs_le] at hH hD
-    exact ⟨by linarith, by linarith⟩
+  · rw [abs_le] at hH
+    exact ⟨by linarith [hD.1], by linarith [hD.2]⟩
   -- longitudes
   have hP0 := abs_cos_anc_sub_le hab (hclose 0)
   have hP1 := abs_cos_anc_sub_le hab (hclose (π / 2))
   simp only [cos_zero, sin_zero, mul_one, mul_zero, add_zero, cos_pi_div_two, sin_pi_div_two,
     zero_add] at hP0 hP1
-  have key := fun α => abs_sine_sub_le (φ := φ) (t := t) (s := √(1 - z ^ 2)) hε.le hP0 hP1
-    hX (by rw [← hYw']; exact hY) α
-  have big := fun x => sine_gt (x := x) hε hs
-  have ht' := abs_lt.1 ht
-  have k1 := abs_le.1 (key (φ - ϑ))
-  have k2 := abs_le.1 (key (φ + ϑ))
-  have b1 := big (t + ϑ) (by linarith) (by linarith)
-  have b2 := big (ϑ - t) (by linarith) (by linarith)
-  rw [show φ + t - (φ - ϑ) = t + ϑ by ring] at k1
-  rw [show φ + t - (φ + ϑ) = -(ϑ - t) by ring, sin_neg] at k2
-  have hϑ0 : 0 ≤ ϑ := (abs_nonneg t).trans (by linarith)
-  refine arg_mem_of_signs h₁ (by linarith) h₂ ?_ ?_
-  · change 0 < cos (anc F (π / 2) p) * cos (φ - ϑ) - cos (anc F 0 p) * sin (φ - ϑ)
-    linarith
-  · change cos (anc F (π / 2) p) * cos (φ + ϑ) - cos (anc F 0 p) * sin (φ + ϑ) < 0
-    linarith
+  exact arg_proj_mem hε hs hϑ' h₁ h₂ hP0 hP1 hX (by rw [← hYw']; exact hY) ht
+
+/-- **Every tile is seen.** The pair of distances to the rim points `φ` and `φ + π/2` maps the
+piece with heights in `(zl, zh]` and longitudes in `(φ - ϑ, φ + ϑ]` onto a set that contains the
+image of a slightly smaller tile of the hemisphere. -/
+theorem image_subset {F : IsometricFilling M} {ε : ℝ} (hF : ProfileClose F ε) (hε : 0 < ε)
+    {zl zh φ ϑ r : ℝ} (hzh : zh ≤ 1) (hεz : ε ≤ 0.092 * zl) (hr0 : 0 ≤ r)
+    (hr1 : r ≤ 1) (hϑ : ϑ ≤ r * zl) (hϑ' : ϑ ≤ 0.393)
+    (h₁ : -π ≤ φ - ϑ) (h₂ : φ + ϑ ≤ π) :
+    rimChart '' tileSet (zl + (2.16 + 1.75 * r) * ε) (zh - (2.1 + 1.415 * r) * ε) ϑ (2.9 * ε) ⊆
+      (fun p => (anc F φ p, anc F (φ + π / 2) p)) '' piece F zl zh (φ - ϑ) (φ + ϑ) := by
+  rintro _ ⟨⟨z, t⟩, hq, rfl⟩
+  rw [mem_tileSet] at hq
+  obtain ⟨⟨hz1, hz2⟩, ht⟩ := hq
+  simp only at hz1 hz2 ht
+  have hrε : 0 ≤ r * ε := by positivity
+  have hzz : zl ≤ z := by linarith
+  have hz : 0 < z := by linarith
+  have hz' : z < 1 := by linarith
+  have hXY := sq_add_sq hz hz' t
+  obtain ⟨p, hp1, hp2⟩ := exists_anc_eq F φ (X := √(1 - z ^ 2) * cos t)
+    (Y := √(1 - z ^ 2) * sin t) (by rw [hXY]; nlinarith [sq_nonneg z])
+  exact ⟨p, mem_piece_of_close hF hε hεz hr0 hr1 hϑ hϑ' h₁ h₂ hz' hz1 hz2 ht hp1 hp2,
+    Prod.ext hp1 hp2⟩
 
 end Stability
 
