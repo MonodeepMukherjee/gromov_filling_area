@@ -33,7 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
-import GromovFillingArea.MobiusBandDensity
+import GromovFillingArea.ChartIndependentArea
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -119,6 +119,31 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms RiemannAreaIntegral.exists_chart_partition
 #print axioms MobiusBand.areaDens_eq_one
 #print axioms MobiusBand.tsum_lintegral_areaDens
+
+/-- **(0d) Area does not depend on the charts:** cut `M` into countably many measurable pieces in
+two ways, each piece inside a chart of the maximal `C¹` atlas. The integrals of the area density
+`√(det Gram)` add up to the same total. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M]
+    (e e' : ℕ → OpenPartialHomeomorph M (EuclideanHalfSpace 2)) (A A' : ℕ → Set M)
+    (he : ∀ k, e k ∈ IsManifold.maximalAtlas (𝓡∂ 2) 1 M)
+    (he' : ∀ k, e' k ∈ IsManifold.maximalAtlas (𝓡∂ 2) 1 M)
+    (hA : ∀ k, MeasurableSet (A k)) (hA' : ∀ k, MeasurableSet (A' k))
+    (hAe : ∀ k, A k ⊆ (e k).source) (hAe' : ∀ k, A' k ⊆ (e' k).source)
+    (hd : Pairwise (Function.onFun Disjoint A)) (hd' : Pairwise (Function.onFun Disjoint A'))
+    (hU : ⋃ k, A k = univ) (hU' : ⋃ k, A' k = univ) :
+    ∑' k, ∫⁻ x in (e k).extend (𝓡∂ 2) '' A k,
+        ENNReal.ofReal (ChartIndependentArea.chartDens (e k) x) =
+      ∑' k, ∫⁻ x in (e' k).extend (𝓡∂ 2) '' A' k,
+        ENNReal.ofReal (ChartIndependentArea.chartDens (e' k) x) :=
+  ChartIndependentArea.tsum_chartDens_eq_tsum he hA hAe hd hU he' hA' hAe' hd' hU'
+
+#print axioms ChartIndependentArea.chartDens_change
+#print axioms ChartIndependentArea.setLIntegral_change
+#print axioms ChartIndependentArea.lintegral_chartDens_eq
+#print axioms ChartIndependentArea.tsum_chartDens_eq_tsum
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :

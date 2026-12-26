@@ -14,6 +14,10 @@
 'RiemannAreaIntegral.exists_chart_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MobiusBand.areaDens_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MobiusBand.tsum_lintegral_areaDens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChartIndependentArea.chartDens_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChartIndependentArea.setLIntegral_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChartIndependentArea.lintegral_chartDens_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChartIndependentArea.tsum_chartDens_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'gromov_universal_pi_sq_div_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NAnchor.gromov_lipschitz_two_pi_sq_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere' depends on axioms: [propext,

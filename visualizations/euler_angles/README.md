@@ -88,6 +88,8 @@ area ≥ 2π as `8 ≤ μH[2]`, because Mathlib's Hausdorff measure is 4/π time
 - **What area means.** [`RiemannAreaIntegral`](../../GromovFillingArea/RiemannAreaIntegral.lean)
   proves for every C¹ Riemannian surface that π/4 times Mathlib's Hausdorff measure is the integral
   of the area density √(det Gram) over charts.
+  [`ChartIndependentArea`](../../GromovFillingArea/ChartIndependentArea.lean) proves that any C¹
+  charts give the same area.
 - **More general than the search.** It covers all left-invariant metrics, not only the squashed
   ones, every great circle, so every β₀, and boundary loops that are longer than isometric ones.
 - **The setting is checked too.** [`LeftInvariantSU2`](../../GromovFillingArea/LeftInvariantSU2.lean)
