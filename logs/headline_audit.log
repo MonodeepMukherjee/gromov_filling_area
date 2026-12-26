@@ -18,6 +18,12 @@
 'ChartIndependentArea.setLIntegral_change' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChartIndependentArea.lintegral_chartDens_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChartIndependentArea.tsum_chartDens_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianArea.riemannianArea_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianArea.tsum_eq_riemannianArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianArea.eight_le_muH_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianArea.pi_cube_div_six_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianArea.two_pi_le_of_great_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannianArea.riemannianArea_mobiusBand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'gromov_universal_pi_sq_div_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NAnchor.gromov_lipschitz_two_pi_sq_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConformalHemisphereFilling.eight_le_muH_of_conformal_hemisphere' depends on axioms: [propext,

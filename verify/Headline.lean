@@ -33,7 +33,7 @@ import GromovFillingArea.SU2Filling
 import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
-import GromovFillingArea.ChartIndependentArea
+import GromovFillingArea.RiemannianArea
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -144,6 +144,26 @@ example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
 #print axioms ChartIndependentArea.setLIntegral_change
 #print axioms ChartIndependentArea.lintegral_chartDens_eq
 #print axioms ChartIndependentArea.tsum_chartDens_eq_tsum
+
+/-- **(0e) The Riemannian area of every filling surface is at least `π³ / 6`:** `M` is a compact
+`C¹` Riemannian surface, of any genus, orientable or not, whose boundary is an isometric circle of
+length `2π`. Moreover `8 ≤ μH[2](M)` holds exactly when the area is at least `2π`. -/
+example [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2)) (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M]
+    (ι : Circle2Pi → M) (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (Real.pi ^ 3 / 6) ≤ RiemannianArea.riemannianArea M ∧
+      ((8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) ↔
+        ENNReal.ofReal (2 * Real.pi) ≤ RiemannianArea.riemannianArea M) :=
+  ⟨RiemannianArea.pi_cube_div_six_le hι hbd, RiemannianArea.eight_le_muH_iff⟩
+
+#print axioms RiemannianArea.riemannianArea_eq
+#print axioms RiemannianArea.tsum_eq_riemannianArea
+#print axioms RiemannianArea.eight_le_muH_iff
+#print axioms RiemannianArea.pi_cube_div_six_le
+#print axioms RiemannianArea.two_pi_le_of_great_circle
+#print axioms RiemannianArea.riemannianArea_mobiusBand
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
