@@ -108,7 +108,7 @@ def _orthos(mate, delta, a, s, cut, cap):
     stF = np.empty((400, 3, 3)); stc = np.empty(400, np.int64); stk = np.empty(400, np.int64)
     for c0 in range(N):
         F[:] = np.eye(3); c = c0; sp = 0
-        for k0 in (2, 3, 1):               # the three seams of the base hexagon
+        for k0 in (4, 5, 6):               # the three seams of the base hexagon
             go(F, a[c]); left(F)
             stF[sp] = F; stc[sp] = c; stk[sp] = k0; sp += 1
             go(F, delta[c]); left(F)
@@ -139,12 +139,42 @@ def _orthos(mate, delta, a, s, cut, cap):
                                 raise ValueError("raise cap")
                             out[n, 0] = d; out[n, 1] = s[c0] + u; out[n, 2] = s[c] + v
                             out[n, 3] = c0; out[n, 4] = c
-                            code[n, 0] = c0; code[n, 1] = 4 * k + j; n += 1
+                            code[n, 0] = c0; code[n, 1] = 2 * k + j; n += 1
                 go(F, a[c]); left(F)
                 if sp >= 400 or k > 2 ** 59:
                     raise ValueError("search too deep")
                 stF[sp] = F; stc[sp] = c; stk[sp] = 2 * k + j; sp += 1
     return out[:n], code[:n]
+
+
+@njit(cache=True, error_model="numpy")
+def follow(mate, delta, a, s, L, code):
+    """Antipodal distance minus L/2 for given path codes (see _orthos and antipodal)."""
+    out = np.empty(len(code)); F = np.empty((3, 3))
+    for i in range(len(code)):
+        c0, k = code[i, 0], code[i, 1]; F[:] = np.eye(3); c = c0
+        top = 0
+        while (k >> top) > 7:
+            top += 1                       # number of left/right choices after the first seam
+        first = (k >> top) - 4
+        go(F, a[c]); left(F)
+        for _ in range(first):
+            go(F, delta[c]); left(F)
+            c = c - c % 3 + (c + 1) % 3
+            go(F, a[c]); left(F)
+        for b in range(top - 1, -1, -1):
+            c = mate[c]
+            go(F, delta[c]); back(F)
+            for q in range(((k >> b) & 1) + 1):
+                go(F, delta[c]); left(F)
+                c = c - c % 3 + (c + 1) % 3
+                if b > 0 or q < ((k >> b) & 1):
+                    go(F, a[c]); left(F)
+        d = np.arccosh(max(-F[2, 2], 1.))
+        D = abs(s[c0] + np.arctanh(F[1, 2] / F[0, 2]) - s[c] - np.arctanh(-F[2, 1] / F[2, 0])) % L
+        D = min(D, L - D)
+        out[i] = 2 * np.arcsinh(np.sinh(d / 2) * np.cosh((L / 2 - D) / 2)) - L / 2
+    return out
 
 
 def orthos(mate, delta, cut=None, cap=100000):

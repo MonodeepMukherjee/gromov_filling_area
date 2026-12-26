@@ -12,7 +12,7 @@ import numpy as np
 from numba import njit
 from scipy.optimize import brentq, linprog
 
-from hexagons import antipodal, canonical, orthos, random_gluing, systole
+from hexagons import antipodal, arcs, follow, positions, canonical, orthos, random_gluing, systole
 
 PI = np.pi
 
@@ -58,15 +58,14 @@ def optimise(mate, steps=40, x0=None):
         g0, L0 = constraints(mate, x, edge)
         keys = [k for k, v in g0.items() if v < .25 * L0 / 2 + .5]
         J = np.zeros((len(keys), len(x))); dL = np.zeros(len(x)); h = 1e-6
-        ok = np.ones(len(keys), bool)
-        for j in range(len(x)):
-            y = x.copy(); y[j] += h
-            g1, L1 = constraints(mate, y, edge, 1.2); dL[j] = (L1 - L0) / h
-            for i, k in enumerate(keys):
-                if k in g1:
-                    J[i, j] = (g1[k] - g0[k]) / h
-                else:
-                    ok[i] = False
+        code = np.array(keys, np.int64).reshape(-1, 2)
+        for j in range(len(x)):             # central differences along fixed paths
+            v = []
+            for y in (x - h * (np.arange(len(x)) == j), x + h * (np.arange(len(x)) == j)):
+                a = arcs(y[edge]); s, Ly = positions(mate, a)
+                v.append((follow(mate, y[edge], a, s, Ly, code), Ly))
+            J[:, j] = (v[1][0] - v[0][0]) / 2 / h; dL[j] = (v[1][1] - v[0][1]) / 2 / h
+        ok = np.isfinite(J).all(1)
         b = np.array([g0[k] for k in keys])
         res = linprog(-dL, A_ub=-J[ok], b_ub=b[ok], bounds=[(-tr, tr)] * len(x), method="highs")
         if res.status != 0:
@@ -126,12 +125,17 @@ def record(g, mate, d, L, r, start):
 
 
 def job(args):
-    """One gluing: equal seams first, then `starts` random seam patterns; keep the largest L."""
+    """One gluing: equal seams, then `starts` more runs, alternately from random seams and from a
+    perturbation of the best surface so far. Seam lengths are global coordinates on the space of
+    surfaces, so any gluing can in principle reach every surface."""
     g, m, starts, seed = args
     rng = np.random.default_rng(seed); best = optimise(m, 60); first = best[3]
-    for _ in range(starts):
+    edge = [c for c in range(len(m)) if c < m[c]]
+    for i in range(starts):
+        x0 = (4 * np.exp(rng.normal(0, .35, 6 * g - 3)) if i % 2 == 0 else
+              best[0][edge] * np.exp(rng.normal(0, .12, 6 * g - 3)))
         try:
-            r = optimise(m, 60, 4 * np.exp(rng.normal(0, .35, 6 * g - 3)))
+            r = optimise(m, 60, x0)
         except ValueError:                  # nearly pinched start, see optimise
             continue
         best = r if r[1] > best[1] else best
