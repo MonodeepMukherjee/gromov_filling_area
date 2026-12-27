@@ -95,7 +95,33 @@ rim. The shrunk model used for `exists_isDeltaFilling` has a rim of length 2πδ
 
 ## 5. A search with Q
 
-The search ([script](../../scripts/delta_lipschitz_search.py)) is being rerun; results follow.
+![Search](04_search.png)
+
+A piecewise flat surface with 6 × 8 rim edges is optimised over all its interior edge lengths, starting from a hemisphere
+or a flatter cap with 0 to 3 handles. The quantity minimised is Q, with no condition on shortcuts. 34 runs, none below 1
+on the fine graph:
+
+| Genus | Runs | Best Q, graph used in the descent | Best Q, fine graph | Its δ |
+| :-: | :-: | :-: | :-: | :-: |
+| 0 | 4 | 0.980 | **1.012** | 0.966 |
+| 1 | 9 | 1.021 | **1.077** | 0.783 |
+| 2 | 12 | 1.060 | **1.122** | 0.756 |
+| 3 | 9 | 1.396 | **1.427** | 0.773 |
+
+- **How to read Q.** Distances are shortest paths in a graph drawn on the surface, so they are too long, δ is too large and
+  Q is too small. The true Q of each surface is at least the value shown, up to rounding.
+- **Size of that error.** For genus 0 the true Q is at least 1 by Pu's theorem and section 2, yet the descent graph shows
+  0.98. The descent exploits its own graph by about 2%. The hemisphere mesh itself reads 0.9986 on the fine graph.
+- **The optimum does not choose δ.** The genus-0 runs end between δ = 0.87 and 0.97 with nearly the same Q, as the
+  scaling law predicts.
+- **Limits.** The mesh is coarse (217 vertices before gluing). Thin or small handles would bring Q close to 1 in every genus, and the runs do not get there, so
+  they end in local minima or are held back by the mesh. This is weak evidence for the conjecture. The longer searches in [regge](../regge/README.md) go lower
+  (1.021 for genus 3).
+
+![Optimised handles](05_optimised_handles.png)
+
+The surfaces are drawn on the hemisphere; their real shape is given only by the edge lengths. Handle kinds: `near`
+joins close points, `inner` and `outer` sit near the pole and near the rim.
 
 ## 6. What this does not do
 

@@ -193,7 +193,7 @@ def fig_repair():
     ax[2].plot(t, 2 * np.sin(t / 2), color=ORANGE, lw=2)
     ax[2].plot(t, delta * t, color=SUB, lw=1.2, ls="--")
     ax[2].text(1.95, 2.25, "repaired = arc length", ha="right")
-    ax[2].text(2.3, 1.68, "flat disk: chords", ha="left")
+    ax[2].text(2.35, 2.08, "flat disk: chords", ha="left")
     ax[2].text(1.75, .95, "δ × arc length, δ = 2/π", color=SUB)
     ax[2].set(xlabel="arc length from a", ylabel="distance to a", xlim=(0, PI), ylim=(0, PI),
               title="On the rim the shortcuts disappear")
