@@ -377,16 +377,24 @@ def optimize(cfg: Config, verbose: bool = True) -> tuple[DiskMesh, np.ndarray, d
 
     t0 = time.perf_counter()
     if cfg.method == "SLSQP":
-        res = minimize(
-            prob.area, u0, jac=True, method="SLSQP", bounds=bounds,
-            constraints=[
-                {"type": "ineq", "fun": prob.dist_con, "jac": prob.dist_con_jac},
-                {"type": "ineq", "fun": prob.tri_con, "jac": prob.tri_con_jac},
-            ],
-            options={"maxiter": cfg.maxiter, "ftol": 1e-9},
-        )
-        u, status = res.x, {"success": bool(res.success), "message": str(res.message),
-                            "nit": int(res.nit)}
+        # The distances have kinks where a shortest path switches. There the line search can stall
+        # (exit mode 8) at an infeasible point, depending on rounding. A restart drops the
+        # accumulated Hessian; stop when a restart makes no step or the iterations are used up.
+        u, nit = u0, 0
+        while True:
+            res = minimize(
+                prob.area, u, jac=True, method="SLSQP", bounds=bounds,
+                constraints=[
+                    {"type": "ineq", "fun": prob.dist_con, "jac": prob.dist_con_jac},
+                    {"type": "ineq", "fun": prob.tri_con, "jac": prob.tri_con_jac},
+                ],
+                options={"maxiter": cfg.maxiter - nit, "ftol": 1e-9},
+            )
+            moved = not np.array_equal(res.x, u)
+            u, nit = res.x, nit + int(res.nit)
+            if res.status != 8 or not moved or nit >= cfg.maxiter:
+                break
+        status = {"success": bool(res.success), "message": str(res.message), "nit": nit}
     elif cfg.method == "L-BFGS-B":
         u, nit = u0.copy(), 0
         for mu in np.geomspace(cfg.mu0, cfg.mu1, cfg.stages):

@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "john"))
 RES = ROOT / "results" / "john"
 
+from handles import euler_genus, klein  # noqa: E402
+from hemisphere import h_area, h_area_direct, rim_distortion  # noqa: E402
 from john_core import densities, disc_diameter, john_by_ellipse, john_density, john_fast  # noqa: E402
+from minimise import area_grad, disc_mesh, hemisphere_map, rim  # noqa: E402
 
 
 def test_formula_against_ellipse_solver():
@@ -54,7 +57,6 @@ def test_calibration_is_never_beaten():
 
 
 def test_rim_distortion_and_hemisphere():
-    from hemisphere import h_area, h_area_direct, rim_distortion
     for n in (2, 3, 4, 7):
         assert rim_distortion(n) == pytest.approx(1 - 1 / n)
     assert h_area_direct(4, 200) == pytest.approx(h_area(4), abs=2e-4)
@@ -63,7 +65,6 @@ def test_rim_distortion_and_hemisphere():
 
 
 def test_gradient():
-    from minimise import area_grad, disc_mesh, hemisphere_map
     rng = np.random.default_rng(0)
     P, T, _ = disc_mesh(4, 8)
     V = hemisphere_map(4, P) + 0.05 * rng.normal(size=(len(P), 4))
@@ -75,8 +76,6 @@ def test_gradient():
 @pytest.mark.parametrize("n", [3, 4, 5, 6, 7])
 def test_stored_surface(n):
     """The stored surface is a disc, has the exact rim, and has the stated area."""
-    from handles import euler_genus
-    from minimise import area_grad, rim
     d = np.load(RES / f"disc_n{n}.npz")
     V, T = d["V"], d["T"].astype(np.int64)
     assert euler_genus(T) == 0
@@ -100,6 +99,5 @@ def test_handles_never_beat_the_certified_bound():
 
 
 def test_klein_start_has_genus_three():
-    from handles import euler_genus, klein
     _, T, s = klein(4)
     assert euler_genus(T) == 3 and len(s) == 56
