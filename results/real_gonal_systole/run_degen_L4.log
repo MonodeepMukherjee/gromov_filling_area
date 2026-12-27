@@ -1,0 +1,17 @@
+== mode degen level 4 V 2562 F 5120 Tue Dec 22 09:50:37 2026
+-- g4tw_degen_L01
+ genus 4 comps 1 branch 12 n 7686 vars 3843 edges 45990
+  it   0 lb 7.05987 ub 37.69911 disp 3.1416 cons 900 t 10s
+  it   5 lb 19.15167 ub 35.76177 disp 2.5277 cons 5400 t 76s
+  it  10 lb 20.68052 ub 30.29295 disp 2.8370 cons 9900 t 138s
+  it  15 lb 21.21056 ub 25.46458 disp 3.0060 cons 14400 t 196s
+  it  20 lb 21.46113 ub 23.65995 disp 3.0767 cons 18900 t 262s
+  it  25 lb 21.61926 ub 23.09007 disp 3.0926 cons 23400 t 341s
+  it  30 lb 21.73132 ub 22.76860 disp 3.1043 cons 27900 t 416s
+  it  35 lb 21.79650 ub 22.50497 disp 3.1161 cons 32400 t 494s
+  it  40 lb 21.83595 ub 22.31283 disp 3.1254 cons 36900 t 583s
+  it  45 lb 21.86407 ub 22.21659 disp 3.1295 cons 41400 t 686s
+  it  50 lb 21.88175 ub 22.10928 disp 3.1316 cons 45900 t 792s
+  it  55 lb 21.89405 ub 22.08102 disp 3.1346 cons 50400 t 897s
+  it  60 lb 21.90224 ub 22.04300 disp 3.1365 cons 54900 t 998s
+   genus 4 Opt in [21.9036,22.0349] R = 1.7892 kappa 2.342 shares [0.573, 0.214, 0.214] (1031s)

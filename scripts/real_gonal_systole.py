@@ -389,57 +389,45 @@ class ConformalSystole:
         return float(self.aw @ (r * r))
 
     def solve(self, iters=80, per_iter=250, gap=3e-3, log=None, r0=None):
-        r = np.ones(self.no) if r0 is None else r0.copy()
-        rows, paths, seen, C = [], [], set(), None
-        hist = []
-        best_ub, best_r = np.inf, None
+        """Cutting planes with in-out stabilisation: separate at a blend of the relaxation
+        optimum (gives lb) and the best feasible metric (gives ub).  No cut is ever dropped."""
+        best_r = np.ones(self.no) if r0 is None else r0.copy()
+        d0 = float(self.displacements(best_r)[0].min())
+        best_r *= PI / d0
+        best_ub, lb = self.area(best_r), 0.0
+        q, r, lam, C = best_r, None, None, None
+        paths, seen, hist = [], set(), []
         t0 = time.time()
-        lam = None
         for it in range(iters):
-            disp, cand = self.displacements(r, want_paths=per_iter, limit=2 * PI)
+            disp, cand = self.displacements(q, want_paths=per_iter)
             dmin = float(disp.min())
-            ub = self.area(r) * (PI / min(dmin, 2 * PI)) ** 2
+            ub = self.area(q) * (PI / dmin) ** 2
             if ub < best_ub:
-                best_ub, best_r = ub, r * PI / min(dmin, 2 * PI)
-            lb = hist[-1]['lb'] if hist else 0.0
-            hist.append(dict(it=it, lb=lb, ub=best_ub, disp=dmin, ncons=len(rows),
-                             t=time.time() - t0))
-            if log:
-                log(f'  it {it:3d} lb {lb:.5f} ub {best_ub:.5f} disp {dmin:.4f} '
-                    f'cons {len(rows)} t {time.time() - t0:.0f}s')
-            if lb > 0 and (best_ub - lb) / best_ub < gap:
-                break
-            if not cand:
-                break
-            w = self.W @ r
-            nnew = 0
-            for _, s, verts in cand:
+                best_ub, best_r = ub, q * PI / dmin
+            w = self.W @ q
+            new = []
+            for _, _, verts in cand:
                 key = tuple(verts)
-                if key in seen:
-                    continue
-                seen.add(key)
-                row, verts = self.path_row(verts, w)
-                rows.append(row)
-                paths.append(verts)
-                nnew += 1
-            if nnew == 0:
+                if key not in seen:
+                    seen.add(key)
+                    new.append(csr_matrix(self.path_row(verts, w)[0]))
+                    paths.append(verts)
+            if new:
+                C = _vstack(([] if C is None else [C]) + new, format='csr')
+                lam0 = None if lam is None else np.concatenate([lam, np.zeros(len(new))])
+                r, lam, val = qp_solve(self.aw, C, lam0)
+                lb = max(lb, val)
+            hist.append(dict(it=it, lb=lb, ub=best_ub, disp=dmin, ncons=len(paths),
+                             t=time.time() - t0))
+            if log and it % 5 == 0:
+                log(f'  it {it:3d} lb {lb:.5f} ub {best_ub:.5f} disp {dmin:.4f} '
+                    f'cons {len(paths)} t {time.time() - t0:.0f}s')
+            if (best_ub - lb) / best_ub < gap:
                 break
-            C = csr_matrix(np.array(rows[-nnew:])) if C is None else \
-                vstack_csr(C, csr_matrix(np.array(rows[-nnew:])))
-            lam0 = None if lam is None else np.concatenate([lam, np.zeros(C.shape[0] - len(lam))])
-            r, lam, val = qp_solve(self.aw, C, lam0)
-            # drop inactive cuts: the active set has at most #vars rows, keeps the KKT small
-            keep = np.where(lam > 1e-7 * lam.max())[0]
-            if len(keep) < C.shape[0]:
-                C = C[keep]
-                lam = lam[keep]
-                rows = [rows[i] for i in keep]
-                paths = [paths[i] for i in keep]
-            hist[-1]['lb'] = val
-            hist[-1]['lb'] = max(hist[-1]['lb'], lb)
-        disp, _ = self.displacements(best_r, limit=2 * PI)
-        return dict(lb=hist[-1]['lb'], ub=best_ub, r=best_r, hist=hist, lam=lam,
-                    paths=paths, disp=disp)
+            a = 0.5 if new else 1.0
+            q = a * r + (1 - a) * best_r
+        disp, _ = self.displacements(best_r)
+        return dict(lb=lb, ub=best_ub, r=best_r, hist=hist, lam=lam, paths=paths, disp=disp)
 
 
 # ------------------------------------------------------------------ analysis helpers

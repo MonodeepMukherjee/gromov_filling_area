@@ -1,0 +1,48 @@
+== mode refine level 4 V 2562 F 5120 Tue Dec 22 09:30:05 2026
+-- g4tw_degen_L01_ref
+ genus 4 comps 1 branch 12 n 7686 vars 3843 edges 45972
+  it   0 lb 7.11279 ub 37.69911 disp 3.1416 cons 900 t 22s
+  it   5 lb 20.19704 ub 37.69911 disp 2.4304 cons 5400 t 96s
+== mode refine level 4 V 2562 F 5120 Tue Dec 22 09:31:56 2026
+-- g2tw_s00_ref
+ genus 2 comps 1 branch 8 n 7686 vars 3843 edges 46008
+  it   0 lb 8.13277 ub 37.69911 disp 3.1416 cons 900 t 17s
+  it  10 lb 22.33448 ub 32.81659 disp 2.8662 cons 9900 t 183s
+  it   5 lb 20.37880 ub 35.80701 disp 2.5791 cons 5400 t 99s
+  it  15 lb 22.91106 ub 27.60237 disp 3.0245 cons 14400 t 267s
+  it  10 lb 21.81150 ub 30.38639 disp 2.9226 cons 9900 t 177s
+  it  20 lb 23.21439 ub 25.63712 disp 3.0681 cons 18900 t 349s
+  it  15 lb 22.32709 ub 25.93748 disp 3.0418 cons 14400 t 253s
+  it  25 lb 23.39897 ub 25.03143 disp 3.0936 cons 23400 t 425s
+  it  20 lb 22.58687 ub 24.70097 disp 3.0738 cons 18900 t 331s
+  it  30 lb 23.53326 ub 24.71531 disp 3.1006 cons 27900 t 503s
+  it  25 lb 22.74528 ub 24.10613 disp 3.0963 cons 23400 t 412s
+  it  35 lb 23.61596 ub 24.40730 disp 3.1181 cons 32400 t 584s
+  it  30 lb 22.84113 ub 23.80102 disp 3.1096 cons 27900 t 493s
+  it  40 lb 23.65995 ub 24.19265 disp 3.1239 cons 36900 t 666s
+  it  35 lb 22.89909 ub 23.53190 disp 3.1215 cons 32400 t 579s
+  it  45 lb 23.69016 ub 24.09560 disp 3.1290 cons 41400 t 751s
+  it  40 lb 22.93597 ub 23.37481 disp 3.1249 cons 36900 t 668s
+  it  50 lb 23.71174 ub 24.02204 disp 3.1318 cons 45900 t 838s
+  it  45 lb 22.95942 ub 23.29336 disp 3.1295 cons 41400 t 754s
+  it  55 lb 23.72582 ub 23.92343 disp 3.1360 cons 50400 t 958s
+  it  50 lb 22.97511 ub 23.22105 disp 3.1328 cons 45900 t 893s
+   genus 4 Opt in [23.7350,23.9008] R = 1.9407 kappa 2.463 shares [0.528, 0.236, 0.236] (1093s)
+== mode refine level 4 V 2562 F 5120 Tue Dec 22 09:48:23 2026
+-- g4_s00_ref
+ genus 4 comps 1 branch 12 n 7686 vars 3843 edges 45972
+  it   0 lb 13.27318 ub 37.69911 disp 3.1416 cons 900 t 15s
+  it  55 lb 22.98702 ub 23.14809 disp 3.1352 cons 50400 t 1025s
+  it   5 lb 29.74793 ub 37.69911 disp 2.4314 cons 5400 t 92s
+   genus 2 Opt in [22.9918,23.1303] R = 1.8781 kappa 2.410 shares [0.532, 0.234, 0.234] (1119s)
+  it  10 lb 33.60780 ub 37.69911 disp 2.7959 cons 9900 t 147s
+  it  15 lb 34.87784 ub 37.69911 disp 2.9609 cons 14400 t 216s
+  it  20 lb 35.51975 ub 37.69911 disp 3.0353 cons 18900 t 280s
+  it  25 lb 35.86194 ub 37.69911 disp 3.0759 cons 23400 t 344s
+  it  30 lb 36.09101 ub 37.69911 disp 3.0824 cons 27900 t 419s
+  it  35 lb 36.26516 ub 37.69911 disp 3.1040 cons 32400 t 498s
+  it  40 lb 36.38662 ub 37.64149 disp 3.1029 cons 36900 t 577s
+  it  45 lb 36.46695 ub 37.62390 disp 3.1026 cons 41400 t 664s
+  it  50 lb 36.52268 ub 37.56220 disp 3.1147 cons 45900 t 764s
+  it  55 lb 36.56174 ub 37.42467 disp 3.1166 cons 50400 t 873s
+   genus 4 Opt in [36.5857,37.3544] R = 3.0330 kappa 2.997 shares [0.333, 0.334, 0.333] (993s)

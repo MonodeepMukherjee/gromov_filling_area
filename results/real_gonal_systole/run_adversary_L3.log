@@ -1,0 +1,242 @@
+== mode adversary level 3 V 642 F 1280 Tue Dec 22 09:05:16 2026
+-- g4tw_adv_000
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 11.35862 ub 37.69911 disp 3.1416 cons 300 t 2s
+  it   5 lb 25.51177 ub 37.69911 disp 2.7144 cons 1800 t 6s
+  it  10 lb 27.46072 ub 32.41472 disp 3.0250 cons 3300 t 11s
+  it  15 lb 27.96202 ub 29.92424 disp 3.0915 cons 4800 t 17s
+  it  20 lb 28.18161 ub 29.18059 disp 3.1161 cons 6300 t 24s
+  it  25 lb 28.26140 ub 28.73771 disp 3.1271 cons 7800 t 32s
+  it  30 lb 28.29746 ub 28.47919 disp 3.1378 cons 9300 t 41s
+  it  35 lb 28.30953 ub 28.40260 disp 3.1395 cons 10800 t 49s
+   genus 4 Opt in [28.3095,28.4026] R = 2.2993 kappa 2.745 shares [0.447, 0.277, 0.277] (51s)
+-- g4tw_adv_001
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 9.18651 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.70913 ub 35.66567 disp 2.7675 cons 1800 t 6s
+  it  10 lb 26.33883 ub 30.88123 disp 3.0238 cons 3300 t 12s
+  it  15 lb 26.73234 ub 28.20851 disp 3.1150 cons 4800 t 19s
+  it  20 lb 26.88529 ub 27.49239 disp 3.1259 cons 6300 t 27s
+  it  25 lb 26.94655 ub 27.27086 disp 3.1342 cons 7800 t 35s
+  it  30 lb 26.97002 ub 27.12867 disp 3.1369 cons 9300 t 44s
+   genus 4 Opt in [26.9760,27.0630] R = 2.1909 kappa 2.681 shares [0.472, 0.264, 0.264] (53s)
+   accepted: R -> 2.1909
+-- g4tw_adv_002
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 12.91648 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.85292 ub 36.82557 disp 2.7670 cons 1800 t 6s
+  it  10 lb 27.34426 ub 31.75664 disp 3.0540 cons 3300 t 13s
+  it  15 lb 27.84097 ub 29.66009 disp 3.0969 cons 4800 t 20s
+  it  20 lb 28.02670 ub 28.97286 disp 3.1146 cons 6300 t 27s
+  it  25 lb 28.10836 ub 28.54634 disp 3.1327 cons 7800 t 34s
+  it  30 lb 28.14399 ub 28.33727 disp 3.1374 cons 9300 t 44s
+  it  35 lb 28.15728 ub 28.25393 disp 3.1403 cons 10782 t 54s
+   genus 4 Opt in [28.1573,28.2539] R = 2.2873 kappa 2.741 shares [0.451, 0.274, 0.274] (56s)
+-- g4tw_adv_003
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 11.36690 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.85218 ub 37.38217 disp 2.7118 cons 1800 t 6s
+  it  10 lb 26.51061 ub 30.68169 disp 3.0531 cons 3300 t 12s
+  it  15 lb 27.02235 ub 28.77073 disp 3.1017 cons 4800 t 23s
+  it  20 lb 27.21367 ub 27.98795 disp 3.1222 cons 6300 t 34s
+  it  25 lb 27.29111 ub 27.66527 disp 3.1336 cons 7800 t 47s
+  it  30 lb 27.31828 ub 27.52128 disp 3.1358 cons 9300 t 59s
+   genus 4 Opt in [27.3277,27.4291] R = 2.2205 kappa 2.694 shares [0.468, 0.266, 0.266] (73s)
+-- g4tw_adv_004
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 9.18185 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.55534 ub 35.50929 disp 2.7728 cons 1800 t 9s
+  it  10 lb 26.12721 ub 30.16497 disp 3.0560 cons 3300 t 18s
+  it  15 lb 26.51112 ub 28.02312 disp 3.1092 cons 4800 t 27s
+  it  20 lb 26.65043 ub 27.33175 disp 3.1235 cons 6300 t 38s
+  it  25 lb 26.70734 ub 27.02665 disp 3.1340 cons 7800 t 45s
+  it  30 lb 26.72873 ub 26.88048 disp 3.1367 cons 9292 t 53s
+   genus 4 Opt in [26.7340,26.8134] R = 2.1707 kappa 2.662 shares [0.477, 0.262, 0.262] (61s)
+   accepted: R -> 2.1707
+-- g4tw_adv_005
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 10.05732 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.98247 ub 35.23686 disp 2.7975 cons 1800 t 5s
+  it  10 lb 26.26175 ub 30.26743 disp 3.0352 cons 3300 t 13s
+  it  15 lb 26.67924 ub 28.29606 disp 3.1012 cons 4800 t 27s
+  it  20 lb 26.82156 ub 27.51829 disp 3.1231 cons 6300 t 45s
+  it  25 lb 26.89012 ub 27.24625 disp 3.1283 cons 7800 t 60s
+  it  30 lb 26.91462 ub 27.07562 disp 3.1385 cons 9300 t 76s
+   genus 4 Opt in [26.9199,27.0276] R = 2.1880 kappa 2.677 shares [0.477, 0.262, 0.262] (84s)
+-- g4tw_adv_006
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 9.18185 ub 37.69911 disp 3.1416 cons 300 t 2s
+  it   5 lb 25.06983 ub 35.14014 disp 2.8092 cons 1800 t 10s
+  it  10 lb 26.39826 ub 30.76728 disp 3.0359 cons 3300 t 20s
+  it  15 lb 26.85367 ub 28.68243 disp 3.1043 cons 4800 t 29s
+  it  20 lb 27.03888 ub 27.85346 disp 3.1243 cons 6300 t 39s
+  it  25 lb 27.12711 ub 27.57884 disp 3.1299 cons 7800 t 46s
+  it  30 lb 27.16120 ub 27.36598 disp 3.1373 cons 9300 t 54s
+   genus 4 Opt in [27.1720,27.2809] R = 2.2085 kappa 2.692 shares [0.467, 0.267, 0.267] (67s)
+-- g4tw_adv_007
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 10.05732 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.00840 ub 35.16230 disp 2.8040 cons 1800 t 9s
+  it  10 lb 26.26079 ub 30.51847 disp 3.0334 cons 3300 t 18s
+  it  15 lb 26.58944 ub 28.07630 disp 3.1019 cons 4800 t 28s
+  it  20 lb 26.75192 ub 27.54756 disp 3.1196 cons 6300 t 38s
+  it  25 lb 26.81273 ub 27.16671 disp 3.1328 cons 7800 t 50s
+  it  30 lb 26.84237 ub 27.00138 disp 3.1389 cons 9300 t 63s
+   genus 4 Opt in [26.8521,26.9560] R = 2.1822 kappa 2.660 shares [0.473, 0.264, 0.264] (80s)
+-- g4tw_adv_008
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 10.06048 ub 37.69911 disp 3.1416 cons 300 t 2s
+  it   5 lb 25.03911 ub 36.44223 disp 2.7490 cons 1800 t 11s
+  it  10 lb 26.33085 ub 29.97079 disp 3.0775 cons 3300 t 23s
+  it  15 lb 26.66340 ub 28.03436 disp 3.0941 cons 4800 t 35s
+  it  20 lb 26.77880 ub 27.42646 disp 3.1242 cons 6300 t 51s
+  it  25 lb 26.83680 ub 27.15542 disp 3.1330 cons 7800 t 60s
+  it  30 lb 26.85680 ub 27.00134 disp 3.1376 cons 9300 t 69s
+   genus 4 Opt in [26.8618,26.9350] R = 2.1805 kappa 2.662 shares [0.476, 0.262, 0.262] (78s)
+-- g4tw_adv_009
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 11.33868 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.93648 ub 36.45613 disp 2.7448 cons 1800 t 6s
+  it  10 lb 26.13457 ub 30.16413 disp 3.0369 cons 3300 t 11s
+  it  15 lb 26.43474 ub 27.78359 disp 3.1127 cons 4800 t 17s
+  it  20 lb 26.58289 ub 27.27772 disp 3.1224 cons 6300 t 24s
+  it  25 lb 26.65367 ub 26.97772 disp 3.1340 cons 7800 t 31s
+  it  30 lb 26.67897 ub 26.80720 disp 3.1398 cons 9300 t 41s
+   genus 4 Opt in [26.6838,26.7845] R = 2.1683 kappa 2.664 shares [0.476, 0.262, 0.262] (47s)
+   accepted: R -> 2.1683
+-- g4tw_adv_010
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 11.09118 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.06174 ub 35.38110 disp 2.8021 cons 1800 t 6s
+  it  10 lb 26.15888 ub 29.36639 disp 3.0685 cons 3300 t 12s
+  it  15 lb 26.46403 ub 27.75771 disp 3.1158 cons 4800 t 18s
+  it  20 lb 26.60247 ub 27.24646 disp 3.1264 cons 6300 t 24s
+  it  25 lb 26.65998 ub 26.92702 disp 3.1362 cons 7800 t 31s
+  it  30 lb 26.67978 ub 26.80102 disp 3.1385 cons 9300 t 40s
+   genus 4 Opt in [26.6848,26.7612] R = 2.1664 kappa 2.670 shares [0.473, 0.263, 0.263] (48s)
+   accepted: R -> 2.1664
+-- g4tw_adv_011
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 11.05200 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.42079 ub 37.69911 disp 2.6703 cons 1800 t 6s
+  it  10 lb 27.08215 ub 31.68211 disp 3.0391 cons 3300 t 11s
+  it  15 lb 27.49560 ub 29.14672 disp 3.1039 cons 4800 t 17s
+  it  20 lb 27.67014 ub 28.49265 disp 3.1178 cons 6300 t 23s
+  it  25 lb 27.74375 ub 28.15568 disp 3.1328 cons 7800 t 29s
+  it  30 lb 27.77764 ub 27.97920 disp 3.1359 cons 9300 t 37s
+   genus 4 Opt in [27.7898,27.8819] R = 2.2572 kappa 2.730 shares [0.452, 0.274, 0.274] (46s)
+-- g4tw_adv_012
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 10.57324 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.03489 ub 36.48545 disp 2.7459 cons 1800 t 6s
+  it  10 lb 26.52804 ub 30.77256 disp 3.0491 cons 3300 t 11s
+  it  15 lb 26.95091 ub 28.79159 disp 3.0974 cons 4800 t 17s
+  it  20 lb 27.14452 ub 27.86041 disp 3.1230 cons 6300 t 24s
+  it  25 lb 27.23113 ub 27.61693 disp 3.1328 cons 7800 t 30s
+  it  30 lb 27.26249 ub 27.44480 disp 3.1352 cons 9300 t 38s
+   genus 4 Opt in [27.2721,27.3505] R = 2.2142 kappa 2.693 shares [0.468, 0.266, 0.266] (48s)
+-- g4tw_adv_013
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 10.66419 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.07948 ub 33.70348 disp 2.8307 cons 1800 t 6s
+  it  10 lb 25.09767 ub 28.49645 disp 3.0563 cons 3300 t 12s
+  it  15 lb 25.36149 ub 26.42211 disp 3.1096 cons 4800 t 18s
+  it  20 lb 25.46311 ub 25.86725 disp 3.1317 cons 6300 t 24s
+  it  25 lb 25.49317 ub 25.63479 disp 3.1393 cons 7800 t 34s
+   genus 4 Opt in [25.4990,25.5959] R = 2.0721 kappa 2.595 shares [0.499, 0.25, 0.25] (40s)
+   accepted: R -> 2.0721
+-- g4tw_adv_014
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 10.67936 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.02188 ub 35.50935 disp 2.7552 cons 1800 t 6s
+  it  10 lb 25.34902 ub 28.76320 disp 3.0552 cons 3300 t 11s
+  it  15 lb 25.57853 ub 26.59291 disp 3.1116 cons 4800 t 17s
+  it  20 lb 25.66579 ub 26.05903 disp 3.1319 cons 6300 t 24s
+  it  25 lb 25.69686 ub 25.87744 disp 3.1365 cons 7800 t 33s
+   genus 4 Opt in [25.7065,25.8049] R = 2.0890 kappa 2.603 shares [0.497, 0.252, 0.252] (43s)
+-- g4tw_adv_015
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 10.79338 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 23.80414 ub 36.35808 disp 2.5256 cons 1800 t 5s
+  it  10 lb 25.00176 ub 28.76316 disp 3.0564 cons 3300 t 11s
+  it  15 lb 25.30223 ub 26.36132 disp 3.1169 cons 4800 t 17s
+  it  20 lb 25.41757 ub 25.93201 disp 3.1288 cons 6300 t 24s
+  it  25 lb 25.46508 ub 25.69801 disp 3.1310 cons 7800 t 30s
+  it  30 lb 25.48063 ub 25.57509 disp 3.1392 cons 9300 t 39s
+   genus 4 Opt in [25.4806,25.5751] R = 2.0704 kappa 2.614 shares [0.496, 0.252, 0.252] (40s)
+   accepted: R -> 2.0704
+-- g4tw_adv_017
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 10.75239 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.51483 ub 36.37763 disp 2.7780 cons 1800 t 6s
+  it  10 lb 27.01829 ub 31.88654 disp 3.0367 cons 3300 t 11s
+  it  15 lb 27.45481 ub 29.29011 disp 3.1091 cons 4800 t 16s
+  it  20 lb 27.66793 ub 28.75313 disp 3.1105 cons 6300 t 23s
+  it  25 lb 27.76420 ub 28.28304 disp 3.1122 cons 7800 t 29s
+  it  30 lb 27.80508 ub 28.05815 disp 3.1324 cons 9300 t 38s
+  it  35 lb 27.82153 ub 27.96558 disp 3.1377 cons 10800 t 47s
+   genus 4 Opt in [27.8256,27.9102] R = 2.2595 kappa 2.737 shares [0.447, 0.276, 0.276] (54s)
+-- g4tw_adv_018
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11412
+  it   0 lb 10.90089 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.22211 ub 37.06620 disp 2.5850 cons 1800 t 6s
+  it  10 lb 25.38615 ub 29.06557 disp 3.0257 cons 3300 t 11s
+  it  15 lb 25.69922 ub 26.84345 disp 3.1128 cons 4800 t 17s
+  it  20 lb 25.80969 ub 26.31410 disp 3.1276 cons 6300 t 25s
+  it  25 lb 25.87323 ub 26.19854 disp 3.1297 cons 7800 t 33s
+  it  30 lb 25.89389 ub 26.02419 disp 3.1383 cons 9300 t 43s
+   genus 4 Opt in [25.8985,25.9947] R = 2.1044 kappa 2.631 shares [0.497, 0.252, 0.252] (48s)
+-- g4tw_adv_020
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 10.79245 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 23.98197 ub 34.25416 disp 2.7959 cons 1800 t 5s
+  it  10 lb 25.13788 ub 28.88595 disp 3.0589 cons 3300 t 11s
+  it  15 lb 25.47862 ub 26.61816 disp 3.1175 cons 4800 t 17s
+  it  20 lb 25.59799 ub 26.17546 disp 3.1263 cons 6300 t 23s
+  it  25 lb 25.63996 ub 25.87824 disp 3.1370 cons 7800 t 31s
+  it  30 lb 25.65771 ub 25.80239 disp 3.1367 cons 9300 t 42s
+   genus 4 Opt in [25.6598,25.7540] R = 2.0849 kappa 2.607 shares [0.499, 0.25, 0.25] (46s)
+-- g4tw_adv_021
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 12.05291 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.97018 ub 37.69911 disp 2.6857 cons 1800 t 6s
+  it  10 lb 27.59429 ub 31.87192 disp 3.0567 cons 3300 t 11s
+  it  15 lb 28.12961 ub 30.52463 disp 3.0777 cons 4800 t 17s
+  it  20 lb 28.34172 ub 29.36249 disp 3.1200 cons 6300 t 25s
+  it  25 lb 28.44634 ub 29.04004 disp 3.1276 cons 7800 t 34s
+  it  30 lb 28.49356 ub 28.75684 disp 3.1365 cons 9300 t 44s
+  it  35 lb 28.51152 ub 28.67163 disp 3.1378 cons 10800 t 57s
+   genus 4 Opt in [28.5177,28.6313] R = 2.3178 kappa 2.771 shares [0.436, 0.282, 0.282] (66s)
+-- g4tw_adv_022
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 11.11457 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 25.27425 ub 36.51510 disp 2.7675 cons 1800 t 7s
+  it  10 lb 26.66781 ub 31.48722 disp 3.0162 cons 3300 t 13s
+  it  15 lb 27.13935 ub 28.81719 disp 3.1057 cons 4800 t 19s
+  it  20 lb 27.29707 ub 28.23854 disp 3.1146 cons 6300 t 26s
+  it  25 lb 27.37938 ub 27.79533 disp 3.1315 cons 7800 t 35s
+  it  30 lb 27.41388 ub 27.65787 disp 3.1339 cons 9300 t 43s
+  it  35 lb 27.42933 ub 27.55210 disp 3.1386 cons 10800 t 53s
+   genus 4 Opt in [27.4306,27.5327] R = 2.2289 kappa 2.730 shares [0.455, 0.272, 0.272] (57s)
+-- g4tw_adv_023
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11424
+  it   0 lb 9.69084 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 22.55967 ub 35.45122 disp 2.5495 cons 1800 t 5s
+  it  10 lb 23.73931 ub 27.50841 disp 3.0421 cons 3300 t 11s
+  it  15 lb 24.06163 ub 25.33973 disp 3.1076 cons 4800 t 16s
+  it  20 lb 24.18919 ub 24.94071 disp 3.1156 cons 6300 t 23s
+  it  25 lb 24.24470 ub 24.49365 disp 3.1346 cons 7800 t 31s
+  it  30 lb 24.26197 ub 24.38911 disp 3.1360 cons 9300 t 41s
+   genus 4 Opt in [24.2667,24.3442] R = 1.9708 kappa 2.562 shares [0.524, 0.238, 0.238] (48s)
+   accepted: R -> 1.9708
+-- g4tw_adv_024
+ genus 4 comps 1 branch 12 n 1926 vars 963 edges 11418
+  it   0 lb 10.91031 ub 37.69911 disp 3.1416 cons 300 t 1s
+  it   5 lb 24.86942 ub 36.26820 disp 2.7504 cons 1800 t 6s
+  it  10 lb 26.28708 ub 30.66980 disp 3.0326 cons 3300 t 11s
+  it  15 lb 26.72756 ub 28.49994 disp 3.0958 cons 4800 t 16s
+  it  20 lb 26.91423 ub 27.74434 disp 3.1186 cons 6300 t 23s
+  it  25 lb 26.99293 ub 27.45307 disp 3.1283 cons 7800 t 30s
+  it  30 lb 27.02932 ub 27.28079 disp 3.1348 cons 9300 t 38s
+  it  35 lb 27.04360 ub 27.16555 disp 3.1380 cons 10800 t 49s
+   genus 4 Opt in [27.0455,27.1409] R = 2.1972 kappa 2.710 shares [0.461, 0.269, 0.269] (54s)

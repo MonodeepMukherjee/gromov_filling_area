@@ -1,0 +1,10 @@
+== mode calib level 4 V 2562 F 5120 Tue Dec 22 09:27:27 2026
+-- calibration S^2 (degree 1)
+ genus 0 comps 1 branch 0 n 2562 vars 1281 edges 15360
+  it   0 lb 7.11209 ub 12.56637 disp 3.1416 cons 900 t 2s
+  it   5 lb 11.77016 ub 12.56637 disp 2.9635 cons 5400 t 13s
+  it  10 lb 12.14525 ub 12.56637 disp 3.0778 cons 9900 t 27s
+  it  15 lb 12.24883 ub 12.47884 disp 3.1249 cons 14400 t 44s
+  it  20 lb 12.26971 ub 12.38542 disp 3.1345 cons 18900 t 67s
+  it  25 lb 12.27866 ub 12.33012 disp 3.1388 cons 23400 t 94s
+   S^2: [12.28075, 12.31579]  / 4pi = 0.9801
