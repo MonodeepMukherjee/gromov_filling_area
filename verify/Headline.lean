@@ -47,6 +47,7 @@ import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
 import GromovFillingArea.StabilityOptimal
+import GromovFillingArea.IvanovRiemannianDisk
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -261,6 +262,33 @@ example (A : ℂ → (ℂ →L[ℝ] ℂ))
   IvanovAreaFromPaths.two_pi_le_area_of_paths A hA f hL hb hfn hfan hρ
 
 #print axioms IvanovAreaFromPaths.two_pi_le_area_of_paths
+
+/-- **(4b) Ivanov's sharp bound for Riemannian disks, no cyclic-family or fan hypothesis.**
+`N` is a metric space with a global chart `Φ` from the closed unit disk (`lip`, `inj`, `surj`).
+In the open disk its distance is infinitesimally `‖A z ·‖` for a continuous positive frame `A`
+(so `g = AᵀA`), any two points are joined by a shortest path (assumed, not derived), and the
+boundary circle carries the distance of the circle of length `2π` (`cdist`). Then the
+coordinate area `∫ det A` is at least `2π`. Not covered: topological disks without such a
+chart and metric. Not proved here: `∫ det A` equals the Hausdorff area of `N`. -/
+example {N : Type*} [MetricSpace N] (Φ : ℂ → N) (A : ℂ → (ℂ →L[ℝ] ℂ)) (K : NNReal)
+    (lip : LipschitzOnWith K Φ (closedBall 0 1))
+    (inj : InjOn Φ (closedBall 0 1)) (surj : SurjOn Φ (closedBall 0 1) univ)
+    (posA : ∀ z ∈ ball (0 : ℂ) 1, ∀ u : ℂ, u ≠ 0 → 0 < (A z u * (starRingEnd ℂ) u).re)
+    (contA : ContinuousOn A (ball 0 1))
+    (infinitesimal : ∀ z ∈ ball (0 : ℂ) 1, ∀ ε > 0, ∃ δ > 0,
+      ∀ w₁ ∈ ball z δ, ∀ w₂ ∈ ball z δ,
+        |dist (Φ w₁) (Φ w₂) - ‖A z (w₁ - w₂)‖| ≤ ε * ‖w₁ - w₂‖)
+    (geodesic : ∀ x y : N, ∃ γ : ℝ → N,
+      (∀ s ∈ Icc 0 (dist x y), ∀ t ∈ Icc 0 (dist x y), dist (γ s) (γ t) = |s - t|) ∧
+        γ 0 = x ∧ γ (dist x y) = y)
+    (boundary : ∀ θ φ : ℝ, dist (Φ (Complex.exp (θ * Complex.I)))
+      (Φ (Complex.exp (φ * Complex.I))) = IvanovPeriodic.cdist (θ - φ)) :
+    2 * Real.pi ≤ ∫ z in ball (0 : ℂ) 1,
+      ((A z 1).re * (A z Complex.I).im - (A z Complex.I).re * (A z 1).im) :=
+  IvanovDisk.RiemannianDisk.two_pi_le_area
+    ⟨Φ, A, K, lip, inj, surj, posA, contA, infinitesimal, geodesic, boundary⟩
+
+#print axioms IvanovDisk.RiemannianDisk.two_pi_le_area
 
 /-! ### Finsler metrics and square-celled surfaces, in every genus
 
@@ -1025,6 +1053,8 @@ end Yau
 #check @PuCrofton.conformal_hemisphere_area_ge_two_pi
 #check @PuCrofton.conformal_hemisphere_rigidity
 #check @FourierJordan.clz_hausdorff_bound
+#check @IvanovDisk.RiemannianDisk.two_pi_le_area
+-- Conditional form, with `CyclicFamily` as a hypothesis; (4b) discharges it for Riemannian disks.
 #check @IvanovPolarDisk.two_pi_le_area
 #check @FinslerAreaComparison.busemannArea_ge
 #check @FinslerAreaComparison.massArea_ge

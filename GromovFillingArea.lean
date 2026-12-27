@@ -454,6 +454,11 @@ public import GromovFillingArea.StabilityTilt
 public import GromovFillingArea.StabilityLevel
 public import GromovFillingArea.StabilityOptimal
 public import GromovFillingArea.BoundedCurvatureCollapse
+public import GromovFillingArea.IvanovCyclicHelpers
+public import GromovFillingArea.IvanovCyclicInequalities
+public import GromovFillingArea.IvanovDiskModel
+public import GromovFillingArea.IvanovPolarCoords
+public import GromovFillingArea.IvanovRiemannianDisk
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root

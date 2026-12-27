@@ -151,8 +151,11 @@ checkout:
 3. **A benchmark.** Package the 385 proved modules as statement and proof pairs at several
    difficulties, to evaluate other provers on research-level geometry *outside* the usual
    competition-math distribution.
-4. **The mathematics.** Build the `CyclicFamily` from distance functions. That is the only
-   missing piece in the sharp $2\pi$ disk route (`IvanovPolarDisk.two_pi_le_area`).
+4. **The mathematics.** The `CyclicFamily` is now built from distance functions for disks with a
+   continuous Riemannian metric in a global Lipschitz chart
+   (`IvanovDisk.RiemannianDisk.two_pi_le_area`). Still open in the formalization: the existence
+   of shortest paths (assumed), the equality of the chart integral $\int \det A$ with
+   Hausdorff area, and disks without such a chart.
 
 ---
 

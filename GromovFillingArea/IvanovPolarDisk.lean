@@ -27,10 +27,10 @@ and the inscribed-polygon bound (`IvanovPolygon.sum_det_cyclic_unit_le_two_pi`) 
 * `CyclicFamily.area_bound`: `2π(1 - 2/n) ≤ ∫ ρ`.
 * `two_pi_le_area`: **if cyclic families exist for every `n ≥ 2`, then `2π ≤ ∫ ρ`.**
 
-What is *not* proved here (route F, M4b and M5 of `plans/ivanov_disk_route.md`): that the
-distance functions `fᵢ = d(pᵢ, ·)` of an actual filling, read in a Lipschitz polar chart, form
-a `CyclicFamily` (cyclic order of directions needs a Jordan-curve argument; the chart needs a
-regularity bridge).
+What is *not* proved here: `CyclicFamily` is a hypothesis in this file, and it fails for
+arbitrary `ρ`. For a disk with a continuous Riemannian metric in a global Lipschitz chart, with
+shortest paths assumed to exist (`IvanovDisk.RiemannianDisk`), the family is constructed
+downstream in `IvanovRiemannianDisk`, which imports this file.
 -/
 
 @[expose] public section

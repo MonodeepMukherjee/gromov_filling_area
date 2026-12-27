@@ -111,7 +111,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M6 | **Pu via Crofton: sharp** | $8$ (100%), with stability and rigidity | conformal to the round hemisphere | [`PuCrofton`](GromovFillingArea/PuCrofton.lean), [`ConformalHemisphereFilling`](GromovFillingArea/ConformalHemisphereFilling.lean) `eight_le_muH_of_conformal_hemisphere` |
 | M7 | Planar isodiametric inequality | removes a hypothesis from the $2\pi \to \mu H^2 \ge 8$ bridge | — | [`IsodiametricPlane`](GromovFillingArea/IsodiametricPlane.lean) |
 | M8 | Area-deficit conservation law | exact identity | — | [`CapDeficitIdentity`](GromovFillingArea/CapDeficitIdentity.lean) |
-| M9 | Ivanov route F: sharp $2\pi$ for disks | $2\pi$, assembled | polar disk + cyclic distance families for all $n \ge 2$ | [`IvanovPolarDisk`](GromovFillingArea/IvanovPolarDisk.lean) `two_pi_le_area` |
+| M9 | Ivanov route F: sharp $2\pi$ for Riemannian disks | coordinate area $\ge 2\pi$ | continuous Riemannian metric in a global Lipschitz chart of the closed disk; shortest paths exist; isometric boundary | [`IvanovRiemannianDisk`](GromovFillingArea/IvanovRiemannianDisk.lean) `two_pi_le_area` |
 | M10 | Four-anchor bound for Finsler metrics | $3\pi/2$ of Holmes–Thompson area, conjectured value $2\pi$ (75%) | oriented PL surface of any genus, any reversible Finsler metric; the four distance functions are affine on faces | [`FinslerPLFilling`](GromovFillingArea/FinslerPLFilling.lean) `htArea_ge` |
 | M11 | Discrete filling area of short cycles, **sharp in every genus** | exactly $n(n-1)/2$ squares for the cycle of length $2n$, $n \le 7$ | oriented square-celled surface with bipartite edge graph, no shortcuts | [`SquareHemisphere`](GromovFillingArea/SquareHemisphere.lean) `isLeast_card` |
 | M12 | Blaschke–Santaló in the plane | $\lvert B\rvert\,\lvert B^\circ\rvert \le \pi^2$, sharp | **none**: every planar set | [`PlanarSantalo`](GromovFillingArea/PlanarSantalo.lean) `santalo` |
@@ -353,7 +353,10 @@ restates the headline theorems with every hypothesis visible, and closes each re
 the library theorem. It also `#check`s and `#print axioms` every milestone.
 [`scripts/verify_headline.sh`](scripts/verify_headline.sh) fails the build unless each
 milestone depends only on Lean's three standard axioms. Gaps are stated openly. For example,
-M9 still assumes the `CyclicFamily` input, and M5 assumes an isometric Euclidean embedding and that the boundary loop is a product of squares in π₁.
+M9 no longer assumes a `CyclicFamily`, but it covers only disks with a continuous Riemannian
+metric in a global Lipschitz chart, not all topological disks. It assumes that shortest paths
+exist, and it bounds the chart integral $\int \det A$, whose equality with Hausdorff area is not
+proved. M5 assumes an isometric Euclidean embedding and that the boundary loop is a product of squares in π₁.
 
 ## 4. How the prover fails and recovers
 

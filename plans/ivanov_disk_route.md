@@ -228,3 +228,12 @@ hemisphere computation (step 9) are NOT needed.
   unit-speed decrease of d(pᵢ,·) along them, the local frame-Lipschitz bound, and choosing
   pᵢ = e^{iθᵢ} so `f n i = d(pᵢ,·)` has the circle-distance boundary values (needs the
   isometric-boundary hypothesis of the filling).
+- 2026-12-27: `CyclicFamily` CONSTRUCTED for `IvanovDisk.RiemannianDisk` (`IvanovDiskModel`:
+  continuous Riemannian metric in a global Lipschitz chart, isometric boundary, shortest paths
+  assumed). `IvanovPolarCoords`: Lipschitz bounds, boundary values, directions of shortest paths,
+  integrability. `IvanovCyclicHelpers`: `dir_order_closed` (arcs may touch the circle),
+  `integral_box_eq`. `IvanovCyclicInequalities.cyclic_data`: cyclic order. Assembly in
+  `IvanovRiemannianDisk`: `cyclicFamily`, `two_pi_le_area : 2π ≤ ∫ det A`. `ShortestFan` was
+  bypassed, not constructed: it is too strong (shortest paths may touch the boundary or share a
+  direction). Not proved: existence of shortest paths, `∫ det A` = Hausdorff area, topological
+  disks without such a chart.

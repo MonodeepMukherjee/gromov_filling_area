@@ -1318,3 +1318,12 @@ conditional: constructing the fan for an actual Riemannian disk (shortest paths,
 non-crossing, boundary values from the isometric boundary) is not formalized. The statement
 for Riemannian disks is Ivanov's known theorem, so this is formal infrastructure, not a new
 result.
+
+**Update: the cyclic family is constructed (2026-12-27).** `IvanovDisk.RiemannianDisk.two_pi_le_area`
+(headline (4b)) proves `∫ det A ≥ 2π` for every `RiemannianDisk`: a metric space with a global
+Lipschitz bijective chart from the closed unit disk, a continuous positive frame `A` giving the
+infinitesimal distance in the interior, shortest paths between all points, and boundary isometric
+to the circle of length `2π`. Directions and cyclic order of shortest paths are proved. Existence
+of shortest paths is assumed. The identity of `∫ det A` with `μH[2]` (up to normalization) is not
+formalized, and disks without such a chart are not covered. For Riemannian disks this is Ivanov's
+known theorem, so it is formal infrastructure, not a new result.
