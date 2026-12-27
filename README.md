@@ -127,6 +127,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M22 | Riemannian area of every compact C¹ filling surface: **every genus, orientable or not** | area $\ge \pi^3/6 \approx 5.17$, conjectured $2\pi$ (82%) | the boundary is an isometric circle of length $2\pi$; area is the integral of $\sqrt{\det \mathrm{Gram}}$ over charts | [`RiemannianArea`](GromovFillingArea/RiemannianArea.lean) `pi_cube_div_six_le` |
 | M23 | The constant is attained: the round hemisphere is an isometric filling of the $2\pi$ circle | $\mu_{H^2} = 8$ exactly (area $2\pi$) | none | [`HemisphereArea`](GromovFillingArea/HemisphereArea.lean) `exists_filling_muH_eq_eight` |
 | M24 | Every great circle of the round $SU(2)$ fills with area $\ge 2\pi$: **every genus, no condition on distances** | $8$ (100%) | the round metric makes every great circle keep its distances | [`RoundSurfaceSU2`](GromovFillingArea/RoundSurfaceSU2.lean) `eight_le_muH_of_round_great_circle` |
+| M25 | Rims with shortcuts of factor $\delta$: the relaxed conjecture is **equivalent** to Gromov's, for each single $\delta \in (0, 1]$ | $8\delta^2$ conjectured; $\delta^2\pi^2/2$ proved; Riemannian area $\ge \delta^2\pi^3/6$ | the rim is not a retract | [`DeltaLipschitzFilling`](GromovFillingArea/DeltaLipschitzFilling.lean) `conjecture_iff` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -307,6 +308,14 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   [visualizations/metric_structures](visualizations/metric_structures/README.md).
 
   ![Tilings behind the bound](visualizations/metric_structures/02_tilings.png)
+
+- **δ-Lipschitz fillings: the constant scales exactly like δ².** Let shortcuts save up to a factor δ. The least area is then
+  δ² times the original one, in every genus. So the relaxed problem is exactly as hard, which rules it out as an easier route. It also
+  gives a test without constraints: a surface with area below 2πδ², for its own δ, would refute the conjecture.
+  Lean proves the equivalence for metric spaces ([`DeltaLipschitzFilling`](GromovFillingArea/DeltaLipschitzFilling.lean));
+  the version that keeps the genus is on paper. See [visualizations/delta_lipschitz](visualizations/delta_lipschitz/README.md).
+
+  ![Frilled hemispheres](visualizations/delta_lipschitz/01_ruffled_hemispheres.png)
 
 - **Collapse with bounded curvature (after Cheeger–Gromov): two restrictions on a counterexample.** With geodesic
   boundary, a filling of genus g and curvature at least −(2g − 1) has area at least 2π, by Gauss–Bonnet. A near-minimal

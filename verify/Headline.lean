@@ -41,6 +41,7 @@ import GromovFillingArea.SphericalDisk
 import GromovFillingArea.VertexAngles
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
+import GromovFillingArea.DeltaLipschitzFilling
 import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
@@ -786,6 +787,31 @@ example {ι : Circle2Pi → M} (hinj : Function.Injective ι) {ε : ℝ} (hε : 
 #print axioms MetricStructures.eight_le_sq_mul_muH_of_sphere_map
 #print axioms MetricStructures.mem_range_of_segments
 #print axioms MetricStructures.sum_volume_le_muH
+
+/-! ### `δ`-Lipschitz fillings -/
+
+/-- **The relaxed problem is exactly as hard as Gromov's.** Allow the rim shortcuts by a factor
+`δ ∈ (0, 1]`. Then the conjecture is equivalent to the bound `8 δ²`, for each single `δ`. -/
+example {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+    GromovFillingAreaConjecture ↔
+      ∀ (N : Type) [MetricSpace N] [CompactSpace N] [MeasurableSpace N] [BorelSpace N]
+        (ι : Circle2Pi → N), DeltaLipschitzFilling.IsDeltaFilling δ ι →
+        ENNReal.ofReal (δ ^ 2) * 8 ≤ μH[2] (univ : Set N) :=
+  DeltaLipschitzFilling.conjecture_iff hδ hδ1
+
+/-- **Every `δ`-Lipschitz filling, any compact metric space:** `δ² π² / 2 ≤ μH[2](M)`. -/
+example {ι : Circle2Pi → M} {δ : ℝ} (hδ : 0 < δ) (hup : ∀ a b, dist (ι a) (ι b) ≤ dist a b)
+    (hlo : ∀ a b, δ * dist a b ≤ dist (ι a) (ι b))
+    (hr : ¬ ∃ r : M → Circle2Pi, Continuous r ∧ ∀ y, r (ι y) = y) :
+    ENNReal.ofReal (δ ^ 2 * (Real.pi ^ 2 / 2)) ≤ μH[2] (univ : Set M) :=
+  DeltaLipschitzFilling.pi_sq_div_two_le hδ ⟨hup, hlo, hr⟩
+
+#print axioms DeltaLipschitzFilling.conjecture_iff
+#print axioms DeltaLipschitzFilling.exists_isometricFilling
+#print axioms DeltaLipschitzFilling.exists_isDeltaFilling
+#print axioms DeltaLipschitzFilling.not_conjecture_of_lt
+#print axioms DeltaLipschitzFilling.pi_sq_div_two_le
+#print axioms DeltaLipschitzFilling.pi_cube_div_six_le
 
 /-! ### Stability of the hemisphere, every genus
 
