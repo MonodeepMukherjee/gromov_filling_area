@@ -424,6 +424,7 @@ public import GromovFillingArea.ChartIndependentArea
 public import GromovFillingArea.RiemannianArea
 public import GromovFillingArea.MobiusBandSU2
 public import GromovFillingArea.HemisphereArea
+public import GromovFillingArea.RoundSurfaceSU2
 public import GromovFillingArea.YauClifford
 public import GromovFillingArea.YauLawsonTori
 public import GromovFillingArea.YauTowerMargin

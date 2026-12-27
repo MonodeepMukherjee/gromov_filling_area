@@ -34,6 +34,7 @@ import GromovFillingArea.SU2AreaBound
 import GromovFillingArea.GimbalLock
 import GromovFillingArea.CompactSurfaceSU2
 import GromovFillingArea.HemisphereArea
+import GromovFillingArea.RoundSurfaceSU2
 import GromovFillingArea.CatOneFilling
 import GromovFillingArea.ShortLoop
 import GromovFillingArea.SphericalDisk
@@ -191,6 +192,23 @@ example : (∃ F : IsometricFilling Hemisphere.Hemi,
 #print axioms HemisphereArea.muH_univ_hemi
 #print axioms HemisphereArea.exists_filling_muH_eq_eight
 #print axioms HemisphereArea.le_eight_of_forall_filling
+
+open LeftInvariantSU2 LeftInvariantSU2.SU2 SU2Filling in
+open scoped Manifold Bundle in
+/-- **(0h) Every great circle of the round `SU(2)`, every genus, orientable or not:** a compact
+surface filling it, mapped without a distance condition, has area at least `2π`. -/
+example {M : Type} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
+    [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+      (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] {ι : Circle2Pi → M} (hι : Isometry ι)
+    (hbd : (𝓡∂ 2).boundary M = range ι) {x : Round} {u : V3} (hu : ‖u‖ = 1) {f : M → Round}
+    (hf : LipschitzWith 1 f) (hbdf : ∀ θ, f (ι θ) = greatCircle x hu θ) :
+    (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) :=
+  RoundSurfaceSU2.eight_le_muH_of_round_great_circle hι hbd hu hf hbdf
+
+#print axioms RoundSurfaceSU2.eight_le_muH_of_round_great_circle
 
 /-- **(1) Every isometric filling:** `π²/2 ≤ μH[2](M)`. -/
 example (F : IsometricFilling M) :
