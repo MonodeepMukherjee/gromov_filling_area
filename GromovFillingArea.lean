@@ -439,6 +439,7 @@ public import GromovFillingArea.SphericalDisk
 public import GromovFillingArea.VertexAngles
 public import GromovFillingArea.MetricStructures
 public import GromovFillingArea.DeltaLipschitzFilling
+public import GromovFillingArea.DeltaSurfaceBound
 public import GromovFillingArea.StabilityChart
 public import GromovFillingArea.StabilityTile
 public import GromovFillingArea.RiemannianPairArea

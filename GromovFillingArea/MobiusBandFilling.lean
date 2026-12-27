@@ -511,7 +511,7 @@ theorem isometry_rim : Isometry rim := by
 
 /-- **The boundary of the Möbius band is not a retract.** -/
 theorem no_retraction : ¬ ∃ r : Band → Circle2Pi, Continuous r ∧ ∀ θ, r (rim θ) = θ :=
-  CompactSurface.no_retraction isometry_rim boundary_eq
+  CompactSurface.no_retraction isometry_rim.rimBiLip boundary_eq
 
 /-- **The flat Möbius band is an isometric filling of the circle of length `2π`.** -/
 def filling : IsometricFilling Band := CompactSurface.isometricFilling isometry_rim boundary_eq

@@ -40,7 +40,7 @@ theorem eight_le_muH_of_round_great_circle (hι : Isometry ι) (hbd : (𝓡∂ 2
     (hbdf : ∀ θ, f (ι θ) = greatCircle x hu θ) :
     (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) := by
   refine (eight_le_muH_range_round hu hf.continuous ι hbdf
-    (CompactSurface.no_retraction hι hbd)).trans ?_
+    (CompactSurface.no_retraction hι.rimBiLip hbd)).trans ?_
   rw [← image_univ]
   simpa using hf.hausdorffMeasure_image_le (d := 2) zero_le_two univ
 

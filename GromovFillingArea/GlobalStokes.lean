@@ -11,9 +11,9 @@ public import GromovFillingArea.GluingTools
 /-!
 # Stokes' theorem on a compact orientable surface
 
-`M` is a compact orientable `C¹` Riemannian surface of finite area whose boundary is an isometric
-circle `ι`. `global_stokes` gives a Lipschitz partition of unity `ρ` subordinate to charts, signs
-`σ` of the charts and one global sign `ε` with
+`M` is a compact orientable `C¹` Riemannian surface of finite area whose boundary is a
+bi-Lipschitz circle `ι`. `global_stokes` gives a Lipschitz partition of unity `ρ` subordinate to
+charts, signs `σ` of the charts and one global sign `ε` with
 
   `∑ z, σ z * ∫ (ρ z ∘ ψ z) * det (∇(f ∘ ψ z), ∇(g ∘ ψ z)) = ε * ∮ f dg`
 
@@ -32,7 +32,7 @@ section Circle
 
 variable {M : Type*} [MetricSpace M] {ι : Circle2Pi → M}
 
-theorem circ_integrable (hι : Isometry ι) {f g : M → ℝ} (hf : Continuous f) (hg : Lip g) :
+theorem circ_integrable (hι : RimBiLip ι) {f g : M → ℝ} (hf : Continuous f) (hg : Lip g) :
     IntervalIntegrable (fun t => f (bpt ι t) * deriv (fun t => g (bpt ι t)) t) volume 0
       (2 * Real.pi) := by
   obtain ⟨K, hK⟩ := hg
@@ -44,7 +44,7 @@ theorem circ_integrable (hι : Isometry ι) {f g : M → ℝ} (hf : Continuous f
     refine (norm_deriv_le_of_lipschitz hgL).trans (le_abs_self _)
   exact h1.continuousOn_mul (hf.comp hb.continuous).continuousOn
 
-theorem circ_sum (hι : Isometry ι) (t : Finset M) (c : M → ℝ) {F : M → M → ℝ} {g : M → ℝ}
+theorem circ_sum (hι : RimBiLip ι) (t : Finset M) (c : M → ℝ) {F : M → M → ℝ} {g : M → ℝ}
     (hF : ∀ z, Continuous (F z)) (hg : Lip g) :
     ∑ z ∈ t, c z * circ ι (F z) g = circ ι (fun y => ∑ z ∈ t, c z * F z y) g := by
   unfold circ
@@ -91,7 +91,7 @@ theorem ae_chartJac_partition (z : M) {f : M → ℝ} (g : M → ℝ) (hf : Lip 
 
 /-- **Stokes' theorem on a compact orientable surface of finite area.** -/
 theorem global_stokes (hor : IsOrientable M) (hfin : μH[2] (univ : Set M) ≠ ⊤)
-    {ι : Circle2Pi → M} (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
+    {ι : Circle2Pi → M} (hι : RimBiLip ι) (hbd : (𝓡∂ 2).boundary M = range ι) :
     ∃ (t : Finset M) (ρ : M → M → ℝ) (σ : M → ℝ) (ε : ℝ), (ε = 1 ∨ ε = -1) ∧
       (∀ z, σ z = 1 ∨ σ z = -1) ∧ (∀ z, Lip (ρ z)) ∧ (∀ z y, 0 ≤ ρ z y) ∧
       (∀ y, ∑ z ∈ t, ρ z y = 1) ∧ ∀ f g : M → ℝ, Lip f → Lip g →

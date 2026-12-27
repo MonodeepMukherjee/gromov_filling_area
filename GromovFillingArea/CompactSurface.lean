@@ -620,16 +620,19 @@ theorem total_eq_zero {f : M → M → ℝ} {g : M → ℝ} (hf : Twisted f) (hg
   exact key T A hA h0 ((subset_univ A).trans hT)
 
 /-- **The boundary of a compact surface is not a retract.** The surface may be non-orientable and
-may have any genus. It carries a continuous Riemannian metric, and its boundary is an isometric
-copy of the circle of length `2π`. -/
-theorem no_retraction {ι : Circle2Pi → M} (hι : Isometry ι)
+may have any genus. It carries a continuous Riemannian metric, and its boundary is a
+bi-Lipschitz copy of the circle of length `2π`. -/
+theorem no_retraction {ι : Circle2Pi → M} (hι : RimBiLip ι)
     (hbd : (𝓡∂ 2).boundary M = range ι) :
     ¬ ∃ r : M → Circle2Pi, Continuous r ∧ ∀ θ, r (ι θ) = θ := by
   rintro ⟨r, hr, hrι⟩
   obtain ⟨D⟩ := exists_stokesCover hι hbd
-  have hs : LipschitzOnWith 1 r (range ι) := by
+  obtain ⟨K, hK⟩ := hι.anti
+  have hs : LipschitzOnWith K r (range ι) := by
+    refine LipschitzOnWith.of_dist_le_mul ?_
     rintro _ ⟨θ, rfl⟩ _ ⟨φ, rfl⟩
-    rw [hrι, hrι, hι.edist_eq, ENNReal.coe_one, one_mul]
+    rw [hrι, hrι]
+    exact hK θ φ
   obtain ⟨F, G, hF, hG, hFG, hFs, hGs⟩ := OrientableSurface.exists_lip_circle_map hr hs
   have hFι : ∀ t : ℝ, F (bpt ι t) = Real.cos t := fun t => by
     rw [bpt, hFs _ ⟨_, rfl⟩, hrι]
@@ -681,7 +684,7 @@ theorem no_retraction {ι : Circle2Pi → M} (hι : Isometry ι)
     rw [← hbS z u hz]
     exact sign_mul_sect D hι ha0 z hz
   obtain ⟨δ₁, hδ₁, hbδ⟩ : ∃ δ₁ > 0, ∀ u, δ₁ ≤ |U (bpt ι u) (bpt ι u)| := by
-    have hKc : IsCompact (range ι) := isCompact_range hι.continuous
+    have hKc : IsCompact (range ι) := isCompact_range hι.lipschitz.continuous
     obtain ⟨p, ⟨θ, hθ⟩, hmin⟩ := hKc.exists_isMinOn (range_nonempty ι)
       (continuous_diag hU).continuousOn
     obtain ⟨v, hv⟩ := hbpt θ
@@ -757,7 +760,7 @@ def isometricFilling {ι : Circle2Pi → M} (hι : Isometry ι) (hbd : (𝓡∂ 
   isometry_ι := hι
   is_orientable_surface := True
   valid_topology := trivial
-  no_boundary_retraction := no_retraction hι hbd
+  no_boundary_retraction := no_retraction hι.rimBiLip hbd
 
 end Surface
 

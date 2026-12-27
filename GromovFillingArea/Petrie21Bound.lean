@@ -62,29 +62,33 @@ variable {M : Type*} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
 
 variable [CompactSpace M]
 
-omit [MeasurableSpace M] [BorelSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]
-  [IsManifold (𝓡∂ 2) 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-  [IsContinuousRiemannianBundle Pl (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-  [IsRiemannianManifold (𝓡∂ 2) M] [CompactSpace M] in
-theorem lip_ramp {ι : Circle2Pi → M} (hι : Isometry ι) (a : ℤ) {i : ℕ} (hi : i < 21) :
-    Lip fun y => clampc a (anchor ι i y) :=
-  ⟨_, (lipschitz_clampc a).comp ((anchors_anchor hι).lip i hi)⟩
-
-/-- **Filling area of the circle, `6.0289`, any genus.** -/
-theorem filling_area_ge (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Isometry ι)
-    (hbd : (𝓡∂ 2).boundary M = range ι) :
-    ENNReal.ofReal (4 / Real.pi * 6.0289) ≤ μH[2] (univ : Set M) := by
+/-- **Filling area from a rim-repairing map, any genus.** The rim of `M` may have shortcuts. If an
+`L`-Lipschitz map `P` into some metric space makes the rim an isometric circle, the area of `M` is
+at least `6.0289 / L²`: the boundary distance functions of the target, read through `P`, are the
+anchors of the calibration, and their rim values are the exact ones. -/
+theorem filling_area_ge_of_map (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : RimBiLip ι)
+    (hbd : (𝓡∂ 2).boundary M = range ι) {N : Type*} [MetricSpace N] {P : M → N} {L : ℝ≥0}
+    (hL : 0 < L) (hP : LipschitzWith L P) (hPι : Isometry (P ∘ ι)) :
+    ENNReal.ofReal (4 / Real.pi * 6.0289) ≤
+      ENNReal.ofReal ((L : ℝ) ^ 2) * μH[2] (univ : Set M) := by
+  have hL0 : (0 : ℝ) < L := NNReal.coe_pos.2 hL
+  set u : ℕ → M → ℝ := fun k x => anchor (P ∘ ι) k (P x) with hu
+  have hA : Petrie21Calib.Anchors u (Real.toNNReal (21 / Real.pi) * L) := by
+    have h := anchors_anchor hPι
+    exact ⟨fun i hi => (h.lip i hi).comp hP, fun i hi y => h.range i hi _,
+      fun i hi y => h.step i hi _, fun y => h.close _⟩
   have hπ := Real.pi_pos
   rcases eq_or_ne (μH[2] (univ : Set M)) ⊤ with htop | hfin
-  · rw [htop]
+  · rw [htop, ENNReal.mul_top (ENNReal.ofReal_pos.2 (by positivity)).ne']
     exact le_top
   obtain ⟨t, ρ, σ, ε, hε, hσ, hρL, hρ0, hρ1, hst⟩ := global_stokes hor hfin hι hbd
-  set c : ℝ := 1048731 * (21 / Real.pi) ^ 2 with hc
+  set c : ℝ := 1048731 * (21 / Real.pi * L) ^ 2 with hc
   have hc0 : 0 < c := by positivity
   set Φ : M → Pl → ℝ := fun z =>
-    calForm fun i v => anchor ι i ((extChartAt (𝓡∂ 2) z).symm v) with hΦ
-  set R : ℕ → ℕ → M → ℝ := fun i a y => clampc ((a : ℤ) - 11) (anchor ι i y) with hR
-  have hRL : ∀ i < 21, ∀ a, Lip (R i a) := fun i hi a => lip_ramp hι _ hi
+    calForm fun i v => u i ((extChartAt (𝓡∂ 2) z).symm v) with hΦ
+  set R : ℕ → ℕ → M → ℝ := fun i a y => clampc ((a : ℤ) - 11) (u i y) with hR
+  have hRL : ∀ i < 21, ∀ a, Lip (R i a) := fun i hi a =>
+    ⟨_, (lipschitz_clampc _).comp (hA.lip i hi)⟩
   have hmem : ∀ p ∈ idx, p.1 < 21 ∧ p.2.1 < 21 := fun p hp => by
     simp only [idx, Finset.mem_product, Finset.mem_range] at hp
     exact ⟨hp.1, hp.2.1⟩
@@ -110,10 +114,10 @@ theorem filling_area_ge (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Iso
         obtain ⟨K', hK'⟩ := hRL _ (hmem p hp).2 p.2.2.2
         obtain ⟨B, -, hB⟩ := bounded_of_continuous (hρL z).continuous
         exact (integrableOn_chartJac hfin z hK hK' (hρL z).continuous hB).const_mul _
-    have h3 := anchor_boundary_total hι
+    have h3 := anchor_boundary_total hPι
     rw [sum_idx fun i j a b => ∫ t in (0 : ℝ)..2 * Real.pi,
-      clampc ((a : ℤ) - 11) (anchor ι i (bpt ι t)) *
-        deriv (fun t => clampc ((b : ℤ) - 11) (anchor ι j (bpt ι t))) t] at h3
+      clampc ((a : ℤ) - 11) (anchor (P ∘ ι) i (bpt (P ∘ ι) t)) *
+        deriv (fun t => clampc ((b : ℤ) - 11) (anchor (P ∘ ι) j (bpt (P ∘ ι) t))) t] at h3
     rw [← h3, Finset.mul_sum]
     simp only [h1, Finset.mul_sum]
     rw [Finset.sum_comm]
@@ -139,9 +143,9 @@ theorem filling_area_ge (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Iso
     refine le_trans ?_ (mul_le_mul_right (TorusBound.lintegral_weight_le z (hρL z).continuous) _)
     rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     refine lintegral_mono_ae ((ae_restrict_iff' isOpen_interior.measurableSet).2 ?_)
-    filter_upwards [ae_abs_calForm_le z (anchors_anchor hι)] with x hx hxd
+    filter_upwards [ae_abs_calForm_le z hA] with x hx hxd
     have h2 := hx hxd
-    rw [Real.coe_toNNReal _ (by positivity)] at h2
+    rw [NNReal.coe_mul, Real.coe_toNNReal _ (by positivity)] at h2
     rw [← ofReal_norm, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (hρ0 _ _),
       ← ENNReal.ofReal_mul (hρ0 _ _), ← ENNReal.ofReal_mul hc0.le]
     refine ENNReal.ofReal_le_ofReal ?_
@@ -173,21 +177,28 @@ theorem filling_area_ge (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Iso
   have hm0 : 0 ≤ m := ENNReal.toReal_nonneg
   rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul hc0.le,
     ENNReal.ofReal_le_ofReal_iff (by positivity), obj8_eq] at hmain
+  rw [← ENNReal.ofReal_mul (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
   have hnum := area_numeric
-  have h5 : (Real.pi / 21) ^ 2 * (282514953 / 1048731) ≤ Real.pi / 4 * m := by
+  have h5 : (Real.pi / 21) ^ 2 * (282514953 / 1048731) ≤ Real.pi / 4 * (L ^ 2 * m) := by
     have h6 : (282514953 : ℝ) ≤ c * (Real.pi / 4 * m) := by
       push_cast at hmain
       linarith
     calc (Real.pi / 21) ^ 2 * (282514953 / 1048731)
         ≤ (Real.pi / 21) ^ 2 * (c * (Real.pi / 4 * m) / 1048731) := by gcongr
-      _ = Real.pi / 4 * m := by
+      _ = Real.pi / 4 * (L ^ 2 * m) := by
           rw [hc]
           field_simp
-  calc 4 / Real.pi * 6.0289 ≤ 4 / Real.pi * (Real.pi / 4 * m) := by
+  calc 4 / Real.pi * 6.0289 ≤ 4 / Real.pi * (Real.pi / 4 * (L ^ 2 * m)) := by
         gcongr
         exact hnum.trans h5
-    _ = m := by field_simp
+    _ = L ^ 2 * m := by field_simp
+
+/-- **Filling area of the circle, `6.0289`, any genus.** -/
+theorem filling_area_ge (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Isometry ι)
+    (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (4 / Real.pi * 6.0289) ≤ μH[2] (univ : Set M) := by
+  simpa using filling_area_ge_of_map hor hι.rimBiLip hbd one_pos LipschitzWith.id hι
 
 end Metric
 

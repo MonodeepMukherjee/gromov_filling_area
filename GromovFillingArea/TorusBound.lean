@@ -129,7 +129,7 @@ theorem filling_area_ge (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Iso
   rcases eq_or_ne (μH[2] (univ : Set M)) ⊤ with htop | hfin
   · rw [htop]
     exact le_top
-  obtain ⟨t, ρ, σ, ε, hε, hσ, hρL, hρ0, hρ1, hst⟩ := global_stokes hor hfin hι hbd
+  obtain ⟨t, ρ, σ, ε, hε, hσ, hρL, hρ0, hρ1, hst⟩ := global_stokes hor hfin hι.rimBiLip hbd
   set c : ℝ := 1048578 * (12 / Real.pi) ^ 2 with hc
   have hc0 : 0 < c := by positivity
   set Φ : M → Pl → ℝ := fun z =>

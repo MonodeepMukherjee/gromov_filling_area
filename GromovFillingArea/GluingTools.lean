@@ -162,7 +162,7 @@ section Circle
 variable {M : Type*} [MetricSpace M] {ι : Circle2Pi → M}
 
 /-- **The boundary weight is constant.** -/
-theorem eq_of_circ_eq_zero (hι : Isometry ι) {S : M → ℝ} (hS : Lip S)
+theorem eq_of_circ_eq_zero (hι : RimBiLip ι) {S : M → ℝ} (hS : Lip S)
     (h0 : ∀ g : M → ℝ, Lip g → circ ι S g = 0) :
     ∀ t ∈ Icc (0 : ℝ) (2 * Real.pi), S (bpt ι t) = S (bpt ι 0) := by
   have hπ := Real.pi_pos
@@ -198,10 +198,10 @@ theorem eq_of_circ_eq_zero (hι : Isometry ι) {S : M → ℝ} (hS : Lip S)
     have hbd : ∀ t, |φ t - m| ≤ K * (2 * Real.pi) + |φ 0 - m| := by
       intro t
       have h1 : dist (bpt ι t) (bpt ι 0) ≤ 2 * Real.pi := by
-        have h2 : dist (bpt ι t) (bpt ι 0) = ‖((t : ℝ) : Circle2Pi)‖ := by
-          rw [bpt, bpt, hι.dist_eq, AddCircle.coe_zero, dist_zero_right]
-        rw [h2]
-        refine (AddCircle.norm_le_half_period (2 * Real.pi) h2π.ne').trans ?_
+        have h2 : dist (bpt ι t) (bpt ι 0) ≤ ‖((t : ℝ) : Circle2Pi)‖ := by
+          refine (hι.le_dist _ _).trans ?_
+          rw [AddCircle.coe_zero, dist_zero_right]
+        refine h2.trans ((AddCircle.norm_le_half_period (2 * Real.pi) h2π.ne').trans ?_)
         rw [abs_of_pos h2π]
         linarith
       have h3 := hK (bpt ι t) (bpt ι 0)
@@ -226,17 +226,20 @@ theorem eq_of_circ_eq_zero (hι : Isometry ι) {S : M → ℝ} (hS : Lip S)
     have : s = t + n • (2 * Real.pi) := by rw [hn]; ring
     rw [this]
     exact hγp.zsmul n t
+  obtain ⟨K₁, hK₁⟩ := hι.anti
   have hrep : ∀ x ∈ range ι, ∃ t, bpt ι t = x := fun x hx =>
-    let ⟨t, ht, _⟩ := exists_param_near hι 0 hx
+    let ⟨t, ht, _⟩ := exists_param_near hK₁ 0 hx
     ⟨t, ht⟩
   choose! a ha using hrep
-  have hLa : LipschitzOnWith B (fun x => γ (a x)) (range ι) := by
+  have hLa : LipschitzOnWith (B * K₁) (fun x => γ (a x)) (range ι) := by
     refine LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_
-    obtain ⟨t, ht, hd⟩ := exists_param_near hι (a x) hy
+    obtain ⟨t, ht, hd⟩ := exists_param_near hK₁ (a x) hy
     have h1 : γ (a y) = γ t := hγbpt _ _ (by rw [ha y hy, ht])
     rw [h1, dist_comm x y]
-    refine (hB.dist_le_mul (a x) t).trans_eq ?_
-    rw [Real.dist_eq, abs_sub_comm, hd, ha x hx]
+    refine (hB.dist_le_mul (a x) t).trans ?_
+    rw [ha x hx] at hd
+    rw [Real.dist_eq, abs_sub_comm, NNReal.coe_mul, mul_assoc]
+    exact mul_le_mul_of_nonneg_left hd B.coe_nonneg
   obtain ⟨g, hg, hge⟩ := hLa.extend_real
   have hgγ : (fun t => g (bpt ι t)) = γ := by
     funext t
@@ -244,7 +247,7 @@ theorem eq_of_circ_eq_zero (hι : Isometry ι) {S : M → ℝ} (hS : Lip S)
     rw [← hge hmem]
     exact hγbpt _ _ (ha _ hmem)
   -- the variance of `S` vanishes
-  have hz := h0 g ⟨B, hg⟩
+  have hz := h0 g ⟨_, hg⟩
   have hsq : ∫ t in (0 : ℝ)..2 * Real.pi, (φ t - m) ^ 2 = 0 := by
     have h1 : ∫ t in (0 : ℝ)..2 * Real.pi, φ t * (φ t - m) = 0 := by
       rw [circ, hgγ] at hz

@@ -93,10 +93,10 @@ theorem lipschitzWith_lift {F : ℝ → ℝ} (hF : Function.Periodic F (2 * Real
   change dist (F t) (F (t + s)) ≤ 1 * dist (t : Circle2Pi) ((t + s : ℝ) : Circle2Pi)
   rwa [h1]
 
-/-- A continuous map `r` to the circle that is `1`-Lipschitz on `s` can be replaced by a Lipschitz
+/-- A continuous map `r` to the circle that is Lipschitz on `s` can be replaced by a Lipschitz
 map `(F, G)` to the unit circle with the same values on `s`. -/
 theorem exists_lip_circle_map {r : M → Circle2Pi} (hr : Continuous r) {s : Set M}
-    (hs : LipschitzOnWith 1 r s) :
+    {K : ℝ≥0} (hs : LipschitzOnWith K r s) :
     ∃ F G : M → ℝ, Lip F ∧ Lip G ∧ (∀ x, F x ^ 2 + G x ^ 2 = 1) ∧
       (∀ x ∈ s, F x = Real.cos_periodic.lift (r x)) ∧
       ∀ x ∈ s, G x = Real.sin_periodic.lift (r x) := by
@@ -224,7 +224,8 @@ theorem no_retraction (hor : IsOrientable M) {ι : Circle2Pi → M} (hι : Isome
     (hbd : (𝓡∂ 2).boundary M = range ι) :
     ¬ ∃ r : M → Circle2Pi, Continuous r ∧ ∀ θ, r (ι θ) = θ := by
   rintro ⟨r, hr, hrι⟩
-  obtain ⟨t, ρ, σ, ε, hε, -, -, -, -, hst⟩ := GlobalStokes.global_stokes hor muH_univ_ne_top hι hbd
+  obtain ⟨t, ρ, σ, ε, hε, -, -, -, -, hst⟩ := GlobalStokes.global_stokes hor muH_univ_ne_top
+    hι.rimBiLip hbd
   have hs : LipschitzOnWith 1 r (range ι) := by
     rintro _ ⟨θ, rfl⟩ _ ⟨φ, rfl⟩
     rw [hrι, hrι, hι.edist_eq, ENNReal.coe_one, one_mul]

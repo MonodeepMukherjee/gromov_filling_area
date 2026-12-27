@@ -41,7 +41,7 @@ theorem eight_le_muH_of_great_circle (hι : Isometry ι) (hbd : (𝓡∂ 2).boun
     (hd : ∀ θ φ, dist θ φ ≤ dist (f (ι θ)) (f (ι φ))) :
     (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) := by
   refine (eight_le_muH_range_of_great_circle h₁ h₂ h hc hd hf.continuous ι (fun _ => rfl)
-    (CompactSurface.no_retraction hι hbd)).trans ?_
+    (CompactSurface.no_retraction hι.rimBiLip hbd)).trans ?_
   rw [← image_univ]
   simpa using hf.hausdorffMeasure_image_le (d := 2) zero_le_two univ
 
@@ -55,7 +55,7 @@ theorem ofReal_min_le_muH (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = ra
     ENNReal.ofReal (8 * min (l 0 * l 1) (min (l 0 * l 2) (l 1 * l 2))) ≤
       μH[2] (univ : Set M) :=
   ofReal_le_muH_of_lipschitz min_mul_norm_cross_le h₁ h₂ h hf ι hc
-    (CompactSurface.no_retraction hι hbd)
+    (CompactSurface.no_retraction hι.rimBiLip hbd)
 
 /-- **Gromov's bound for `l i * l j ≥ 1`, orientable or not.** The great circle may have shortcuts
 in `SU(2)`. -/
@@ -66,7 +66,7 @@ theorem eight_le_muH (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range �
     (8 : ℝ≥0∞) ≤ μH[2] (univ : Set M) := by
   simpa using ofReal_le_muH_of_lipschitz
     ((forall_mul_norm_cross_le_squash_iff zero_le_one).2 hl1) h₁ h₂ h hf ι hc
-    (CompactSurface.no_retraction hι hbd)
+    (CompactSurface.no_retraction hι.rimBiLip hbd)
 
 variable {β₀ : ℝ}
 
@@ -77,7 +77,7 @@ theorem crosses_gimbal_lock (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = 
     (hc : ∀ t : ℝ, f (ι (t : Circle2Pi)) = euler (2 * t) β₀ 0) :
     (∃ s α γ, f s = euler α 0 γ) ∧ ∃ s α γ, f s = euler α Real.pi γ :=
   GimbalLock.crosses_gimbal_lock hf (fun t => by rw [hc, GimbalLock.val_euler_two_mul])
-    (CompactSurface.no_retraction hι hbd)
+    (CompactSurface.no_retraction hι.rimBiLip hbd)
 
 /-- **No Euler chart covers a filling, orientable or not,** whatever the axes. -/
 theorem not_range_subset_image_euler (hι : Isometry ι) (hbd : (𝓡∂ 2).boundary M = range ι)
@@ -88,7 +88,7 @@ theorem not_range_subset_image_euler (hι : Isometry ι) (hbd : (𝓡∂ 2).boun
     ¬ range f ⊆ (fun a : ℝ × ℝ × ℝ => p * euler a.1 a.2.1 a.2.2 * q) '' U :=
   GimbalLock.not_range_subset_image_euler p q hf
     (fun t => by rw [hc, GimbalLock.val_euler_two_mul])
-    (CompactSurface.no_retraction hι hbd) hU hinj
+    (CompactSurface.no_retraction hι.rimBiLip hbd) hU hinj
 
 end CompactSurfaceSU2
 

@@ -291,7 +291,7 @@ theorem chartJac_eq_zero {z : M} (f g : M → ℝ) (w : M) {x : Pl} (hx : x ∈ 
 
 /-- **The boundary orientation.** Where two charts meet at the boundary, the sign of the coordinate
 change is the product of the two boundary signs. -/
-theorem sign_boundary (hι : Isometry ι) {z z' : M} {u : ℝ} (h : bpt ι u ∈ D.V z)
+theorem sign_boundary (hι : RimBiLip ι) {z z' : M} {u : ℝ} (h : bpt ι u ∈ D.V z)
     (h' : bpt ι u ∈ D.V z') : D.s z * sg z z' (bpt ι u) = D.s z' := by
   set y := bpt ι u with hy
   set c := sg z z' y with hc
@@ -407,7 +407,7 @@ noncomputable def total (f : M → M → ℝ) (g : M → ℝ) (A : Set M) : ℝ 
 
 omit [MeasurableSpace M] [BorelSpace M] [IsManifold (𝓡∂ 2) 1 M] in
 /-- **Stokes' theorem for twisted functions.** -/
-theorem total_univ (hι : Isometry ι) (hf : Twisted f) (hg : Lip g) {w : M → ℝ}
+theorem total_univ (hι : RimBiLip ι) (hf : Twisted f) (hg : Lip g) {w : M → ℝ}
     (hw : ∀ z u, bpt ι u ∈ D.V z → D.s z * f z (bpt ι u) = w (bpt ι u)) :
     D.total f g univ = circ ι w g := by
   have h1 : ∀ z, ∫ x in pull z univ, chartJac z (fun y => D.ρ z y * f z y) g x =
@@ -529,7 +529,7 @@ omit [MeasurableSpace M] [BorelSpace M] in
 /-- Every compact surface whose boundary is an isometric circle has a `StokesCover`. -/
 theorem exists_stokesCover [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle Pl (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
-    [IsRiemannianManifold (𝓡∂ 2) M] {ι : Circle2Pi → M} (hι : Isometry ι)
+    [IsRiemannianManifold (𝓡∂ 2) M] {ι : Circle2Pi → M} (hι : RimBiLip ι)
     (hbd : (𝓡∂ 2).boundary M = range ι) : Nonempty (StokesCover ι) := by
   choose V hVo hzV hVs s hs hst using exists_chart_stokes hι hbd
   obtain ⟨t, ρ, -, hρL, hρ0, hρ1, hρC, -⟩ := exists_partition hVo hzV (bpt ι 0)

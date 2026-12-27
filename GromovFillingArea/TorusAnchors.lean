@@ -36,9 +36,32 @@ noncomputable def anchor (ι : Circle2Pi → M) (k : ℕ) (x : M) : ℝ :=
   6 / Real.pi *
     (dist x (bpt ι (k * (Real.pi / 12))) - dist x (bpt ι (k * (Real.pi / 12) + Real.pi)))
 
-theorem dist_bpt_le {ι : Circle2Pi → M} (hι : Isometry ι) (s t : ℝ) :
+/-- The rim `ι` is not longer than the circle of length `2π`, and its distances in `M` are at
+least a fixed fraction of those in the circle. An isometric rim is the special case `K = 1`; a
+`δ`-Lipschitz filling has `K = δ⁻¹`. -/
+structure RimBiLip (ι : Circle2Pi → M) : Prop where
+  /-- The rim is not longer than the circle. -/
+  le_dist : ∀ a b, dist (ι a) (ι b) ≤ dist a b
+  /-- Shortcuts save at most a fixed factor. -/
+  anti : ∃ K : ℝ≥0, ∀ a b, dist a b ≤ K * dist (ι a) (ι b)
+
+theorem _root_.Isometry.rimBiLip {ι : Circle2Pi → M} (hι : Isometry ι) : RimBiLip ι :=
+  ⟨fun a b => (hι.dist_eq a b).le, 1, fun a b => by rw [hι.dist_eq, NNReal.coe_one, one_mul]⟩
+
+theorem RimBiLip.lipschitz {ι : Circle2Pi → M} (hι : RimBiLip ι) : LipschitzWith 1 ι :=
+  LipschitzWith.of_dist_le_mul fun a b => by simpa using hι.le_dist a b
+
+theorem RimBiLip.injective {ι : Circle2Pi → M} (hι : RimBiLip ι) : Function.Injective ι := by
+  obtain ⟨K, hK⟩ := hι.anti
+  intro a b hab
+  have h := hK a b
+  rw [hab, dist_self, mul_zero] at h
+  exact dist_le_zero.1 h
+
+theorem dist_bpt_le {ι : Circle2Pi → M} (hι : RimBiLip ι) (s t : ℝ) :
     dist (bpt ι s) (bpt ι t) ≤ |s - t| := by
-  rw [bpt, bpt, hι.dist_eq, dist_eq_norm, ← AddCircle.coe_sub]
+  refine (hι.le_dist _ _).trans ?_
+  rw [dist_eq_norm, ← AddCircle.coe_sub]
   exact QuotientAddGroup.norm_mk_le_norm
 
 theorem abs_dist_sub_le' (x p q : M) : |dist x p - dist x q| ≤ dist p q := by
@@ -56,7 +79,7 @@ theorem anchors_anchor {ι : Circle2Pi → M} (hι : Isometry ι) :
   have h6 : 0 < 6 / Real.pi := by positivity
   have h12 : |Real.pi / 12| = Real.pi / 12 := abs_of_pos (by positivity)
   have hnear : ∀ (x : M) (s t : ℝ), |dist x (bpt ι s) - dist x (bpt ι t)| ≤ |s - t| :=
-    fun x s t => (abs_dist_sub_le' _ _ _).trans (dist_bpt_le hι s t)
+    fun x s t => (abs_dist_sub_le' _ _ _).trans (dist_bpt_le hι.rimBiLip s t)
   refine ⟨fun k _ => ?_, fun k _ x => ?_, fun k _ x => ?_, fun x => ?_⟩
   · refine LipschitzWith.of_dist_le_mul fun x y => ?_
     rw [Real.coe_toNNReal _ (by positivity), Real.dist_eq, anchor, anchor, ← mul_sub, abs_mul,

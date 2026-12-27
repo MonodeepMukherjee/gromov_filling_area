@@ -91,13 +91,14 @@ variable {M : Type*} [MetricSpace M]
   [IsRiemannianManifold (𝓡∂ 2) M]
 
 /-- **Stokes' theorem near a point.** -/
-theorem exists_chart_stokes {ι : Circle2Pi → M} (hι : Isometry ι)
+theorem exists_chart_stokes {ι : Circle2Pi → M} (hι : RimBiLip ι)
     (hbd : (𝓡∂ 2).boundary M = range ι) (z₀ : M) :
     ∃ V : Set M, IsOpen V ∧ z₀ ∈ V ∧ V ⊆ (extChartAt (𝓡∂ 2) z₀).source ∧
       ∃ s : ℝ, (s = 1 ∨ s = -1) ∧ ∀ (f g : M → ℝ) (Kf Kg : ℝ≥0), LipschitzWith Kf f →
         LipschitzWith Kg g → (∀ x ∉ V, f x = 0) →
         ∫ x in interior (extChartAt (𝓡∂ 2) z₀).target, chartJac z₀ f g x = s * circ ι f g := by
   have hπ := Real.pi_pos
+  obtain ⟨K, hK⟩ := hι.anti
   set φ := extChartAt (𝓡∂ 2) z₀ with hφ
   set ψ := φ.symm with hψ
   set p : Pl := φ z₀ with hp
@@ -109,22 +110,23 @@ theorem exists_chart_stokes {ι : Circle2Pi → M} (hι : Isometry ι)
   have hp0 : 0 ≤ p 0 := (hrange p).1 (extChartAt_target_subset_range z₀ hpt)
   obtain ⟨ρ, hρ, C, hsub, hLip⟩ := exists_lipschitzOnWith_symm z₀ hpt
   -- the size of the box
-  obtain ⟨δ, hδ, hδρ, hδC, hδp⟩ : ∃ δ > 0, 2 * δ < ρ ∧ C * (2 * δ) ≤ Real.pi / 4 ∧
+  obtain ⟨δ, hδ, hδρ, hδC, hδp⟩ : ∃ δ > 0, 2 * δ < ρ ∧ (K * C : ℝ≥0) * (2 * δ) ≤ Real.pi / 4 ∧
       (0 < p 0 → δ ≤ p 0) := by
-    refine ⟨min (min (ρ / 3) (Real.pi / (8 * (C + 1)))) (if 0 < p 0 then p 0 else 1),
+    refine ⟨min (min (ρ / 3) (Real.pi / (8 * ((K * C : ℝ≥0) + 1)))) (if 0 < p 0 then p 0 else 1),
       ?_, ?_, ?_, ?_⟩
     · refine lt_min (lt_min (by positivity) (by positivity)) ?_
       split_ifs with h
       · exact h
       · exact one_pos
-    · have := (min_le_left (min (ρ / 3) (Real.pi / (8 * (C + 1))))
+    · have := (min_le_left (min (ρ / 3) (Real.pi / (8 * ((K * C : ℝ≥0) + 1))))
         (if 0 < p 0 then p 0 else 1)).trans (min_le_left _ _)
       linarith
-    · have := (min_le_left (min (ρ / 3) (Real.pi / (8 * (C + 1))))
+    · have := (min_le_left (min (ρ / 3) (Real.pi / (8 * ((K * C : ℝ≥0) + 1))))
         (if 0 < p 0 then p 0 else 1)).trans (min_le_right _ _)
-      have hC0 : (0 : ℝ) ≤ C := C.coe_nonneg
-      calc (C : ℝ) * (2 * _) ≤ C * (2 * (Real.pi / (8 * (C + 1)))) := by gcongr
-        _ = Real.pi / 4 * (C / (C + 1)) := by
+      have hC0 : (0 : ℝ) ≤ (K * C : ℝ≥0) := (K * C).coe_nonneg
+      calc ((K * C : ℝ≥0) : ℝ) * (2 * _)
+          ≤ (K * C : ℝ≥0) * (2 * (Real.pi / (8 * ((K * C : ℝ≥0) + 1)))) := by gcongr
+        _ = Real.pi / 4 * ((K * C : ℝ≥0) / ((K * C : ℝ≥0) + 1)) := by
             field_simp
             ring
         _ ≤ Real.pi / 4 * 1 := by
@@ -149,7 +151,7 @@ theorem exists_chart_stokes {ι : Circle2Pi → M} (hι : Isometry ι)
   have hbox : ∀ a : ℝ, 0 ≤ a → p 0 - δ ≤ a → a ≤ p 0 → (a = p 0 - δ ∨ a = 0) →
       (cbox a (p 1 - δ) (p 0 + δ) (p 1 + δ) ⊆ φ.target) ∧
       LipschitzOnWith C ψ (cbox a (p 1 - δ) (p 0 + δ) (p 1 + δ)) ∧
-      (∀ v ∈ cbox a (p 1 - δ) (p 0 + δ) (p 1 + δ), dist (ψ v) z₀ ≤ Real.pi / 4) ∧
+      (∀ v ∈ cbox a (p 1 - δ) (p 0 + δ) (p 1 + δ), K * dist (ψ v) z₀ ≤ Real.pi / 4) ∧
       ∀ (f g : M → ℝ) (Kf Kg : ℝ≥0), LipschitzWith Kf f → LipschitzWith Kg g →
         (∀ x ∉ V, f x = 0) → ∫ x in interior φ.target, chartJac z₀ f g x =
           -∫ y in p 1 - δ..p 1 + δ, f (ψ (toPl (a, y))) *
@@ -167,7 +169,9 @@ theorem exists_chart_stokes {ι : Circle2Pi → M} (hι : Isometry ι)
     · have h := hLip.dist_le_mul v (hin hv) p hpin
       change dist (ψ v) (ψ p) ≤ _ at h
       rw [hψp] at h
-      exact h.trans ((mul_le_mul_of_nonneg_left (hdist v hv) C.coe_nonneg).trans hδC)
+      refine (mul_le_mul_of_nonneg_left (h.trans
+        (mul_le_mul_of_nonneg_left (hdist v hv) C.coe_nonneg)) K.coe_nonneg).trans ?_
+      rwa [← mul_assoc, ← NNReal.coe_mul]
     · have hT : ∀ v ∈ cbox a (p 1 - δ) (p 0 + δ) (p 1 + δ), v ∉ O → f (ψ v) = 0 :=
         fun v hv => hoff f hf0 v (hsub (hin hv))
       have hoc : obox a (p 1 - δ) (p 0 + δ) (p 1 + δ) ⊆ cbox a (p 1 - δ) (p 0 + δ) (p 1 + δ) :=
@@ -231,7 +235,7 @@ theorem exists_chart_stokes {ι : Circle2Pi → M} (hι : Isometry ι)
         fun y hy => hedge y hy
       rw [EuclideanSpace.dist_eq]
       simp [Fin.sum_univ_two, Real.sqrt_sq dist_nonneg]
-    obtain ⟨s, hs, hE⟩ := edge_integral hι (by linarith) hEL
+    obtain ⟨s, hs, hE⟩ := edge_integral hι hK (by linarith) hEL
       (fun y hy z hz h => by
         have h1 := φ.symm.injOn (hQt (hedge y hy)) (hQt (hedge z hz)) h
         exact congrArg (fun v : Pl => v 1) h1)

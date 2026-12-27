@@ -108,7 +108,7 @@ theorem twisted_sect (a : ℝ) : Twisted (sect D i a) where
     exact Finset.sum_congr rfl fun k hk => by rw [← hw k hk]
 
 /-- On the boundary `sect` is a positive multiple of the boundary orientation. -/
-theorem sign_mul_sect (hι : Isometry ι) {a : ℝ} (ha : 0 < a) (z : M) {u : ℝ}
+theorem sign_mul_sect (hι : RimBiLip ι) {a : ℝ} (ha : 0 < a) (z : M) {u : ℝ}
     (hz : bpt ι u ∈ D.V z) : 0 < D.s z * sect D i a z (bpt ι u) := by
   let _ : MeasurableSpace M := borel M
   have _ : BorelSpace M := ⟨rfl⟩

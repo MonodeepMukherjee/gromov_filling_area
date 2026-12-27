@@ -113,8 +113,9 @@ theorem integral_comp_param {φ γ θ : ℝ → ℝ} {Kφ Kγ Kθ : ℝ≥0} (h�
 variable {M : Type*} [MetricSpace M] {ι : Circle2Pi → M}
 
 /-- Every angle near a given one is realized by a nearby real number. -/
-theorem exists_param_near (hι : Isometry ι) (t₀ : ℝ) {x : M} (hx : x ∈ range ι) :
-    ∃ t : ℝ, bpt ι t = x ∧ |t - t₀| = dist x (bpt ι t₀) := by
+theorem exists_param_near {ι : Circle2Pi → M} {K : ℝ≥0}
+    (hK : ∀ a b, dist a b ≤ K * dist (ι a) (ι b)) (t₀ : ℝ) {x : M} (hx : x ∈ range ι) :
+    ∃ t : ℝ, bpt ι t = x ∧ |t - t₀| ≤ K * dist x (bpt ι t₀) := by
   obtain ⟨u, rfl⟩ := hx
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective u
   have hp : (0 : ℝ) < 2 * Real.pi := by positivity
@@ -125,27 +126,29 @@ theorem exists_param_near (hι : Isometry ι) (t₀ : ℝ) {x : M} (hx : x ∈ r
     have : ((n * (2 * Real.pi) : ℝ) : Circle2Pi) = 0 := by
       rw [← zsmul_eq_mul, AddCircle.coe_zsmul, AddCircle.coe_period, smul_zero]
     rw [AddCircle.coe_sub, this, sub_zero]
-  · have h1 : dist (ι (s : Circle2Pi)) (bpt ι t₀) = ‖((s - t₀ : ℝ) : Circle2Pi)‖ := by
-      rw [bpt, hι.dist_eq, dist_eq_norm, ← AddCircle.coe_sub]
-    refine Eq.trans ?_ h1.symm
+  · have h1 : ‖((s - t₀ : ℝ) : Circle2Pi)‖ ≤ K * dist (ι (s : Circle2Pi)) (bpt ι t₀) := by
+      rw [AddCircle.coe_sub, ← dist_eq_norm]
+      exact hK _ _
+    refine Eq.trans_le ?_ h1
     rw [AddCircle.norm_eq' _ hp, ← hn]
     rw [show s - n * (2 * Real.pi) - t₀ = 2 * Real.pi * ((2 * Real.pi)⁻¹ * (s - t₀) - n) by
       field_simp
       ring, abs_mul, abs_of_pos hp]
 
-/-- **Lift.** A Lipschitz curve in the circle that stays within `π/4` of one of its points has a
+/-- **Lift.** A Lipschitz curve in the circle that stays close to one of its points has a
 Lipschitz angle function. -/
-theorem exists_lift (hι : Isometry ι) {E : ℝ → M} {c d : ℝ} {C : ℝ≥0}
+theorem exists_lift {K : ℝ≥0} (hK : ∀ a b, dist a b ≤ K * dist (ι a) (ι b))
+    {E : ℝ → M} {c d : ℝ} {C : ℝ≥0}
     (hE : LipschitzOnWith C E (Icc c d)) (hEι : ∀ y ∈ Icc c d, E y ∈ range ι) {x₀ : M}
-    (hx₀ : x₀ ∈ range ι) (hnear : ∀ y ∈ Icc c d, dist (E y) x₀ ≤ Real.pi / 4) :
-    ∃ θ : ℝ → ℝ, LipschitzWith C θ ∧ (∀ y ∈ Icc c d, bpt ι (θ y) = E y) ∧
+    (hx₀ : x₀ ∈ range ι) (hnear : ∀ y ∈ Icc c d, K * dist (E y) x₀ ≤ Real.pi / 4) :
+    ∃ θ : ℝ → ℝ, LipschitzWith (K * C) θ ∧ (∀ y ∈ Icc c d, bpt ι (θ y) = E y) ∧
       ∀ y ∈ Icc c d, ∀ z ∈ Icc c d, |θ y - θ z| ≤ Real.pi / 2 := by
   have hπ := Real.pi_pos
-  obtain ⟨t₀, ht₀, -⟩ := exists_param_near hι 0 hx₀
+  obtain ⟨t₀, ht₀, -⟩ := exists_param_near hK 0 hx₀
   have hex : ∀ y ∈ Icc c d, ∃ t : ℝ, bpt ι t = E y ∧ |t - t₀| ≤ Real.pi / 4 := by
     intro y hy
-    obtain ⟨t, h1, h2⟩ := exists_param_near hι t₀ (hEι y hy)
-    exact ⟨t, h1, by rw [h2, ht₀]; exact hnear y hy⟩
+    obtain ⟨t, h1, h2⟩ := exists_param_near hK t₀ (hEι y hy)
+    exact ⟨t, h1, h2.trans (by rw [ht₀]; exact hnear y hy)⟩
   choose! θ hθ1 hθ2 using hex
   have hclose : ∀ y ∈ Icc c d, ∀ z ∈ Icc c d, |θ y - θ z| ≤ Real.pi / 2 := by
     intro y hy z hz
@@ -153,12 +156,15 @@ theorem exists_lift (hι : Isometry ι) {E : ℝ → M} {c d : ℝ} {C : ℝ≥0
     have b := abs_le.1 (hθ2 z hz)
     rw [abs_le]
     constructor <;> linarith [a.1, a.2, b.1, b.2]
-  have hLip : LipschitzOnWith C θ (Icc c d) := by
+  have hLip : LipschitzOnWith (K * C) θ (Icc c d) := by
     refine LipschitzOnWith.of_dist_le_mul fun y hy z hz => ?_
-    have h1 := hE.dist_le_mul y hy z hz
-    rw [← hθ1 y hy, ← hθ1 z hz, bpt, bpt, hι.dist_eq, dist_eq_norm, ← AddCircle.coe_sub,
+    have h0 := hE.dist_le_mul y hy z hz
+    rw [← hθ1 y hy, ← hθ1 z hz] at h0
+    have h1 : dist (θ y : Circle2Pi) (θ z) ≤ K * (C * dist y z) :=
+      (hK _ _).trans (mul_le_mul_of_nonneg_left h0 K.coe_nonneg)
+    rw [dist_eq_norm, ← AddCircle.coe_sub,
       (AddCircle.norm_coe_eq_abs_iff (2 * Real.pi) (by positivity)).2] at h1
-    · rwa [Real.dist_eq]
+    · rwa [Real.dist_eq, NNReal.coe_mul, mul_assoc]
     · rw [abs_of_pos (by positivity : 0 < 2 * Real.pi)]
       linarith [hclose y hy z hz]
   obtain ⟨θ', h1, h2⟩ := hLip.extend_real
@@ -168,7 +174,7 @@ theorem exists_lift (hι : Isometry ι) {E : ℝ → M} {c d : ℝ} {C : ℝ≥0
   · rw [← h2 hy, ← h2 hz]
     exact hclose y hy z hz
 
-theorem lipschitz_bpt (hι : Isometry ι) : LipschitzWith 1 (bpt ι) :=
+theorem lipschitz_bpt (hι : RimBiLip ι) : LipschitzWith 1 (bpt ι) :=
   LipschitzWith.of_dist_le_mul fun s t => by
     simpa [Real.dist_eq] using dist_bpt_le hι s t
 
@@ -196,15 +202,16 @@ theorem circ_eq (f g : M → ℝ) (a : ℝ) :
   exact this
 
 /-- **The edge integral.** -/
-theorem edge_integral (hι : Isometry ι) {E : ℝ → M} {c d : ℝ} (hcd : c ≤ d) {C : ℝ≥0}
+theorem edge_integral (hι : RimBiLip ι) {K : ℝ≥0}
+    (hK : ∀ a b, dist a b ≤ K * dist (ι a) (ι b)) {E : ℝ → M} {c d : ℝ} (hcd : c ≤ d) {C : ℝ≥0}
     (hE : LipschitzOnWith C E (Icc c d)) (hinj : InjOn E (Icc c d))
     (hEι : ∀ y ∈ Icc c d, E y ∈ range ι) {x₀ : M} (hx₀ : x₀ ∈ range ι)
-    (hnear : ∀ y ∈ Icc c d, dist (E y) x₀ ≤ Real.pi / 4) :
+    (hnear : ∀ y ∈ Icc c d, K * dist (E y) x₀ ≤ Real.pi / 4) :
     ∃ s : ℝ, (s = 1 ∨ s = -1) ∧ ∀ (f g : M → ℝ) (Kf Kg : ℝ≥0), LipschitzWith Kf f →
       LipschitzWith Kg g → (∀ x ∈ range ι, x ∉ E '' Icc c d → f x = 0) →
       ∫ y in c..d, f (E y) * deriv (fun y => g (E y)) y = s * circ ι f g := by
   have hπ := Real.pi_pos
-  obtain ⟨θ, hθ, hθE, hθc⟩ := exists_lift hι hE hEι hx₀ hnear
+  obtain ⟨θ, hθ, hθE, hθc⟩ := exists_lift hK hE hEι hx₀ hnear
   have hcm : c ∈ Icc c d := ⟨le_rfl, hcd⟩
   have hdm : d ∈ Icc c d := ⟨hcd, le_rfl⟩
   have hθinj : InjOn θ (Icc c d) := fun y hy z hz h =>

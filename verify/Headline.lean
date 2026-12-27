@@ -42,6 +42,7 @@ import GromovFillingArea.VertexAngles
 import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.DeltaLipschitzFilling
+import GromovFillingArea.DeltaSurfaceBound
 import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
@@ -806,6 +807,33 @@ example {ι : Circle2Pi → M} {δ : ℝ} (hδ : 0 < δ) (hup : ∀ a b, dist (�
     ENNReal.ofReal (δ ^ 2 * (Real.pi ^ 2 / 2)) ≤ μH[2] (univ : Set M) :=
   DeltaLipschitzFilling.pi_sq_div_two_le hδ ⟨hup, hlo, hr⟩
 
+section DeltaSurface
+
+variable [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+  [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+  [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+    (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+  [IsRiemannianManifold (𝓡∂ 2) M]
+
+/-- **Compact orientable surfaces with a `δ`-Lipschitz rim, any genus:** `6.0289 δ² ≤ area`. -/
+example (hor : SurfaceOrientation.IsOrientable M) {ι : Circle2Pi → M} {δ : ℝ} (hδ : 0 < δ)
+    (hup : ∀ a b, dist (ι a) (ι b) ≤ dist a b) (hlo : ∀ a b, δ * dist a b ≤ dist (ι a) (ι b))
+    (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (δ ^ 2 * 6.0289) ≤ RiemannianArea.riemannianArea M :=
+  DeltaSurfaceBound.riemannianArea_ge hor hδ hup hlo hbd
+
+/-- **Every compact surface with a `δ`-Lipschitz rim**, orientable or not: `π³/6 δ² ≤ area`. -/
+example {ι : Circle2Pi → M} {δ : ℝ} (hδ : 0 < δ)
+    (hup : ∀ a b, dist (ι a) (ι b) ≤ dist a b) (hlo : ∀ a b, δ * dist a b ≤ dist (ι a) (ι b))
+    (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (δ ^ 2 * (Real.pi ^ 3 / 6)) ≤ RiemannianArea.riemannianArea M :=
+  DeltaSurfaceBound.riemannianArea_ge_pi_cube hδ hup hlo hbd
+
+end DeltaSurface
+
+#print axioms DeltaSurfaceBound.riemannianArea_ge
+#print axioms DeltaSurfaceBound.riemannianArea_ge_pi_cube
+#print axioms Petrie21Bound.filling_area_ge_of_map
 #print axioms DeltaLipschitzFilling.conjecture_iff
 #print axioms DeltaLipschitzFilling.exists_isometricFilling
 #print axioms DeltaLipschitzFilling.exists_isDeltaFilling

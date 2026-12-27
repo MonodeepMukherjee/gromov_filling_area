@@ -37,7 +37,7 @@ theorem anchors_anchor {ι : Circle2Pi → M} (hι : Isometry ι) :
   have h6 : 0 < 19 / 2 / Real.pi := by positivity
   have h19 : |Real.pi / 19| = Real.pi / 19 := abs_of_pos (by positivity)
   have hnear : ∀ (x : M) (s t : ℝ), |dist x (bpt ι s) - dist x (bpt ι t)| ≤ |s - t| :=
-    fun x s t => (abs_dist_sub_le' _ _ _).trans (dist_bpt_le hι s t)
+    fun x s t => (abs_dist_sub_le' _ _ _).trans (dist_bpt_le hι.rimBiLip s t)
   refine ⟨fun k _ => ?_, fun k _ x => ?_, fun k _ x => ?_, fun x => ?_⟩
   · refine LipschitzWith.of_dist_le_mul fun x y => ?_
     rw [Real.coe_toNNReal _ (by positivity), Real.dist_eq, anchor, anchor, ← mul_sub, abs_mul,
