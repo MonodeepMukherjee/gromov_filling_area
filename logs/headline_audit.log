@@ -41,6 +41,7 @@
  Classical.choice,
  Quot.sound]
 'IvanovAreaFromPaths.two_pi_le_area_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IvanovDisk.RiemannianDisk.two_pi_le_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FinslerPL.htArea_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareHemisphere.isLeast_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CalibrationGapN7.calibration_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -166,6 +167,8 @@ PuCrofton.conformal_hemisphere_rigidity : ∀ (ρ : ℂ → ℝ≥0∞),
                     TopologicalSurfaceFilling.boundaryClass Φ.ι ⋯ ∈
                         TopologicalSurfaceFilling.squares (FundamentalGroup M (Φ.ι 0)) →
                       ENNReal.ofReal (56 * (riemannZeta 3).re / Real.pi ^ 2) ≤ μH[2] univ
+@IvanovDisk.RiemannianDisk.two_pi_le_area : ∀ {M : Type u_2} [inst : MetricSpace M] (D : IvanovDisk.RiemannianDisk M),
+  2 * Real.pi ≤ ∫ (z : ℂ) in ball 0 1, IvanovCyclicAssembly.detC (D.A z)
 @IvanovPolarDisk.two_pi_le_area : ∀ {ρ : ℝ × ℝ → ℝ},
   IntegrableOn ρ IvanovPolar.box volume →
     ∀ (D : (n : ℕ) → 2 ≤ n → IvanovPolarDisk.CyclicFamily n ρ), 2 * Real.pi ≤ ∫ (x : ℝ × ℝ) in IvanovPolar.box, ρ x
