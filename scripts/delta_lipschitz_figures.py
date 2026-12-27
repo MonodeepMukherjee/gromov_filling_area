@@ -119,7 +119,7 @@ def fig_bounds():
     d = np.linspace(0.02, 1, 300)
     add = np.where(d > .5, PI / 4 * (PI * (2 * d - 1)) ** 2 / 2, 0)
     rows = [("conjecture, and best possible: 2πδ²", 2 * PI * d ** 2, INK, "--"),
-            ("6.0289 δ²  (oriented; collar step on paper)", 6.0289 * d ** 2, BLUE, "-"),
+            ("6.0289 δ²  (Lean, oriented, every genus)", 6.0289 * d ** 2, BLUE, "-"),
             ("(π³/6) δ²  (Lean, every genus)", PI ** 3 / 6 * d ** 2, AQUA, "-"),
             ("(√3π²/4) δ³  (published)", math.sqrt(3) * PI ** 2 / 4 * d ** 3, ORANGE, "-"),
             ("earlier additive bound (Lean)", add, YELLOW, "-")]
@@ -255,6 +255,79 @@ def tube(p0, n0, p1, n1, r0=.09, k=60, q=26):
     return np.array(out)
 
 
+def draw_surface(ax, r, label, value):
+    S = D.Surface(r["m"], PI / 2, D.handle_layout(r["m"], r["genus"], r["kind"], r["seed"]),
+                  r["throat"])
+    x = np.array(r["x"])
+    a, b, c = (x[S.te[:, k]] for k in range(3))
+    A = np.sqrt(np.maximum(2 * (a * b + b * c + c * a) - a * a - b * b - c * c, 0)) / 4
+    T = S.xyz[S.tri_pos]
+    A0 = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
+    v = np.log2(A / r["delta"] ** 2 / A0)
+    col = NEON(np.clip((v + 2.5) / 5, 0, 1))
+    ax.add_collection3d(Poly3DCollection(T, facecolors=col, edgecolors=(0, 0, 0, .35),
+                                         linewidths=.4))
+    for la, lb in S.links:
+        p, q = S.xyz[la].mean(0), S.xyz[lb].mean(0)
+        rad = np.linalg.norm(S.xyz[la] - p, axis=1).mean()
+        X = tube(p, p / np.linalg.norm(p), q, q / np.linalg.norm(q), max(rad, .025))
+        t = np.linspace(0, 1, X.shape[0])[:, None] * np.ones((1, X.shape[1]))
+        cc = LightSource(315, 50).shade_rgb(plt.cm.cool(t)[..., :3], X[..., 2], vert_exag=1,
+                                            blend_mode="soft")
+        ax.plot_surface(X[..., 0], X[..., 1], X[..., 2], facecolors=cc, rstride=1,
+                        cstride=1, linewidth=0, shade=False, antialiased=False, zorder=5)
+    ax.set(xlim=(-1, 1), ylim=(-1, 1), zlim=(-.1, 1.45))
+    ax.set_box_aspect((2, 2, 1.55), zoom=1.3)
+    ax.view_init(42, -60)
+    ax.set_axis_off()
+    ax.set_title(f"genus {r['genus']}, {label}Q = {value:.3f}",
+                 loc="center", fontsize=14)
+
+
+def area_scale(fig, box):
+    cax = fig.add_axes(box)
+    cb = fig.colorbar(plt.cm.ScalarMappable(plt.Normalize(-2.5, 2.5), NEON), cax=cax,
+                      orientation="horizontal", ticks=[-2, 0, 2])
+    cb.ax.set_xticklabels(["¼", "same area as on the hemisphere", "4×"])
+    cb.outline.set_visible(False)
+
+
+def fig_polished(ref, pol):
+    """The finest runs: the four surfaces, and Q on graphs that the descent did not use."""
+    cols = [BLUE, ORANGE, AQUA, YELLOW]
+    fig = plt.figure(figsize=(18, 12))
+    for j, r in enumerate(pol):
+        ax = fig.add_axes([.25 * j, .56, .25, .36], projection="3d", computed_zorder=False)
+        draw_surface(ax, r, "", r["Q"]["16"])
+    area_scale(fig, [.36, .545, .28, .012])
+    ax = [fig.add_axes([.055, .06, .41, .385]), fig.add_axes([.55, .06, .41, .385])]
+    ms = sorted({r["m"] for r in ref})
+    for g, c in enumerate(cols):
+        mk = "o^sD"[g]
+        ax[0].plot(ms, [next(r["Q"]["6"] for r in ref if r["genus"] == g and r["m"] == m)
+                        for m in ms], color=c, marker=mk, ms=9, mec=BG, lw=2, label=f"genus {g}")
+        q = next(r["Q"] for r in pol if r["genus"] == g)
+        ax[1].plot([int(k) for k in q], list(q.values()), color=c, marker=mk, ms=9, mec=BG, lw=2,
+                   label=f"genus {g}")
+        ax[1].text(16.3, q["16"], f"{q['16']:.3f}", color=INK, va="center")
+    ax[0].set(xlabel="mesh size m (6m rim edges)", ylabel="Q on the graph with 6 points per edge",
+              xticks=ms, title="Finer meshes lower Q, but not below 1 (before polishing)")
+    ax[1].axvspan(1.5, 4.25, color=INK, alpha=.07, lw=0)
+    ax[1].text(1.65, 1.0235, "graphs up to the\none used in the descent", color=SUB, va="top")
+    ax[1].set(xlabel="points per edge of the graph that measures distance", ylabel="Q",
+              xlim=(1.5, 17.6), xticks=[2, 4, 6, 8, 12, 16],
+              title="Polished runs, m = 12: finer graphs push Q up")
+    for x in ax:
+        x.axhline(1, color=INK, ls="--", lw=1.2)
+        x.grid(lw=.6, alpha=.7)
+        x.set_axisbelow(True)
+    ax[0].legend(loc="upper right")
+    ax[1].legend(loc="lower right")
+    fig.suptitle("The strongest search: Q < 1 would refute the conjecture", fontsize=17, y=.975)
+    fig.savefig(OUT + "06_polished.png", dpi=150)
+    plt.close(fig)
+
+
 def fig_surfaces(res):
     fig = plt.figure(figsize=(17, 10.5))
     pick = []
@@ -264,37 +337,8 @@ def fig_surfaces(res):
                                                           if r["kind"] != rs[0]["kind"])))]
     for j, (row, r) in enumerate(pick):
         ax = fig.add_subplot(2, 3, 3 * row + j // 2 + 1, projection="3d", computed_zorder=False)
-        S = D.Surface(r["m"], PI / 2, D.handle_layout(r["m"], r["genus"], r["kind"], r["seed"]),
-                      r["throat"])
-        x = np.array(r["x"])
-        a, b, c = (x[S.te[:, k]] for k in range(3))
-        A = np.sqrt(np.maximum(2 * (a * b + b * c + c * a) - a * a - b * b - c * c, 0)) / 4
-        T = S.xyz[S.tri_pos]
-        A0 = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
-        v = np.log2(A / r["delta"] ** 2 / A0)
-        col = NEON(np.clip((v + 2.5) / 5, 0, 1))
-        ax.add_collection3d(Poly3DCollection(T, facecolors=col, edgecolors=(0, 0, 0, .35),
-                                             linewidths=.4))
-        for la, lb in S.links:
-            p, q = S.xyz[la].mean(0), S.xyz[lb].mean(0)
-            rad = np.linalg.norm(S.xyz[la] - p, axis=1).mean()
-            X = tube(p, p / np.linalg.norm(p), q, q / np.linalg.norm(q), max(rad, .025))
-            t = np.linspace(0, 1, X.shape[0])[:, None] * np.ones((1, X.shape[1]))
-            cc = LightSource(315, 50).shade_rgb(plt.cm.cool(t)[..., :3], X[..., 2], vert_exag=1,
-                                                blend_mode="soft")
-            ax.plot_surface(X[..., 0], X[..., 1], X[..., 2], facecolors=cc, rstride=1,
-                            cstride=1, linewidth=0, shade=False, antialiased=False, zorder=5)
-        ax.set(xlim=(-1, 1), ylim=(-1, 1), zlim=(-.1, 1.45))
-        ax.set_box_aspect((2, 2, 1.55), zoom=1.3)
-        ax.view_init(42, -60)
-        ax.set_axis_off()
-        ax.set_title(f"genus {r['genus']}, {r['kind']} handles:  Q = {r['Q']['6']:.3f}",
-                     loc="center", fontsize=14)
-    cax = fig.add_axes([.36, .045, .28, .016])
-    cb = fig.colorbar(plt.cm.ScalarMappable(plt.Normalize(-2.5, 2.5), NEON), cax=cax,
-                      orientation="horizontal", ticks=[-2, 0, 2])
-    cb.ax.set_xticklabels(["¼", "same area as on the hemisphere", "4×"])
-    cb.outline.set_visible(False)
+        draw_surface(ax, r, f"{r['kind']} handles:  ", r["Q"]["6"])
+    area_scale(fig, [.36, .045, .28, .016])
     fig.suptitle("Where the optimised metrics put their area (tubes: vertices glued in pairs)",
                  fontsize=17)
     fig.subplots_adjust(0, .08, 1, .92, 0, .05)
@@ -303,7 +347,7 @@ def fig_surfaces(res):
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["ruffles", "anim", "bounds", "repair", "search"]
+    which = sys.argv[1:] or ["ruffles", "anim", "bounds", "repair", "search", "polished"]
     if "ruffles" in which:
         fig_ruffles()
     if "bounds" in which:
@@ -314,5 +358,8 @@ if __name__ == "__main__":
         res = json.load(open("results/delta_lipschitz/search.json"))
         fig_search(res)
         fig_surfaces(res)
+    if "polished" in which:
+        fig_polished(*(json.load(open(f"results/delta_lipschitz/search_{k}.json"))
+                       for k in ("refine", "polish")))
     if "anim" in which:
         anim()

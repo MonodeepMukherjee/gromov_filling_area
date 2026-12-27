@@ -271,10 +271,11 @@ def soft_delta(rim, th, ptr, dst, arc, w, beta, r0, first, stride):
     return np.log(r0) - np.log(Z) / beta, g / Z, rmin
 
 
-def area_grad(x, te):
+def area_grad(x, te, tol=1e-4):
+    """Area and its derivative; infinite if some triangle has quality at most `tol`."""
     a, b, c = x[te[:, 0]], x[te[:, 1]], x[te[:, 2]]
     h = 2 * (a * b + b * c + c * a) - a * a - b * b - c * c
-    if (h <= 1e-4 * (a * b + b * c + c * a)).any():
+    if (h <= tol * (a * b + b * c + c * a)).any():
         return np.inf, None
     A = np.sqrt(h) / 4
     g = np.zeros_like(x)
@@ -302,12 +303,12 @@ def arcs_len(G, x):
 def evaluate(S, x, s):
     G = S.graph(s)
     R = rim_ratios(G["rim"], G["th"], G["ptr"], G["dst"], G["arc"], arcs_len(G, x))
-    A = area_grad(x, S.te)[0]
+    A = area_grad(x, S.te, 0)[0]
     d = min(R.min(), 1.0)
     return A, d, A / (2 * math.pi * d * d), R
 
 
-def optimise(S, steps, s=2, lr=0.03, noise=0.0, seed=0):
+def optimise(S, steps, s=2, lr=0.03, noise=0.0, seed=0, beta0=60):
     rng = np.random.default_rng(seed)
     G = S.graph(s)
     free = np.ones(len(S.x0), bool)
@@ -318,7 +319,7 @@ def optimise(S, steps, s=2, lr=0.03, noise=0.0, seed=0):
     ulast = u.copy()
     for it in range(steps):
         fr = it / steps
-        beta = 60 * (20 ** fr)
+        beta = beta0 * (1200 / beta0) ** fr
         x = np.exp(u)
         A, gA = area_grad(x, S.te)
         if not np.isfinite(A):          # a triangle degenerated: step back
@@ -373,12 +374,52 @@ def job(a):
                 seconds=round(time.time() - t, 1))
 
 
+GRAPHS = (2, 4, 6, 8, 12, 16)      # points per edge of the graphs that measure a polished run
+
+
+def polish(a):
+    """Continue a finished run on a finer graph, so that the descent cannot use the errors of the
+    coarse one. Finer graphs, not used in the descent, measure the result."""
+    r, steps = a
+    t = time.time()
+    m, g = r["m"], r["genus"]
+    S = Surface(m, r["cap"], handle_layout(m, g, r["kind"], r["seed"]), r["throat"])
+    # 1% of the starting metric: finished runs lie on the threshold for flat triangles
+    S.x0 = 0.99 * np.array(r["x"]) + 0.01 * S.x0
+    x, hist = optimise(S, steps, s=4, lr=0.008, beta0=300)
+    fine = [evaluate(S, x, s)[:3] for s in GRAPHS]
+    return dict(r, start_Q=r["Q"]["6"], start_delta=r["delta"], area=fine[-1][0],
+                delta=fine[-1][1], Q={str(s): f[2] for s, f in zip(GRAPHS, fine)},
+                hist=[round(h, 5) for h in hist], x=[round(float(v), 7) for v in x],
+                seconds=round(time.time() - t, 1))
+
+
+def report(res, suffix):
+    """Print one line for each run and, unless `suffix` is None, write the runs."""
+    for r in res:
+        print(f"g={r['genus']} {r['kind']:6s} m={r['m']} cap={r['cap']:.2f} throat={r['throat']} "
+              f"start Q={r['start_Q']:.4f} (delta {r['start_delta']:.3f}) -> "
+              + " ".join(f"Q{s}={q:.4f}" for s, q in r["Q"].items())
+              + f" steps={len(r['hist'])}"
+              + f" delta={r['delta']:.3f} {r['seconds']}s")
+    if suffix is not None:
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(res, open(f"{OUT}/search{suffix}.json", "w"), separators=(",", ":"))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--m", type=int, default=8)
     p.add_argument("--steps", type=int, default=400)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--quick", action="store_true")
+    p.add_argument("--fine", action="store_true",
+                   help="short handles only, on a finer mesh; writes search_fine.json")
+    p.add_argument("--refine", action="store_true",
+                   help="the best layout at m = 8, 12, 16; writes search_refine.json")
+    p.add_argument("--polish", type=int, default=0, metavar="M",
+                   help="continue the m = M runs of search_refine.json on a finer graph; writes "
+                        "search_polish.json")
     a = p.parse_args()
     H, F = math.pi / 2, math.pi / 4
     # layouts that differ: one handle has far = outer, three have near = inner
@@ -388,21 +429,28 @@ def main():
     for g in (1, 2, 3):
         jobs += [(g, k, c, sd, t) for k in LAYOUTS[g]
                  for c, sd, t in ((H, 0, 1.0), (F, 1, 1.0), (H, 0, 0.1))]
+    if a.fine:
+        a.m, a.steps = 12, 600
+        jobs = [(g, "near", c, sd, t) for g in (1, 2, 3)
+                for c, sd in ((H, 0), (math.pi / 3, 1)) for t in (1.0, 0.5, 0.25)]
+    if a.refine:            # (genus, kind, cap, seed, throat, m), the longest first
+        a.steps = 900
+        jobs = [(g, "near" if g else "none", H, 0, 1.0, m)
+                for m in (16, 12, 8) for g in (0, 1, 2, 3)]
     if a.quick:
         jobs = jobs[:1] + jobs[4:5]
     with ProcessPoolExecutor(a.workers) as ex:
+        if a.polish:
+            runs = json.load(open(f"{OUT}/search_refine.json"))
+            runs = [r for r in runs if r["m"] == a.polish]
+            report(list(ex.map(polish, [(r, a.steps) for r in runs])), "_polish")
+            return
         for j in jobs:      # check all gluings before any long computation
-            assert Surface(a.m, j[2], handle_layout(a.m, j[0], j[1], j[3]), j[4]).chi == 1 - 2 * j[0]
-        res = list(ex.map(job, [j + (a.m, a.steps) for j in jobs]))
-    for r in res:
-        print(f"g={r['genus']} {r['kind']:6s} cap={r['cap']:.2f} throat={r['throat']} "
-              f"start Q={r['start_Q']:.4f} (delta {r['start_delta']:.3f}) -> "
-              + " ".join(f"Q{s}={q:.4f}" for s, q in r["Q"].items())
-              + f" steps={len(r['hist'])}"
-              + f" delta={r['delta']:.3f} {r['seconds']}s")
-    if not a.quick:
-        os.makedirs(OUT, exist_ok=True)
-        json.dump(res, open(f"{OUT}/search.json", "w"), separators=(",", ":"))
+            m = j[5] if a.refine else a.m
+            assert Surface(m, j[2], handle_layout(m, j[0], j[1], j[3]), j[4]).chi == 1 - 2 * j[0]
+        res = list(ex.map(job, [j[:5] + (j[5] if a.refine else a.m, a.steps) for j in jobs]))
+    suffix = "_fine" if a.fine else "_refine" if a.refine else ""
+    report(res, None if a.quick else suffix)
 
 
 if __name__ == "__main__":

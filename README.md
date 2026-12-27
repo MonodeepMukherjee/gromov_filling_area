@@ -128,6 +128,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M23 | The constant is attained: the round hemisphere is an isometric filling of the $2\pi$ circle | $\mu_{H^2} = 8$ exactly (area $2\pi$) | none | [`HemisphereArea`](GromovFillingArea/HemisphereArea.lean) `exists_filling_muH_eq_eight` |
 | M24 | Every great circle of the round $SU(2)$ fills with area $\ge 2\pi$: **every genus, no condition on distances** | $8$ (100%) | the round metric makes every great circle keep its distances | [`RoundSurfaceSU2`](GromovFillingArea/RoundSurfaceSU2.lean) `eight_le_muH_of_round_great_circle` |
 | M25 | Rims with shortcuts of factor $\delta$: the relaxed conjecture is **equivalent** to Gromov's, for each single $\delta \in (0, 1]$ | $8\delta^2$ conjectured; $\delta^2\pi^2/2$ proved; Riemannian area $\ge \delta^2\pi^3/6$ | the rim is not a retract | [`DeltaLipschitzFilling`](GromovFillingArea/DeltaLipschitzFilling.lean) `conjecture_iff` |
+| M26 | Compact oriented surfaces whose rim has shortcuts of factor $\delta$, any genus | area $\ge 6.0289\,\delta^2$ (conjectured $2\pi\delta^2$) | $\delta\, d_{S^1} \le d_M \le d_{S^1}$ on the rim | [`DeltaSurfaceBound`](GromovFillingArea/DeltaSurfaceBound.lean) `riemannianArea_ge` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -313,7 +314,8 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   δ² times the original one, in every genus. So the relaxed problem is exactly as hard, which rules it out as an easier route. It also
   gives a test without constraints: a surface with area below 2πδ², for its own δ, would refute the conjecture.
   Lean proves the equivalence for metric spaces ([`DeltaLipschitzFilling`](GromovFillingArea/DeltaLipschitzFilling.lean));
-  the version that keeps the genus is on paper. See [visualizations/delta_lipschitz](visualizations/delta_lipschitz/README.md).
+  the version that keeps the genus is on paper. Lean also proves area ≥ 6.0289 δ² for compact oriented surfaces of every genus
+  ([`DeltaSurfaceBound`](GromovFillingArea/DeltaSurfaceBound.lean)), against the published 4.27 δ³. See [visualizations/delta_lipschitz](visualizations/delta_lipschitz/README.md).
 
   ![Frilled hemispheres](visualizations/delta_lipschitz/01_ruffled_hemispheres.png)
 

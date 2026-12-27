@@ -77,3 +77,10 @@ def test_repair_map():
     G = prof(P)
     lhs = np.abs(G[:, None] - G[None]).max(-1)
     assert (lhs <= np.linalg.norm(P[:, None] - P[None], axis=-1) / delta + 1e-12).all()
+
+
+def test_polish_restarts_from_a_rounded_result():
+    r = D.job((1, "near", math.pi / 2, 0, 1.0, 6, 40))
+    q = D.polish((r, 10))
+    assert len(q["hist"]) == 10 and all(math.isfinite(v) for v in q["Q"].values())
+    assert q["Q"]["16"] > 1
