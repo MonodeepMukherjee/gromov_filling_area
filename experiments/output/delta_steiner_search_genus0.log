@@ -1,0 +1,17 @@
+round 1 start score(k=2) 7.189510 (2*pi = 6.283185)
+iter 0 current 7.214436 best 7.189510 elapsed 0s
+iter 250 current 7.899520 best 7.189510 elapsed 8s
+iter 500 current 7.969830 best 7.189510 elapsed 21s
+iter 750 current 7.967675 best 7.189510 elapsed 36s
+iter 1000 current 7.998419 best 7.189510 elapsed 60s
+iter 1250 current 7.888465 best 7.189510 elapsed 75s
+iter 1500 current 7.908256 best 7.189510 elapsed 89s
+iter 1750 current 7.995273 best 7.189510 elapsed 103s
+iter 2000 current 7.894046 best 7.189510 elapsed 119s
+iter 2250 current 7.839359 best 7.189510 elapsed 133s
+iter 2500 current 7.622534 best 7.189510 elapsed 150s
+iter 2750 current 7.575747 best 7.189510 elapsed 167s
+final best score(k=2) 7.189510
+recheck k=4 score 7.954606
+recheck k=8 score 8.039681
+best below 2*pi at k=8: no

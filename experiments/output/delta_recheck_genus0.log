@@ -1,0 +1,6 @@
+area 4.662440 orient_ok True (edge-graph screen gave ratio 4.689252)
+k 1 points 553 delta_est 0.809417 ratio 7.116538
+k 2 points 961 delta_est 0.774340 ratio 7.775885
+k 4 points 1777 delta_est 0.765271 ratio 7.961276
+k 8 points 3409 delta_est 0.731660 ratio 8.709530
+finest level below 2*pi: no
