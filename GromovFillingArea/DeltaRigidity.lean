@@ -35,7 +35,7 @@ are not connected to a
 
 @[expose] public section
 
-open MeasureTheory Set
+open MeasureTheory Set Bundle Manifold RiemannianArea SurfaceOrientation
 open scoped ENNReal
 
 namespace DeltaRigidity
@@ -54,14 +54,14 @@ theorem threshold_le_of_area_le {δ : ℝ} {ι : Circle2Pi → M} {ε : ℝ}
     (h1 : ∀ a b, dist (ι a) (ι b) ≤ dist a b)
     (h2 : ∀ a b, δ * dist a b ≤ dist (ι a) (ι b))
     (hbd : (𝓡∂ 2).boundary M = range ι)
-    (hA : riemannianArea M ≤ ENNReal.ofReal ((2 * π + ε) * δ ^ 2)) :
-    6.0289 ≤ 2 * π + ε := by
+    (hA : riemannianArea M ≤ ENNReal.ofReal ((2 * Real.pi + ε) * δ ^ 2)) :
+    6.0289 ≤ 2 * Real.pi + ε := by
   have hlow := DeltaSurfaceBound.riemannianArea_ge hor hδ h1 h2 hbd
   have hle := hlow.trans hA
   have hp : 0 < δ ^ 2 := by positivity
   rcases ENNReal.ofReal_le_ofReal_iff'.1 hle with h | h
-  · have h3 : δ ^ 2 * 6.0289 ≤ δ ^ 2 * (2 * π + ε) := by
-      linarith [mul_comm (2 * π + ε) (δ ^ 2)]
+  · have h3 : δ ^ 2 * 6.0289 ≤ δ ^ 2 * (2 * Real.pi + ε) := by
+      linarith [mul_comm (2 * Real.pi + ε) (δ ^ 2)]
     exact le_of_mul_le_mul_left h3 hp
   · nlinarith [hp]
 
@@ -73,9 +73,9 @@ holds for genus `g` with boundary term `k`, and the measure of the surface is at
 theorem DeltaRigidity.genus_price_le_of_area_le {N : Type*} [MeasurableSpace N] (μ : Measure N)
     [IsFiniteMeasure μ] {K : N → ℝ} (hK : Integrable K μ) {lam k ε δ : ℝ} {g : ℕ}
     (h0 : 0 < lam) (hlam : ∀ᵐ x ∂μ, -lam ≤ K x)
-    (gaussBonnet : ∫ x, K x ∂μ + k = 2 * π * (1 - 2 * g))
-    (hA : μ.real univ ≤ (2 * π + ε) * δ ^ 2) :
-    2 * π * (2 * g - 1) + k ≤ lam * ((2 * π + ε) * δ ^ 2) :=
+    (gaussBonnet : ∫ x, K x ∂μ + k = 2 * Real.pi * (1 - 2 * g))
+    (hA : μ.real univ ≤ (2 * Real.pi + ε) * δ ^ 2) :
+    2 * Real.pi * (2 * g - 1) + k ≤ lam * ((2 * Real.pi + ε) * δ ^ 2) :=
   (BoundedCurvatureCollapse.area_ge_of_curvature_ge μ hK hlam gaussBonnet).trans
     (mul_le_mul_of_nonneg_left hA h0.le)
 
