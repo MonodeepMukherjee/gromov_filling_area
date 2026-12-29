@@ -43,6 +43,8 @@ import GromovFillingArea.YauLawsonTori
 import GromovFillingArea.MetricStructures
 import GromovFillingArea.DeltaLipschitzFilling
 import GromovFillingArea.DeltaSurfaceBound
+import GromovFillingArea.DehnFunction
+import GromovFillingArea.DehnSurface
 import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
@@ -859,6 +861,16 @@ example {ι : Circle2Pi → M} {δ : ℝ} (hδ : 0 < δ)
 
 end DeltaSurface
 
+/-- **Loops without large shortcuts are expensive to fill, in every metric space.** -/
+example {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] {κ : ℝ} (hκ : 0 < κ)
+    {c : Circle2Pi → X} (h : ∀ a b, κ * dist a b ≤ dist (c a) (c b)) :
+    ENNReal.ofReal (κ ^ 2 * (Real.pi ^ 2 / 2)) ≤ DehnFunction.fillArea c :=
+  DehnFunction.le_fillArea hκ h
+
+#print axioms DehnFunction.le_fillArea
+#print axioms DehnFunction.exists_uniform_shortcut
+#print axioms DehnFunction.conjecture_iff_fillArea
+#print axioms DehnSurface.riemannianArea_ge
 #print axioms DeltaSurfaceBound.riemannianArea_ge
 #print axioms DeltaSurfaceBound.riemannianArea_ge_pi_cube
 #print axioms Petrie21Bound.filling_area_ge_of_map

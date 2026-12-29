@@ -129,6 +129,7 @@ $\mu H^2$, where the conjectured value is $\mu H^2(M) \ge 8$ (equivalent to Riem
 | M24 | Every great circle of the round $SU(2)$ fills with area $\ge 2\pi$: **every genus, no condition on distances** | $8$ (100%) | the round metric makes every great circle keep its distances | [`RoundSurfaceSU2`](GromovFillingArea/RoundSurfaceSU2.lean) `eight_le_muH_of_round_great_circle` |
 | M25 | Rims with shortcuts of factor $\delta$: the relaxed conjecture is **equivalent** to Gromov's, for each single $\delta \in (0, 1]$ | $8\delta^2$ conjectured; $\delta^2\pi^2/2$ proved; Riemannian area $\ge \delta^2\pi^3/6$ | the rim is not a retract | [`DeltaLipschitzFilling`](GromovFillingArea/DeltaLipschitzFilling.lean) `conjecture_iff` |
 | M26 | Compact oriented surfaces whose rim has shortcuts of factor $\delta$, any genus | area $\ge 6.0289\,\delta^2$ (conjectured $2\pi\delta^2$) | $\delta\, d_{S^1} \le d_M \le d_{S^1}$ on the rim | [`DeltaSurfaceBound`](GromovFillingArea/DeltaSurfaceBound.lean) `riemannianArea_ge` |
+| M27 | Dehn functions: loops without large shortcuts are expensive to fill, in **every metric space** | $\kappa^2\pi^2/2$ in $\mu H^2$ if $d(c_a, c_b) \ge \kappa\, d_{S^1}(a, b)$; $6.0289\,\delta^2$ in Riemannian area for oriented surfaces mapped to the space. The conjecture is equivalent to $8s^2$ for isometric loops of length $2\pi s$ | the loop is not a retract of the filling; any genus | [`DehnFunction`](GromovFillingArea/DehnFunction.lean) `le_fillArea`, `conjecture_iff_fillArea`; [`DehnSurface`](GromovFillingArea/DehnSurface.lean) `riemannianArea_ge` |
 
 **How to read the ladder at the top.** Each bar is a theorem that holds for a wider or narrower
 class of fillings. M1 holds for **every** filling of **every** genus, and gets 62% of the way to
@@ -318,6 +319,14 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   ([`DeltaSurfaceBound`](GromovFillingArea/DeltaSurfaceBound.lean)), against the published 4.27 δ³. See [visualizations/delta_lipschitz](visualizations/delta_lipschitz/README.md).
 
   ![Frilled hemispheres](visualizations/delta_lipschitz/01_ruffled_hemispheres.png)
+
+- **Dehn functions: the conjecture as a shortcut test for spaces.** If loops of length ℓ in a space bound oriented surfaces, of any genus, with area below
+  0.1527 δ²ℓ², then each of them has a shortcut of factor δ; the conjecture says the same with 1/2π ≈ 0.1592. This restates the known bounds and does
+  not improve them. The cheapest rotational disc for each δ solves a linear programme, whose dual gives a closed-form proof of 2πδ². Lean proves the
+  metric version ([`DehnFunction`](GromovFillingArea/DehnFunction.lean)) and the one for surfaces ([`DehnSurface`](GromovFillingArea/DehnSurface.lean)).
+  See [visualizations/dehn](visualizations/dehn/README.md).
+
+  ![Dehn constant against shortcut factor](visualizations/dehn/01_phase_diagram.png)
 
 - **Collapse with bounded curvature (after Cheeger–Gromov): two restrictions on a counterexample.** With geodesic
   boundary, a filling of genus g and curvature at least −(2g − 1) has area at least 2π, by Gauss–Bonnet. A near-minimal
