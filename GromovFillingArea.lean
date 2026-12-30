@@ -442,6 +442,8 @@ public import GromovFillingArea.DeltaLipschitzFilling
 public import GromovFillingArea.DeltaSurfaceBound
 public import GromovFillingArea.DehnFunction
 public import GromovFillingArea.DehnSurface
+public import GromovFillingArea.CapProfile
+public import GromovFillingArea.CapFilling
 public import GromovFillingArea.StabilityChart
 public import GromovFillingArea.StabilityTile
 public import GromovFillingArea.RiemannianPairArea

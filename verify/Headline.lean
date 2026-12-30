@@ -45,6 +45,7 @@ import GromovFillingArea.DeltaLipschitzFilling
 import GromovFillingArea.DeltaSurfaceBound
 import GromovFillingArea.DehnFunction
 import GromovFillingArea.DehnSurface
+import GromovFillingArea.CapFilling
 import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
@@ -860,6 +861,27 @@ example {ι : Circle2Pi → M} {δ : ℝ} (hδ : 0 < δ)
   DeltaSurfaceBound.riemannianArea_ge_pi_cube hδ hup hlo hbd
 
 end DeltaSurface
+
+/-- **Filling the rim of a spherical cap, any genus.** If the rim points of a compact oriented
+surface are at least as far apart as on the rim of the cap of radius `ρ`, its area is at least the
+area `2π (1 - cos ρ)` of the cap, minus `(47 / 64) π sin⁶ ρ`. -/
+example {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
+    [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
+    [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
+      (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [IsRiemannianManifold (𝓡∂ 2) M] {ι : Circle2Pi → M} {ρ : ℝ}
+    (hor : SurfaceOrientation.IsOrientable M) (h0 : 0 < ρ) (h1 : ρ ≤ Real.pi / 2)
+    (hle : ∀ a b, dist (ι a) (ι b) ≤ dist a b)
+    (hcap : ∀ a b, 2 * Real.arcsin (Real.sin ρ * Real.sin (dist a b / 2)) ≤ dist (ι a) (ι b))
+    (hbd : (𝓡∂ 2).boundary M = range ι) :
+    ENNReal.ofReal (2 * Real.pi * (1 - Real.cos ρ) - 47 / 64 * Real.pi * Real.sin ρ ^ 6) ≤
+      RiemannianArea.riemannianArea M :=
+  CapFilling.riemannianArea_ge_cap hor h0 h1 ⟨hle, hcap⟩ hbd
+
+#print axioms CapFilling.riemannianArea_ge_cap
+#print axioms CapFilling.riemannianArea_ge
+#print axioms CapFilling.three_function_bound
 
 /-- **Loops without large shortcuts are expensive to fill, in every metric space.** -/
 example {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] {κ : ℝ} (hκ : 0 < κ)

@@ -328,6 +328,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Dehn constant against shortcut factor](visualizations/dehn/01_phase_diagram.png)
 
+- **Filling function of spherical caps: handles deep inside the hemisphere save almost nothing.** Let the rim shrink from the equator to the circle at
+  radius ρ around the pole. Every oriented filling of that rim, of any genus, has at least 99.9% of the cap's area for ρ ≤ 30°, 99.5% at 45° and
+  98.4% at 60°. So a counterexample that agrees with the hemisphere outside radius 45° saves at most 0.13% of 2π. The possible saving grows with ρ,
+  and the conjecture says that it is 0 up to ρ = 90°, where the known 6.0289 does not improve. Lean proves area ≥ 2π(1 − cos ρ) − (47/64)π sin⁶ρ
+  for every genus ([`CapFilling`](GromovFillingArea/CapFilling.lean)); the percentages use a sharper bound that is on paper.
+  See [visualizations/cap_filling](visualizations/cap_filling/README.md).
+
+  ![Largest possible saving inside each circle](visualizations/cap_filling/00_hemisphere.png)
+
 - **Collapse with bounded curvature (after Cheeger–Gromov): two restrictions on a counterexample.** With geodesic
   boundary, a filling of genus g and curvature at least −(2g − 1) has area at least 2π, by Gauss–Bonnet. A near-minimal
   counterexample has no short geodesic loops. Handles that collapse with bounded curvature cost area, by an
