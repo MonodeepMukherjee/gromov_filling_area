@@ -198,6 +198,14 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![A genus-3 complex curve in a K3 surface](visualizations/calabi_yau/01_k3_slice.png)
 
+- **Calibrations in the tight span of six points: they exist, but not for the hemisphere.** The tight span of six equally
+  spaced points is a single cube-shaped cell. A calibration that varies from point to point gives 4.7039 there, against 4.5935 for a constant one, and an
+  explicit surface shows that at most 4.7075 is possible. The image of the hemisphere has area 4.7294, so no calibration of this cell can
+  match it. For 2n points the ceiling is about 2π − 4.54/n. Numerical, no Lean, and no known bound improves. See
+  [visualizations/tight_span](visualizations/tight_span/README.md).
+
+  ![Least-area surface and hemisphere in the tight span](visualizations/tight_span/00_surfaces.png)
+
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
   77.6%. Surfaces whose rim runs several times round the circle need only 93.4% of $2\pi$ per turn,
