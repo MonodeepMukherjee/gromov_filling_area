@@ -75,9 +75,10 @@ theorem DeltaRigidity.genus_price_le_of_area_le {N : Type*} [MeasurableSpace N] 
     (h0 : 0 < lam) (hlam : ∀ᵐ x ∂μ, -lam ≤ K x)
     (gaussBonnet : ∫ x, K x ∂μ + k = 2 * Real.pi * (1 - 2 * g))
     (hA : μ.real univ ≤ (2 * Real.pi + ε) * δ ^ 2) :
-    2 * Real.pi * (2 * g - 1) + k ≤ lam * ((2 * Real.pi + ε) * δ ^ 2) :=
-  (BoundedCurvatureCollapse.area_ge_of_curvature_ge μ hK hlam gaussBonnet).trans
-    (mul_le_mul_of_nonneg_left hA h0.le)
+    2 * Real.pi * (2 * g - 1) + k ≤ lam * ((2 * Real.pi + ε) * δ ^ 2) := by
+  have h := BoundedCurvatureCollapse.area_ge_of_curvature_ge (k := k) (g := g) μ hK hlam
+    gaussBonnet
+  exact h.trans (mul_le_mul_of_nonneg_left hA h0.le)
 
 #print axioms DeltaRigidity.threshold_le_of_area_le
 #print axioms DeltaRigidity.genus_price_le_of_area_le
