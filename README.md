@@ -163,6 +163,14 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   cover all classes. In genus 2, using both degree-3 pencils jointly, a search found no class below
   $2\pi$ (numerical): [results/brill_noether](results/brill_noether/README.md).
 
+- **Voronoi cells and ribbon-graph surgery: the plan fails, two collar bounds survive.** Re-gluing two
+  cells along a double contact always creates a shortcut, and the "short core cycle" lemma is equivalent
+  to the conjecture ([`VoronoiSurgery`](GromovFillingArea/VoronoiSurgery.lean)). What holds: the area within
+  distance r of the rim is at least $2\pi(r - r^2/4)$ until a second handle appears, and at least $2\pi \sin r$ if the
+  collar is rotationally symmetric. The geometric parts are on paper: [results/voronoi_ribbon](results/voronoi_ribbon/README.md).
+
+  ![Voronoi cells on a genus-2 filling](visualizations/voronoi_ribbon/01_cells.png)
+
 - **No counterexample.** Adversarial searches over genus 0–8 found nothing below $2\pi$. They
   used piecewise-flat metrics, Fenchel–Nielsen handle lengths, parallel tempering, Ricci–Yamabe
   flow, and 100-hour runs. Discrete metrics certified at Steiner resolution $k=64$ on genus 0–3
