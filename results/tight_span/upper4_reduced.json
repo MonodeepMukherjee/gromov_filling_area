@@ -1,0 +1,15 @@
+{
+ "description": "Upper bound for the least filling area of the octagon in E(X_8): triangulated hemisphere, interior vertices reduced with the rim fixed and kept in the cell. Not converged.",
+ "mesh": {
+  "rings": 12,
+  "azimuths": 32,
+  "triangles": 768
+ },
+ "iterations": 150,
+ "area_after": 5.124471294107553,
+ "area_start": 5.1375662,
+ "hemisphere_continuum": 5.130904398867999,
+ "in_cell": true,
+ "converged": false,
+ "note": "Valid as an upper bound for F_4 on this mesh; compare with n=3 only after mesh refinement."
+}
