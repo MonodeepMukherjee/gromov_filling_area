@@ -160,7 +160,8 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   The large-genus systolic shortcut fails: fillings can have arbitrarily short handle loops. A
   monodromy-weighted Pu inequality removes the $1/d$ degree penalty on average and gives the sharp
   $2\pi$ on explicit non-hyperelliptic conformal classes in every genus $g \ge 2$. It does not
-  cover all classes: [results/brill_noether](results/brill_noether/README.md).
+  cover all classes. In genus 2, using both degree-3 pencils jointly, a search found no class below
+  $2\pi$ (numerical): [results/brill_noether](results/brill_noether/README.md).
 
 - **No counterexample.** Adversarial searches over genus 0–8 found nothing below $2\pi$. They
   used piecewise-flat metrics, Fenchel–Nielsen handle lengths, parallel tempering, Ricci–Yamabe

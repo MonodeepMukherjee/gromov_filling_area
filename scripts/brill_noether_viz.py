@@ -171,7 +171,8 @@ def fig_clusters():
     axs[0].set_ylabel("mean bound for area / 2π")
     axs[0].set_ylim(0, 3.1)
     axs[1].legend(loc="upper left", ncol=3)
-    fig.suptitle("Where the method stops: pinched covers with 3-cycle monodromy fall below 1",
+    fig.suptitle("Pinched covers with 3-cycle monodromy: B and N drop well below 1, "
+                 "N_opt falls towards it",
                  x=0.07, ha="left", y=1.03, fontsize=12)
     save(fig, "fig5_pinching.png")
 
@@ -198,7 +199,46 @@ def fig_crosscheck():
     save(fig, "fig6_mesh_crosscheck.png")
 
 
+def fig_two_pencils():
+    d = json.load(open(bn.OUT / "two_pencils.json"))
+    s = np.array(d["samples"])
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 4.9))
+    for i, c, lab in ((0, BLUE, "B"), (1, ORANGE, "N"), (2, AQUA, "N_opt")):
+        ax.scatter(s[:, 0, i], s[:, 1, i], s=12, color=c, alpha=0.6, lw=0, label=lab)
+    ax.axhline(1, color=INK, lw=1), ax.axvline(1, color=INK, lw=1)
+    ax.set_xlim(0.2, 3), ax.set_ylim(0.2, 3)
+    ax.set_aspect("equal")
+    ax.set_xlabel("bound for area / 2π from the first pencil")
+    ax.set_ylabel("from the second pencil")
+    ax.legend(loc="upper left", markerscale=2)
+    ax.set_title(f"{len(s)} random genus-2 classes:\nthe two pencils nearly agree")
+    rows = ([("search 1: beat each pencil", t["final"], [t["joint"]]) for t in d["attacks"]]
+            + [("search 2: beat the joint bound", t["single"], t["joint"])
+               for t in d["joint_attacks"]])
+    for y, (_, single, joint) in enumerate(rows):
+        y = -y - (y >= 6)
+        q = [single[0][2], single[1][2], min(j[2] for j in joint)]
+        bx.plot([min(q), max(q)], [y, y], color=GRID, lw=2, zorder=1)
+        bx.scatter(q[:2], [y, y], s=44, color=AQUA, edgecolor="white", zorder=2,
+                   label="each pencil alone (N_opt)" if y == 0 else None)
+        bx.scatter(q[2:], [y], s=60, color=VIOLET, marker="D", edgecolor="white", zorder=3,
+                   label="both pencils jointly" if y == 0 else None)
+    bx.axvline(1, color=INK, lw=1)
+    bx.set_yticks([-2.5, -9.5],
+                  ["search 1:\nagainst each\npencil", "search 2:\nagainst the\njoint bound"])
+    bx.tick_params(axis="y", length=0)
+    bx.set_ylim(-13, 2.4)
+    bx.legend(loc="upper left", ncol=2)
+    bx.set_xlabel("bound for area / 2π (fresh samples)")
+    bx.set_title("Worst curves found by adversarial search")
+    for q in (ax, bx):
+        q.grid(color=GRID, lw=0.6)
+        q.set_axisbelow(True)
+    save(fig, "fig7_two_pencils.png")
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
-    for f in (fig_systole, fig_monodromy, fig_scatter, fig_averages, fig_clusters, fig_crosscheck):
+    for f in (fig_systole, fig_monodromy, fig_scatter, fig_averages, fig_clusters, fig_crosscheck,
+              fig_two_pencils):
         f()

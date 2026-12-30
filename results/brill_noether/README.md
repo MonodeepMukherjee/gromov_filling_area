@@ -142,10 +142,13 @@ measure on moduli space. The values are Monte Carlo estimates, not certificates.
 
 | filling genus, degree | covers | B ≥ 1 | N ≥ 1 | N_opt ≥ 1 | lowest N_opt |
 |---|---|---|---|---|---|
-| 2, 3 | 2000 | 53.7% | 91.6% | 99.8% | 0.84 |
-| 2, 5 | 500 | 48.6% | 83.4% | 96.0% | 0.59 |
-| 3, 3 | 500 | 62.2% | 97.6% | 100% | 1.15 |
-| 3, 5 | 500 | 53.4% | 91.0% | 98.8% | 0.82 |
+| 2, 3 | 2000 | 55.8% | 92.2% | 99.9% | 0.94 |
+| 2, 5 | 500 | 52.6% | 82.6% | 95.0% | 0.64 |
+| 3, 3 | 500 | 60.4% | 96.8% | 100% | 1.18 |
+| 3, 5 | 500 | 53.6% | 91.6% | 99.2% | 0.63 |
+
+These replace the figures of the first version, whose direction sampling was unreliable when branch
+points cluster. Directions are now integrated exactly and points are importance-sampled.
 
 ![Genus 2 survey](../../visualizations/brill_noether/fig3_genus2_survey.png)
 
@@ -156,28 +159,72 @@ against R ≤ 1.821 on the level-3 mesh, but R = 1.867–1.878 on the finer leve
 
 ![Mesh check](../../visualizations/brill_noether/fig6_mesh_crosscheck.png)
 
-## 4. Where it stops
+## 4. Both pencils of a genus-2 class
 
-If the branch points crowd together and the far lines have 3-cycle monodromy, B tends to 1/3, and in
-the runs the mean of N_opt falls below 1 at cap radius 0.1. This is a limit of the *method*, not a
-counterexample: such a class is close to RP² with a small handle, and f is the wrong map for it.
+A genus-2 class of signature (4,0) is a (3,3) form F(z,w) on P¹×P¹ invariant under the antipodal
+map on both factors (16 real parameters, 9 moduli). Its two projections are its two antipodal
+degree-3 maps. `scripts/brill_noether_two_pencils.py` samples such forms with the
+SU(2)×SU(2)-invariant Gaussian measure, a more natural measure than random branch data.
+
+**The second pencil alone does not help.** On 400 random classes:
+
+| bound ≥ 1 | one pencil | better of the two |
+|---|---|---|
+| B | 4.3% | 4.5% |
+| N | 50.8% | 57.3% |
+| N_opt | 99.75% | 99.75% |
+
+The two values of B have correlation 0.95, and the median of B is 0.63. So the 56% success of the
+closed criterion in section 3 is an artefact of sampling branch data uniformly. For typical
+genus-2 classes the criterion r ≤ 3p fails, and optimised weights are needed. A search that
+minimises the better of the two N_opt finds classes where both are below 1 (0.80 and 0.78).
+
+**The two pencils used together do help.** Let ρ₁, ρ₂ be the two pulled-back round conformal
+factors, and give weights c ≥ 0 to odd components over lines of *either* sphere. The proof of
+Theorem A then gives, with w_i the direction averages for pencil i and dA any reference area,
+
+    Area(M) ≥ 4π² (E Σ c)² / ∫_Σ (w₁ ρ₁ + w₂ ρ₂)² dA,
+
+where E Σ c adds the means over both families of lines. Because the integrand is one square, the
+bound gains wherever the two families put length in different places.
+
+| Search (6 runs each) | first pencil | second pencil | joint |
+|---|---|---|---|
+| against each pencil | 0.87–1.26 | 0.84–1.26 | **1.23–1.52** |
+| against the joint bound | 0.80–1.12 | 0.78–1.14 | **1.02–1.42** |
+
+The lowest joint value, for run 0 of the second search, is 1.02 and 1.14 on two samples and 1.04
+and 1.08 on two larger ones. Restarting the search from it found nothing lower. So **no genus-2
+class with joint bound below 1 was found**, but the margin is a few percent, the searches were short
+(50 steps in 32 parameters), and the values are estimates, not certificates.
+
+![Two pencils](../../visualizations/brill_noether/fig7_two_pencils.png)
+
+## 5. Where it stops
+
+If the branch points crowd together and the far lines have 3-cycle monodromy, B tends to 1/3. At cap
+radius 0.1 the mean of N_opt is down to 1.08 and its minimum to 0.75. This is a limit of the
+*method*, not a counterexample.
 
 ![Pinching](../../visualizations/brill_noether/fig5_pinching.png)
 
-**What would finish Strategy C.** Theorem A may be applied with any antipodal map, and by 1.2 each
-class has a family of them of degree ≤ 2g + 1. So the conjecture in genus g follows from:
+**What would finish Strategy C.** Theorem A may be applied with any family of antipodal maps, used
+jointly, and by 1.2 each class has such maps of degree ≤ 2g + 1. The conjecture in genus g follows from:
 
-> *For every ovalless real X of genus 2g, some antipodal map f has N_opt(f) ≥ 1.*
+> *For every ovalless real X of genus 2g, some family of antipodal maps has joint bound ≥ 1.*
 
-This is unproved, and may be false, since only curves lying over lines are used. Next tests:
+The version with a single map appears to fail in genus 2 for degree-3 maps with weights constant on
+the cells of the line arrangement (section 4). The joint version is unproved. Next steps:
 
-1. for a triple cover with r > 3p, compute B for its *second* g¹₃ (the other ruling);
-2. on the signature (3,1) classes, survey the degree-5 maps of one fixed X;
-3. in the pinched 3-cycle family, replace f by a map adapted to the small handle.
+1. the joint infimum along the worst degenerations, analytically: is its limit exactly 1?
+2. the signature (3,1) classes, using the family of degree-5 maps jointly;
+3. interval-arithmetic certificates for the joint bound on a region of the 9-dimensional moduli.
 
 ## Reproduce
 ```
-python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_monodromy.py  # ~80 s
+python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_monodromy.py  # ~90 s
+python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_two_pencils.py survey  # ~40 s
+python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_two_pencils.py joint --steps 50  # ~4 min
 python3 scripts/brill_noether_viz.py
-python3 -m pytest tests/test_brill_noether.py
+python3 -m pytest tests/test_brill_noether.py tests/test_brill_noether_two_pencils.py
 ```
