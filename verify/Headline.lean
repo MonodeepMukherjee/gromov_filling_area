@@ -46,6 +46,7 @@ import GromovFillingArea.DeltaSurfaceBound
 import GromovFillingArea.DehnFunction
 import GromovFillingArea.DehnSurface
 import GromovFillingArea.CapFilling
+import GromovFillingArea.FillingRadius
 import GromovFillingArea.HemisphereStability
 import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
@@ -882,6 +883,24 @@ example {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelS
 #print axioms CapFilling.riemannianArea_ge_cap
 #print axioms CapFilling.riemannianArea_ge
 #print axioms CapFilling.three_function_bound
+
+/-- **Filling radius, any metric space**: a compact set that contains an isometric circle of length
+`2π` and does not retract onto it has a point at distance at least `π / 3` from the circle. -/
+example {X : Type*} [MetricSpace X] {c : Circle2Pi → X} (hc : Isometry c) {S : Set X}
+    (hS : IsCompact S) (hm : ∀ θ, c θ ∈ S)
+    (hr : ¬ ∃ r : S → Circle2Pi, Continuous r ∧ ∀ θ, r ⟨c θ, hm θ⟩ = θ) :
+    ∃ x ∈ S, ∀ θ, Real.pi / 3 ≤ dist x (c θ) :=
+  FillingRadius.exists_far_point hc ⟨hS, hm, hr⟩
+
+/-- **Filling radius in normed spaces**: between `π / 3` and `4π / 9`. -/
+example {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {c : Circle2Pi → V}
+    (hc : Isometry c) : FillingRadius.fillRad c ∈ Icc (Real.pi / 3) (4 * Real.pi / 9) :=
+  FillingRadius.fillRad_mem_Icc hc
+
+#print axioms FillingRadius.exists_far_point
+#print axioms FillingRadius.fillRad_mem_Icc
+#print axioms FillingRadius.fillRad_distCircle
+#print axioms IsometricFilling.exists_far_point
 
 /-- **Loops without large shortcuts are expensive to fill, in every metric space.** -/
 example {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] {κ : ℝ} (hκ : 0 < κ)

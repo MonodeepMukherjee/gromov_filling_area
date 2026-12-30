@@ -337,6 +337,14 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Largest possible saving inside each circle](visualizations/cap_filling/00_hemisphere.png)
 
+- **Filling radius in Banach spaces: always between π/3 and 4π/9, and too weak for the area.** Every filling of the circle, of any genus and in any metric
+  space, has a point at distance at least π/3 from the rim. In every normed space some filling stays within 4π/9. Lean proves both, and that the value is exactly
+  π/3 in C(S¹) ([`FillingRadius`](GromovFillingArea/FillingRadius.lean)). On paper, 4π/9 is reached in the Lipschitz-free space. As a route to
+  Gromov's bound it gives area ≥ π²/3 (52% of 2π), and explicit short loops show that it cannot pass 4.76 (76%), below the known 6.0289.
+  See [visualizations/filling_radius](visualizations/filling_radius/README.md).
+
+  ![Fillings in two Banach spaces](visualizations/filling_radius/00_fillings.png)
+
 - **Collapse with bounded curvature (after Cheeger–Gromov): two restrictions on a counterexample.** With geodesic
   boundary, a filling of genus g and curvature at least −(2g − 1) has area at least 2π, by Gauss–Bonnet. A near-minimal
   counterexample has no short geodesic loops. Handles that collapse with bounded curvature cost area, by an
