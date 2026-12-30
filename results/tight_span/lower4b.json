@@ -1,5 +1,16 @@
 [
  {
+  "lower": 4.962186359062253,
+  "rounds": 118,
+  "value": 4.9627302288556745,
+  "maxratio": 1.0001096028552874,
+  "simplices": 24,
+  "edges": 65,
+  "N": 1,
+  "seconds": 245,
+  "note": "converged, comass ratio 1.0001"
+ },
+ {
   "lower": 4.959550930642479,
   "rounds": 96,
   "value": 5.0824974559308576,
