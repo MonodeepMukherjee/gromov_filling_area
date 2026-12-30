@@ -377,6 +377,16 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Collapsing handles](visualizations/bounded_collapse/01_collapse.png)
 
+- **Removing handles by surgery (Strategy D): three steps hold, the fourth is the open problem itself.** If handles ever help, then in
+  the first such genus no essential loop is shorter than √(π(2π − area)), and an optimal surface exists as a square-integrable density.
+  The proposed last step, negative second variation, is then equivalent to the relative Pu
+  inequality, which implies the conjecture and is just as open. For some other rims a handle does lower
+  the area, so a proof must use the round rim. Geometry on paper; the arithmetic is in Lean
+  ([`GenusReductionFloor`](GromovFillingArea/GenusReductionFloor.lean)). See
+  [visualizations/genus_reduction](visualizations/genus_reduction/README.md).
+
+  ![A rim for which a handle helps](visualizations/genus_reduction/03_handle_helps.png)
+
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
   [visualizations/geomodels](visualizations/geomodels/README.md).

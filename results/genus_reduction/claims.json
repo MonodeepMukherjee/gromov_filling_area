@@ -1,0 +1,32 @@
+{
+  "flat_cap_worst_loss_over_length": 0.1816901138162093,
+  "largest_possible_delta_for_a_filling": 0.2542853071795861,
+  "largest_surgery_threshold": 0.8937901615878369,
+  "modulus_ceiling_at_that_delta": 1.0208756531424816,
+  "hyperbolic_length_floor": {
+    "0.25": 1.626614631992653,
+    "0.1": 1.399299410665579,
+    "0.01": 1.0443025341683172,
+    "0.001": 0.8364458589211107
+  },
+  "one_holed_torus_crossover_e": 0.013606076167856251,
+  "one_holed_torus_e_0.001": [
+    0.001999,
+    0.027722250000000004
+  ],
+  "hexagonal_torus_area": 0.8660254037844387,
+  "hexagonal_torus_least_and_largest_slope": [
+    0.4999994991330414,
+    1.000866525403321
+  ],
+  "hexagonal_web_tensor": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ]
+}
