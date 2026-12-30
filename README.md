@@ -171,6 +171,12 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Voronoi cells on a genus-2 filling](visualizations/voronoi_ribbon/01_cells.png)
 
+- **Near the rim no filling beats the hemisphere, in any genus.** For every smooth filling whose rim does not agree
+  with the hemisphere's to infinite order, the area within distance r of the rim exceeds $2\pi \sin r$ for small r. How small
+  depends on the surface, so this does not settle the conjecture. Paper proof, key inequalities in Lean
+  ([`CollarAsymptotics`](GromovFillingArea/CollarAsymptotics.lean)), and a second-order test at larger depths:
+  [results/collar_area](results/collar_area/README.md).
+
 - **No counterexample.** Adversarial searches over genus 0–8 found nothing below $2\pi$. They
   used piecewise-flat metrics, Fenchel–Nielsen handle lengths, parallel tempering, Ricci–Yamabe
   flow, and 100-hour runs. Discrete metrics certified at Steiner resolution $k=64$ on genus 0–3

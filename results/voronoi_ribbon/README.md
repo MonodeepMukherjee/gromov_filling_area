@@ -158,6 +158,7 @@ facts alone cannot finish the proof.
 
 The open part is the region behind the first handles, where capping leaves genus ≥ 2. A next step that
 is not the conjecture in disguise: the bound 2π sin r for small fixed r and general collars.
+For small r depending on the surface it is now [proved](../collar_area/README.md); a uniform r is open.
 
 ## Reproduce
 
