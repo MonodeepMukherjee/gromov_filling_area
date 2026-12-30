@@ -1,8 +1,4 @@
-"""NOT VALIDATED: the LP does not converge. The comass violation stays near 25 and the value near
-8.1, above the proven upper bound 5.12447, so the cut generation still has a fault. Its output
-is not recorded.
-
-Calibration LP in four dimensions with a batched comass oracle (comass4.bh_z).
+"""Calibration LP in four dimensions with a batched comass oracle (comass4.bh_z).
 
 Same LP as calib_dim.solve: omega = d(alpha) on a Kuhn triangulation of [-1, 1]^4, constraints
 |omega_S(u, v)| <= bh(u, v) for every simplex S and every 2-plane, objective = integral over the
@@ -52,7 +48,7 @@ def orth(U, V):
 
 def ratios(Om, U, V, B):
     """Om: (nS, 4, 4); U, V: (K, 4); B: (K,). Returns (nS, K) |u Om v| / bh."""
-    W = np.einsum("ski,nij->nkj", U[None].repeat(len(Om), 0), Om)
+    W = np.einsum("nki,nij->nkj", np.broadcast_to(U[None], (len(Om),) + U.shape), Om)
     return np.abs(np.einsum("nkj,kj->nk", W, V)) / B[None]
 
 
@@ -75,7 +71,7 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
             r = np.einsum("i,pij,j->p", u, Mstack[s], v)
             cut_rows.append((s, r, b))
 
-    U0, V0 = rng.normal(size=(2, 400, 4))
+    U0, V0 = orth(*rng.normal(size=(2, 40, 4)))
     for s in range(nS):
         add_cuts(s, U0, V0)
     best = None
@@ -144,9 +140,10 @@ if __name__ == "__main__":
     for N in map(int, sys.argv[1:]):
         cyc = [tuple(0 if x < 0 else N for x in p) for p in OCT]
         t = time.time()
-        r = solve(N, cyc, rounds=120, K=100000, polish=200, top=10, log=True)
+        top, polish = (10, 200) if N == 1 else (2, 100)
+        r = solve(N, cyc, rounds=120, K=100000, polish=polish, top=top, log=True)
+        r = {k: v for k, v in r.items() if isinstance(v, (int, float, np.floating, np.integer))}
         r.update(N=N, seconds=round(time.time() - t))
         rec.append(r)
-        print({k: (float(v) if isinstance(v, np.floating) else v) for k, v in r.items()},
-              flush=True)
+        print(r, flush=True)
         json.dump(rec, open(OUT, "w"), indent=1, default=float)

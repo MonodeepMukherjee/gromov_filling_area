@@ -52,7 +52,9 @@ def bh_f(Uf, Vf):
 
 
 def bh_z(U, V):
-    """BH area for vectors in the cube's coordinates z (l = S z), batched."""
+    """Physical BH area of the parallelogram spanned by S U, S V (l = S z is the physical
+    coordinate). A form given in z-coordinates satisfies comass <= 1 iff
+    |omega_z(U, V)| <= bh_z(U, V); no extra factor of S^2 appears."""
     Uf = (LINV @ (S * U).T).T
     Vf = (LINV @ (S * V).T).T
-    return bh_f(Uf, Vf) / S**2
+    return bh_f(Uf, Vf)
