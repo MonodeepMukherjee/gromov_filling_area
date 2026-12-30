@@ -237,8 +237,47 @@ def fig_two_pencils():
     save(fig, "fig7_two_pencils.png")
 
 
+def fig_degeneration():
+    d = json.load(open(bn.OUT / "degeneration.json"))
+    m = json.load(open(bn.OUT / "smoothing.json"))
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 4.6))
+    q = sorted((r["delta"], r["bound"]) for r in d if r["L"] == 8 and len(r["pencils"]) == 2)
+    x, y = np.array(q).T
+    ax.plot(np.degrees(np.r_[0, x]), np.r_[1, y], "-o", color=VIOLET, lw=2, ms=6)
+    ax.text(38, 1.02, "both pencils jointly", color=INK)
+    for i, c, lab in ((0, AQUA, "first pencil alone"), (1, ORANGE, "second pencil alone")):
+        q = sorted((r["delta"], r["bound"]) for r in d if r["pencils"] == [i])
+        x, y = np.array(q).T
+        ax.plot(np.degrees(x), y, "-o", color=c, lw=2, ms=5)
+        ax.text((12, 16)[i], (0.88, 0.33)[i], lab, color=INK)
+    ax.axhline(1, color=INK, lw=1)
+    ax.set_ylim(0.2, 1.08), ax.set_xlim(0, 93)
+    ax.set_xlabel("angle between the two pinched handles (degrees)")
+    ax.set_ylabel("cap on the provable area / 2π")
+    ax.set_title("Limit of pinched handles: explicit densities\ncap what the two pencils can prove")
+    for i, c, lab in ((2, VIOLET, "both pencils jointly"), (0, AQUA, "first pencil alone")):
+        pts = np.array([(r["t"], r["bounds"][i]) for r in m if "bounds" in r])
+        t = np.unique(pts[:, 0])
+        bx.scatter(pts[:, 0], pts[:, 1], s=22, color=c, alpha=0.5, lw=0)
+        bx.plot(t, [pts[pts[:, 0] == v, 1].mean() for v in t], color=c, lw=2, label=lab)
+    cap = min(r["bound"] for r in d if len(r["pencils"]) == 2)
+    bx.axhline(1, color=INK, lw=1)
+    bx.axhline(cap, color=VIOLET, lw=1.5, ls="--")
+    bx.text(0.13, cap - 0.012, f"joint cap in\nthe limit: {cap:.3f}", color=MUTE, va="top")
+    bx.set_xscale("log")
+    bx.invert_xaxis()
+    bx.set_xlabel("distance t from the pinched curve (handles 90° apart)")
+    bx.set_ylabel("bound for area / 2π")
+    bx.legend(loc="upper right")
+    bx.set_title("Smooth genus-4 curves approaching it:\nthe joint bound falls below 1")
+    for q in (ax, bx):
+        q.grid(color=GRID, lw=0.6)
+        q.set_axisbelow(True)
+    save(fig, "fig8_degeneration.png")
+
+
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     for f in (fig_systole, fig_monodromy, fig_scatter, fig_averages, fig_clusters, fig_crosscheck,
-              fig_two_pencils):
+              fig_two_pencils, fig_degeneration):
         f()

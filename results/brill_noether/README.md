@@ -194,37 +194,93 @@ bound gains wherever the two families put length in different places.
 | against the joint bound | 0.80–1.12 | 0.78–1.14 | **1.02–1.42** |
 
 The lowest joint value, for run 0 of the second search, is 1.02 and 1.14 on two samples and 1.04
-and 1.08 on two larger ones. Restarting the search from it found nothing lower. So **no genus-2
-class with joint bound below 1 was found**, but the margin is a few percent, the searches were short
-(50 steps in 32 parameters), and the values are estimates, not certificates.
+and 1.08 on two larger ones. These searches found no class below 1, but they were short (50 steps in
+32 parameters) and **missed a region where the joint bound does fail**: see section 5.
 
 ![Two pencils](../../visualizations/brill_noether/fig7_two_pencils.png)
 
-## 5. Where it stops
+## 5. Pinching the handles: the joint bound fails too
 
-If the branch points crowd together and the far lines have 3-cycle monodromy, B tends to 1/3. At cap
-radius 0.1 the mean of N_opt is down to 1.08 and its minimum to 0.75. This is a limit of the
-*method*, not a counterexample.
+> **Theorem D.** There are smooth genus-2 classes of signature (4,0) on which no choice of
+> weights on lines of the two degree-3 pencils, used separately or jointly, proves Area(M) ≥ 2π.
 
-![Pinching](../../visualizations/brill_noether/fig5_pinching.png)
+*The family.* Choose p, q ∈ RP² at angle δ with 0 < δ ≤ 90°. In a coordinate where the critical
+points are ±a and their antipodes, with s = a² + a⁻², there are exactly two antipodal cubic maps
+with these critical points up to rotation:
 
-**What would finish Strategy C.** Theorem A may be applied with any family of antipodal maps, used
-jointly, and by 1.2 each class has such maps of degree ≤ 2g + 1. The conjecture in genus g follows from:
+    f_b(u) = u(u² + b)/(1 + bu²),   b² − sb − 3 = 0.
 
-> *For every ovalless real X of genus 2g, some family of antipodal maps has joint bound ≥ 1.*
+The image of u ↦ (f_b₁(u), f_b₂(u)) is a real (3,3) curve F₀ = 0 with four cusps. For generic real
+G the curve X_t = {F₀ + tG = 0} is smooth of genus 4. As t → 0 it becomes a sphere Y with a torus
+tail at each of ±p, ±q, which are the two pinched handles, and its pencils tend to f_b₁ and f_b₂.
 
-The version with a single map appears to fail in genus 2 for degree-3 maps with weights constant on
-the cells of the line arrangement (section 4). The joint version is unproved. Next steps:
+*Weak duality.* Let φ be a density on Σ for which every odd component over every line of either
+pencil has length ≥ π. For weights c ≥ 0 and w as in section 4, π·E Σc ≤ ½∫φw ≤ ½‖φ‖‖w‖, so the
+joint bound is at most Area(φ)/2π.
 
-1. the joint infimum along the worst degenerations, analytically: is its limit exactly 1?
-2. the signature (3,1) classes, using the family of degree-5 maps jointly;
-3. interval-arithmetic certificates for the joint bound on a region of the 9-dimensional moduli.
+*Step 1: the limit.* Let J₀ be the best bound for f_b₁, f_b₂ on the round RP² = Y/τ. The round
+density gives J₀ ≤ 1. The best measure on lines exists by weak compactness. If J₀ = 1, equality in
+duality with the round density forces almost every curve used to be a great circle and w to be
+constant. By injectivity of the Funk transform the curves then fill out all great circles
+uniformly. So for some b a set of lines of positive measure, hence by analyticity an open set, has
+a preimage component that is a great circle. A holomorphic map taking an open set of great circles
+to great circles is Möbius, but f_b has degree 3. Hence J₀ < 1.
+
+*Step 2: small t.* Take a near-optimal density for J₀ on Y and add logarithmic annuli of width π in
+the necks. Their area tends to 0 because the necks have modulus tending to ∞. An odd component
+either crosses an annulus, so has length ≥ π, or stays in Y away from the necks and is close to a
+limit curve. None stays inside a tail, since tails contain no odd loops. So the joint bound on X_t
+is at most J₀ + o(1) < 1. ∎
+
+*Size of the gap* (`scripts/brill_noether_degeneration.py`: a convex program for φ, rescaled by the
+shortest curve among 3000 fresh lines per pencil; numerical, not interval-certified):
+
+| δ | 10° | 20° | 35° | 50° | 70° | 90° |
+|---|---|---|---|---|---|---|
+| cap on J₀ (φ of degree 8) | 0.9998 | 0.996 | 0.977 | 0.962 | 0.923 | 0.906 |
+
+At 90° the cap falls to **0.895** with φ of degree 16.
+
+*Check on smooth curves.* The code of section 4, which knows nothing of the limit, gives these
+joint bounds on X_t at δ = 90° (three random G each):
+
+| t | 10⁻¹ | 10⁻² | 10⁻³ | 10⁻⁴ | 10⁻⁵ |
+|---|---|---|---|---|---|
+| joint bound | 1.35–1.64 | 1.03–1.17 | 0.89–0.97 | 0.85–0.89 | 0.84–0.88 |
+
+![Pinched handles](../../visualizations/brill_noether/fig8_degeneration.png)
+
+**This is not a counterexample to the conjecture.** The least area on X_t tends to exactly 2π (the
+round metric with the annuli above has area 2π + o(1)). Degree-3 lines simply are not the shortest
+odd loops, which here are round geodesics.
+
+As δ → 0 the handles merge, one pencil becomes the identity on Y and the other the cube map
+u ↦ u³. Then J₀ → 1, although the cube map alone gives only 1/3.
+
+## 6. Where Strategy C stands
+
+Near this boundary a pencil can only be sharp if it becomes the *identity* on Y. A limit linear
+series of degree d does that with a base point at each of the 2g torus tails, which needs
+d ≥ 2g + 1. That is exactly the Riemann–Roch degree of 1.2. So the pencils of least degree are the
+wrong ones; degree 2g + 1 is the first that is not excluded, and is 5 in genus 2.
+
+> **Remaining target.** *For every ovalless real X of genus 2g, the antipodal maps of degree 2g + 1,
+> used jointly, have joint bound ≥ 1.*
+
+This is unproved. The heuristic above gives only the limit 1 at the boundary, not the side from
+which it is approached. Next steps:
+
+1. build the degree-5 pencils on X_t explicitly and compute their joint bound;
+2. expand to second order in the handle size, to see whether 1 is approached from above;
+3. the signature (3,1) classes, where degree 5 is already the least degree.
 
 ## Reproduce
 ```
 python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_monodromy.py  # ~90 s
 python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_two_pencils.py survey  # ~40 s
 python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_two_pencils.py joint --steps 50  # ~4 min
+python3 scripts/brill_noether_degeneration.py dual  # ~80 s
+python3 scripts/brill_noether_degeneration.py smooth  # ~45 s
 python3 scripts/brill_noether_viz.py
-python3 -m pytest tests/test_brill_noether.py tests/test_brill_noether_two_pencils.py
+python3 -m pytest tests/test_brill_noether*.py
 ```
