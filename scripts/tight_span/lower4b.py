@@ -160,7 +160,7 @@ if __name__ == "__main__":
         cyc = [tuple(0 if x < 0 else N for x in p) for p in OCT]
         t = time.time()
         top, polish = (10, 200) if N == 1 else (2, 100)
-        r = solve(N, cyc, rounds=120, K=100000, polish=polish, top=top, log=True)
+        r = solve(N, cyc, rounds=int(os.environ.get("ROUNDS", "120")), K=100000, polish=polish, top=top, log=True)
         r = {k: v for k, v in r.items() if isinstance(v, (int, float, np.floating, np.integer))}
         r.update(N=N, seconds=round(time.time() - t))
         rec.append(r)

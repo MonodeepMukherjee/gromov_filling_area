@@ -11,7 +11,7 @@ from hemi4 import reduce_area, tri_area
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "results", "tight_span", "upper4_continued.json")
-SRC = "/tmp/claude-0/s/015669248445/scratchpad/hemi4_reduced.npz"
+SRC = os.environ.get("SRC", "/tmp/claude-0/s/015669248445/scratchpad/hemi4_reduced.npz")
 d = np.load(SRC)
 P, F = d["P"], d["F"]
 rim = np.arange(12 * 32, 13 * 32)

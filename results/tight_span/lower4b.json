@@ -11,13 +11,14 @@
   "note": "converged, comass ratio 1.0001"
  },
  {
-  "lower": 4.959550930642479,
-  "rounds": 96,
-  "value": 5.0824974559308576,
-  "maxratio": 1.0247898503327704,
+  "lower": 5.02981895093083,
+  "rounds": 224,
+  "value": 5.060184920691757,
+  "maxratio": 1.0060371894211635,
   "simplices": 384,
   "edges": 544,
   "N": 2,
-  "seconds": 2749
+  "seconds": 6108,
+  "note": "ROUNDS=260, CUT_CAP=60; value still falling slowly"
  }
 ]
