@@ -1,0 +1,183 @@
+# Strategy C: Brill–Noether pencils on the antipodal double cover
+
+**Status: the conjecture for g ≥ 2 stays open.** Part 1 shows that the strategy as first written
+does not work, and why. Part 2 repairs its Brill–Noether half into an inequality that is sharp on
+explicit non-hyperelliptic conformal classes in every genus. The proofs are on paper, not in Lean.
+Survey percentages are sampled numerics. No literature search for the inequality was made beyond
+the two papers cited, so no claim of novelty is made.
+
+**Notation.** M is an isometric filling of genus g of the circle of length 2π. Σ is M with
+antipodal boundary points glued along the seam Γ, so χ(Σ) = 1 − 2g. X → Σ is the orientation double
+cover, of genus γ = 2g, with deck map τ. An *odd* loop of Σ is an orientation-reversing one; it
+crosses Γ an odd number of times. BCIK is Bangert–Croke–Ivanov–Katz, arXiv:math/0405583. KS is
+Katz–Sabourau, arXiv:math/0410312.
+
+## 1. Audit of the strategy
+
+| Claim | Verdict |
+|---|---|
+| Every non-contractible loop of Σ has length ≥ π | **False.** Only odd loops do (1.1) |
+| Large g follows from Gromov's systolic inequality | **False**, since it needs the row above (1.1) |
+| SR(2g) grows like 2g/(π log² 2g) | Constant inverted: KS give area/sys² ≳ π·2g/log² 2g |
+| For g = 1, τ descends to the antipodal map of S² | **False.** It descends to a reflection (1.2) |
+| Every genus-4 X has a τ-equivariant g¹₃ | **False** on a non-empty open set (1.3) |
+| One degree-d map gives Area(M) ≥ 4π/d | Constant off by 2: it gives 2π/d (d = 1 is Pu) |
+| ρ(2g, 1, d) ≥ 0 iff d ≥ g + 1 | Correct |
+| Crofton with hyperplanes in CP^(2g−1) | Hyperplanes meet X in points; that counts degree, not length |
+
+### 1.1 Handle loops can be arbitrarily short
+Take the unit hemisphere and remove the cap of radius r at the pole. Glue on a cylinder of
+circumference 2π sin r and height (π/2) sin r, close it with a flat disc, and attach g handles of
+size δ ≪ r to the disc.
+
+- *This is an isometric filling.* A path entering the cylinder and coming back either stays in it,
+  and then projects to the rim circle without getting longer, or climbs it twice, which costs at
+  least π sin r, half the rim. Either way it is at least as long as a rim arc, which is at least
+  the distance across the removed cap. So boundary distances do not drop.
+- *Area* = 2π cos r + (π² + π) sin² r + O(gδ) → 2π, and *shortest non-contractible loop* ≤ O(δ) → 0.
+
+So in every genus there are fillings with area as close to 2π as desired. No lower bound that grows
+with g can hold, and no cutoff g₀ exists.
+
+What survives: *if* a filling also has every non-contractible loop of Σ of length ≥ π, then KS
+Cor. 3.5 gives Area(X) ≥ 4π once 2g − 1 > 30.198, that is g ≥ 16. (The same code returns the
+published 18.201 for the Loewner constant.)
+
+![Short handles](../../visualizations/brill_noether/fig1_systole_counterexample.png)
+
+### 1.2 The degree of an antipodal map is odd
+Let f: X → S² have degree d and satisfy f∘τ = −f. It descends to Σ → RP², which pulls w₁(RP²)
+back to w₁(Σ). Hence d ≡ w₁(Σ)² ≡ χ(Σ) ≡ 1 (mod 2). A hyperelliptic map has degree 2, so it is never
+antipodal. BCIK Lemma 6.1 says the same: τ descends to an inversion in a circle. That circle is what
+their genus-1 argument uses, so the g = 1 proof is not the d = 2 case of an antipodal argument.
+
+*Existence.* For every X there is a holomorphic antipodal map of some odd degree ≤ 2g + 1. Take a
+quaternionic line bundle of degree 2g + 1; these exist because 2g + 1 ≡ γ − 1 mod 2 and X has no
+real points (Gross–Harris). Riemann–Roch gives h⁰ ≥ 2. A section s and its image js are
+independent, and s/js is antipodal after removing base points, which come in τ-pairs.
+
+### 1.3 Genus 2: two kinds of conformal class
+A non-hyperelliptic X of genus 4 is a quadric ∩ cubic in P³ (both real), and its g¹₃'s are the
+rulings of the quadric. A smooth real quadric is one of three types.
+
+- **Signature (4,0):** both rulings are preserved, each giving an antipodal degree-3 map.
+- **Signature (2,2):** impossible. It would give a real pencil of odd degree, but τ has no fixed
+  points, so real divisors have even degree.
+- **Signature (3,1):** τ *swaps* the rulings, so there is no equivariant g¹₃ at all.
+
+The third type occurs: x₀² = x₁² + x₂² + x₃², 4x₀³ + x₁³ + 2x₂³ + 3x₃³ = 0. It has no real points,
+since on the sphere x₀ = 1 the cubic is at least 1. It is smooth (checked by Gröbner basis mod 101).
+Both conditions are open. On this set the least antipodal degree is 5.
+
+## 2. The monodromy inequality
+
+Let f: Σ → RP² be the quotient of an antipodal map of odd degree d. A line ℓ ⊂ RP² missing the
+branch points has a monodromy permutation σ_ℓ ∈ S_d. Let E_ℓ be the average over lines (uniform
+measure).
+
+> **Theorem A.** For every isometric filling M whose Σ lies in the conformal class of f,
+>
+> Area(M) ≥ 2π · B(f),  B(f) = E_ℓ [ Σ 1/|c| over the odd cycles c of σ_ℓ ].
+
+*Proof.* A k-cycle of σ_ℓ is a closed curve in f⁻¹(ℓ) covering ℓ k times. As f pulls w₁ back to w₁,
+the curve is an odd loop when k is odd. Its h-length is then ≥ π: it splits at Γ into arcs of M
+whose ends, read modulo antipodes, go once around, and the triangle inequality applies. Let g₀ be
+the pulled-back round metric, h = φ²g₀, and give a k-cycle with k odd the weight c = 1/k, others 0.
+Let w(x) be the mean weight over the directions at x. Crofton gives
+
+    π B ≤ E_ℓ ∫_{f⁻¹ℓ} c φ ds₀ = ½ ∫_Σ φ w dA₀ ≤ ½ Area(h)^½ (∫ w² dA₀)^½,
+    ∫ w² dA₀ ≤ 2 E_ℓ ∫_{f⁻¹ℓ} c² ds₀ = 2 E_ℓ Σ (1/k²)·πk = 2π B.
+
+So Area(h) ≥ 4π²B²/(2πB) = 2πB. ∎ (h is Lipschitz across Γ, so conformal coordinates exist.)
+
+The case d = 1 is Pu's sharp inequality. The weight 1/k is the best that depends only on the line.
+Skipping the last estimate gives **N(f) = B² / mean_x Σ_s w(x,s)² ≥ B**. Any other weights
+c ≥ 0 are also allowed; **N_opt** optimises them over the cells of the line arrangement.
+
+**Degree 3.** Let p, q, r be the shares of lines with trivial, transposition and 3-cycle monodromy.
+Then B = 3p + q + r/3, and **Area(M) ≥ 2π whenever r ≤ 3p**. The plain Cauchy–Schwarz bound was
+2π/3 ([results/real_gonal_systole](../real_gonal_systole/README.md), Prop. 1).
+
+![Monodromy of lines](../../visualizations/brill_noether/fig2_line_monodromy.png)
+
+> **Theorem B (explicit classes, every genus).** If all branch points lie in a cap of radius r and
+> lines missing the cap have trivial monodromy, then B ≥ d − (d − 1/d) sin r. So Area(M) ≥ 2π when
+> sin r ≤ d/(d+1); for d = 3 this is r ≤ 48.6°.
+
+*Proof.* A random line meets the cap with probability sin r. Off it, B's integrand is d; on it, at
+least 1/d, because an odd-degree permutation has an odd cycle. ∎
+
+> **Theorem C (the degree penalty disappears on average).** Fix any n = d + 2g − 1 distinct points
+> of RP². The mean of B over all connected simple degree-d covers branched there does not depend
+> on the points. For d = 3 it is (20T/3 − 12)/(6T − 6) with T = 3^(2g+1), which exceeds 1.
+
+*Proof.* Covers are tuples (t₁,…,t_n, a) with a²t₁⋯t_n = 1, and any line can play the role of a, so
+the mean of B is the mean of the odd-cycle weight of a. For d = 3 the connected tuples number T − 3
+with a = 1, 3T − 3 with a a transposition and 2T with a a 3-cycle, each up to a common factor. ∎
+Here the counts are 3(T/3·…) normalised as in `tests/test_brill_noether.py`, which checks the
+formula by full enumeration.
+
+*Consequence.* **For every g ≥ 2 and every choice of 2g + 2 distinct points in RP², some
+connected triple cover branched there has a conformal class on which Area(M) ≥ 2π is proved.** Its X is trigonal of
+genus 2g ≥ 4, hence not hyperelliptic, so it is not covered by BCIK.
+
+Exact means (rational values in `results.json`):
+
+| g | d = 3 | d = 5 | d = 7 | d = 9 |
+|---|---|---|---|---|
+| 2 | 1.107 | 1.076 | 1.008 | 0.954 |
+| 3 | 1.111 | 1.124 | 1.087 | 1.043 |
+| 4 | 1.111 | 1.141 | 1.127 | 1.096 |
+| 12 | 1.111 | 1.151 | 1.171 | 1.182 |
+
+If a were uniform in S_d, the mean would be Σ 1/k² over odd k ≤ d, which increases to π²/8. The
+table approaches these values as g grows. The old bound was 1/d.
+
+![No degree penalty](../../visualizations/brill_noether/fig4_no_degree_penalty.png)
+
+## 3. Numerics
+
+Random covers: uniform branch points and uniform connected monodromy. This is *not* a natural
+measure on moduli space. The values are Monte Carlo estimates, not certificates.
+
+| filling genus, degree | covers | B ≥ 1 | N ≥ 1 | N_opt ≥ 1 | lowest N_opt |
+|---|---|---|---|---|---|
+| 2, 3 | 2000 | 53.7% | 91.6% | 99.8% | 0.84 |
+| 2, 5 | 500 | 48.6% | 83.4% | 96.0% | 0.59 |
+| 3, 3 | 500 | 62.2% | 97.6% | 100% | 1.15 |
+| 3, 5 | 500 | 53.4% | 91.0% | 98.8% | 0.82 |
+
+![Genus 2 survey](../../visualizations/brill_noether/fig3_genus2_survey.png)
+
+**Independent check.** `results/real_gonal_systole` computed, by a separate convex program on
+meshes, the true least area R (in units of 2π) for 70 triple covers. Theorem A requires bound ≤ R.
+B and N respect this on all 70. N_opt does on 69; the exception, `g2tw_s00`, has N_opt = 1.829
+against R ≤ 1.821 on the level-3 mesh, but R = 1.867–1.878 on the finer level-4 mesh.
+
+![Mesh check](../../visualizations/brill_noether/fig6_mesh_crosscheck.png)
+
+## 4. Where it stops
+
+If the branch points crowd together and the far lines have 3-cycle monodromy, B tends to 1/3, and in
+the runs the mean of N_opt falls below 1 at cap radius 0.1. This is a limit of the *method*, not a
+counterexample: such a class is close to RP² with a small handle, and f is the wrong map for it.
+
+![Pinching](../../visualizations/brill_noether/fig5_pinching.png)
+
+**What would finish Strategy C.** Theorem A may be applied with any antipodal map, and by 1.2 each
+class has a family of them of degree ≤ 2g + 1. So the conjecture in genus g follows from:
+
+> *For every ovalless real X of genus 2g, some antipodal map f has N_opt(f) ≥ 1.*
+
+This is unproved, and may be false, since only curves lying over lines are used. Next tests:
+
+1. for a triple cover with r > 3p, compute B for its *second* g¹₃ (the other ruling);
+2. on the signature (3,1) classes, survey the degree-5 maps of one fixed X;
+3. in the pinched 3-cycle family, replace f by a map adapted to the small handle.
+
+## Reproduce
+```
+python3 scripts/memguard.py --max-gb 3 -- python3 scripts/brill_noether_monodromy.py  # ~80 s
+python3 scripts/brill_noether_viz.py
+python3 -m pytest tests/test_brill_noether.py
+```
