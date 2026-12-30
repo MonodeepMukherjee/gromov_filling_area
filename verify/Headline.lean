@@ -867,7 +867,7 @@ surface are at least as far apart as on the rim of the cap of radius `ρ`, its a
 area `2π (1 - cos ρ)` of the cap, minus `(47 / 64) π sin⁶ ρ`. -/
 example {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
     [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) 1 M]
-    [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
+    [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
       (fun x : M ↦ TangentSpace (𝓡∂ 2) x)]
     [IsRiemannianManifold (𝓡∂ 2) M] {ι : Circle2Pi → M} {ρ : ℝ}
