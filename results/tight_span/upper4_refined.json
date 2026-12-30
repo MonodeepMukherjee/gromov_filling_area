@@ -1,0 +1,14 @@
+{
+ "mesh": {
+  "rings": 24,
+  "azimuths": 64,
+  "triangles": 3072
+ },
+ "iterations": 300,
+ "area_start": 5.132415003341838,
+ "area_after": 5.126899044381783,
+ "hemisphere_continuum": 5.130904398867999,
+ "in_cell": true,
+ "seconds": 3182,
+ "note": "Not converged: the area was still falling by about 0.00004 per 10 steps. The coarser 12x32 run reached 5.12447, which is lower, so the best valid upper bound for F_4 so far is 5.12447."
+}
