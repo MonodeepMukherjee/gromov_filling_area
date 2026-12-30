@@ -161,15 +161,49 @@ Only one property of fillings is used: opposite rim points are π apart.
 3. *Straight paths, each start separately.* I_u(β) + I_{z+h}(β,θ₀) + C∫w² ≥ 0 for all θ₀, where ∫w² is along the path. As I_{z+h} has mean zero in θ₀, this
    bounds the negative part of I_u and the mean of |I_{z+h}|, and so every Fourier coefficient I_m of z:
    J ≤ T + C(U + Z + |q|²) and ∫μ|I_m| ≤ C(J + U + Z + |q|²).
-4. *Visible parts pay linearly.* For G in C¹, orthogonal to the invisible polynomials of frequency m, there is ν with ∫zG = ∫ν I_m dβ
-   and |ν| ≤ Cμ‖G‖_{C¹}. (This is an Abel-type equation solved downwards from r. Its possible bad growth at β → 0 has coefficients ∫G sᵏ, which
-   vanish.) Take G = z itself: Z ≤ Cε(J + U + Z + |q|²). In the same way U ≤ CεJ.
+4. *Visible parts pay linearly.* Z ≤ Cε(J + U + Z + |q|²) and U ≤ CεJ. The full proof is in the box below. It uses that u, and the
+   odd-m part of z, vanish on the rim. They do: f = 1 on the rim, so there the new w is dθ/dy − 1, which has period π and mean zero.
 5. *Bent paths, averaged.* Bend for q as in Theorem 2, but only for β away from 0 and r. The mean length gains at least c|q|² after
    integrating against μ. Errors: the straight losses C(U + Z) and Cε²|q|²; terms of third order, at most Cε(|q|² + U + Z); and the cross term of the bend with
    z. The last contains z_s, but integrating over β first gives a smooth weight, so one can integrate by parts and get at most δ|q|² + C_δ Z.
    Waves h are orthogonal to the bend after averaging. Hence T ≥ c|q|² − Cε|q|² − C(U + Z).
 6. *Closing.* The four estimates of steps 3–5 give T ≥ c|q|²/4 and U + Z ≤ T + |q|² for ε ≤ ε₀ (Lean: `absorb`). If T = 0, then q, u and z
    vanish, hence h too, and the collar is round. ∎
+
+<details><summary>Proof of step 4</summary>
+
+Let x = tan s, X = tan r, and I_m(B) = ∫₀^π V(B sin t)e^{imt} dt for a function V on [0, X]. Up to a factor of modulus 2 this is
+∫₀^B V(x)T_m(x/B)(B²−x²)^(−1/2) dx. So ∫VG dx = ∫ν I_m dB (up to that factor) if
+
+∫_x^X ν(B) T_m(x/B)(B²−x²)^(−1/2) dB = G(x).
+
+*Explicit solution.* This is the equation of Cormack's inversion of the Radon transform. Put p = r cosh u and X = r cosh a. His solution has the growing
+kernel cosh(mu)/sinh u = e^(−mu)/sinh u + U_{m−1}(p/r) (Lean: `kernel_split`). The derivative of the polynomial U_{m−1} has exactly the invisible powers. If G is orthogonal to these on
+[0, X], the growing part can be moved to [0, r]:
+
+(π/2) ν(r) = G(X)e^(−ma)/sinh a + mG(r) − ∫₀¹ G(ry)U′_{m−1}(y) dy − ∫_r^X G′(p)e^(−mu)/sinh u dp.
+
+*m ≥ 1.* Compare with μ(r), which lies between multiples of r(X²−r²)^(−1/2). The first term is at most |G(X)| r(X²−r²)^(−1/2). In the last, e^(−mu)/sinh u ≤ C(r/p)^(m+1)
+away from p = r, with an integrable singularity there, so it is O(r)‖G′‖. The middle two give O(r)‖G′‖ + G(0)(m − U_{m−1}(1) + U_{m−1}(0)) = O(r)‖G′‖ + G(0)U_{m−1}(0).
+Now U_{m−1}(0) is 0 for even m and ±1 for odd m. So **|ν| ≤ Cμ‖G‖_{C¹}, provided G(0) = 0 when m is odd.** Taking G = z gives the claim for Z.
+
+*m = 0.* Here the last term is only O(r log(X/r)). For G = u the logarithm can be removed. Let a_i be the largest value of |u|/x at scale x ~ 2⁻ⁱ.
+Integration by parts gives |ν(r)| ≤ Cμ(r)(ε + Σ a_i), summed over the scales above r. Let J_i be the part of J at depths below
+scale i. Since u(0) = 0 we have |I_u(β)| ≤ Cεβ, so J_i ≤ min(J, Cε2^(−3i)), and
+
+U ≤ CεJ + C Σ_i a_i min(J, ε2^(−3i)).
+
+As |u′| ≤ ε, a value a_i forces U ≥ c a_i³ 2^(−3i)/ε. So a_i ≤ C(εU)^(1/3) 2ⁱ, the sum is geometric on both sides of 2^(−3i) = J/ε,
+and U ≤ CεJ + CU^(1/3)(εJ)^(2/3). Hence U ≤ C′εJ (Lean: `cube_absorb`). ∎
+
+![Where the bound holds](../../visualizations/collar_area/04_inversion.png)
+
+The formula solves the equation to 10⁻¹² in 32 random cases. For odd m without G(0) = 0 the ratio |ν|/μ blows up, so the condition is needed. In 400 random
+symmetric profiles over many scales the constant in U ≤ CεJ was at most 0.033 (in units where X = 1).
+</details>
+
+> **Correction.** The first version of step 4 claimed |ν| ≤ Cμ‖G‖_{C¹} for every m with no condition on the rim. That is false for odd m, and for m = 0 it misses a
+> logarithm. The theorem is unchanged.
 
 **Test at finite size.** Shortest paths were computed for actual bumps of size 0.01 to 0.16, not for expansions. The measured shortening agrees with
 the prediction to 2.6% in all 40 cases.
@@ -179,8 +213,8 @@ the prediction to 2.6% in all 40 cases.
 A bump of size 0.05 with four waves that is constant in depth leaves the shortest length at π up to 4·10⁻⁷, as step 1 says, while unbent
 semicircles get longer by 1.4·10⁻⁴ on average.
 
-**Status.** Lean ([`CollarNeighbourhood`](../../GromovFillingArea/CollarNeighbourhood.lean)) checks step 6. Steps 1–5 are on paper, written concisely and not refereed.
-Step 4, the bound on ν, is the step most in need of an independent check.
+**Status.** Lean ([`CollarNeighbourhood`](../../GromovFillingArea/CollarNeighbourhood.lean)) checks step 6 and the two algebraic points named in step 4. Steps 1–5 are on paper and not
+refereed. Steps 1 and 5 are still written concisely; step 5, the bent paths, is now the one most in need of an independent check.
 
 ## Reproduce
 
@@ -189,7 +223,9 @@ python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/collar_secon
 .venv/bin/python3 scripts/collar_second_order_viz.py
 .venv/bin/python3 scripts/collar_uniform.py                                                  # 2 s
 .venv/bin/python3 scripts/collar_finite.py                                                   # 4 s
-.venv/bin/python3 -m pytest tests/test_collar_second_order.py tests/test_collar_uniform.py tests/test_collar_finite.py
+.venv/bin/python3 scripts/collar_inversion.py                                                # 5 s
+.venv/bin/python3 -m pytest tests/test_collar_second_order.py tests/test_collar_uniform.py tests/test_collar_finite.py \
+  tests/test_collar_inversion.py
 python3 scripts/verify_and_log.py GromovFillingArea.CollarAsymptotics \
   GromovFillingArea/CollarAsymptotics.lean claude-app
 ```

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Tactic
 
 /-!
@@ -10,6 +11,8 @@ Section "A neighbourhood, for boundedly many waves" of `results/collar_area/READ
 bound to four estimates, proved on paper. This file checks that they close.
 
 * `absorb`: the four estimates force the area excess `T` to be at least `c q / 4`.
+* `cube_absorb`: removes the logarithm in the estimate of the symmetric part.
+* `kernel_split`: the growing part of the inversion kernel is a polynomial in `cosh u`.
 * `round_length`: the length element of a tilted semicircle in the coordinate `x = tan s`.
 -/
 
@@ -64,6 +67,33 @@ theorem absorb {c C : ℝ} (hc : 0 < c) (hC : 1 ≤ C) :
   have d2 : C * e * T * 64 ≤ T := by nlinarith
   have d3 : C ^ 2 * e * q * 64 ≤ q := by nlinarith
   linarith
+
+/-- With `U = p³` and `e J = y³`, the dyadic estimate `U ≤ C (e J + U^(1/3) (e J)^(2/3))` gives
+`U ≤ (1 + C)³ e J`. -/
+theorem cube_absorb {C p y : ℝ} (hC : 0 ≤ C) (hp : 0 ≤ p) (hy : 0 ≤ y)
+    (h : p ^ 3 ≤ C * (y ^ 3 + p * y ^ 2)) : p ^ 3 ≤ (1 + C) ^ 3 * y ^ 3 := by
+  rw [← mul_pow]
+  refine pow_le_pow_left₀ hp ?_ 3
+  by_contra hlt
+  push Not at hlt
+  have hyp : y ≤ p := by nlinarith [mul_nonneg hC hy]
+  have hpos : 0 < p := lt_of_le_of_lt (by positivity) hlt
+  have h1 : ((1 + C) * y) ^ 2 ≤ p ^ 2 := pow_le_pow_left₀ (by positivity) hlt.le 2
+  have h2 : p * ((1 + C) ^ 2 * y ^ 2) ≤ p ^ 3 := by nlinarith
+  have h3 : y ^ 3 ≤ p * y ^ 2 := by nlinarith [mul_le_mul_of_nonneg_right hyp (sq_nonneg y)]
+  have h4 : p * y ^ 2 * (1 + C ^ 2) ≤ 0 := by nlinarith
+  have h5 : p * y ^ 2 = 0 := le_antisymm
+    (by nlinarith [mul_nonneg (mul_nonneg hp (sq_nonneg y)) (sq_nonneg C)]) (by positivity)
+  have h6 : p ^ 3 ≤ 0 := by nlinarith
+  exact absurd h6 (not_le.2 (pow_pos hpos 3))
+
+/-- `T_m(cosh u) / sinh u = e^(-mu) / sinh u + U_{m-1}(cosh u)`; the last quotient below is that
+polynomial. -/
+theorem kernel_split (m u : ℝ) :
+    Real.cosh (m * u) / Real.sinh u =
+      Real.exp (-(m * u)) / Real.sinh u + Real.sinh (m * u) / Real.sinh u := by
+  rw [← add_div, ← Real.cosh_sub_sinh]
+  ring_nf
 
 /-- On `x = B sin t` the length element `√(x'² + 1 + x²) / (1 + x²)` has constant numerator. -/
 theorem round_length {B s k : ℝ} (h : s ^ 2 + k ^ 2 = 1) :

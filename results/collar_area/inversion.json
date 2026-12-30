@@ -1,0 +1,86 @@
+{
+ "residual": 9.238998455174396e-13,
+ "rows": [
+  {
+   "m": 0,
+   "rim_zero": true,
+   "largest": 6.479952839466038
+  },
+  {
+   "m": 0,
+   "rim_zero": false,
+   "largest": 6.693592699519441
+  },
+  {
+   "m": 1,
+   "rim_zero": true,
+   "largest": 0.49820760026614574
+  },
+  {
+   "m": 1,
+   "rim_zero": false,
+   "largest": 41656.52051768713
+  },
+  {
+   "m": 2,
+   "rim_zero": true,
+   "largest": 0.15201295492599437
+  },
+  {
+   "m": 2,
+   "rim_zero": false,
+   "largest": 0.2563632397060392
+  },
+  {
+   "m": 3,
+   "rim_zero": true,
+   "largest": 0.12708900321648173
+  },
+  {
+   "m": 3,
+   "rim_zero": false,
+   "largest": 25350.045458490258
+  },
+  {
+   "m": 4,
+   "rim_zero": true,
+   "largest": 0.06606263845534895
+  },
+  {
+   "m": 4,
+   "rim_zero": false,
+   "largest": 0.08938216417881871
+  },
+  {
+   "m": 5,
+   "rim_zero": true,
+   "largest": 0.09137953761208326
+  },
+  {
+   "m": 5,
+   "rim_zero": false,
+   "largest": 14741.27873995438
+  },
+  {
+   "m": 8,
+   "rim_zero": true,
+   "largest": 0.024542396187640033
+  },
+  {
+   "m": 8,
+   "rim_zero": false,
+   "largest": 0.07957747152020915
+  },
+  {
+   "m": 9,
+   "rim_zero": true,
+   "largest": 0.052518008972382034
+  },
+  {
+   "m": 9,
+   "rim_zero": false,
+   "largest": 8012.26162353524
+  }
+ ],
+ "symmetric_constant": 0.03224169876385706
+}
