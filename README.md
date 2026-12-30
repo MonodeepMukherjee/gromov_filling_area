@@ -163,6 +163,21 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   cover all classes. In genus 2 the two degree-3 pencils, even used jointly, provably fall short
   of $2\pi$ on classes with two pinched handles, so higher-degree pencils are needed: [results/brill_noether](results/brill_noether/README.md).
 
+- **Voronoi cells and ribbon-graph surgery: the plan fails, two collar bounds survive.** Re-gluing two
+  cells along a double contact always creates a shortcut, and the "short core cycle" lemma is equivalent
+  to the conjecture ([`VoronoiSurgery`](GromovFillingArea/VoronoiSurgery.lean)). What holds: the area within
+  distance r of the rim is at least $2\pi(r - r^2/4)$ until a second handle appears, and at least $2\pi \sin r$ if the
+  collar is rotationally symmetric. The geometric parts are on paper: [results/voronoi_ribbon](results/voronoi_ribbon/README.md).
+
+  ![Voronoi cells on a genus-2 filling](visualizations/voronoi_ribbon/01_cells.png)
+
+- **Near the rim no filling beats the hemisphere, in any genus.** For every smooth filling whose rim does not agree
+  with the hemisphere's to infinite order, the area within distance r of the rim exceeds $2\pi \sin r$ for small r. How small
+  depends on the surface, so this does not settle the conjecture. Paper proof, key inequalities in Lean
+  ([`CollarAsymptotics`](GromovFillingArea/CollarAsymptotics.lean)). For deformations of the hemisphere one depth, 0.119,
+  works at second order for all of them ([`CollarUniform`](GromovFillingArea/CollarUniform.lean)):
+  [results/collar_area](results/collar_area/README.md).
+
 - **No counterexample.** Adversarial searches over genus 0–8 found nothing below $2\pi$. They
   used piecewise-flat metrics, Fenchel–Nielsen handle lengths, parallel tempering, Ricci–Yamabe
   flow, and 100-hour runs. Discrete metrics certified at Steiner resolution $k=64$ on genus 0–3
@@ -377,6 +392,16 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
   for every filling improves. See [visualizations/bounded_collapse](visualizations/bounded_collapse/README.md).
 
   ![Collapsing handles](visualizations/bounded_collapse/01_collapse.png)
+
+- **Removing handles by surgery (Strategy D): three steps hold, the fourth is the open problem itself.** If handles ever help, then in
+  the first such genus no essential loop is shorter than √(π(2π − area)), and an optimal surface exists as a square-integrable density.
+  The proposed last step, negative second variation, is then equivalent to the relative Pu
+  inequality, which implies the conjecture and is just as open. For some other rims a handle does lower
+  the area, so a proof must use the round rim. Geometry on paper; the arithmetic is in Lean
+  ([`GenusReductionFloor`](GromovFillingArea/GenusReductionFloor.lean)). See
+  [visualizations/genus_reduction](visualizations/genus_reduction/README.md).
+
+  ![A rim for which a handle helps](visualizations/genus_reduction/03_handle_helps.png)
 
 - **Eleven geometric models, no counterexample.** Odd surfaces in S³, slit handles, real curves,
   regular maps and others all stay above the hemisphere. See
