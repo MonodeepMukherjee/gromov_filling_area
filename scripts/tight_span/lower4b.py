@@ -62,7 +62,7 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
     nS = len(simplices)
     # M[s][p] for the 10 edges of each simplex
     Mstack = np.array([[forms[s][p] for p in PAIRS] for s in range(nS)])   # (nS, 10, 4, 4)
-    cut_rows, cut_rhs = [], []
+    cut_rows, cut_rows_in = [], []
 
     def add_cuts(s, U, V):
         U, V = orth(U, V)
@@ -74,22 +74,40 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
     U0, V0 = orth(*rng.normal(size=(2, 40, 4)))
     for s in range(nS):
         add_cuts(s, U0, V0)
+    import highspy
+    h = highspy.Highs()
+    h.setOptionValue("output_flag", False)
+    inf = highspy.kHighsInf
+    lp = highspy.HighsLp()
+    lp.num_col_, lp.num_row_ = ne, 0
+    lp.col_cost_ = -c
+    lp.col_lower_ = np.full(ne, -inf)
+    lp.col_upper_ = np.full(ne, inf)
+    lp.a_matrix_.format_ = highspy.MatrixFormat.kRowwise
+    lp.a_matrix_.start_ = np.zeros(1, dtype=np.int32)
+    lp.a_matrix_.index_ = np.zeros(0, dtype=np.int32)
+    lp.a_matrix_.value_ = np.zeros(0)
+    h.passModel(lp)
     best = None
     for rd in range(rounds):
-        ri, ci, vals, rhs = [], [], [], []
-        m = 0
-        for s, r, b in cut_rows:
-            for sgn in (1, -1):
-                ri += [m] * 10
-                ci += sim_edges[s]
-                vals += list(sgn * r)
-                rhs.append(b)
-                m += 1
-        Amat = csr_matrix((vals, (ri, ci)), shape=(m, ne))
-        res = linprog(-c, A_ub=Amat, b_ub=np.array(rhs), bounds=(None, None), method="highs")
-        a = res.x
+        # add the cut rows created since the last round, both signs, with warm start
+        pending = cut_rows[len(cut_rows_in):]
+        if pending:
+            starts, idx, vals, lo, up = [], [], [], [], []
+            for s_, r_, b_ in pending:
+                for sgn in (1, -1):
+                    starts.append(len(idx))
+                    idx += sim_edges[s_]
+                    vals += list(sgn * r_)
+                    lo.append(-inf)
+                    up.append(b_)
+            h.addRows(len(lo), np.array(lo), np.array(up), len(idx),
+                      np.array(starts, dtype=np.int32), np.array(idx, dtype=np.int32),
+                      np.array(vals))
+            cut_rows_in.extend(pending)
+        h.run()
+        a = np.array(h.getSolution().col_value)
         value = float(c @ a)
-        # comass oracle: shared sample, then per-simplex hill-climb of the best few
         U, V = orth(*rng.normal(size=(2, K, 4)))
         B = bh_z(U, V)
         Om = np.einsum("nk,nkij->nij", a[np.array(sim_edges)], Mstack)   # (nS, 4, 4)
