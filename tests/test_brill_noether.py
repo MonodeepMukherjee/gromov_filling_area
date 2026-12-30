@@ -61,10 +61,13 @@ def test_bounds_are_ordered_and_flags_agree():
         ts, a = draw(rng)
         c = bn.LineCover(bn.random_points(6, rng), ts, a)
         b, _ = c.B(4000)
-        k, _ = c.flags(400, 40, rng)
-        assert abs(np.where(k % 2 == 1, 1 / k ** 2, 0).sum(2).mean() - b) < 0.1
-        n, opt = c.N(2400, 60, rng)
-        assert n > b - 0.05 and opt > n - 0.05
+        x, q = c.sample(4000, rng)
+        width, k, _ = c.flags(x)
+        assert np.allclose(width.sum(1), 1)
+        mean = (np.where(k % 2 == 1, 1 / k ** 2, 0).sum(2) * width).sum(1) / q
+        assert abs(mean.mean() - b) < 0.1
+        n, opt = c.N(4000, rng)
+        assert n > b - 0.05 and opt > n - 0.05 and opt < 3.05
 
 
 def test_disk_is_sharp():

@@ -187,32 +187,103 @@ class LineCover:
         x = np.where(k % 2 == 1, 1.0 / k ** 2, 0).sum(1)  # sum over odd cycles of 1/length
         return float(x.mean()), k
 
-    def flags(self, npts, ndir, rng):
-        """Lines through npts points in ndir directions: per (point, direction, sheet) the
-        length of its cycle and a class id (cut pattern of the line, component)."""
-        x, nn = flag_normals(npts, ndir, rng)[:2]
-        start = np.repeat(x[:, 0] / x[:, 2], ndir)
+    def sample(self, n, rng):
+        """Points of RP^2 and their density: half uniform, half scale-free around branch points."""
+        x = random_points(n, rng)
+        eps = 1e-8
+        m = len(self.pts)
+        if m:
+            k = np.flatnonzero(rng.random(n) < 0.5)
+            p = self.pts[rng.integers(m, size=len(k))]
+            u = eps ** rng.random(len(k))  # 1 - cos(distance), log-uniform on [eps, 1]
+            e = np.cross(p, random_points(len(k), rng))
+            e /= np.linalg.norm(e, axis=1)[:, None]
+            x[k] = (1 - u)[:, None] * p + np.sqrt(u * (2 - u))[:, None] * e
+        x *= np.where(x[:, 2:] >= 0, 1.0, -1.0)
+        return x, self.density(x)
+
+    def density(self, x):
+        if not len(self.pts):
+            return np.ones(len(x))
+        eps = 1e-8
+        # stable 1 - |cos|, from chords
+        y = x[:, None]
+        d2 = np.minimum(((y - self.pts) ** 2).sum(2), ((y + self.pts) ** 2).sum(2))
+        u = np.maximum(d2 / 2, 1e-300)
+        return 0.5 + 0.5 * np.where(u > eps, 1 / (u * -math.log(eps)), 0).mean(1)
+
+    def flags(self, x):
+        """Lines through each x: the directions split into arcs of constant monodromy.  Returns
+        arc widths (n, arcs) and per (n, arcs, sheet) the cycle length and a class id
+        (cut pattern of the line, component)."""
+        m = max(1, len(self.pts))
+        e = np.cross(x, [0.3, 0.5, 0.81])
+        e /= np.linalg.norm(e, axis=1)[:, None]
+        g = np.cross(x, e)
+        vert = np.array([[0.0, 1.0, 0.0]])  # the chart's vertical direction also splits classes
+        q = np.concatenate([self.pts, vert])
+        th = np.sort(np.arctan2(g @ q.T, e @ q.T) % math.pi, 1)
+        width = np.diff(np.c_[th, th[:, :1] + math.pi], axis=1)
+        mid = th + width / 2
+        m += len(self.pts) > 0
+        u = np.cos(mid)[..., None] * e[:, None] + np.sin(mid)[..., None] * g[:, None]
+        nn = np.cross(u, x[:, None]).reshape(-1, 3)
+        start = np.repeat(x[:, 0] / x[:, 2], m)
         k = cycle_lengths(self.sigma(nn, start))
         n = nn * np.where(nn[:, 1:2] >= 0, 1.0, -1.0)
         below = n @ self.pts.T < 0
         right = (self.pts[:, 0] / self.pts[:, 2])[None, :] > start[:, None]
         s = np.tile(np.arange(self.d), (len(nn), 1))  # transport the sheet to the left end
         for i, t in enumerate(self.ts):
-            m = below[:, i] & right[:, i]
-            s[m] = t[s[m]]
+            c = below[:, i] & right[:, i]
+            s[c] = t[s[c]]
         s = self.a[s]
         ref, lab = self.sigma(nn), s.copy()
         for _ in range(self.d):
             s = np.take_along_axis(ref, s, 1)
             lab = np.minimum(lab, s)
-        code = below @ (1 << np.arange(len(self.ts)))
-        cls = code[:, None] * self.d + lab
-        return (a.reshape(npts, ndir, self.d) for a in (k, cls))
+        cls = (below @ (1 << np.arange(len(self.ts))))[:, None] * self.d + lab
+        shape = (len(x), m, self.d)
+        return width / math.pi, k.reshape(shape), cls.reshape(shape)
 
-    def N(self, npts=400, ndir=40, rng=None):
+    def rows(self, x, ids=None):
+        """Class weights w of every (point, sheet): M[n, d, class], with the class list."""
+        width, k, cls = self.flags(x)
+        ids = np.unique(cls[k % 2 == 1]) if ids is None else ids
+        j = np.searchsorted(ids, cls).clip(0, len(ids) - 1)
+        ok = (k % 2 == 1) & (ids[j] == cls)
+        M = np.zeros((len(x), self.d, len(ids)))
+        P, A, S = np.nonzero(ok)
+        np.add.at(M, (P, S, j[ok]), width[P, A])
+        length = np.ones(len(ids))
+        length[j[ok]] = k[ok]
+        return M, ids, length
+
+    def N(self, npts=1200, rng=None):
         """(sharp bound for weights 1/|c|, bound for optimised weights scored on fresh data)."""
         rng = np.random.default_rng(0) if rng is None else rng
-        return weighted_bounds([tuple(self.flags(npts, ndir, rng)) for _ in range(2)])
+        ids, data = None, []
+        for _ in range(2):
+            x, q = self.sample(npts, rng)
+            M, ids, ln = self.rows(x, ids)
+            wt = 1 / (q * npts)
+            v = np.einsum("n,nsj->j", wt, M) / ln
+            data.append(((M * np.sqrt(wt)[:, None, None]).reshape(-1, len(ids)), v))
+            if len(data) == 1:
+                c0 = 1 / ln
+        c = best_weights(*data[0])
+        return score(*data[1], c0), score(*data[1], c)
+
+
+def best_weights(R, v):
+    """min |Rc|^2 with v.c = 1, c >= 0 (penalty form; any c >= 0 gives a valid bound)."""
+    from scipy.optimize import nnls
+    big = 1e3
+    return nnls(np.vstack([R, big * v]), np.r_[np.zeros(len(R)), big])[0]
+
+
+def score(R, v, c):
+    return float((v @ c) ** 2 / ((R @ c) ** 2).sum())
 
 
 def weighted_bounds(samples):
@@ -299,7 +370,7 @@ def survey(d, g, count, seed):
         b, k = c.B(2000)
         plain, opt = c.N(rng=rng)
         if opt < 1.15:  # thin cells overfit at this size: settle near-threshold covers properly
-            plain, opt = c.N(1600, 60, rng)
+            plain, opt = c.N(6000, rng)
         row = [b, plain, opt]
         if d == 3:
             row += [float((k == 1).all(1).mean()), float((k == 3).all(1).mean())]
@@ -325,7 +396,7 @@ def cluster_job(job):
         t = rng.random(6) * 2 * math.pi
         q = np.sqrt(1 - z * z)
         c = LineCover(np.stack([q * np.cos(t), q * np.sin(t), z], 1), ts, a)
-        out.append([c.B()[0], *c.N(600, 40, rng)])
+        out.append([c.B()[0], *c.N(3000, rng)])
     return kind, r, np.array(out).mean(0).tolist(), np.array(out).min(0).tolist()
 
 
