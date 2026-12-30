@@ -163,10 +163,8 @@ Only one property of fillings is used: opposite rim points are π apart.
    J ≤ T + C(U + Z + |q|²) and ∫μ|I_m| ≤ C(J + U + Z + |q|²).
 4. *Visible parts pay linearly.* Z ≤ Cε(J + U + Z + |q|²) and U ≤ CεJ. The full proof is in the box below. It uses that u, and the
    odd-m part of z, vanish on the rim. They do: f = 1 on the rim, so there the new w is dθ/dy − 1, which has period π and mean zero.
-5. *Bent paths, averaged.* Bend for q as in Theorem 2, but only for β away from 0 and r. The mean length gains at least c|q|² after
-   integrating against μ. Errors: the straight losses C(U + Z) and Cε²|q|²; terms of third order, at most Cε(|q|² + U + Z); and the cross term of the bend with
-   z. The last contains z_s, but integrating over β first gives a smooth weight, so one can integrate by parts and get at most δ|q|² + C_δ Z.
-   Waves h are orthogonal to the bend after averaging. Hence T ≥ c|q|² − Cε|q|² − C(U + Z).
+5. *Bent paths, averaged.* Bend for q as in Theorem 2, but only for β away from 0 and r. Averaging gives T ≥ c|q|² − Cε|q|² − C(U + Z).
+   The full proof is in the second box below.
 6. *Closing.* The four estimates of steps 3–5 give T ≥ c|q|²/4 and U + Z ≤ T + |q|² for ε ≤ ε₀ (Lean: `absorb`). If T = 0, then q, u and z
    vanish, hence h too, and the collar is round. ∎
 
@@ -202,6 +200,58 @@ The formula solves the equation to 10⁻¹² in 32 random cases. For odd m witho
 symmetric profiles over many scales the constant in U ≤ CεJ was at most 0.033 (in units where X = 1).
 </details>
 
+<details><summary>Proof of step 5, with the details of step 1 it needs</summary>
+
+*Notation.* x = tan s, B = tan β, D² = 1+B², X = tan r, and paths x = B sin t + ζ(t), θ = y₀ + t. "Mean" is over y₀. The length element is
+Λ(x, x′, w) = √(x′² + (1+x²)(1+w)²)/(1+x²), a smooth function near the paths used.
+
+**Step 1 in detail.** Let g be a trigonometric polynomial of degree ≤ m₀ with period π and mean zero. Write w = g + v′ and dy = (1+g)dθ. The total angle
+stays 2π. The new w equals (v′/(1+g)) at the old angle. The invisible constant terms of the new w for even m ≤ m₀ are, up to second order, those of w minus
+g, so by the implicit function theorem there is one small g that makes them all zero. As v′ has only waves ≤ m₀, the waves
+above m₀ of the new w come only from the change of angle and the factor 1/(1+g). Hence ‖h‖ ≤ Cε‖v′‖ ≤ C′ε(‖u‖ + |q| + ‖z‖) in L², for small ε. The C²-size of the
+new w is at most Cε.
+
+**The bend.** For τ ≤ B ≤ X − τ let ζ* be the best bend for q in Theorem 2. It is linear in q, a trigonometric polynomial in t and y₀ with waves ≤ m₀ in y₀
+and mean zero, smooth in B, and zero at t = 0, π. Take ζ = χ(B)ζ*, with a smooth cut-off χ that is 1 on [2τ, X−2τ] and 0 outside [τ, X−τ].
+Then |ζ| ≤ C_τ|q| sin t with |q| ≤ Cε, so for small ε the path stays in the collar, between depth 0 and r₁.
+
+**Expansion.** Along the path w(x) = w(x₀) + w_x(x₀)ζ + O(εζ²), where x₀ = B sin t. Expand Λ to second order. The third-order rest is at most
+Cε(|q|² + w(x₀)²), as every variable is O(ε). The terms linear in ζ alone vanish, because x₀ is a geodesic. Up to such errors, length − π is
+
+D⁻¹∫w dt + D⁻³∫[ D²w_xζ + ½ζ′² − ½ζ² − x₀′wζ′ − x₀wζ + ½x₀′²w² ] dt.
+
+**Averaging.** Insert w = u + q + z + h.
+
+- D⁻¹∫w has mean I_u(β).
+- Products of ζ with u vanish, as ζ has mean zero. Products of ζ with h vanish, as their waves differ.
+- The terms with q and ζ only are the form of Theorem 2. It is convex in ζ, since ∫(ζ′² − ζ²) ≥ 0 for ζ(0) = ζ(π) = 0. So the bend χζ* gives
+  at most (1−χ)·(loss without bend) + χ·(value at ζ*) ≤ (1−χ)CB²|q|² − χc_τ|q|² (Lean: `cutoff_convex`).
+- ½x₀′²w² adds at most C(u² + z² + h²) and the mixed term qz. With ζz and ζ′z, all mixed terms are at most δ|q|² + C_δz² (Lean: `cross_absorb`).
+- One term is left: D⁻¹∫z_xζ. It contains a derivative of z.
+
+**The term with z_x.** Integrate it against μ(B)dB first. In polar coordinates x = B sin t, ρ = B cos t, dB dt = dx dρ/B, it becomes
+∫₀^X z_x(x)H(x)dx with
+
+H(x) = ∫ Φ(x,ρ) dρ, Φ = μχζ*/(DB).
+
+The cut-off keeps B ≥ τ, where polar coordinates are smooth. So Φ is smooth with compact support, and |H′| ≤ C_τ|q|. Moreover H(0) = 0,
+because ζ* = 0 at t = 0, π, and H(X) = 0, because χ = 0 there. Hence the term is −∫zH′dx, at most C_τ|q|‖z‖ ≤ δ|q|² + C Z. Without the cut-off at
+X there would be a boundary term z(X)H(X), which Z does not control.
+
+**Adding up.** Since ends are opposite, the mean of length − π is ≥ 0. Integrate against μ. For functions F of depth,
+∫μ(B)∫₀^π F(B sin t)dt dB = ∫F(x)W(x)dx with W bounded: this is the equation that defines μ. So
+
+0 ≤ T − c_τ|q|²∫μχ + C|q|²∫μ(1−χ)B² + δ|q|² + C_δ(U + Z + ‖h‖²) + Cε(|q|² + U + Z + ‖h‖²).
+
+Choose τ small, but not depending on ε: ∫μ(1−χ)B² is O(√τ), and the gain c on the fixed middle range does not get smaller, because the unbent
+range [0, τ] ∪ [X−τ, X] only shrinks. Then choose δ small. With ‖h‖² ≤ Cε²(U + |q|² + Z) this is T ≥ c|q|² − Cε|q|² − C(U + Z). ∎
+
+![Remainder](../../visualizations/collar_area/05_step5.png)
+
+For 12 random collars with all four parts, and random bends, the difference between the true mean length and this expansion is of order 2.9–3.4 in the size. The integration by
+parts agrees with the direct integral to 5·10⁻⁷ of the size of the integrand.
+</details>
+
 > **Correction.** The first version of step 4 claimed |ν| ≤ Cμ‖G‖_{C¹} for every m with no condition on the rim. That is false for odd m, and for m = 0 it misses a
 > logarithm. The theorem is unchanged.
 
@@ -213,8 +263,8 @@ the prediction to 2.6% in all 40 cases.
 A bump of size 0.05 with four waves that is constant in depth leaves the shortest length at π up to 4·10⁻⁷, as step 1 says, while unbent
 semicircles get longer by 1.4·10⁻⁴ on average.
 
-**Status.** Lean ([`CollarNeighbourhood`](../../GromovFillingArea/CollarNeighbourhood.lean)) checks step 6 and the two algebraic points named in step 4. Steps 1–5 are on paper and not
-refereed. Steps 1 and 5 are still written concisely; step 5, the bent paths, is now the one most in need of an independent check.
+**Status.** Lean ([`CollarNeighbourhood`](../../GromovFillingArea/CollarNeighbourhood.lean)) checks step 6 and the algebraic points named in steps 4 and 5. The
+rest is on paper, now written out in full, and not refereed. Theorem 3 uses Theorem 2 for c_τ > 0.
 
 ## Reproduce
 
@@ -224,8 +274,9 @@ python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/collar_secon
 .venv/bin/python3 scripts/collar_uniform.py                                                  # 2 s
 .venv/bin/python3 scripts/collar_finite.py                                                   # 4 s
 .venv/bin/python3 scripts/collar_inversion.py                                                # 5 s
+.venv/bin/python3 scripts/collar_step5.py                                                    # 3 s
 .venv/bin/python3 -m pytest tests/test_collar_second_order.py tests/test_collar_uniform.py tests/test_collar_finite.py \
-  tests/test_collar_inversion.py
+  tests/test_collar_inversion.py tests/test_collar_step5.py
 python3 scripts/verify_and_log.py GromovFillingArea.CollarAsymptotics \
   GromovFillingArea/CollarAsymptotics.lean claude-app
 ```

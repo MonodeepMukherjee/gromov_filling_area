@@ -13,6 +13,7 @@ bound to four estimates, proved on paper. This file checks that they close.
 * `absorb`: the four estimates force the area excess `T` to be at least `c q / 4`.
 * `cube_absorb`: removes the logarithm in the estimate of the symmetric part.
 * `kernel_split`: the growing part of the inversion kernel is a polynomial in `cosh u`.
+* `cutoff_convex`, `cross_absorb`: switching the bend off near the ends, and the mixed terms.
 * `round_length`: the length element of a tilted semicircle in the coordinate `x = tan s`.
 -/
 
@@ -94,6 +95,22 @@ theorem kernel_split (m u : ℝ) :
       Real.exp (-(m * u)) / Real.sinh u + Real.sinh (m * u) / Real.sinh u := by
   rw [← add_div, ← Real.cosh_sub_sinh]
   ring_nf
+
+/-- The second-order length `a + l + k` (quadratic part `a ≥ 0`, linear part `l`, constant `k`) is
+convex in the bend, so a bend scaled by `x ∈ [0, 1]` keeps the fraction `x` of the gain. -/
+theorem cutoff_convex {a x : ℝ} (l k : ℝ) (ha : 0 ≤ a) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
+    x ^ 2 * a + x * l + k ≤ (1 - x) * k + x * (a + l + k) := by
+  nlinarith [mul_nonneg (mul_nonneg h0 (sub_nonneg.2 h1)) ha]
+
+/-- Mixed terms cost an arbitrarily small part of the gain. -/
+theorem cross_absorb {d : ℝ} (hd : 0 < d) (b p z : ℝ) :
+    b * p * z ≤ d * p ^ 2 + b ^ 2 / (4 * d) * z ^ 2 := by
+  have h : d * p ^ 2 + b ^ 2 / (4 * d) * z ^ 2 - b * p * z =
+      (2 * d * p - b * z) ^ 2 / (4 * d) := by
+    field_simp
+    ring
+  have : 0 ≤ (2 * d * p - b * z) ^ 2 / (4 * d) := by positivity
+  linarith
 
 /-- On `x = B sin t` the length element `√(x'² + 1 + x²) / (1 + x²)` has constant numerator. -/
 theorem round_length {B s k : ℝ} (h : s ^ 2 + k ^ 2 = 1) :
