@@ -4,7 +4,7 @@
 
 **An LLM prover in a loop with the Lean kernel, applied to a 40-year-old open problem in geometry.**
 
-`635 Lean modules` · `186,000+ lines` · `7,300+ theorems` · `0 sorry` · `0 axiom` ·
+`1,061 Lean modules` · `515,000+ lines` · `12,200+ theorems` · `0 sorry` · `0 axiom` ·
 `1,477 kernel verifications logged` · `57% first-try / 92% within-3 pass rate`
 
 [![CI](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/MonodeepMukherjee/gromov_filling_area/actions/workflows/lean_action_ci.yml)
@@ -30,7 +30,7 @@
 
 ## Start here: a 30-minute reading path
 
-You don't need to read 635 modules. These files carry the main results, about 2,000 lines in
+You don't need to read 1,061 modules. These files carry the main results, about 2,000 lines in
 all:
 
 | # | File | Why read it |
@@ -460,7 +460,7 @@ The discussion is in [docs/WRITEUP.md §4](docs/WRITEUP.md#4-how-the-prover-actu
 
 | | |
 | :--- | :--- |
-| Lean 4 modules | **635** (186,915 lines, ~7,300 `theorem`/`lemma` declarations) |
+| Lean 4 modules | **1,061** `.lean` files in `GromovFillingArea/`, generated certificates included (515,229 lines, ~12,200 `theorem`/`lemma` declarations; counted 2026-12-31) |
 | Kernel verifications logged | **1,477**: 910 PASS and 567 FAIL; 423 of 434 attempted modules reached PASS |
 | Distinct modules proved | **423** in the log |
 | Commits | **328** in under four weeks (26 Nov → 20 Dec 2026) |
@@ -519,6 +519,10 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 <td><img src="visualizations/zust_lp/06_discs.png"><br><sub><b>Cheapest discs in ℓ∞ⁿ</b>: coloured by the anchor pair that carries the mass, n = 4, 6, 8</sub></td>
 <td><img src="visualizations/finsler_areas/02_rhombus_disks.png"><br><sub><b>Rhombus disks</b>: below 2π if area means Gromov's mass</sub></td>
 <td><img src="visualizations/finsler_areas/05_same_rim_times.webp"><br><sub><b>One-way wind</b>: same rim distances, 8.3% of the Busemann area</sub></td>
+</tr>
+<tr>
+<td><img src="visualizations/isospectral/01_sunada_transplantation_covers.png"><br><sub><b>Isospectral pair, genus 1</b>: two surfaces glued from the same seven sheets, with equal spectra, area and shortcut factor</sub></td>
+<td><img src="visualizations/isospectral/03_boundary_rigidity_vs_isospectrality.png"><br><sub><b>Boundary distances</b>: they can differ although the shortcut factor is the same</sub></td>
 </tr>
 </table>
 
@@ -585,7 +589,7 @@ for every changed module.
 
 | Path | Contents |
 | :--- | :--- |
-| `GromovFillingArea/` | the Lean 4 library (635 modules) |
+| `GromovFillingArea/` | the Lean 4 library (1,061 modules) |
 | `verify/` | the statement-fidelity file for the headline theorems |
 | `scripts/` | the verification harness, memory watchdog, analysis and figure scripts |
 | `experiments/` | numerical attacks and their renderers ([README](experiments/README.md)) |
@@ -604,5 +608,10 @@ The conjecture **is not proved** here for genus ≥ 2. This repository contains:
 - a record of which methods cannot work.
 
 Every claim above is a `theorem` that the Lean kernel accepts.
+
+- **Isospectral surfaces are a ceiling, not a route** (mostly paper proofs, not Lean): both members of
+  a Sunada pair have the same area and the same shortcut factor, so comparing them gives nothing new.
+  See the [report](results/isospectral_manifolds.md) and the
+  [figures](visualizations/isospectral/).
 
 <sub>Cite via [`CITATION.cff`](CITATION.cff) · License: [MIT](LICENSE)</sub>

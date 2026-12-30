@@ -1327,3 +1327,34 @@ to the circle of length `2π`. Directions and cyclic order of shortest paths are
 of shortest paths is assumed. The identity of `∫ det A` with `μH[2]` (up to normalization) is not
 formalized, and disks without such a chart are not covered. For Riemannian disks this is Ivanov's
 known theorem, so it is formal infrastructure, not a new result.
+
+## Isospectral surfaces: a ceiling, not a route (`IsospectralFilling`, 2026-12-31)
+
+Full account: [`results/isospectral_manifolds.md`](results/isospectral_manifolds.md). Figures:
+[`visualizations/isospectral/`](visualizations/isospectral/). The conjecture stays open for genus
+`≥ 2`.
+
+- **One positive partial result (paper proof, not in Lean).** A no-shortcut filling of any genus has
+  `Area ≥ (π³/6) σ₁`, with `σ₁` its first positive Steklov eigenvalue. So `σ₁ ≥ 12/π² ≈ 1.216`
+  implies `Area ≥ 2π`. The hemisphere has `σ₁ = 1` and does not meet this hypothesis. Neither does
+  any no-shortcut example we computed (`σ₁ ≤ 1.042`). We did not check whether the result is new.
+- **Sunada pairs (paper proof).** The degree-7 covers of a disk given by the points and by the lines
+  of the Fano plane have one boundary circle of length `2π`, in every genus. They have the same
+  Dirichlet, Neumann and Steklov spectra, the same area and the same shortcut factor `δ`. So
+  `Area/(2πδ²)` is the same for both, and comparing them says nothing new about the conjecture. We
+  did not find the equality of `δ` in the sources we checked, most of them only as abstracts.
+- **Steklov spectrum alone.** It gives no lower bound for the area (`steklov_ceiling`, Lean, for
+  min-max values on the disk).
+- **Dirichlet spectrum.** It fixes the area, and for smooth fillings the genus. So the known cases
+  of genus 0 and 1 cannot be transferred to higher genus this way.
+- **Lean, with its limits.** Equal spectra give equal areas, with the heat asymptotics as a
+  hypothesis. `Fano.exists_sunada_tuple` gives the monodromy in every genus, as permutations: no
+  surface is built. It proves that the covers are not equivalent over the base, not that they are
+  not isometric. `shortcutFactor_eq` is about a combinatorial model of the distances.
+- **Numerics (evidence only).** In 18 pairs of genus 0–4 the spectra agree to `7e-13`. No example is
+  smooth. Distances are upper bounds, so `Area/(2πδ²)` is underestimated. One search returned 0.996
+  in genus 0. That was graph error: the same metric gives 1.052 on a finer graph. For the classes
+  `T = 3` the numerics do not exclude a ratio slightly below 1, and the searches are not converged.
+- **Drums.** The Gordon–Webb–Wolpert drums are not Steklov isospectral.
+- **Correction.** `analysis/besse_zoll_berger` uses a function with `h(1) ≠ 0`, so its surfaces have
+  cone points, and its curvature formula is wrong. Its areas are unaffected.

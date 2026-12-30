@@ -52,6 +52,7 @@ import GromovFillingArea.StabilitySlab
 import GromovFillingArea.StabilitySmall
 import GromovFillingArea.StabilityOptimal
 import GromovFillingArea.IvanovRiemannianDisk
+import GromovFillingArea.IsospectralFilling
 
 open MeasureTheory Set Metric
 open scoped ENNReal Manifold Bundle
@@ -1097,6 +1098,51 @@ end Yau
 
 #print axioms Yau.clifford_isFirstEigenvalue
 #print axioms Yau.yau_needs_embeddedness
+
+/-! ### Isospectral fillings: a method ceiling
+
+These two results limit a method. Neither gives a lower bound for the area of a filling. -/
+
+section Isospectral
+
+open IsospectralFilling
+
+/-- **The Steklov spectrum alone gives no lower bound for the area.** For every `ε > 0` the unit
+disk has a smooth conformal metric `w |dz|²` with the boundary length element `dθ` and the Steklov
+min-max values of the round hemisphere, and area below `ε`. The min-max values are taken over `C¹`
+functions; that they are the eigenvalues of the Dirichlet-to-Neumann operator is not proved.
+Nothing is claimed about boundary distances, so this does not contradict the conjecture. -/
+example {ε : ℝ} (hε : 0 < ε) : ∃ w : ℂ → ℝ, ContDiff ℝ ⊤ w ∧ (∀ z, 0 < w z) ∧
+    (∀ z, ‖z‖ = 1 → w z = 1) ∧
+    (∀ k, steklovMinMax w k = steklovMinMax (fun z => SphericalFilling.factor z ^ 2) k) ∧
+    ∫ z in ball (0 : ℂ) 1, w z < ε :=
+  steklov_ceiling hε
+
+/-- The Euler number in the next statement is a count of permutation cycles. -/
+example (L : List (Equiv.Perm (Fin 7))) :
+    Fano.coverEuler L = 7 * (1 - L.length) + (L.map Fano.numCycles).sum := rfl
+
+/-- Equivalence of the two covers over the base: a relabelling of the sheets. -/
+example (T : List Fano.Collineation) : Fano.Equivalent T ↔
+    ∃ e : Equiv.Perm (Fin 7), ∀ s ∈ T, ∀ x, e (Fano.onPoints s x) = Fano.onLines s (e x) :=
+  Iff.rfl
+
+/-- **Monodromy of Sunada pairs in every genus `n`:** `n + 3` involutive collineations of the Fano
+plane whose product is one `7`-cycle on points and on lines, with the Riemann-Hurwitz number
+`1 - 2 n` for both covers, which are not equivalent over the base. This is a statement about
+permutations. No surface, metric or spectrum is constructed, and it is not proved that the
+surfaces are not isometric. -/
+example (n : ℕ) : ∃ T : List Fano.Collineation, T.length = n + 3 ∧
+    (∀ s ∈ T, s * s = 1 ∧ s ≠ 1) ∧
+    Fano.numCycles (Fano.onPoints T.prod) = 1 ∧ Fano.numCycles (Fano.onLines T.prod) = 1 ∧
+    Fano.coverEuler (T.map Fano.onPoints) = 1 - 2 * n ∧
+    Fano.coverEuler (T.map Fano.onLines) = 1 - 2 * n ∧ ¬ Fano.Equivalent T :=
+  Fano.exists_sunada_tuple n
+
+end Isospectral
+
+#print axioms IsospectralFilling.steklov_ceiling
+#print axioms IsospectralFilling.Fano.exists_sunada_tuple
 
 /-! ### Further milestones (statements printed by `#check`, audited by `#print axioms`) -/
 

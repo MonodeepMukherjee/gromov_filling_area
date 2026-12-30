@@ -465,8 +465,9 @@ public import GromovFillingArea.IvanovDiskModel
 public import GromovFillingArea.IvanovPolarCoords
 public import GromovFillingArea.IvanovRiemannianDisk
 public import GromovFillingArea.GenusReductionFloor
+public import GromovFillingArea.IsospectralFilling
 
 /-!
 # Gromov Filling Area Conjecture — Unified Formalization Root
-Imports 465 verified Lean 4 modules from `GromovFillingArea/`.
+Imports 466 verified Lean 4 modules from `GromovFillingArea/`.
 -/
