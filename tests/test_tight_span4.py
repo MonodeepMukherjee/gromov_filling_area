@@ -38,17 +38,26 @@ def test_linear_map_is_the_cube():
 
 
 def test_density_matches_three_dimensions():
-    # planes inside the first three coordinates must reproduce the 3-dimensional formula
+    # planes in the first three f-coordinates must reproduce the 3-dimensional formula
+    from dim4 import L
     for _ in range(30):
-        u, v = RNG.normal(size=(2, 4))
-        u[3] = v[3] = 0
-        n = np.cross(u[:3], v[:3])
-        assert abs(bh4(u, v) - phi_linf(n)) < 1e-7 * max(1, abs(phi_linf(n)))
+        f = RNG.normal(size=(2, 4))
+        f[:, 3] = 0
+        u, v = L @ f[0], L @ f[1]                # the same tangent vectors in l-coordinates
+        n = np.cross(f[0, :3], f[1, :3])
+        assert abs(bh4(u, v) - phi_linf(n)) < 1e-9 * max(1, abs(phi_linf(n)))
 
 
-def test_density_in_dimension_four_is_bounded_and_positive():
-    # every 2-plane of l_inf^4: density between pi / 4 * ... bounds from the cube's section
-    for _ in range(200):
-        u, v = RNG.normal(size=(2, 4))
-        a = bh4(u, v) / np.sqrt(np.linalg.det(np.array([[u @ u, u @ v], [u @ v, v @ v]])))
-        assert np.pi / 9.0 <= a <= np.pi / 2.0 + 1e-9   # section area in [2, 9] is generous
+def test_triangulated_hemisphere_converges_to_its_area():
+    from hemi4 import hemi_points, tri_area
+    from hemisphere import area
+    l, F, _ = hemi_points(24, 64)
+    assert abs(tri_area(l, F) - area(4)) < 2e-3
+
+
+def test_coordinate_planes_in_four_dimensions():
+    from dim4 import L
+    # the plane of two f-coordinates is a square section of the unit ball: density pi / 4
+    E4 = np.eye(4)
+    for a, b in ((0, 1), (0, 3), (2, 3)):
+        assert abs(bh4(L @ E4[a], L @ E4[b]) - PI / 4) < 1e-9

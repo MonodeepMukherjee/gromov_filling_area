@@ -6,7 +6,8 @@ the 8-cycle). Free coordinates f_0..f_3 give the four linear forms
 so E(X_8) = { f : l in [-pi/4, pi/4]^4 } is a cube in the l-coordinates.
 
 Busemann-Hausdorff density of a 2-plane P in l_inf^4, for a parallelogram u, v:
-  area = |u ^ v|_Euclid * pi / A(P),  A(P) = Euclidean area of the unit ball of l_inf^4 cut by P.
+  area = |u ^ v|_Euclid * pi / A(P),  A(P) = Euclidean area of the unit ball of l_inf^4 cut by P,
+where the norm is the sup norm in the f-coordinates (see bh4).
 """
 import numpy as np
 from scipy.spatial import HalfspaceIntersection
@@ -45,7 +46,15 @@ def ConvexArea(pts):
 
 
 def bh4(u, v):
-    """Busemann-Hausdorff area of the parallelogram spanned by u, v in l_inf^4."""
+    """Busemann-Hausdorff area of the parallelogram spanned by u, v, given in l-coordinates.
+
+    The metric of E(X_8) is the sup norm in the free coordinates f_0..f_3 (the distance is
+    max_j |f_j - g_j|, and antipodal coordinates repeat the same differences), so the tangent
+    vectors are first mapped to f-coordinates. Both the parallelogram's area and the section of
+    the unit ball use the same Euclidean structure on f-coordinates, so the ratio is independent
+    of that choice.
+    """
+    u, v = np.linalg.solve(L, u), np.linalg.solve(L, v)
     G = np.array([[u @ u, u @ v], [u @ v, v @ v]])
     eucl = np.sqrt(np.linalg.det(G))
     Q, _ = np.linalg.qr(np.stack([u, v], 1))
