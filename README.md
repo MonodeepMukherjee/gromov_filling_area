@@ -206,6 +206,15 @@ for the Yoneda images of fillings, which are compact sets of boundary distance p
 
   ![Least-area surface and hemisphere in the tight span](visualizations/tight_span/00_surfaces.png)
 
+- **Equivariant distance maps: the bound for each number of axes, from both sides.** Differences of distances to n
+  antipodal pairs of boundary points map every filling to ℝⁿ, and closed 2-forms there bound the area for every genus. The best
+  possible bound is between 5.3825 and 5.3856 for n = 3, and between 5.5994 and 5.6110 for n = 4. No finite n gives 2π, a singular form at the
+  origin gains nothing, and the image can miss the origin. Numerical, with short proofs on paper; the record 6.0289 below is
+  the case n = 21 of the same method and does not move. See
+  [visualizations/equivariant_flux](visualizations/equivariant_flux/README.md).
+
+  ![Bounds for n axes](visualizations/equivariant_flux/03_bounds.png)
+
 - **Finsler metrics: a bound for every genus, and a ceiling.** Every oriented filling has
   Holmes–Thompson area at least $3\pi/2$ (75%, M10), and an exact certificate raises this to
   77.6%. Surfaces whose rim runs several times round the circle need only 93.4% of $2\pi$ per turn,
