@@ -21,6 +21,7 @@ from scipy.sparse import csr_matrix
 OCT = [(-1, -1, -1, -1), (1, -1, -1, -1), (1, 1, -1, -1), (1, 1, 1, -1),
        (1, 1, 1, 1), (-1, 1, 1, 1), (-1, -1, 1, 1), (-1, -1, -1, 1)]
 PAIRS = list(itertools.combinations(range(5), 2))
+CUT_CAP = int(os.environ.get("CUT_CAP", "60"))  # cuts added per round
 
 
 def cycle_objective(grid, index, edges, cycle, N, ne, d=4):
@@ -144,7 +145,7 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
         order = np.argsort(-CR)
         added = 0
         for k in order:
-            if CR[k] > 1 + tol / 2 and added < max(40, nS):
+            if CR[k] > 1 + tol / 2 and added < CUT_CAP:
                 add_cuts(int(CS[k]), CU[k:k + 1], CV[k:k + 1])
                 added += 1
     return dict(lower=best[0], rounds=best[1], value=best[2], maxratio=best[3],
