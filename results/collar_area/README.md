@@ -3,7 +3,8 @@
 **Result: every smooth filling, of any genus, satisfies the hemisphere's collar bound 2π sin r for small r,
 unless its rim agrees with the hemisphere to infinite order.** How small r must be depends on the
 surface. For deformations of the hemisphere itself one depth, 0.119, works at second order for all of them
-(section "A universal depth"). The filling area conjecture for genus ≥ 2 stays open.
+(section "A universal depth"). Among collars with a bounded number of waves this gives a true neighbourhood of
+the hemisphere (section "A neighbourhood"). The filling area conjecture for genus ≥ 2 stays open.
 
 This continues [the Voronoi study](../voronoi_ribbon/README.md), which left this bound as the next step.
 
@@ -78,7 +79,7 @@ This is numerical evidence near one surface, not a proof. It says nothing about 
 > depth more than r, all belonging to fillings, with g not identically 0 on s ≤ r. Then A_ε(r) > 2π sin r for all small ε > 0.
 
 The depth is the same for every direction g. How small ε must be depends on the family, so this is
-not yet a statement about a full neighbourhood of the hemisphere.
+not yet a statement about a neighbourhood of the hemisphere; see the next section.
 
 **Proof.**
 
@@ -138,13 +139,57 @@ criterion was checked against the separate finite-element code of that test.
 **Status.** Lean ([`CollarUniform`](../../GromovFillingArea/CollarUniform.lean)) checks the three algebraic steps named above. The estimates of steps 1, 4 and 5 are on
 paper, not refereed.
 
+## A neighbourhood, for boundedly many waves
+
+> **Theorem 3.** Fix r < arctan 0.12, a depth r₁ > r and a number m₀. There is ε₀ > 0 such that every filling whose collar is
+> f = cos s (1 + w) on s ≤ r₁, where w has only θ-frequencies ≤ m₀ and C²-size at most ε₀, satisfies
+> **A(r) ≥ 2π sin r**, with equality only if the collar is round up to depth r.
+
+One size ε₀ serves all directions, and the dependence of w on s is arbitrary. ε₀ depends on m₀, r and r₁ and is not computed. A
+neighbourhood with no limit on the number of waves is **open**: the gain falls as m grows, and the error estimates below do not keep up.
+
+**Proof.** C denotes constants depending on m₀, r, r₁ only; ε is the C²-size of w; T = ∫₀^r cos s · mean(w) ds, so A(r) − 2π sin r = 2πT.
+Only one property of fillings is used: opposite rim points are π apart.
+
+1. *Constant bumps are changes of the angle.* A bump w = g(θ), constant in s and with g(θ+π) = g(θ), disappears under the new angle y with
+   dy = (1+g)dθ. The new angle still sends opposite points to opposite points. Choose y so that, for even m ≤ m₀, the
+   m-wave part of the new w has no constant term in the splitting of step 2. Areas do not change. Waves above m₀ now appear, but with
+   L²-size at most Cε times the rest of w, since the pure g part cancels exactly.
+2. *Splitting.* Write the new w as u(s) + q + z + h: the mean; the invisible polynomials of Theorem 2 with powers k ≥ 1; the L²-orthogonal rest
+   in frequencies ≤ m₀; the higher waves. Let I denote first-order length changes along semicircles, so I(q) = 0. Let μ > 0 be the Abel weight,
+   ∫₀^r μ(β)I_u(β)dβ = T, and put U = ∫u², Z = ∫z², J = ∫μ|I_u|.
+3. *Straight paths, each start separately.* I_u(β) + I_{z+h}(β,θ₀) + C∫w² ≥ 0 for all θ₀, where ∫w² is along the path. As I_{z+h} has mean zero in θ₀, this
+   bounds the negative part of I_u and the mean of |I_{z+h}|, and so every Fourier coefficient I_m of z:
+   J ≤ T + C(U + Z + |q|²) and ∫μ|I_m| ≤ C(J + U + Z + |q|²).
+4. *Visible parts pay linearly.* For G in C¹, orthogonal to the invisible polynomials of frequency m, there is ν with ∫zG = ∫ν I_m dβ
+   and |ν| ≤ Cμ‖G‖_{C¹}. (This is an Abel-type equation solved downwards from r. Its possible bad growth at β → 0 has coefficients ∫G sᵏ, which
+   vanish.) Take G = z itself: Z ≤ Cε(J + U + Z + |q|²). In the same way U ≤ CεJ.
+5. *Bent paths, averaged.* Bend for q as in Theorem 2, but only for β away from 0 and r. The mean length gains at least c|q|² after
+   integrating against μ. Errors: the straight losses C(U + Z) and Cε²|q|²; terms of third order, at most Cε(|q|² + U + Z); and the cross term of the bend with
+   z. The last contains z_s, but integrating over β first gives a smooth weight, so one can integrate by parts and get at most δ|q|² + C_δ Z.
+   Waves h are orthogonal to the bend after averaging. Hence T ≥ c|q|² − Cε|q|² − C(U + Z).
+6. *Closing.* The four estimates of steps 3–5 give T ≥ c|q|²/4 and U + Z ≤ T + |q|² for ε ≤ ε₀ (Lean: `absorb`). If T = 0, then q, u and z
+   vanish, hence h too, and the collar is round. ∎
+
+**Test at finite size.** Shortest paths were computed for actual bumps of size 0.01 to 0.16, not for expansions. The measured shortening agrees with
+the prediction to 2.6% in all 40 cases.
+
+![Finite size](../../visualizations/collar_area/03_finite.png)
+
+A bump of size 0.05 with four waves that is constant in depth leaves the shortest length at π up to 4·10⁻⁷, as step 1 says, while unbent
+semicircles get longer by 1.4·10⁻⁴ on average.
+
+**Status.** Lean ([`CollarNeighbourhood`](../../GromovFillingArea/CollarNeighbourhood.lean)) checks step 6. Steps 1–5 are on paper, written concisely and not refereed.
+Step 4, the bound on ν, is the step most in need of an independent check.
+
 ## Reproduce
 
 ```
 python3 scripts/memguard.py --max-gb 3 -- .venv/bin/python3 scripts/collar_second_order.py   # 10 s
 .venv/bin/python3 scripts/collar_second_order_viz.py
 .venv/bin/python3 scripts/collar_uniform.py                                                  # 2 s
-.venv/bin/python3 -m pytest tests/test_collar_second_order.py tests/test_collar_uniform.py
+.venv/bin/python3 scripts/collar_finite.py                                                   # 4 s
+.venv/bin/python3 -m pytest tests/test_collar_second_order.py tests/test_collar_uniform.py tests/test_collar_finite.py
 python3 scripts/verify_and_log.py GromovFillingArea.CollarAsymptotics \
   GromovFillingArea/CollarAsymptotics.lean claude-app
 ```
