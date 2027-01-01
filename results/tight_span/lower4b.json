@@ -9,5 +9,15 @@
   "N": 2,
   "seconds": 5566,
   "note": "ROUNDS=400, CUT_CAP=60; LP value nearly settled at 5.0563"
+ },
+ {
+  "lower": 5.07820140596289,
+  "rounds": 133,
+  "value": 5.078581911019743,
+  "maxratio": 1.0000749290991897,
+  "simplices": 1944,
+  "edges": 2145,
+  "N": 3,
+  "seconds": 3605
  }
 ]
