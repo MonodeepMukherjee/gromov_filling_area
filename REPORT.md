@@ -1356,5 +1356,6 @@ Full account: [`results/isospectral_manifolds.md`](results/isospectral_manifolds
   in genus 0. That was graph error: the same metric gives 1.052 on a finer graph. For the classes
   `T = 3` the numerics do not exclude a ratio slightly below 1, and the searches are not converged.
 - **Drums.** The Gordon–Webb–Wolpert drums are not Steklov isospectral.
-- **Correction.** `analysis/besse_zoll_berger` uses a function with `h(1) ≠ 0`, so its surfaces have
-  cone points, and its curvature formula is wrong. Its areas are unaffected.
+- **Correction (fixed 2027-01-01).** `analysis/besse_zoll_berger` used a function with `h(1) ≠ 0`, so
+  its surfaces had cone points, and its curvature formula was wrong. It now uses `h = ε(x - x³)`. Its
+  hemispheres without shortcuts have area `2π(1 + ε/4)`, so they are not further `2π` extremals.

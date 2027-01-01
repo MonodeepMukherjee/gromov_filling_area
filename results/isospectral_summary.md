@@ -57,8 +57,8 @@ meant anything. For genus 0 and 1 the conjecture is a theorem, so those rows cal
   boundary mass does not transplant. The covers above have unbranched boundary and avoid this.
 - Zoll hemispheres `(1+h(cos r))² dr² + sin² r dθ²`, `h` odd: `h ≥ 0` on the northern half gives
   `δ = 1` and area above `2π`; the opposite sign gives area below `2π` and `δ < 1`, ratio above 1.
-  Two errors in `analysis/besse_zoll_berger`: its `h = ε(x - 0.35x³)` has `h(1) ≠ 0`, so the poles
-  are cone points, and its curvature formula is wrong. The correct one is
+  Two errors in `analysis/besse_zoll_berger`, fixed on 2027-01-01: its `h = ε(x - 0.35x³)` had
+  `h(1) ≠ 0`, so the poles were cone points, and its curvature formula was wrong. The correct one is
   `K = (1 + h - x h'(x))/(1+h)³`; it passes Gauss-Bonnet for `h = ε(x - x³)` and the other fails.
 
 ## Conjecture
@@ -316,7 +316,7 @@ Refinement (m Steiner points per edge; the metric does not change):
 | gww1 | 1.317055 | 0.192919 | 5.632123 | 27.005925 | 2.246391 | 0.356208 | 1.425685 |
 | gww2 | 1.317055 | 0.195577 | 5.480119 | 27.005925 | 2.246391 | 0.322448 | 1.255774 |
 
-Zoll checks (exact 1D integrals): total sphere area over `4π`, largest error of the geodesic period, cone angle at the pole over `2π`, and `∫K dA/4π` for the correct curvature and for the formula in `analysis/besse_zoll_berger`:
+Zoll checks (exact 1D integrals): total sphere area over `4π`, largest error of the geodesic period, cone angle at the pole over `2π`, and `∫K dA/4π` for the correct curvature and for the formula formerly in `analysis/besse_zoll_berger`:
 
 | id | sphere area/4π | period error | pole angle/2π | ∫K correct | ∫K repo formula |
 | --- | --- | --- | --- | --- | --- |

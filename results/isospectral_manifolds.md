@@ -294,16 +294,21 @@ All are 7680 × 4320, made by
 - [Area against `δ` and `σ₁`](../visualizations/isospectral/04_zoll_hemisphere_isospectral_moduli.png):
   all pairs and reference surfaces, with the bound of §6 and the conjectured bound.
 
-### Two errors in `analysis/besse_zoll_berger`
+### Errors fixed in `analysis/besse_zoll_berger` (2027-01-01)
 
-That analysis uses `(1 + h(cos r))² dr² + sin² r dθ²` with `h = ε(x - 0.35x³)`. We did not change it.
-1. `h(1) = 0.65ε ≠ 0`, so the poles are cone points and the surfaces are not smooth. The choice
-   `h = ε(x - x³)` avoids this.
-2. Its curvature formula is wrong. With `x = cos r` the correct one is
-   `K = (1 + h - x h'(x))/(1 + h)³`. It gives `∫K = 4π` for the smooth family, and the other formula
-   does not.
+That analysis uses `(1 + h(cos r))² dr² + sin² r dθ²` with `h` odd.
+1. It had `h = ε(x - 0.35x³)`. Then `h(1) = 0.65ε ≠ 0`, so the poles were cone points. It now uses
+   `h = ε(x - x³)`, with smooth poles.
+2. Its curvature formula was wrong. With `x = cos r` the correct one is
+   `K = (1 + h - x h'(x))/(1 + h)³`. The script now checks `∫K = 4π`.
+3. It said that these hemispheres are further `2π` extremals. They are not: for `ε > 0` they have no
+   shortcuts and area `2π(1 + ε/4) > 2π`. Only the total sphere area is constant, `4π`.
+4. Its `λ₁` quotient used a function whose mean is not zero. It now subtracts the mean, which gives an
+   upper bound for `λ₁`.
+5. Its Berger sphere panel used the eigenvalue 4 for functions lifted from `S²(1/2)`. The correct
+   value is 8, so `λ₁ = min(8, 2 + t⁻²)`, with the crossing at `t = 1/√6`.
 
-Its hemisphere and total areas do not use either point and are unaffected.
+The JSON reference rows `zoll_repo_*` keep the former `h`, as examples with cone points.
 
 ### Other checks
 

@@ -492,7 +492,7 @@ Full write-up: [`REPORT.md`](REPORT.md) (including §5, *what is and is not esta
 </tr>
 <tr>
 <td><img src="visuals/wasserstein_antipodal_attack.png"><br><sub><b>Wasserstein W₂</b>: antipodal transport and the Benamou–Brenier floor</sub></td>
-<td><img src="visuals/besse_zoll_berger_attack.png"><br><sub><b>Zoll hemispheres</b>: the 2π extremal is not unique</sub></td>
+<td><img src="visuals/besse_zoll_berger_attack.png"><br><sub><b>Zoll hemispheres</b>: the examples without shortcuts all have area above 2π</sub></td>
 </tr>
 <tr>
 <td><img src="visualizations/finsler/03_fortyone_squares.png"><br><sub><b>41 squares</b>: one disk that fills the 14-cycle twice, where two hemispheres need 42</sub></td>
