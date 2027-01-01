@@ -1,0 +1,11 @@
+{
+ "mesh": {
+  "rings": 48,
+  "azimuths": 128,
+  "triangles": 12288
+ },
+ "start": 5.115953896564088,
+ "area": 5.115341255809963,
+ "in_cell": true,
+ "seconds": 2477
+}

@@ -72,7 +72,7 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
             r = np.einsum("i,pij,j->p", u, Mstack[s], v)
             cut_rows.append((s, r, b))
 
-    U0, V0 = orth(*rng.normal(size=(2, 40, 4)))
+    U0, V0 = orth(*rng.normal(size=(2, int(os.environ.get("INIT", "40")), 4)))
     for s in range(nS):
         add_cuts(s, U0, V0)
     import highspy
@@ -160,7 +160,11 @@ if __name__ == "__main__":
         cyc = [tuple(0 if x < 0 else N for x in p) for p in OCT]
         t = time.time()
         top, polish = (10, 200) if N == 1 else (2, 100)
-        r = solve(N, cyc, rounds=int(os.environ.get("ROUNDS", "120")), K=100000, polish=polish, top=top, log=True)
+        top = int(os.environ.get("TOP", top))
+        polish = int(os.environ.get("POLISH", polish))
+        K = int(os.environ.get("K", "100000"))
+        r = solve(N, cyc, rounds=int(os.environ.get("ROUNDS", "120")), K=K, polish=polish, top=top,
+                  log=True)
         r = {k: v for k, v in r.items() if isinstance(v, (int, float, np.floating, np.integer))}
         r.update(N=N, seconds=round(time.time() - t))
         rec.append(r)
