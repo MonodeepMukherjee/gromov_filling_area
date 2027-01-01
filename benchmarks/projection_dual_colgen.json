@@ -1,0 +1,85 @@
+{
+ "kn": 2500,
+ "res": 300,
+ "M": 300,
+ "fine": 2000,
+ "final_dual_value": 5.982322458626237,
+ "final_worst_gap": 6.10000938650046e-12,
+ "converged": true,
+ "n_support": 10,
+ "history": [
+  {
+   "iter": 1,
+   "active": 300,
+   "dual_value": 5.975094609182404,
+   "worst_gap": 0.2201811387654491
+  },
+  {
+   "iter": 2,
+   "active": 301,
+   "dual_value": 5.975568439544258,
+   "worst_gap": 0.13254549551094108
+  },
+  {
+   "iter": 3,
+   "active": 302,
+   "dual_value": 5.975900560785394,
+   "worst_gap": 0.08045616140194412
+  },
+  {
+   "iter": 4,
+   "active": 303,
+   "dual_value": 5.9764377714127725,
+   "worst_gap": 0.046237611599343253
+  },
+  {
+   "iter": 5,
+   "active": 304,
+   "dual_value": 5.97653983326705,
+   "worst_gap": 0.04471845516791895
+  },
+  {
+   "iter": 6,
+   "active": 305,
+   "dual_value": 5.977159380777261,
+   "worst_gap": 0.033695419859022024
+  },
+  {
+   "iter": 7,
+   "active": 306,
+   "dual_value": 5.977458299894397,
+   "worst_gap": 0.031215047032414844
+  },
+  {
+   "iter": 8,
+   "active": 307,
+   "dual_value": 5.9774701165891715,
+   "worst_gap": 0.029653119383826976
+  },
+  {
+   "iter": 9,
+   "active": 308,
+   "dual_value": 5.981071299763419,
+   "worst_gap": 0.02414225762023392
+  },
+  {
+   "iter": 10,
+   "active": 309,
+   "dual_value": 5.982205677676783,
+   "worst_gap": 0.0072696352605747805
+  },
+  {
+   "iter": 11,
+   "active": 310,
+   "dual_value": 5.982254990699099,
+   "worst_gap": 0.0020045437004085898
+  },
+  {
+   "iter": 12,
+   "active": 311,
+   "dual_value": 5.982322458626237,
+   "worst_gap": 6.10000938650046e-12
+  }
+ ],
+ "note": "grid-side estimate, not a certificate (n-side is a grid)"
+}
