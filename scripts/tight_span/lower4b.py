@@ -22,6 +22,7 @@ OCT = [(-1, -1, -1, -1), (1, -1, -1, -1), (1, 1, -1, -1), (1, 1, 1, -1),
        (1, 1, 1, 1), (-1, 1, 1, 1), (-1, -1, 1, 1), (-1, -1, -1, 1)]
 PAIRS = list(itertools.combinations(range(5), 2))
 CUT_CAP = int(os.environ.get("CUT_CAP", "60"))  # cuts added per round
+PROFILE = os.environ.get("PROFILE") == "1"
 
 
 def cycle_objective(grid, index, edges, cycle, N, ne, d=4):
@@ -78,12 +79,16 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
     import highspy
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
+    if os.environ.get("SOLVER"):
+        h.setOptionValue("solver", os.environ["SOLVER"])
+        h.setOptionValue("run_crossover", "off")
     inf = highspy.kHighsInf
     lp = highspy.HighsLp()
     lp.num_col_, lp.num_row_ = ne, 0
     lp.col_cost_ = -c
-    lp.col_lower_ = np.full(ne, -inf)
-    lp.col_upper_ = np.full(ne, inf)
+    BOUND = float(os.environ.get("BOUND", "0"))
+    lp.col_lower_ = np.full(ne, -BOUND if BOUND > 0 else -inf)
+    lp.col_upper_ = np.full(ne, BOUND if BOUND > 0 else inf)
     lp.a_matrix_.format_ = highspy.MatrixFormat.kRowwise
     lp.a_matrix_.start_ = np.zeros(1, dtype=np.int32)
     lp.a_matrix_.index_ = np.zeros(0, dtype=np.int32)
@@ -106,7 +111,37 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
                       np.array(starts, dtype=np.int32), np.array(idx, dtype=np.int32),
                       np.array(vals))
             cut_rows_in.extend(pending)
+        if os.environ.get("RESET") == "1" and rd > 0:
+            # rebuild the whole LP from scratch (warm start stalls for three dimensions)
+            h = highspy.Highs()
+            h.setOptionValue("output_flag", False)
+            if os.environ.get("SOLVER"):
+                h.setOptionValue("solver", os.environ["SOLVER"])
+                h.setOptionValue("run_crossover", "off")
+            lp2 = highspy.HighsLp()
+            allc = [(s_, r_, b_, sg) for s_, r_, b_ in cut_rows for sg in (1, -1)]
+            starts, idx, vals, lo, up = [], [], [], [], []
+            for s_, r_, b_, sg in allc:
+                starts.append(len(idx))
+                idx += sim_edges[s_]
+                vals += list(sg * r_)
+                lo.append(-inf)
+                up.append(b_)
+            lp2.num_col_, lp2.num_row_ = ne, len(lo)
+            lp2.col_cost_ = -c
+            BND = float(os.environ.get("BOUND", "0"))
+            lp2.col_lower_ = np.full(ne, -BND if BND > 0 else -inf)
+            lp2.col_upper_ = np.full(ne, BND if BND > 0 else inf)
+            lp2.row_lower_ = np.array(lo)
+            lp2.row_upper_ = np.array(up)
+            lp2.a_matrix_.format_ = highspy.MatrixFormat.kRowwise
+            lp2.a_matrix_.start_ = np.r_[np.array(starts, dtype=np.int32), len(idx)].astype(np.int32)
+            lp2.a_matrix_.index_ = np.array(idx, dtype=np.int32)
+            lp2.a_matrix_.value_ = np.array(vals)
+            h.passModel(lp2)
+        t_lp = time.time()
         h.run()
+        t_lp = time.time() - t_lp
         a = np.array(h.getSolution().col_value)
         value = float(c @ a)
         U, V = orth(*rng.normal(size=(2, K, 4)))
@@ -137,7 +172,9 @@ def solve(N, cycle, rounds=40, K=60000, polish=150, top=4, tol=1e-4, seed=0, log
             CU[up], CV[up], CR[up] = U2[up], V2[up], r2[up]
         mx = max(mx, CR.max())
         if log:
-            print(f"  round {rd}: LP value {value:.6f} max ratio {mx:.6f}", flush=True)
+            print(f"  round {rd}: LP value {value:.6f} max ratio {mx:.6f}"
+                  + (f" [lp {t_lp:.1f}s, rows {len(cut_rows_in) * 2}]" if PROFILE else ""),
+                  flush=True)
         if best is None or value / mx > best[0]:
             best = (value / mx, rd + 1, value, mx)
         if mx < 1 + tol:
