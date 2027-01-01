@@ -1,24 +1,13 @@
 [
  {
-  "lower": 4.962186359062253,
-  "rounds": 118,
-  "value": 4.9627302288556745,
-  "maxratio": 1.0001096028552874,
-  "simplices": 24,
-  "edges": 65,
-  "N": 1,
-  "seconds": 245,
-  "note": "converged, comass ratio 1.0001"
- },
- {
-  "lower": 5.02981895093083,
-  "rounds": 224,
-  "value": 5.060184920691757,
-  "maxratio": 1.0060371894211635,
+  "lower": 5.048049888068225,
+  "rounds": 391,
+  "value": 5.056307443505585,
+  "maxratio": 1.0016357911709386,
   "simplices": 384,
   "edges": 544,
   "N": 2,
-  "seconds": 6108,
-  "note": "ROUNDS=260, CUT_CAP=60; value still falling slowly"
+  "seconds": 5566,
+  "note": "ROUNDS=400, CUT_CAP=60; LP value nearly settled at 5.0563"
  }
 ]
